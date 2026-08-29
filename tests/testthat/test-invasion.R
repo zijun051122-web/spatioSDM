@@ -150,12 +150,12 @@ test_that("establishment_probability rejects bad threshold", {
   expect_error(establishment_probability(a, threshold = -1), "positive")
 })
 
-test_that("invasion_front extracts boundary points", {
+test_that("invasion_front extracts boundary lines", {
   env <- make_invasion_env()
   bin <- env[[1]] > 0.5
   bin[is.na(env[[1]])] <- NA
   front <- invasion_front(bin)
   expect_s4_class(front, "SpatVector")
-  # Front should not be empty (occupation has a boundary)
-  expect_true(nrow(front) > 0)
+  expect_equal(terra::geomtype(front), "lines")
+  expect_true(nrow(front) >= 1)
 })

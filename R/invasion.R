@@ -301,15 +301,6 @@ establishment_probability <- function(abundance, threshold, shape = 1) {
 #' @export
 invasion_front <- function(binary) {
   if (!inherits(binary, "SpatRaster")) stop("`binary` must be a SpatRaster.")
-  occ <- binary > 0
-  occ[is.na(binary)] <- NA
-  # Front = boundary of the occupied region (8-neighbour edge detection).
-  front <- terra::boundaries(occ, classes = TRUE, inner = FALSE)
-  # Convert boundary cells to lines.
-  cells_front <- terra::cells(front)
-  if (length(cells_front) == 0) {
-    return(terra::vect(cbind(NA, NA), type = "lines", crs = terra::crs(binary)))
-  }
-  xy <- terra::xyFromCell(front, cells_front)
-  terra::vect(xy, type = "points", crs = terra::crs(binary))
+  # The front is the 0/1 boundary, extracted as contour line(s) at 0.5.
+  terra::as.contour(binary > 0, levels = 0.5)
 }
