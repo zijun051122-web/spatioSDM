@@ -2,30 +2,51 @@
 % Please edit documentation in R/spatial_cv.R
 \name{spatial_block_cv}
 \alias{spatial_block_cv}
-\title{Assign occurrence points to spatial blocks for cross-validation}
+\title{Assign points to spatial or environmental blocks for cross-validation}
 \usage{
-spatial_block_cv(occ, k = 5, seed = 1)
+spatial_block_cv(
+  occ,
+  k = 5,
+  seed = 1,
+  method = c("kmeans", "checkerboard", "environmental"),
+  env = NULL,
+  size = NULL
+)
 }
 \arguments{
-\item{occ}{A SpatVector or 2-column matrix/data.frame of coordinates.}
+\item{occ}{A SpatVector or 2-column matrix/data.frame of (x, y) coordinates.}
 
 \item{k}{Integer >= 2. Number of folds/blocks.}
 
 \item{seed}{Integer seed for reproducibility.}
+
+\item{method}{Character. Blocking strategy (see Details).}
+
+\item{env}{SpatRaster of predictors. Required when \code{method = "environmental"}.}
+
+\item{size}{Numeric. Block size (edge length) in map units for
+\code{"checkerboard"}. If \code{NULL} (default), it is derived from the point extent
+so the grid has roughly \code{4 * k} occupied blocks.}
 }
 \value{
-An integer vector, of the same length as the number of points,
-giving each point's fold (1..k). The folds are spatially contiguous
-clusters in coordinate space.
+An integer vector of fold assignments (1..k), one per point.
 }
 \description{
-Partitions points into \code{k} contiguous spatial blocks using k-means on the
-coordinates (a fast approximation to true spatial blocking). Folds can then
-be used in turn for training/validation, avoiding the optimistic bias of
-random splits in the presence of spatial autocorrelation.
+Partitions occurrence points into \code{k} folds using one of three blocking
+strategies (Valavi et al. 2019):
+}
+\details{
+\itemize{
+\item \code{"kmeans"}: k-means on coordinates (fast, dependency-free approximation
+to contiguous spatial blocks).
+\item \code{"checkerboard"}: overlays a regular grid and assigns adjacent cells to
+different folds, so no two neighbouring blocks share a fold.
+\item \code{"environmental"}: k-means on standardised environmental values, grouping
+points with similar environments (environmental blocking, not spatial).
+}
 }
 \examples{
 xy <- cbind(x = runif(100, 0, 100), y = runif(100, 0, 100))
-folds <- spatial_block_cv(xy, k = 5, seed = 1)
-table(folds)
+spatial_block_cv(xy, k = 5, method = "kmeans")
+spatial_block_cv(xy, k = 4, method = "checkerboard")
 }

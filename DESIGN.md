@@ -28,8 +28,12 @@
 ⑨ 集成层   fit_ensemble()           ✓ 多算法/多重复（bootstrap）集成建模
            ensemble_project()       ✓ 集成预测 + 逐像元不确定性（median/mean/sd/cv/ci95）
 ⑩ 并行层   parallel = TRUE           ✓ future.apply::future_lapply（Windows 友好）
+⑪ 诊断层   variable_importance()      ✓ 置换重要性（借鉴 dismo）
+           response_curve()          ✓ 单变量响应曲线（部分依赖）
+           thresholds()              ✓ 五种二值化阈值
+⑫ 分块层   spatial_block_cv()         ✓ k-means / 棋盘格 / 环境分块（借鉴 blockCV）
 ── 待实现 ──────────────────────────────────────────────────────────────────
-⑪ 各向异性扩散（方向/风场/水流阻力）；更多扩散核（gamma/cauchy）；文档自动化
+⑬ 各向异性扩散（方向/风场/水流阻力）；更多扩散核（gamma/cauchy）
 ```
 
 ## 3. 已实现模块的关键设计决策
@@ -81,7 +85,8 @@
 - [x] 并行化：`future::plan(multisession)`（Windows 友好，替代 parLapply）
 - [x] `man/` 文档（roxygen2）与 `vignettes/` 完整教程（真实 WorldClim 数据）
 - [ ] `dispersal_kernel()` 增加 `"gamma"`、`"cauchy"` 核与混合核（任意多分量）
-- [ ] 真正空间分块（六边形/网格），替代 k-means
+- [x] 空间分块（棋盘格 + 环境分块，借鉴 blockCV），替代单一 k-means
+- [x] 诊断能力：置换重要性 / 响应曲线 / 多阈值（借鉴 dismo）
 - [ ] 各向异性扩散（方向/风场/水流阻力）
 - [ ] 并行化：`future::plan(multisession)` 替代串行（Windows 友好）
 - [ ] `man/` 文档生成（roxygen2）与 `vignettes/` 完整示例

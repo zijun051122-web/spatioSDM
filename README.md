@@ -24,7 +24,7 @@ species distribution models*（Shipley et al. 2022, Ecography 2022: e05450）的
 | `constrain_dispersal()` | 扩散约束投影 → "可侵入适宜度" | `dispersalRate()` |
 | `env_subsample()` | 环境分层子采样（PCA 分箱） | `OccurrenceManagement()` |
 | `create_time_maps()` | 多时间步分布动态图（0/1 编码） | `createTimeMaps()` |
-| `spatial_block_cv()` | 空间分块交叉验证 | 新增 |
+| `spatial_block_cv()` | 空间/环境分块交叉验证（k-means / 棋盘格 / 环境分块） | 借鉴 blockCV |
 | `stack_richness()` | 物种丰富度堆叠 | `createRichnessMaps()` |
 | `richness_diff()` | 扩散约束 vs 无约束丰富度差 | `createRichnessMaps()` |
 | **`fit_sdm()`** | **统一建模接口**（maxnet/glm/gam/gbm/randomForest） | 取代 MaxEnt Java |
@@ -33,6 +33,9 @@ species distribution models*（Shipley et al. 2022, Ecography 2022: e05450）的
 | **`tune_sdm()`** | 基于空间分块 CV 的超参数网格搜索 | 借鉴 `kuenm` |
 | **`fit_ensemble()`** | 多算法/多重复（bootstrap）集成建模，支持并行 | 借鉴 `biomod2` |
 | **`ensemble_project()`** | 集成预测 + 逐像元不确定性（median/mean/sd/cv/ci95） | 借鉴 `biomod2` |
+| **`variable_importance()`** | 置换变量重要性 | 借鉴 `dismo` |
+| **`response_curve()`** | 单变量响应曲线（部分依赖） | 借鉴 `dismo` |
+| **`thresholds()`** | 五种二值化阈值（maxTSS/kappa/等敏等异/无误判/0.9） | 借鉴 `dismo` |
 
 > `fit_ensemble()` 和 `tune_sdm()` 均支持 `parallel = TRUE`（基于
 > `future.apply::future_lapply`，Windows 友好，替代 megaSDM 的 `parLapply`），
@@ -100,7 +103,7 @@ plot(proj)   # 一致图 + 不确定性（sd/cv/95%区间宽度）
 ## 测试
 
 ```r
-testthat::test_dir("tests/testthat")   # 69 个测试全部通过
+testthat::test_dir("tests/testthat")   # 86 个测试全部通过
 ```
 
 `R CMD check` 本地已通过（**Status: OK**，0 error 0 warning）。
