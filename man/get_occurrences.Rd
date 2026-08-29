@@ -14,9 +14,12 @@ get_occurrences(
 )
 }
 \arguments{
-\item{scientific_name}{Character. Scientific name to search GBIF for.}
+\item{scientific_name}{Character. Scientific name(s) to search GBIF for. A
+vector of length > 1 downloads each species and returns a named list (one
+SpatVector per species); a single name returns a SpatVector directly.}
 
-\item{limit}{Integer. Maximum number of records to request. Default 500.}
+\item{limit}{Integer. Maximum number of records to request per species.
+Default 500.}
 
 \item{extent}{Optional SpatExtent to which coordinates are clipped.}
 
@@ -29,17 +32,20 @@ rounded to a coarse grid (e.g. 0.1 degrees). Default TRUE.}
 \item{...}{Further arguments passed to \code{rgbif::occ_search()}.}
 }
 \value{
-A SpatVector of cleaned occurrence points (CRS: WGS84 / lon-lat).
+A SpatVector of cleaned occurrence points (CRS: WGS84 / lon-lat), or
+a named list of such SpatVectors when multiple species are requested.
 }
 \description{
-Wraps \code{rgbif::occ_search()} to fetch geo-referenced occurrence records for a
-species, then cleans them: removes records without coordinates, duplicate
-coordinates, the (0, 0) coordinate, and records whose coordinate uncertainty
-exceeds \code{max_uncertainty}. Optionally restricts to a spatial extent and
-removes records with rounded (imprecise) coordinates.
+Wraps \code{rgbif::occ_search()} to fetch geo-referenced occurrence records for one
+or more species, then cleans them: removes records without coordinates,
+duplicate coordinates, the (0, 0) coordinate, and records whose coordinate
+uncertainty exceeds \code{max_uncertainty}. Optionally restricts to a spatial
+extent and removes records with rounded (imprecise) coordinates.
 }
 \examples{
 \dontrun{
 occ <- get_occurrences("Poliocitellus franklinii", limit = 100)
+occs <- get_occurrences(c("Poliocitellus franklinii", "Sciurus niger"),
+                        limit = 100)
 }
 }

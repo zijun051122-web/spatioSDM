@@ -102,16 +102,13 @@ predict.spatioSDM_adm_fit <- function(object, newdata, ...) {
     stop("Abundance must be finite and non-negative.")
   }
 
-  env_ex <- .extract_at(env, xy)
-  keep <- seq_len(nrow(env_ex))
-  # .extract_at drops NA-env rows; subset abundance to match.
+  # Extract environmental values once; keep rows with complete predictors.
   pts <- terra::vect(xy, crs = terra::crs(env))
   ex <- terra::extract(env, pts, ID = FALSE)
   ok <- stats::complete.cases(ex)
-  abund <- abund[ok]
-  if (length(abund) == 0) stop("No occurrences with complete environmental data.")
+  if (sum(ok) == 0) stop("No occurrences with complete environmental data.")
 
-  list(dat = env_ex, abund = abund)
+  list(dat = as.data.frame(ex[ok, , drop = FALSE]), abund = abund[ok])
 }
 
 .predict_adm_values <- function(object, newdata) {

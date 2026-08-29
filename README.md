@@ -43,6 +43,9 @@ species distribution models*（Shipley et al. 2022, Ecography 2022: e05450）的
 | **`response_curve()`** | 单变量响应曲线（部分依赖） | 借鉴 `dismo` |
 | **`thresholds()`** | 九种二值化阈值（maxTSS/kappa/等敏等异/MTP/LPT/固定灵敏特异度） | 借鉴 `dismo` + ddi.70019 |
 | **`fit_sdm(weight=)`** | 观测权重整合多种数据类型 | 借鉴 `intSDM`（2025） |
+| **`binary_map()`** | 适宜度 → 二值分布图 | 便捷封装 |
+| **`compare_models()`** | 多模型对比表（按 AUC 排序） | 便捷封装 |
+| **`calibrate()`** | 概率校准（等渗回归） | 便捷封装 |
 
 > `fit_ensemble()` 和 `tune_sdm()` 均支持 `parallel = TRUE`（基于
 > `future.apply::future_lapply`，Windows 友好，替代 megaSDM 的 `parLapply`），
@@ -110,7 +113,7 @@ plot(proj)   # 一致图 + 不确定性（sd/cv/95%区间宽度）
 ## 测试
 
 ```r
-testthat::test_dir("tests/testthat")   # 131 个测试全部通过
+testthat::test_dir("tests/testthat")   # 161 个测试全部通过
 ```
 
 `R CMD check` 本地已通过（**Status: OK**，0 error 0 warning）。

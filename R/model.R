@@ -119,10 +119,20 @@ fit_sdm <- function(occ, env, bg = NULL, absence = NULL,
 #' @return A SpatRaster (single layer, named "suitability") or a numeric vector.
 #' @export
 predict.spatioSDM_fit <- function(object, newdata, ...) {
-  if (inherits(newdata, "SpatRaster")) {
-    return(.predict_raster(object, newdata))
+  pred <- if (inherits(newdata, "SpatRaster")) {
+    .predict_raster(object, newdata)
+  } else {
+    .predict_values(object, newdata)
   }
-  .predict_values(object, newdata)
+  # Apply probability calibration if the model was calibrated with calibrate().
+  if (!is.null(object$cal_fn)) {
+    if (inherits(pred, "SpatRaster")) {
+      terra::values(pred) <- object$cal_fn(terra::values(pred, na.rm = FALSE))
+    } else {
+      pred <- object$cal_fn(pred)
+    }
+  }
+  pred
 }
 
 # --- internal helpers ---------------------------------------------------------
