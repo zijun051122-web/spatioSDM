@@ -38,3 +38,21 @@ Quantifies the contribution of each predictor by permuting its values and
 measuring the resulting drop in AUC (mean over \code{n_perm} random permutations).
 A larger value indicates a more important variable.
 }
+\details{
+\strong{Choice of algorithm matters for interpretability.} In empirical testing
+(fire ant, ragweed, purple loosestrife, Asian tiger mosquito), \code{maxnet}
+produced much sharper, more interpretable importance rankings than
+\code{randomForest}, which spreads importance thinly across correlated predictors.
+The \code{maxnet} L1-regularisation suppresses redundant variables and concentrates
+importance on the true drivers. Prefer a \code{maxnet}-fitted model for variable
+importance; use other backends only when a strong a priori reason exists.
+}
+\examples{
+env <- terra::rast(list(x1 = terra::rast(nrows = 8, ncols = 8, vals = rnorm(64)),
+                        x2 = terra::rast(nrows = 8, ncols = 8, vals = rnorm(64))))
+occ <- terra::vect(cbind(x = c(1, 2, 3), y = c(1, 2, 1)))
+bg <- terra::spatSample(terra::ext(env), 30, lonlat = FALSE)
+# Prefer maxnet for interpretable importance (see Details).
+m <- fit_sdm(occ, env, bg = bg, method = "maxnet")
+variable_importance(m, occ, bg = bg, n_perm = 5, seed = 1)
+}
