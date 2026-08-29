@@ -28,9 +28,13 @@
 stack_richness <- function(maps, group = NULL) {
   r <- if (inherits(maps, "SpatRaster")) maps else terra::rast(maps)
   pres <- r > 0
+  # Cells where every species layer is NA are "unknown", not "0 species";
+  # sum(..., na.rm=TRUE) would silently turn them into 0. Mask them back to NA.
+  known <- sum(!is.na(pres)) > 0   # at least one layer has a value
 
   if (is.null(group)) {
     out <- sum(pres, na.rm = TRUE)
+    out[!known] <- NA
     names(out) <- "richness"
     return(out)
   }
@@ -42,10 +46,12 @@ stack_richness <- function(maps, group = NULL) {
   layers <- lapply(groups, function(g) {
     idx <- which(as.character(group) == g)
     s <- sum(pres[[idx]], na.rm = TRUE)
+    s[!known] <- NA
     names(s) <- g
     s
   })
   total <- sum(pres, na.rm = TRUE)
+  total[!known] <- NA
   names(total) <- "total"
   terra::rast(c(layers, list(total)))
 }

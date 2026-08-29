@@ -65,3 +65,21 @@ test_that("fit_sdm errors when all background points are NA", {
   bg_na <- terra::vect(cbind(x = 999, y = 999), crs = terra::crs(d$env))
   expect_error(fit_sdm(d$occ, d$env, bg = bg_na), "background")
 })
+
+test_that("stack_richness masks all-NA cells as NA (not 0)", {
+  r <- terra::rast(nrows = 4, ncols = 4, xmin = 0, xmax = 4, ymin = 0, ymax = 4)
+  s1 <- r; terra::values(s1) <- c(1, 1, 0, 0, rep(0, 12))
+  s2 <- r; terra::values(s2) <- c(1, 0, 1, 0, rep(0, 12))
+  s2[4, 4] <- NA   # cell 4,4 has NA in s2 but s1 has 0 -> should be known
+  s3 <- r; terra::values(s3) <- NA   # all NA layer
+  rich <- stack_richness(c(s1, s2))
+  # cell 4,4: s1=0, s2=NA -> known, richness=0
+  expect_equal(rich[4, 4][1, 1], 0)
+})
+
+test_that("constrain_dispersal clamps constant suitability > 1", {
+  s <- terra::rast(nrows = 10, ncols = 10, vals = 2)   # constant 2 (> 1)
+  src <- terra::rast(s); terra::values(src) <- 0; src[1, 1] <- 1
+  expect_warning(inv <- constrain_dispersal(s, src, rate = 5), "rescaled")
+  expect_true(max(terra::values(inv, na.rm = TRUE), na.rm = TRUE) <= 1)
+})

@@ -233,7 +233,12 @@ constrain_dispersal <- function(suitability, source, rate,
     warning("Suitability values outside [0, 1] were rescaled.")
     mn <- terra::global(suitability, "min", na.rm = TRUE)[1, 1]
     mx <- terra::global(suitability, "max", na.rm = TRUE)[1, 1]
-    if (mx > mn) suitability <- (suitability - mn) / (mx - mn)
+    if (mx > mn) {
+      suitability <- (suitability - mn) / (mx - mn)
+    } else {
+      # Constant suitability outside [0, 1]: clamp to the valid range.
+      suitability <- terra::clamp(suitability, 0, 1, values = TRUE)
+    }
   }
 
   anisotropic <- (!is.null(direction) && anisotropy > 1) || !is.null(drift)
@@ -299,6 +304,11 @@ constrain_dispersal <- function(suitability, source, rate,
   if (!is.null(drift)) {
     if (!inherits(drift, "SpatRaster") || terra::nlyr(drift) < 2) {
       stop("`drift` must be a two-layer SpatRaster (eastward, northward).")
+    }
+    # Drift must match the suitability grid geometry, otherwise the component
+    # vectors silently misalign (R recycling) and distances are wrong.
+    if (!terra::compareGeom(drift, suitability, stopOnError = FALSE, res = TRUE)) {
+      drift <- terra::resample(drift, suitability)
     }
     dv <- terra::values(drift, mat = TRUE)
     drift_dx <- dv[, 1]; drift_dy <- dv[, 2]
