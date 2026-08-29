@@ -187,6 +187,12 @@ predict.spatioSDM_fit <- function(object, newdata, ...) {
   }
 
   if (nrow(occ_env) == 0) stop("No occurrences with complete environmental data.")
+  if (!is.null(bg) && nrow(bg_env) == 0) {
+    stop("No background points with complete environmental data remain.")
+  }
+  if (!is.null(absence) && nrow(abs_env) == 0) {
+    stop("No absence points with complete environmental data remain.")
+  }
 
   # Observation weights: one per row of `dat` (occ first, then bg/absence).
   wt <- NULL

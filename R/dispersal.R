@@ -244,16 +244,22 @@ constrain_dispersal <- function(suitability, source, rate,
   if (!anisotropic) {
     # Fast path: isotropic distance (or isotropic cost distance).
     if (is.null(resistance)) {
+      # terra::distance returns metres for lon/lat rasters but the dispersal
+      # `rate` is in km; normalise to km so the kernel input is unit-consistent.
       dist <- terra::distance(suitability, pts)
+      dvals <- terra::values(dist, mat = FALSE)
+      if (terra::is.lonlat(suitability)) dvals <- dvals / 1000
     } else {
       # costDist accumulates the resistance (cost) values along 8-neighbour
-      # paths; cells with value == target (0) are the sources.
+      # paths. Use a negative sentinel (-1) to mark sources and target = -1,
+      # so any legitimate 0-cost cells in the resistance surface are NOT
+      # mistaken for sources.
       res_src <- resistance
       src_cells <- terra::cellFromXY(resistance, terra::crds(pts))
-      res_src[src_cells] <- 0
-      dist <- terra::costDist(res_src, target = 0)
+      res_src[src_cells] <- -1
+      dist <- terra::costDist(res_src, target = -1)
+      dvals <- terra::values(dist, mat = FALSE)
     }
-    dvals <- terra::values(dist, mat = FALSE)
   } else {
     if (!is.null(resistance)) {
       stop("`resistance` cannot be combined with `direction`/`anisotropy`/`drift`.")

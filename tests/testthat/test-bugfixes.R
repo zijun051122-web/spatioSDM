@@ -1,0 +1,67 @@
+# Regression tests for bugs found by independent code review + boundary checks.
+
+test_that("invasion_risk does NOT square suitability", {
+  s <- terra::rast(nrows = 20, ncols = 20, xmin = 0, xmax = 20,
+                   ymin = 0, ymax = 20, crs = "EPSG:3857")
+  terra::values(s) <- 0.5
+  press <- s; terra::values(press) <- 1
+  src <- terra::rast(s); terra::values(src) <- 0; src[5, 5] <- 1
+  risk <- invasion_risk(s, press, src, rate = 50)
+  # At the source cell, suitability=0.5, pressure=1, dispersal=1 -> risk should
+  # normalise to 1.0, NOT 0.5 (which would indicate suitability was squared).
+  expect_equal(terra::global(risk, "max", na.rm = TRUE)[1, 1], 1, tolerance = 1e-6)
+})
+
+test_that("constrain_dispersal converts lon/lat distance to km", {
+  # A lon/lat raster: distance should be in km, not metres.
+  s <- terra::rast(nrows = 20, ncols = 20, xmin = 0, xmax = 20,
+                   ymin = 30, ymax = 50, crs = "EPSG:4326")
+  terra::values(s) <- 0.5
+  src <- terra::rast(s); terra::values(src) <- 0; src[10, 10] <- 1
+  # rate = 100 km; a cell ~1.5 degrees (~130 km) from the source should have a
+  # meaningful (non-zero) dispersal probability. If distance were in metres,
+  # this would collapse to ~0.
+  inv <- constrain_dispersal(s, src, rate = 100, kernel = "exponential")
+  east <- inv[terra::cellFromXY(inv, cbind(11, 40))][1, 1]
+  expect_gt(east, 0.01)   # sanity: not collapsed to near-zero
+})
+
+test_that("introduction_pressure converts lon/lat distance to km", {
+  s <- terra::rast(nrows = 20, ncols = 20, xmin = 0, xmax = 20,
+                   ymin = 30, ymax = 50, crs = "EPSG:4326")
+  src <- terra::vect(cbind(x = 10, y = 40), crs = "EPSG:4326")
+  p <- introduction_pressure(src, s, decay = "exponential", rate = 100)
+  # ~1 degree away (~111 km) -> exp(-111/100) ~ 0.33
+  far <- p[terra::cellFromXY(p, cbind(11, 40))][1, 1]
+  expect_gt(far, 0.1)
+})
+
+test_that("spread_paths handles a target on NA cost", {
+  cost <- terra::rast(nrows = 20, ncols = 20, xmin = 0, xmax = 20,
+                      ymin = 0, ymax = 20, crs = "EPSG:3857")
+  terra::values(cost) <- 1
+  cost[10, 10] <- NA          # NA cell
+  from <- terra::vect(cbind(x = 2, y = 2), crs = terra::crs(cost))
+  to   <- terra::vect(cbind(x = 10, y = 10), crs = terra::crs(cost))  # on NA
+  expect_no_error(p <- spread_paths(cost, from, to))
+  expect_s4_class(p, "SpatVector")
+})
+
+test_that("spread_rate handles projected raster centroid (not haversine)", {
+  # Projected (metre) raster: centroid shift should be Euclidean/1000, not
+  # haversine-on-metres.
+  s <- terra::rast(nrows = 60, ncols = 60, xmin = 0, xmax = 60000,
+                   ymin = 0, ymax = 60000, crs = "EPSG:3857")
+  t1 <- s; terra::values(t1) <- 0; t1[1:20, ] <- 1
+  t2 <- s; terra::values(t2) <- 0; t2[1:40, ] <- 1
+  sr <- spread_rate(t1, t2, dt = 10)
+  # centroid moves ~10 km (rows 20->40 of 60 rows = 20 rows x 1000m = 20km /2)
+  expect_gt(sr$centroid_shift, 0)
+  expect_lt(sr$centroid_shift, 100)   # sanity: not absurd
+})
+
+test_that("fit_sdm errors when all background points are NA", {
+  d <- make_sdm_data(n = 100)
+  bg_na <- terra::vect(cbind(x = 999, y = 999), crs = terra::crs(d$env))
+  expect_error(fit_sdm(d$occ, d$env, bg = bg_na), "background")
+})

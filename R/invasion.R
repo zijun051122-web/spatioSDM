@@ -45,6 +45,9 @@ introduction_pressure <- function(source, template, decay = c("exponential", "in
   }
 
   d <- terra::distance(template, pts)
+  # terra::distance returns metres for lon/lat rasters but `rate`/`max_dist`
+  # are in km; normalise so the decay is unit-consistent.
+  if (terra::is.lonlat(template)) d <- d / 1000
 
   p <- switch(decay,
     exponential = {
@@ -88,13 +91,16 @@ invasion_risk <- function(suitability, pressure, source, rate,
   if (!inherits(suitability, "SpatRaster") || !inherits(pressure, "SpatRaster")) {
     stop("`suitability` and `pressure` must both be SpatRasters.")
   }
-  # Dispersal reachability from occupied source.
+  # Dispersal reachability from occupied source. constrain_dispersal() already
+  # returns suitability x dispersal-probability ("invadable suitability"), so
+  # multiplying by suitability again would square it — only multiply by the
+  # introduction pressure here.
   invadable <- constrain_dispersal(suitability, source, rate = rate,
                                    kernel = kernel, ...)
   # Align pressure to the suitability grid.
   pressure <- terra::resample(pressure, suitability)
 
-  risk <- suitability * invadable * pressure
+  risk <- invadable * pressure
   # Normalise by the max observed value so output lies in [0, 1].
   mx <- terra::global(risk, "max", na.rm = TRUE)[1, 1]
   if (!is.na(mx) && mx > 0) risk <- risk / mx
@@ -144,8 +150,15 @@ spread_rate <- function(t1, t2, dt) {
   c1 <- centroid_of(t1); c2 <- centroid_of(t2)
 
   radial <- (sqrt(a2 / pi) - sqrt(a1 / pi)) / dt
-  centroid_shift <- if (anyNA(c(c1, c2))) NA_real_ else
-    .haversine(c1[1], c1[2], c2[1], c2[2])
+  # Centroid displacement: use haversine (km) for lon/lat rasters, plain
+  # Euclidean distance for projected (metre) rasters (then convert to km).
+  if (anyNA(c(c1, c2))) {
+    centroid_shift <- NA_real_
+  } else if (inherits(t1, "SpatRaster") && terra::is.lonlat(t1)) {
+    centroid_shift <- .haversine(c1[1], c1[2], c2[1], c2[2])
+  } else {
+    centroid_shift <- sqrt(sum((c2 - c1)^2)) / 1000
+  }
   centroid_vel <- centroid_shift / dt
 
   data.frame(area_t1 = a1, area_t2 = a2, delta_area = a2 - a1,
@@ -232,13 +245,12 @@ spread_paths <- function(cost, from, to, max_iter = 100000) {
   to_v   <- if (inherits(to, "SpatVector")) to else
     terra::vect(as.matrix(to), crs = terra::crs(cost))
 
-  # Cumulative cost distance from sources. costDist accumulates the friction
-  # (cost) values along 8-neighbour paths; cells with value == target (0) are
-  # the sources. We set the source cells to 0 on a copy of the cost surface.
+  # Cumulative cost distance from sources. Use a negative sentinel (-1) to mark
+  # sources so legitimate 0-cost cells are NOT mistaken for sources.
   cost_with_src <- cost
   from_cells <- terra::cellFromXY(cost, terra::crds(from_v))
-  cost_with_src[from_cells] <- 0
-  cum <- terra::costDist(cost_with_src, target = 0)
+  cost_with_src[from_cells] <- -1
+  cum <- terra::costDist(cost_with_src, target = -1)
 
   # 8-neighbour offsets.
   off <- expand.grid(dx = c(-1, 0, 1), dy = c(-1, 0, 1))
@@ -246,18 +258,31 @@ spread_paths <- function(cost, from, to, max_iter = 100000) {
   nrow_c <- terra::nrow(cost); ncol_c <- terra::ncol(cost)
 
   to_cells <- terra::cellFromXY(cost, terra::crds(to_v))
+  cum_v <- terra::values(cum, na.rm = FALSE)
+
+  # Back-trace each target to its nearest source.
   lines <- lapply(seq_along(to_cells), function(k) {
     cell <- to_cells[k]
+    # Target on NA/out-of-range: return an empty line.
+    if (is.na(cell) || cell < 1 || cell > length(cum_v) || is.na(cum_v[cell])) {
+      return(terra::vect(cbind(NA, NA), type = "lines", crs = terra::crs(cost)))
+    }
     path_cells <- cell
     for (iter in seq_len(max_iter)) {
-      if (is.na(cell) || terra::values(cum)[cell] <= 0) break
+      if (cum_v[cell] <= 0) break              # reached a source
       rc <- terra::rowColFromCell(cost, cell)
       nb <- cbind(rc[1] + off$dy, rc[2] + off$dx)
       ok <- nb[, 1] >= 1 & nb[, 1] <= nrow_c & nb[, 2] >= 1 & nb[, 2] <= ncol_c
       nb <- nb[ok, , drop = FALSE]
       nb_cells <- terra::cellFromRowCol(cost, nb[, 1], nb[, 2])
-      best <- nb_cells[which.min(terra::values(cum)[nb_cells])]
-      if (best == cell || is.na(best)) break
+      nb_vals <- cum_v[nb_cells]
+      nb_valid <- which(!is.na(nb_vals))
+      if (length(nb_valid) == 0) break          # no valid neighbour (all NA)
+      nb_cells <- nb_cells[nb_valid]
+      nb_vals <- nb_vals[nb_valid]
+      best <- nb_cells[which.min(nb_vals)]
+      if (length(best) == 0 || is.na(best) || best == cell) break
+      if (cum_v[best] >= cum_v[cell]) break     # no descent (plateau guard)
       cell <- best
       path_cells <- c(path_cells, cell)
     }
@@ -269,7 +294,7 @@ spread_paths <- function(cost, from, to, max_iter = 100000) {
   out <- do.call(rbind, lines)
   out$from <- 1L
   out$to <- seq_along(to_cells)
-  out$cost <- terra::values(cum)[to_cells]
+  out$cost <- cum_v[to_cells]
   out
 }
 

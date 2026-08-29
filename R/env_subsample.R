@@ -12,7 +12,7 @@
 #' (2019), first made broadly available by megaSDM's `OccurrenceManagement()`.
 #'
 #' @param occ A SpatVector of occurrence points, or a data.frame/matrix whose
-#'   last two columns are x and y coordinates.
+#'   first two columns are x and y coordinates.
 #' @param env A SpatRaster (single- or multi-layer) of the environmental
 #'   variables to stratify by. Values are extracted at each occurrence.
 #' @param nbins Integer. Number of bins per variable. The total number of bins
