@@ -185,7 +185,10 @@ p_dispersal <- function(d, ...) {
 #' @param source A SpatRaster, SpatVector or a 2-column matrix/data.frame of
 #'   coordinates from which dispersal starts. If a raster, cells with values > 0
 #'   are treated as occupied sources.
-#' @param rate Numeric. Mean dispersal distance per time step (map units).
+#' @param rate Numeric. Mean dispersal distance per time step. For lon/lat
+#'   (EPSG:4326) rasters the unit is km; for projected rasters the unit is the
+#'   CRS's own unit (e.g. metres). Distances are normalised to this unit
+#'   internally.
 #' @param kernel Character passed to [dispersal_kernel()]. Default `"exponential"`.
 #' @param resistance Optional SpatRaster of positive resistance/cost values.
 #'   When supplied, distance is accumulated cost ("least-cost" in the sense of a
@@ -243,7 +246,14 @@ constrain_dispersal <- function(suitability, source, rate,
 
   anisotropic <- (!is.null(direction) && anisotropy > 1) || !is.null(drift)
 
-  # Distance surface from every cell to the nearest source cell.
+  # Distance surface from every cell to the nearest source cell. If the source
+  # is a SpatVector in a different CRS, reproject it to the suitability CRS
+  # (otherwise coords are silently relabelled and distances are wrong).
+  if (inherits(source, "SpatVector") &&
+      !is.na(terra::crs(source, describe = FALSE)) &&
+      !terra::same.crs(source, suitability)) {
+    source <- terra::project(source, terra::crs(suitability))
+  }
   pts <- terra::vect(source_coords(source), crs = terra::crs(suitability))
 
   if (!anisotropic) {
@@ -290,6 +300,19 @@ constrain_dispersal <- function(suitability, source, rate,
 .effective_distance <- function(suitability, source, direction, anisotropy, drift) {
   XY <- terra::xyFromCell(suitability, seq_len(terra::ncell(suitability)))
   srcXY <- source_coords(source)
+
+  # For lon/lat rasters, convert degree coordinates to kilometres so the
+  # Euclidean anisotropic distance is comparable to `rate` (in km). A degree
+  # of latitude is ~111.32 km; a degree of longitude is ~111.32*cos(lat) km.
+  if (terra::is.lonlat(suitability)) {
+    kx <- 111.32 * cos(XY[, 2] * pi / 180)
+    ky <- 111.32
+    XY[, 1] <- XY[, 1] * kx
+    XY[, 2] <- XY[, 2] * ky
+    sx <- 111.32 * cos(srcXY[, 2] * pi / 180)
+    srcXY[, 1] <- srcXY[, 1] * sx
+    srcXY[, 2] <- srcXY[, 2] * ky
+  }
 
   # Thin dense source sets deterministically: for a raster source the occupied
   # cells are often a near-contiguous region; adjacent sources contribute nearly

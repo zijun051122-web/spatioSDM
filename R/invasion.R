@@ -235,7 +235,9 @@ niche_shift <- function(native, invaded, env, nbins = 50) {
 #' @param max_iter Integer. Maximum back-trace steps per path.
 #'
 #' @return A SpatVector of line geometries, one per target, with attributes
-#'   `from` (source index), `to` (target index) and `cost` (cumulative cost).
+#'   `from` (source index; always 1 — paths are traced to the nearest source
+#'   but the specific source is not recorded for multi-source inputs), `to`
+#'   (target index) and `cost` (cumulative cost).
 #' @export
 spread_paths <- function(cost, from, to, max_iter = 100000) {
   if (!inherits(cost, "SpatRaster")) stop("`cost` must be a SpatRaster.")

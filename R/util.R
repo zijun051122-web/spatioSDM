@@ -105,10 +105,10 @@ calibrate <- function(object, occ, bg = NULL, absence = NULL, env = object$env) 
   iso <- stats::isoreg(raw, y)
 
   # Build a step-function lookup on the *sorted, deduplicated* knot points.
-  # iso$x is already sorted; collapse ties by taking the last fitted value of
-  # each run so findInterval sees a strictly increasing vector.
+  # iso$x[iso$ord] is sorted x; iso$yf is already aligned to that sorted x
+  # (isoreg returns yf in sorted-x order). Do NOT re-index yf with ord.
   xs <- iso$x[iso$ord]
-  yf <- iso$yf[iso$ord]
+  yf <- iso$yf
   keep <- c(TRUE, diff(xs) > 0)
   knot_x <- xs[keep]
   knot_y <- yf[keep]

@@ -17,7 +17,9 @@ spread_paths(cost, from, to, max_iter = 1e+05)
 }
 \value{
 A SpatVector of line geometries, one per target, with attributes
-\code{from} (source index), \code{to} (target index) and \code{cost} (cumulative cost).
+\code{from} (source index; always 1 — paths are traced to the nearest source
+but the specific source is not recorded for multi-source inputs), \code{to}
+(target index) and \code{cost} (cumulative cost).
 }
 \description{
 Computes least-cost paths from introduction sources to sensitive sites over a

@@ -23,7 +23,10 @@ constrain_dispersal(
 coordinates from which dispersal starts. If a raster, cells with values > 0
 are treated as occupied sources.}
 
-\item{rate}{Numeric. Mean dispersal distance per time step (map units).}
+\item{rate}{Numeric. Mean dispersal distance per time step. For lon/lat
+(EPSG:4326) rasters the unit is km; for projected rasters the unit is the
+CRS's own unit (e.g. metres). Distances are normalised to this unit
+internally.}
 
 \item{kernel}{Character passed to \code{\link[=dispersal_kernel]{dispersal_kernel()}}. Default \code{"exponential"}.}
 

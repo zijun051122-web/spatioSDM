@@ -83,3 +83,41 @@ test_that("constrain_dispersal clamps constant suitability > 1", {
   expect_warning(inv <- constrain_dispersal(s, src, rate = 5), "rescaled")
   expect_true(max(terra::values(inv, na.rm = TRUE), na.rm = TRUE) <= 1)
 })
+
+test_that("anisotropic dispersal on lon/lat uses km distance", {
+  s <- terra::rast(nrows = 20, ncols = 20, xmin = 0, xmax = 20,
+                   ymin = 30, ymax = 50, crs = "EPSG:4326")
+  terra::values(s) <- 0.5
+  src <- terra::rast(s); terra::values(src) <- 0; src[10, 10] <- 1
+  # Anisotropic path must also be in km: a cell ~1.5 degrees east should have
+  # non-trivial invadable (not collapsed to ~0 as with degree units).
+  inv <- constrain_dispersal(s, src, rate = 100, direction = 0, anisotropy = 3)
+  east <- inv[terra::cellFromXY(inv, cbind(11.5, 40))][1, 1]
+  expect_gt(east, 0.01)
+})
+
+test_that("calibrate produces a monotonic mapping", {
+  d <- make_sdm_data(n = 150)
+  m <- fit_sdm(d$occ, d$env, bg = d$bg, method = "glm")
+  cal <- calibrate(m, d$occ, bg = d$bg)
+  # Calibrated probabilities must be monotonic in the raw probability.
+  raw <- seq(0.1, 0.9, length.out = 9)
+  cal_pred <- cal$cal_fn(raw)
+  expect_true(all(diff(cal_pred) >= 0))   # non-decreasing
+})
+
+test_that("constrain_dispersal reprojects cross-CRS source", {
+  # Suitability in lon/lat, source in a projected CRS: source must be
+  # reprojected (not relabelled), else distance is wildly wrong.
+  s <- terra::rast(nrows = 10, ncols = 10, xmin = -100, xmax = -90,
+                   ymin = 30, ymax = 40, crs = "EPSG:4326")
+  terra::values(s) <- 0.5
+  # A source at the centre of the lon/lat extent, expressed in EPSG:3857.
+  centre_lonlat <- terra::vect(cbind(x = -95, y = 35), crs = "EPSG:4326")
+  centre_proj <- terra::project(centre_lonlat, "EPSG:3857")
+  inv <- constrain_dispersal(s, centre_proj, rate = 100)
+  # The source cell (or its nearest neighbour) should have high invadable;
+  # if the source were relabelled (not reprojected), the distance would be
+  # in the wrong units and invadable would be ~0 everywhere.
+  expect_gt(terra::global(inv, "max", na.rm = TRUE)[1, 1], 0.2)
+})

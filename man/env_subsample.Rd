@@ -8,7 +8,7 @@ env_subsample(occ, env, nbins = 25, pca = TRUE)
 }
 \arguments{
 \item{occ}{A SpatVector of occurrence points, or a data.frame/matrix whose
-last two columns are x and y coordinates.}
+first two columns are x and y coordinates.}
 
 \item{env}{A SpatRaster (single- or multi-layer) of the environmental
 variables to stratify by. Values are extracted at each occurrence.}
