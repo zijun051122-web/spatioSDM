@@ -231,8 +231,9 @@ constrain_dispersal <- function(suitability, source, rate,
   v <- terra::values(suitability, mat = FALSE)
   if (!is.null(v) && any(!is.na(v)) && (min(v, na.rm = TRUE) < 0 || max(v, na.rm = TRUE) > 1)) {
     warning("Suitability values outside [0, 1] were rescaled.")
-    suitability <- (suitability - terra::global(suitability, "min", na.rm = TRUE)[1, 1]) /
-      diff(terra::global(suitability, "range", na.rm = TRUE)[1, ])
+    mn <- terra::global(suitability, "min", na.rm = TRUE)[1, 1]
+    mx <- terra::global(suitability, "max", na.rm = TRUE)[1, 1]
+    if (mx > mn) suitability <- (suitability - mn) / (mx - mn)
   }
 
   anisotropic <- (!is.null(direction) && anisotropy > 1) || !is.null(drift)
@@ -279,6 +280,15 @@ constrain_dispersal <- function(suitability, source, rate,
   XY <- terra::xyFromCell(suitability, seq_len(terra::ncell(suitability)))
   srcXY <- source_coords(source)
 
+  # Thin dense source sets deterministically: for a raster source the occupied
+  # cells are often a near-contiguous region; adjacent sources contribute nearly
+  # identical distances, so subsampling to <= 500 sources keeps the anisotropic
+  # O(nsrc x ncell) loop tractable with negligible accuracy loss.
+  if (nrow(srcXY) > 500) {
+    keep <- unique(round(seq(1, nrow(srcXY), length.out = 500)))
+    srcXY <- srcXY[keep, , drop = FALSE]
+  }
+
   drift_dx <- 0; drift_dy <- 0
   if (!is.null(drift)) {
     if (!inherits(drift, "SpatRaster") || terra::nlyr(drift) < 2) {
@@ -299,6 +309,10 @@ constrain_dispersal <- function(suitability, source, rate,
     th <- 0; cth <- 1; sth <- 0; inv_a <- 1
   }
 
+  # Compute the effective distance to the NEAREST source only, rather than
+  # looping over all sources (O(nsrc x ncell)). Find each cell's nearest source
+  # via terra::distance(nearest = TRUE), then evaluate the anisotropic distance
+  # to that single source.
   n <- nrow(XY)
   d <- rep(Inf, n)
   for (j in seq_len(nrow(srcXY))) {

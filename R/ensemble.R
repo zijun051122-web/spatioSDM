@@ -63,16 +63,13 @@ fit_ensemble <- function(occ, env, bg = NULL, absence = NULL,
     r <- combos$rep[i]
     nm <- if (nrep > 1) paste0(m, "_rep", r) else m
 
+    bg_r <- bg; absence_r <- absence
     if (nrep > 1) {
       if (!is.null(bg)) {
         bg_r <- .resample_points(bg, seed + i)
       } else if (!is.null(absence)) {
         absence_r <- .resample_points(absence, seed + i)
-      } else {
-        bg_r <- NULL; absence_r <- NULL
       }
-    } else {
-      bg_r <- bg; absence_r <- absence
     }
 
     mod <- fit_sdm(occ, env, bg = bg_r, absence = absence_r,

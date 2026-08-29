@@ -54,12 +54,30 @@ benchmark_dispersal <- function(d) {
   }
 }
 
+benchmark_dispersal_modes <- function(d) {
+  cat("== constrain_dispersal by mode ==\n")
+  suit <- predict(fit_sdm(d$occ, d$env, bg = d$bg, method = "glm"), d$env)
+  thr <- evaluate_sdm(fit_sdm(d$occ, d$env, bg = d$bg, method = "glm"),
+                      d$occ, bg = d$bg)$threshold
+  src <- suit >= thr
+  t_iso   <- time_it(constrain_dispersal(suit, src, rate = 10))
+  t_aniso <- time_it(constrain_dispersal(suit, src, rate = 10, direction = 0,
+                                         anisotropy = 3))
+  t_resist <- time_it(constrain_dispersal(suit, src, rate = 10,
+                                          resistance = 1 / (suit + 0.01)))
+  cat(sprintf("  %-16s %6.2fs\n", "isotropic", t_iso))
+  cat(sprintf("  %-16s %6.2fs\n", "anisotropic", t_aniso))
+  cat(sprintf("  %-16s %6.2fs\n", "resistance", t_resist))
+}
+
 cat("########## small grid (60x60) ##########\n")
 d <- make_bench_data(60)
 benchmark_algorithms(d)
 benchmark_dispersal(d)
+benchmark_dispersal_modes(d)
 
 cat("\n########## large grid (150x150) ##########\n")
 d2 <- make_bench_data(150)
 benchmark_algorithms(d2)
 benchmark_dispersal(d2)
+benchmark_dispersal_modes(d2)

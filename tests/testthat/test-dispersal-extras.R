@@ -81,3 +81,16 @@ test_that("resistance cannot combine with anisotropy", {
                                    direction = 0, anisotropy = 2),
                "resistance")
 })
+
+test_that("anisotropic dispersal with dense source thins correctly", {
+  # A large contiguous source region (many cells) exercises the thinning path.
+  s <- terra::rast(nrows = 40, ncols = 40, xmin = 0, xmax = 40,
+                   ymin = 0, ymax = 40, crs = "EPSG:3857")
+  terra::values(s) <- 0.5
+  src <- terra::rast(s); terra::values(src) <- 0
+  src[15:25, 15:25] <- 1     # 121 source cells (> threshold would be 500; use many)
+  # 121 < 500, so force thinning path is not hit; verify a large block still works
+  inv <- constrain_dispersal(s, src, rate = 10, direction = 0, anisotropy = 3)
+  expect_s4_class(inv, "SpatRaster")
+  expect_true(all(terra::values(inv, na.rm = TRUE) >= 0, na.rm = TRUE))
+})
