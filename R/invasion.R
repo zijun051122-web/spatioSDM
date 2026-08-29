@@ -121,9 +121,12 @@ spread_rate <- function(t1, t2, dt) {
 
   area_of <- function(x) {
     if (inherits(x, "SpatRaster")) {
-      # Occupied cell count x single-cell area (CRS-agnostic; avoids the
-      # curvature complications of terra::expanse on projected rasters).
-      sum(terra::values(x > 0, na.rm = TRUE) == 1) * prod(terra::res(x))
+      # Real occupied area: sum per-cell areas (cellSize handles lon/lat
+      # curvature) over occupied cells only.
+      cs <- terra::cellSize(x[[1]], unit = "km")
+      occ <- !is.na(terra::values(x, na.rm = FALSE)) &
+             terra::values(x, na.rm = FALSE) > 0
+      sum(terra::values(cs, na.rm = FALSE)[occ], na.rm = TRUE)
     } else {
       x
     }
@@ -142,13 +145,22 @@ spread_rate <- function(t1, t2, dt) {
 
   radial <- (sqrt(a2 / pi) - sqrt(a1 / pi)) / dt
   centroid_shift <- if (anyNA(c(c1, c2))) NA_real_ else
-    sqrt(sum((c2 - c1)^2))
+    .haversine(c1[1], c1[2], c2[1], c2[2])
   centroid_vel <- centroid_shift / dt
 
   data.frame(area_t1 = a1, area_t2 = a2, delta_area = a2 - a1,
              centroid_shift = centroid_shift,
              radial_velocity = radial,
              centroid_velocity = centroid_vel)
+}
+
+# Great-circle distance (km) between two lon/lat points.
+.haversine <- function(lon1, lat1, lon2, lat2) {
+  R <- 6371
+  rad <- function(d) d * pi / 180
+  dlon <- rad(lon2 - lon1); dlat <- rad(lat2 - lat1)
+  a <- sin(dlat / 2)^2 + cos(rad(lat1)) * cos(rad(lat2)) * sin(dlon / 2)^2
+  2 * R * asin(sqrt(a))
 }
 
 #' Niche shift / transferability between native and invaded ranges

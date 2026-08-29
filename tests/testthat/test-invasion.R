@@ -80,6 +80,22 @@ test_that("spread_rate computes centroid shift correctly (regression)", {
   expect_gt(sr$radial_velocity, 0)
 })
 
+test_that("spread_rate handles lon/lat rasters with real units", {
+  # A lon/lat raster: 10x10 cells over 20 degrees. This catches the unit bug
+  # where degrees were mistaken for km.
+  r <- terra::rast(nrows = 10, ncols = 10, xmin = -100, xmax = -80,
+                   ymin = 30, ymax = 50, crs = "EPSG:4326")
+  t1 <- r; terra::values(t1) <- 0; t1[1:5, ] <- 1   # southern half
+  t2 <- r; terra::values(t2) <- 0; t2[1:8, ] <- 1   # expands northward
+  sr <- spread_rate(t1, t2, dt = 10)
+  # area in km^2 should be in the millions (not ~0.03 square-degrees)
+  expect_gt(sr$area_t1, 1e6)
+  expect_gt(sr$area_t2, sr$area_t1)
+  # centroid_shift in km should be ~ hundreds (2 rows of ~2 degrees lat)
+  expect_gt(sr$centroid_shift, 100)
+  expect_gt(sr$centroid_velocity, 0)
+})
+
 test_that("niche_shift distinguishes identical vs disjoint niches", {
   env <- make_invasion_env()
   # Identical environmental niche: same environmental values.
