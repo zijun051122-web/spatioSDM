@@ -1,5 +1,8 @@
 # spatioSDM
 
+<!-- badges: shown on the GitHub repo page (private repos still render these) -->
+[![R-CMD-check](https://github.com/zijun051122-web/spatioSDM/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/zijun051122-web/spatioSDM/actions/workflows/R-CMD-check.yaml)
+
 扩散约束、多时间步的物种分布建模（Species Distribution Modelling）R 包。
 
 `spatioSDM` 是对论文 *megaSDM: integrating dispersal and time-step analyses into

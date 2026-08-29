@@ -76,7 +76,7 @@ dispersal_kernel <- function(kernel = c("exponential", "log-normal", "weibull",
 
     weibull = {
       k <- if (is.null(shape)) 2 else shape
-      lambda <- rate / gamma(1 + 1 / k)   # mean = rate
+      lambda <- rate / gamma(1 + 1 / k)   # solves Weibull mean equal to `rate`
       function(d) {
         out <- 1 - stats::pweibull(d, shape = k, scale = lambda)
         out[d <= 0] <- 1

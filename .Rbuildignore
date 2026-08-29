@@ -1,4 +1,6 @@
 ^DESIGN\.md$
 ^\.github$
+^\.lintr$
+^codemeta\.json$
 ^docs$
 ^vignettes/.*\.html$

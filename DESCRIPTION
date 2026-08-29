@@ -15,6 +15,8 @@ Description: An R package for building species distribution models that integrat
     functionality is built on the 'terra' package and has no hard dependency on the
     MaxEnt Java program.
 License: MIT + file LICENSE
+URL: https://github.com/zijun051122-web/spatioSDM
+BugReports: https://github.com/zijun051122-web/spatioSDM/issues
 Encoding: UTF-8
 Depends: R (>= 4.1.0)
 Imports:

@@ -18,7 +18,10 @@
     sens <- mean(pres_pred >= t)
     spec <- mean(bg_pred < t)
     tss <- sens + spec - 1
-    if (tss > best) { best <- tss; best_thr <- t }
+    if (tss > best) {
+      best <- tss
+      best_thr <- t
+    }
   }
   best_thr
 }

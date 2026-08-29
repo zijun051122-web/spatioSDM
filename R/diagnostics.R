@@ -140,15 +140,24 @@ thresholds <- function(object, occ, bg = NULL, absence = NULL, env = object$env)
     sens <- tp / n_p; spec <- tn / n_b
 
     tss <- sens + spec - 1
-    if (tss > max_tss) { max_tss <- tss; tss_t <- t }
+    if (tss > max_tss) {
+      max_tss <- tss
+      tss_t <- t
+    }
 
     # Cohen's kappa.
     p_obs <- (tp + tn) / N
     p_exp <- ((tp + fn) * (tp + fp) + (tn + fp) * (tn + fn)) / (N * N)
     kappa <- (p_obs - p_exp) / (1 - p_exp)
-    if (kappa > max_kappa) { max_kappa <- kappa; kappa_t <- t }
+    if (kappa > max_kappa) {
+      max_kappa <- kappa
+      kappa_t <- t
+    }
 
-    if (abs(sens - spec) < eq_best) { eq_best <- abs(sens - spec); eq_t <- t }
+    if (abs(sens - spec) < eq_best) {
+      eq_best <- abs(sens - spec)
+      eq_t <- t
+    }
 
     if (sens >= 0.80) sens08_t <- t
     if (sens >= 0.90) sens09_t <- t
