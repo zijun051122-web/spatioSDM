@@ -10,6 +10,9 @@ constrain_dispersal(
   rate,
   kernel = "exponential",
   resistance = NULL,
+  direction = NULL,
+  anisotropy = 1,
+  drift = NULL,
   ...
 )
 }
@@ -26,7 +29,21 @@ are treated as occupied sources.}
 
 \item{resistance}{Optional SpatRaster of positive resistance/cost values.
 When supplied, distance is accumulated cost ("least-cost" in the sense of a
-distance transform over the cost surface), otherwise Euclidean distance.}
+distance transform over the cost surface), otherwise Euclidean distance.
+Cannot be combined with \code{direction}/\code{anisotropy}/\code{drift}.}
+
+\item{direction}{Numeric. Optional principal dispersal direction in degrees
+(0 = east, counter-clockwise). Together with \code{anisotropy} it makes the
+kernel non-isotropic: dispersal is easier along \code{direction}.}
+
+\item{anisotropy}{Numeric >= 1. Ratio of dispersal scale along \code{direction}
+relative to the perpendicular direction. 1 = isotropic (default).}
+
+\item{drift}{Optional two-layer SpatRaster giving an advective flow field
+(e.g. wind or water current), layers named/ordered as eastward and
+northward components in map units per time step. The flow displaces the
+effective position of each target cell before distance is computed,
+modelling downstream transport.}
 
 \item{...}{Further arguments to \code{\link[=dispersal_kernel]{dispersal_kernel()}} (e.g. \code{shape}).}
 }
@@ -50,4 +67,7 @@ src <- terra::rast(s); terra::values(src) <- 0
 src[1, 1] <- 1
 inv <- constrain_dispersal(s, src, rate = 5, kernel = "exponential")
 terra::global(inv, "max", na.rm = TRUE)
+
+# Anisotropic: easier dispersal east-west (direction = 0).
+inv_a <- constrain_dispersal(s, src, rate = 5, direction = 0, anisotropy = 3)
 }

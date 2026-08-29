@@ -31,7 +31,8 @@ Suggests:
     future.apply,
     knitr,
     rmarkdown,
-    geodata
+    geodata,
+    rgbif
 Config/testthat/edition: 3
 VignetteBuilder: knitr
 Roxygen: list(markdown = TRUE)

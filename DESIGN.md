@@ -32,8 +32,11 @@
            response_curve()          ✓ 单变量响应曲线（部分依赖）
            thresholds()              ✓ 五种二值化阈值
 ⑫ 分块层   spatial_block_cv()         ✓ k-means / 棋盘格 / 环境分块（借鉴 blockCV）
+⑬ 扩散层   dispersal_kernel()         ✓ 新增 gamma / cauchy / 任意多分量混合核
+           constrain_dispersal()     ✓ 各向异性（方向+比）与风场/水流漂移
+⑭ 数据层   get_occurrences()         ✓ GBIF 下载 + 清洗（去重/去零坐标/去低精度）
 ── 待实现 ──────────────────────────────────────────────────────────────────
-⑬ 各向异性扩散（方向/风场/水流阻力）；更多扩散核（gamma/cauchy）
+（核心功能已齐备；后续为工程化：CRAN 发布、更多后端、性能优化）
 ```
 
 ## 3. 已实现模块的关键设计决策
@@ -84,9 +87,10 @@
 - [x] `fit_ensemble()` + `ensemble_project()`：多算法/多重复集成 + 逐像元不确定性
 - [x] 并行化：`future::plan(multisession)`（Windows 友好，替代 parLapply）
 - [x] `man/` 文档（roxygen2）与 `vignettes/` 完整教程（真实 WorldClim 数据）
-- [ ] `dispersal_kernel()` 增加 `"gamma"`、`"cauchy"` 核与混合核（任意多分量）
+- [x] `dispersal_kernel()` 增加 `"gamma"`、`"cauchy"` 核与混合核（任意多分量）
 - [x] 空间分块（棋盘格 + 环境分块，借鉴 blockCV），替代单一 k-means
 - [x] 诊断能力：置换重要性 / 响应曲线 / 多阈值（借鉴 dismo）
-- [ ] 各向异性扩散（方向/风场/水流阻力）
+- [x] 各向异性扩散（方向/风场/水流阻力）
+- [x] GBIF 下载与清洗（rgbif）
 - [ ] 并行化：`future::plan(multisession)` 替代串行（Windows 友好）
 - [ ] `man/` 文档生成（roxygen2）与 `vignettes/` 完整示例

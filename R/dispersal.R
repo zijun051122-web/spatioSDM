@@ -15,18 +15,24 @@
 #' distribution), normalised so that the kernel evaluates to 1 at distance 0.
 #'
 #' @param kernel Character. One of `"exponential"`, `"log-normal"`, `"weibull"`,
-#'   `"normal"`, `"gaussian"` (alias of `"normal"`) or `"composite"`.
+#'   `"gamma"`, `"normal"` (alias `"gaussian"`), `"cauchy"`, `"composite"` (a
+#'   two-component exponential mixture) or `"mixture"` (an arbitrary mixture of
+#'   the other kernels).
 #' @param rate Numeric. Mean dispersal distance per time step, in map units
-#'   (e.g. km). For the exponential kernel, `1/rate` is the rate parameter; for
-#'   the others it parametrises the scale. Positive.
-#' @param shape Numeric. Shape parameter for `"weibull"` (default 2) or the
-#'   standard deviation (on the log scale) for `"log-normal"` (default 0.5).
-#'   For `"normal"`, the standard deviation in map units (default `rate/3`).
+#'   (e.g. km). For `"cauchy"` (which has no finite mean) it is the scale /
+#'   half-width at half-maximum. Not required for `"mixture"`. Positive.
+#' @param shape Numeric. Shape parameter: `"weibull"` (default 2), `"gamma"`
+#'   (default 1.5), `"log-normal"` standard deviation on the log scale (default
+#'   0.5), or `"normal"` standard deviation in map units (default `rate/3`).
 #' @param mix_frac Numeric in (0, 1). For `"composite"`, the weight of the
-#'   short-distance (exponential) component. The long-distance component has
-#'   scale `long_scale * rate`. Default 0.9.
+#'   short-distance (exponential) component. Default 0.9.
 #' @param long_scale Numeric > 1. For `"composite"`, the long-distance component
 #'   scale as a multiple of `rate`. Default 5.
+#' @param components For `"mixture"`, a list of component specifications, each a
+#'   list with elements `kernel` (one of the single kernels above), `rate`,
+#'   `shape` (optional), and `weight` (positive). Weights are normalised to sum
+#'   to 1. Example: `list(list(kernel = "exponential", rate = 5, weight = 0.7),
+#'   list(kernel = "cauchy", rate = 50, weight = 0.3))`.
 #'
 #' @return A function `f(d)` returning numeric values in `[0, 1]`. The returned
 #'   function is vectorised over `d`.
@@ -34,12 +40,25 @@
 #' @examples
 #' k <- dispersal_kernel("exponential", rate = 1.23)
 #' k(c(0, 1, 10))
+#'
+#' # Heavy-tailed mixture: short-distance gamma + long-distance cauchy.
+#' m <- dispersal_kernel("mixture", components = list(
+#'   list(kernel = "gamma", rate = 5, shape = 1.5, weight = 0.7),
+#'   list(kernel = "cauchy", rate = 50, weight = 0.3)))
+#' m(c(0, 10, 100))
 dispersal_kernel <- function(kernel = c("exponential", "log-normal", "weibull",
-                                        "normal", "composite"),
-                             rate, shape = NULL, mix_frac = 0.9, long_scale = 5) {
+                                        "gamma", "normal", "cauchy", "composite",
+                                        "mixture"),
+                             rate, shape = NULL, mix_frac = 0.9, long_scale = 5,
+                             components = NULL) {
   kernel <- match.arg(kernel)
+
+  if (kernel == "mixture") {
+    return(.mixture_kernel(components))
+  }
+
   if (!is.numeric(rate) || length(rate) != 1 || rate <= 0) {
-    stop("`rate` must be a single positive number (mean dispersal distance).")
+    stop("`rate` must be a single positive number.")
   }
 
   switch(kernel,
@@ -47,11 +66,8 @@ dispersal_kernel <- function(kernel = c("exponential", "log-normal", "weibull",
 
     "log-normal" = {
       sigma <- if (is.null(shape)) 0.5 else shape
-      # Mean of a log-normal is exp(mu + sigma^2/2); solve for mu so the mean
-      # equals `rate` exactly.
-      mu <- log(rate) - sigma^2 / 2
+      mu <- log(rate) - sigma^2 / 2   # mean = rate exactly
       function(d) {
-        # P(D >= d) = 1 - P(D < d); D = 0 contributes nothing to the tail.
         out <- 1 - stats::plnorm(d, meanlog = mu, sdlog = sigma)
         out[d <= 0] <- 1
         out
@@ -60,10 +76,19 @@ dispersal_kernel <- function(kernel = c("exponential", "log-normal", "weibull",
 
     weibull = {
       k <- if (is.null(shape)) 2 else shape
-      # Weibull mean = lambda * Gamma(1 + 1/k); solve lambda from `rate`.
-      lambda <- rate / gamma(1 + 1 / k)
+      lambda <- rate / gamma(1 + 1 / k)   # mean = rate
       function(d) {
         out <- 1 - stats::pweibull(d, shape = k, scale = lambda)
+        out[d <= 0] <- 1
+        out
+      }
+    },
+
+    gamma = {
+      k <- if (is.null(shape)) 1.5 else shape
+      rate_param <- k / rate             # gamma mean = shape/rate = `rate`
+      function(d) {
+        out <- stats::pgamma(d, shape = k, rate = rate_param, lower.tail = FALSE)
         out[d <= 0] <- 1
         out
       }
@@ -73,6 +98,15 @@ dispersal_kernel <- function(kernel = c("exponential", "log-normal", "weibull",
       sd <- if (is.null(shape)) rate / 3 else shape
       function(d) {
         out <- 1 - stats::pnorm(d, mean = rate, sd = sd)
+        out[d <= 0] <- 1
+        out
+      }
+    },
+
+    cauchy = {
+      # Cauchy has no finite mean; `rate` is the scale (half-width at half-max).
+      function(d) {
+        out <- 1 - stats::pcauchy(d, location = 0, scale = rate)
         out[d <= 0] <- 1
         out
       }
@@ -90,6 +124,36 @@ dispersal_kernel <- function(kernel = c("exponential", "log-normal", "weibull",
     }
   )
 }
+
+# Arbitrary mixture of kernels. Each component is built by recursively calling
+# dispersal_kernel() on the single-kernel branch.
+.mixture_kernel <- function(components) {
+  if (is.null(components) || length(components) < 1 || !is.list(components)) {
+    stop("`components` must be a non-empty list for kernel = \"mixture\".")
+  }
+  weights <- vapply(components, function(cc) {
+    w <- cc$weight %||% 1
+    if (!is.numeric(w) || w < 0) stop("Component weights must be non-negative.")
+    w
+  }, numeric(1))
+  if (sum(weights) <= 0) stop("At least one component weight must be positive.")
+  weights <- weights / sum(weights)
+
+  funs <- lapply(components, function(cc) {
+    args <- list(kernel = cc$kernel, rate = cc$rate)
+    if (!is.null(cc$shape)) args$shape <- cc$shape
+    do.call(dispersal_kernel, args)
+  })
+
+  function(d) {
+    out <- 0
+    for (i in seq_along(funs)) out <- out + weights[i] * funs[[i]](d)
+    out
+  }
+}
+
+# NULL-coalescing helper (base R >= 4.4 has `%||%`; define for compatibility).
+`%||%` <- function(x, y) if (is.null(x)) y else x
 
 #' Probability of dispersing at least a given distance
 #'
@@ -126,6 +190,17 @@ p_dispersal <- function(d, ...) {
 #' @param resistance Optional SpatRaster of positive resistance/cost values.
 #'   When supplied, distance is accumulated cost ("least-cost" in the sense of a
 #'   distance transform over the cost surface), otherwise Euclidean distance.
+#'   Cannot be combined with `direction`/`anisotropy`/`drift`.
+#' @param direction Numeric. Optional principal dispersal direction in degrees
+#'   (0 = east, counter-clockwise). Together with `anisotropy` it makes the
+#'   kernel non-isotropic: dispersal is easier along `direction`.
+#' @param anisotropy Numeric >= 1. Ratio of dispersal scale along `direction`
+#'   relative to the perpendicular direction. 1 = isotropic (default).
+#' @param drift Optional two-layer SpatRaster giving an advective flow field
+#'   (e.g. wind or water current), layers named/ordered as eastward and
+#'   northward components in map units per time step. The flow displaces the
+#'   effective position of each target cell before distance is computed,
+#'   modelling downstream transport.
 #' @param ... Further arguments to [dispersal_kernel()] (e.g. `shape`).
 #'
 #' @return A SpatRaster of invadable suitability in `[0, 1]` (product of
@@ -138,8 +213,13 @@ p_dispersal <- function(d, ...) {
 #' src[1, 1] <- 1
 #' inv <- constrain_dispersal(s, src, rate = 5, kernel = "exponential")
 #' terra::global(inv, "max", na.rm = TRUE)
+#'
+#' # Anisotropic: easier dispersal east-west (direction = 0).
+#' inv_a <- constrain_dispersal(s, src, rate = 5, direction = 0, anisotropy = 3)
 constrain_dispersal <- function(suitability, source, rate,
-                                kernel = "exponential", resistance = NULL, ...) {
+                                kernel = "exponential", resistance = NULL,
+                                direction = NULL, anisotropy = 1, drift = NULL,
+                                ...) {
   if (!inherits(suitability, "SpatRaster")) {
     stop("`suitability` must be a SpatRaster.")
   }
@@ -155,24 +235,76 @@ constrain_dispersal <- function(suitability, source, rate,
       diff(terra::global(suitability, "range", na.rm = TRUE)[1, ])
   }
 
-  # Distance (or cost) surface from every cell to the nearest source cell.
+  anisotropic <- (!is.null(direction) && anisotropy > 1) || !is.null(drift)
+
+  # Distance surface from every cell to the nearest source cell.
   pts <- terra::vect(source_coords(source), crs = terra::crs(suitability))
-  if (is.null(resistance)) {
-    dist <- terra::distance(suitability, pts)
+
+  if (!anisotropic) {
+    # Fast path: isotropic distance (or isotropic cost distance).
+    if (is.null(resistance)) {
+      dist <- terra::distance(suitability, pts)
+    } else {
+      dist <- terra::gridDist(resistance, target = pts)
+    }
+    dvals <- terra::values(dist, mat = FALSE)
   } else {
-    dist <- terra::gridDist(resistance, target = pts)
+    if (!is.null(resistance)) {
+      stop("`resistance` cannot be combined with `direction`/`anisotropy`/`drift`.")
+    }
+    # Effective distance accounting for anisotropy and/or advective drift.
+    dvals <- .effective_distance(suitability, source, direction, anisotropy, drift)
   }
 
   # Apply the dispersal kernel element-wise and multiply by suitability.
   k <- dispersal_kernel(kernel, rate = rate, ...)
-  dvals <- terra::values(dist, mat = FALSE)
   p <- k(dvals)
-  p_rast <- dist
+  p_rast <- suitability
   terra::values(p_rast) <- p
 
   invadable <- suitability * p_rast
   names(invadable) <- "invadable_suitability"
   invadable
+}
+
+# Effective distance with optional anisotropy and advective drift. O(ncell x
+# nsrc): fine for typical source footprints; the isotropic path above remains
+# the fast default.
+.effective_distance <- function(suitability, source, direction, anisotropy, drift) {
+  XY <- terra::xyFromCell(suitability, seq_len(terra::ncell(suitability)))
+  srcXY <- source_coords(source)
+
+  drift_dx <- 0; drift_dy <- 0
+  if (!is.null(drift)) {
+    if (!inherits(drift, "SpatRaster") || terra::nlyr(drift) < 2) {
+      stop("`drift` must be a two-layer SpatRaster (eastward, northward).")
+    }
+    dv <- terra::values(drift, mat = TRUE)
+    drift_dx <- dv[, 1]; drift_dy <- dv[, 2]
+    drift_dx[is.na(drift_dx)] <- 0; drift_dy[is.na(drift_dy)] <- 0
+  }
+
+  # Anisotropic transform: rotate by -direction, then shrink the principal axis
+  # by 1/anisotropy so dispersal is easier along it.
+  if (!is.null(direction) && anisotropy > 1) {
+    th <- direction * pi / 180
+    cth <- cos(th); sth <- sin(th)
+    inv_a <- 1 / anisotropy
+  } else {
+    th <- 0; cth <- 1; sth <- 0; inv_a <- 1
+  }
+
+  n <- nrow(XY)
+  d <- rep(Inf, n)
+  for (j in seq_len(nrow(srcXY))) {
+    dx <- XY[, 1] - srcXY[j, 1] - drift_dx
+    dy <- XY[, 2] - srcXY[j, 2] - drift_dy
+    # rotate into principal-axis frame, shrink the principal component
+    s <- dx * cth + dy * sth          # component along direction
+    t <- -dx * sth + dy * cth         # component perpendicular to direction
+    d <- pmin(d, sqrt((s * inv_a)^2 + t^2))
+  }
+  d
 }
 
 # Internal: extract source coordinates (2-column matrix) from any accepted input.

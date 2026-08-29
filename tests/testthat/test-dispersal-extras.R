@@ -1,0 +1,83 @@
+test_that("gamma and cauchy kernels are valid survival tails", {
+  kg <- dispersal_kernel("gamma", rate = 10, shape = 1.5)
+  kc <- dispersal_kernel("cauchy", rate = 10)
+  d <- c(0, 1, 10, 100)
+  for (k in list(kg, kc)) {
+    expect_equal(k(0), 1)
+    expect_true(all(k(d) >= 0 & k(d) <= 1))
+    expect_true(all(diff(k(d)) <= 0))   # monotonic decreasing
+  }
+})
+
+test_that("cauchy has a heavy tail (exceeds exponential at distance)", {
+  exp_tail <- dispersal_kernel("exponential", rate = 10)(100)
+  cau_tail <- dispersal_kernel("cauchy", rate = 10)(100)
+  expect_gt(cau_tail, exp_tail)
+})
+
+test_that("mixture kernel combines components with normalised weights", {
+  m <- dispersal_kernel("mixture", components = list(
+    list(kernel = "exponential", rate = 5, weight = 0.7),
+    list(kernel = "cauchy", rate = 50, weight = 0.3)))
+  expect_equal(m(0), 1)
+  # At distance 0 both components give 1, so mixture(0) = 1.
+  expect_true(all(m(c(10, 100)) >= 0 & m(c(10, 100)) <= 1))
+  # Should dominate the pure short-range exponential at long distance.
+  e <- dispersal_kernel("exponential", rate = 5)(100)
+  expect_gt(m(100), e)
+})
+
+test_that("mixture kernel rejects bad input", {
+  expect_error(dispersal_kernel("mixture", components = list()), "non-empty")
+  expect_error(dispersal_kernel("mixture",
+    components = list(list(kernel = "exponential", rate = 5, weight = -1))),
+    "non-negative")
+})
+
+test_that("anisotropic dispersal stretches along the principal direction", {
+  s <- terra::rast(nrows = 41, ncols = 41, xmin = -20, xmax = 20, ymin = -20, ymax = 20,
+                   vals = 0.5)
+  src <- terra::rast(s); terra::values(src) <- 0
+  src[21, 21] <- 1   # centre
+
+  iso <- constrain_dispersal(s, src, rate = 10, kernel = "exponential")
+  aniso <- constrain_dispersal(s, src, rate = 10, direction = 0, anisotropy = 4,
+                               kernel = "exponential")
+
+  # East (x = 15) vs north (y = 15): anisotropic favours east, so suitability
+  # at equal distance should be higher along the principal axis.
+  east <- aniso[terra::cellFromXY(aniso, cbind(15, 0))][1, 1]
+  north <- aniso[terra::cellFromXY(aniso, cbind(0, 15))][1, 1]
+  expect_gt(east, north)
+
+  # Isotropic should be symmetric.
+  iso_east <- iso[terra::cellFromXY(iso, cbind(15, 0))][1, 1]
+  iso_north <- iso[terra::cellFromXY(iso, cbind(0, 15))][1, 1]
+  expect_equal(iso_east, iso_north, tolerance = 1e-6)
+})
+
+test_that("drift field displaces dispersal downstream", {
+  s <- terra::rast(nrows = 41, ncols = 41, xmin = -20, xmax = 20, ymin = -20, ymax = 20,
+                   vals = 0.5)
+  src <- terra::rast(s); terra::values(src) <- 0
+  src[21, 21] <- 1
+
+  # Eastward flow of 8 units per time step.
+  dx <- s; terra::values(dx) <- 8; names(dx) <- "east"
+  dy <- s; terra::values(dy) <- 0; names(dy) <- "north"
+  flow <- c(dx, dy)
+
+  drifted <- constrain_dispersal(s, src, rate = 5, drift = flow, kernel = "exponential")
+  # Downstream (east) cell should be much more reachable than upstream (west).
+  down <- drifted[terra::cellFromXY(drifted, cbind(10, 0))][1, 1]
+  up <- drifted[terra::cellFromXY(drifted, cbind(-10, 0))][1, 1]
+  expect_gt(down, up)
+})
+
+test_that("resistance cannot combine with anisotropy", {
+  s <- terra::rast(nrows = 10, ncols = 10, vals = 0.5)
+  src <- terra::rast(s); terra::values(src) <- 0; src[1, 1] <- 1
+  expect_error(constrain_dispersal(s, src, rate = 5, resistance = s,
+                                   direction = 0, anisotropy = 2),
+               "resistance")
+})

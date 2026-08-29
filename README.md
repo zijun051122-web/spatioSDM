@@ -19,9 +19,10 @@ species distribution models*（Shipley et al. 2022, Ecography 2022: e05450）的
 
 | 函数 | 作用 | 对应 megaSDM |
 |------|------|-------------|
-| `dispersal_kernel()` | 构造 5 种扩散核（返回距离→概率函数） | 取代 `dispersalRate()` 的固定指数 |
+| `dispersal_kernel()` | 构造 8 种扩散核（指数/对数正态/Weibull/gamma/正态/cauchy/复合/任意混合） | 取代 `dispersalRate()` 的固定指数 |
 | `p_dispersal()` | 评估扩散核在若干距离处的值 | — |
-| `constrain_dispersal()` | 扩散约束投影 → "可侵入适宜度" | `dispersalRate()` |
+| `constrain_dispersal()` | 扩散约束投影 → "可侵入适宜度"（支持景观阻力/各向异性/风场漂移） | `dispersalRate()` |
+| `get_occurrences()` | 从 GBIF 下载并清洗分布点 | `OccurrenceCollection()` |
 | `env_subsample()` | 环境分层子采样（PCA 分箱） | `OccurrenceManagement()` |
 | `create_time_maps()` | 多时间步分布动态图（0/1 编码） | `createTimeMaps()` |
 | `spatial_block_cv()` | 空间/环境分块交叉验证（k-means / 棋盘格 / 环境分块） | 借鉴 blockCV |
@@ -103,7 +104,7 @@ plot(proj)   # 一致图 + 不确定性（sd/cv/95%区间宽度）
 ## 测试
 
 ```r
-testthat::test_dir("tests/testthat")   # 86 个测试全部通过
+testthat::test_dir("tests/testthat")   # 110 个测试全部通过
 ```
 
 `R CMD check` 本地已通过（**Status: OK**，0 error 0 warning）。

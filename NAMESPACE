@@ -17,6 +17,7 @@ export(ensemble_project)
 export(variable_importance)
 export(response_curve)
 export(thresholds)
+export(get_occurrences)
 
 S3method(predict, spatioSDM_fit)
 S3method(predict, spatioSDM_ensemble)

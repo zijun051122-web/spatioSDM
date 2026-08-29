@@ -5,31 +5,39 @@
 \title{Build a dispersal kernel}
 \usage{
 dispersal_kernel(
-  kernel = c("exponential", "log-normal", "weibull", "normal", "composite"),
+  kernel = c("exponential", "log-normal", "weibull", "gamma", "normal", "cauchy",
+    "composite", "mixture"),
   rate,
   shape = NULL,
   mix_frac = 0.9,
-  long_scale = 5
+  long_scale = 5,
+  components = NULL
 )
 }
 \arguments{
 \item{kernel}{Character. One of \code{"exponential"}, \code{"log-normal"}, \code{"weibull"},
-\code{"normal"}, \code{"gaussian"} (alias of \code{"normal"}) or \code{"composite"}.}
+\code{"gamma"}, \code{"normal"} (alias \code{"gaussian"}), \code{"cauchy"}, \code{"composite"} (a
+two-component exponential mixture) or \code{"mixture"} (an arbitrary mixture of
+the other kernels).}
 
 \item{rate}{Numeric. Mean dispersal distance per time step, in map units
-(e.g. km). For the exponential kernel, \code{1/rate} is the rate parameter; for
-the others it parametrises the scale. Positive.}
+(e.g. km). For \code{"cauchy"} (which has no finite mean) it is the scale /
+half-width at half-maximum. Not required for \code{"mixture"}. Positive.}
 
-\item{shape}{Numeric. Shape parameter for \code{"weibull"} (default 2) or the
-standard deviation (on the log scale) for \code{"log-normal"} (default 0.5).
-For \code{"normal"}, the standard deviation in map units (default \code{rate/3}).}
+\item{shape}{Numeric. Shape parameter: \code{"weibull"} (default 2), \code{"gamma"}
+(default 1.5), \code{"log-normal"} standard deviation on the log scale (default
+0.5), or \code{"normal"} standard deviation in map units (default \code{rate/3}).}
 
 \item{mix_frac}{Numeric in (0, 1). For \code{"composite"}, the weight of the
-short-distance (exponential) component. The long-distance component has
-scale \code{long_scale * rate}. Default 0.9.}
+short-distance (exponential) component. Default 0.9.}
 
 \item{long_scale}{Numeric > 1. For \code{"composite"}, the long-distance component
 scale as a multiple of \code{rate}. Default 5.}
+
+\item{components}{For \code{"mixture"}, a list of component specifications, each a
+list with elements \code{kernel} (one of the single kernels above), \code{rate},
+\code{shape} (optional), and \code{weight} (positive). Weights are normalised to sum
+to 1. Example: \code{list(list(kernel = "exponential", rate = 5, weight = 0.7), list(kernel = "cauchy", rate = 50, weight = 0.3))}.}
 }
 \value{
 A function \code{f(d)} returning numeric values in \verb{[0, 1]}. The returned
@@ -43,4 +51,10 @@ distribution), normalised so that the kernel evaluates to 1 at distance 0.
 \examples{
 k <- dispersal_kernel("exponential", rate = 1.23)
 k(c(0, 1, 10))
+
+# Heavy-tailed mixture: short-distance gamma + long-distance cauchy.
+m <- dispersal_kernel("mixture", components = list(
+  list(kernel = "gamma", rate = 5, shape = 1.5, weight = 0.7),
+  list(kernel = "cauchy", rate = 50, weight = 0.3)))
+m(c(0, 10, 100))
 }
