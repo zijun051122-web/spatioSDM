@@ -72,3 +72,19 @@ test_that("fit_sdm rejects weights for unsupported methods and bad length", {
   expect_error(fit_sdm(d$occ, d$env, bg = d$bg, method = "glm", weight = 1:3),
                "length")
 })
+
+test_that("fit_sdm maxnet falls back to glm on glmnet failure", {
+  skip_if_not_installed("maxnet")
+  d <- make_sdm_data(n = 150)
+  # Force maxnet to fail by mocking it to throw, then verify graceful fallback.
+  local_mocked_bindings(
+    maxnet = function(...) stop("simulated glmnet convergence failure"),
+    .package = "maxnet")
+  expect_warning(
+    m <- fit_sdm(d$occ, d$env, bg = d$bg, method = "maxnet"),
+    "falling back")
+  expect_equal(m$method, "glm")
+  # The fallback model still predicts correctly.
+  pr <- predict(m, d$env)
+  expect_true(all(terra::values(pr, mat = FALSE) >= 0, na.rm = TRUE))
+})

@@ -66,13 +66,26 @@ fit_sdm <- function(occ, env, bg = NULL, absence = NULL,
   fdat <- data.frame(dat, pres = pres)
   varnames <- names(dat)
 
+  actual_method <- method   # may change if maxnet falls back to glm
   model <- switch(method,
     maxnet = {
       if (!requireNamespace("maxnet", quietly = TRUE)) {
         stop("Package 'maxnet' is required for method = \"maxnet\".")
       }
       f <- maxnet::maxnet.formula(pres, dat, classes = classes)
-      maxnet::maxnet(pres, dat, f = f, regmult = regmult, ...)
+      # glmnet's regularisation path can fail to converge for near-separable
+      # (e.g. generalist-species) data. Fall back to logistic GLM instead of
+      # crashing, so the workflow degrades gracefully.
+      tryCatch(
+        maxnet::maxnet(pres, dat, f = f, regmult = regmult, ...),
+        error = function(e) {
+          warning("maxnet failed (", conditionMessage(e),
+                  "); falling back to logistic GLM.")
+          actual_method <<- "glm"   # super-assign so the enclosing local updates
+          stats::glm(pres ~ ., data = fdat, family = stats::binomial(),
+                     weights = wt)
+        }
+      )
     },
     glm = stats::glm(pres ~ ., data = fdat, family = stats::binomial(),
                      weights = wt, ...),
@@ -105,7 +118,8 @@ fit_sdm <- function(occ, env, bg = NULL, absence = NULL,
     }
   )
 
-  structure(list(model = model, method = method, varnames = varnames, env = env),
+  structure(list(model = model, method = actual_method, varnames = varnames,
+                 env = env),
             class = "spatioSDM_fit")
 }
 
