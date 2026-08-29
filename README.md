@@ -46,6 +46,11 @@ species distribution models*（Shipley et al. 2022, Ecography 2022: e05450）的
 | **`binary_map()`** | 适宜度 → 二值分布图 | 便捷封装 |
 | **`compare_models()`** | 多模型对比表（按 AUC 排序） | 便捷封装 |
 | **`calibrate()`** | 概率校准（等渗回归） | 便捷封装 |
+| **`introduction_pressure()`** | 引入压力面（距港口/道路/城市距离衰减） | 物种入侵 |
+| **`invasion_risk()`** | 入侵风险 = 适宜度×引入压力×扩散可达性 | 物种入侵 |
+| **`spread_rate()`** | 入侵传播速度（Skellam 径向 + 质心位移） | 物种入侵 |
+| **`niche_shift()`** | 生态位转移检测（Schoener's D + 中心偏移） | 物种入侵 |
+| **`spread_paths()`** | 最小成本传播路径/廊道 | 物种入侵 |
 
 > `fit_ensemble()` 和 `tune_sdm()` 均支持 `parallel = TRUE`（基于
 > `future.apply::future_lapply`，Windows 友好，替代 megaSDM 的 `parLapply`），
@@ -113,7 +118,7 @@ plot(proj)   # 一致图 + 不确定性（sd/cv/95%区间宽度）
 ## 测试
 
 ```r
-testthat::test_dir("tests/testthat")   # 161 个测试全部通过
+testthat::test_dir("tests/testthat")   # 185 个测试全部通过
 ```
 
 `R CMD check` 本地已通过（**Status: OK**，0 error 0 warning）。

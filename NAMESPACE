@@ -23,6 +23,11 @@ export(fit_nested_sdm)
 export(binary_map)
 export(compare_models)
 export(calibrate)
+export(introduction_pressure)
+export(invasion_risk)
+export(spread_rate)
+export(niche_shift)
+export(spread_paths)
 
 S3method(predict, spatioSDM_fit)
 S3method(predict, spatioSDM_ensemble)
@@ -32,3 +37,4 @@ importFrom(methods, is)
 importFrom(stats, complete.cases, kmeans, plnorm, pnorm, prcomp,
            as.formula, binomial, glm, predict, sd, setNames,
            median, quantile)
+importFrom(graphics, hist)

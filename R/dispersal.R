@@ -245,7 +245,12 @@ constrain_dispersal <- function(suitability, source, rate,
     if (is.null(resistance)) {
       dist <- terra::distance(suitability, pts)
     } else {
-      dist <- terra::gridDist(resistance, target = pts)
+      # costDist accumulates the resistance (cost) values along 8-neighbour
+      # paths; cells with value == target (0) are the sources.
+      res_src <- resistance
+      src_cells <- terra::cellFromXY(resistance, terra::crds(pts))
+      res_src[src_cells] <- 0
+      dist <- terra::costDist(res_src, target = 0)
     }
     dvals <- terra::values(dist, mat = FALSE)
   } else {
