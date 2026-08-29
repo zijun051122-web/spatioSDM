@@ -18,9 +18,9 @@ jobs:
     env:
       R_REMOTES_NO_ERRORS_FROM_WARNINGS: false
       _R_CHECK_FORCE_SUGGESTS_: false
-      # Skip vignette rebuild: it needs an external WorldClim download.
-      R_BUILD_ARGS: '--no-build-vignettes --no-manual'
-      R_CHECK_ARGS: '--no-manual --no-vignettes --as-cran'
+      # Build vignettes normally (they use synthetic data and are offline-safe).
+      R_BUILD_ARGS: '--no-manual'
+      R_CHECK_ARGS: '--no-manual --as-cran'
 
     steps:
       - uses: actions/checkout@v4

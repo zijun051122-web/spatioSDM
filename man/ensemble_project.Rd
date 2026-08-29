@@ -2,12 +2,9 @@
 % Please edit documentation in R/ensemble.R
 \name{ensemble_project}
 \alias{ensemble_project}
-\alias{predict.spatioSDM_ensemble}
 \title{Project and aggregate a model ensemble}
 \usage{
 ensemble_project(object, newdata, metrics = c("median", "mean", "sd"))
-
-\method{predict}{spatioSDM_ensemble}(object, newdata, ...)
 }
 \arguments{
 \item{object}{A \code{spatioSDM_ensemble}, a \code{spatioSDM_fit}, or a list of

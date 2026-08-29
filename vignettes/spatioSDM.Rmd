@@ -23,84 +23,54 @@ library(terra)
 2. **空间分块交叉验证**：调优/评估在空间自相关下更诚实；
 3. **多算法集成 + 逐像元不确定性**：从单一 MaxEnt 到 5 种原生算法。
 
-本教程走一遍完整流程：**真实 WorldClim 生物气候数据 → 环境子采样 → 建模 →
-调优 → 集成 → 扩散约束投影 → 时间步图 → 丰富度**。
+本教程走一遍完整流程。为避免联网依赖，正文用**合成数据**（可离线复现）；
+文末附"真实数据"章节说明如何接入 WorldClim 生物气候数据。
 
 ---
 
-## 1. 数据准备：真实 WorldClim 数据
+## 1. 合成环境与物种分布
 
-下面的代码从 WorldClim 2.1（10 分钟分辨率）加载 19 个生物气候变量。若数据已
-缓存（本教程环境已下载到 `E:/megaSDM_study/R_runtime/worldclim`），会直接读取。
+用两个带梯度的环境变量，和一个由其驱动的虚拟物种：
 
-```{r worldclim, eval=FALSE}
-# 首次使用需下载（~48 MB）；可指定 path 缓存到本地
-library(geodata)
-bioclim <- worldclim_global(var = "bio", res = 10,
-                            path = "E:/megaSDM_study/R_runtime/worldclim")
-```
-
-本教程用一个较小的演示区（美国东南部），从缓存里裁剪出 4 个关键变量：
-
-```{r load-data}
-bioclim_dir <- "E:/megaSDM_study/R_runtime/worldclim/climate/wc2.1_10m"
-bio_files <- list.files(bioclim_dir, pattern = "\\.tif$", full.names = TRUE)
-bioclim <- rast(bio_files)   # 19 个生物气候变量
-
-# 演示区：美国东南部（经度 -95..-75，纬度 25..40）
-e <- ext(-95, -75, 25, 40)
-env <- crop(bioclim, e)
-# 选 4 个对哺乳动物分布重要的变量
-env <- env[[c("wc2.1_10m_bio_1", "wc2.1_10m_bio_5", "wc2.1_10m_bio_12",
-              "wc2.1_10m_bio_15")]]
-names(env) <- c("bio1", "bio5", "bio12", "bio15")
-env
-```
-
-## 2. 模拟一个物种的分布点与背景点
-
-为让教程可离线复现，我们用生物气候的线性组合模拟一个"虚拟物种"的分布，而非
-依赖 GBIF 实时下载（`OccurrenceCollection()` 的 GBIF 部分见
-`?fit_sdm` 文档说明；`spatioSDM` 不内置 GBIF 下载，用户可用 `rgbif` 自行获取）。
-
-```{r simulate-occ}
+```{r data}
 set.seed(42)
+env <- rast(nrows = 30, ncols = 30, xmin = 0, xmax = 30, ymin = 0, ymax = 30)
+x <- init(env, "col") / 30; names(x) <- "x1"   # 西→东 0..1
+y <- init(env, "row") / 30; names(y) <- "x2"   # 北→南 0..1
+env <- c(x, y)
+
 v <- values(env, mat = TRUE)
-ok <- complete.cases(v)
-v <- v[ok, , drop = FALSE]
-# 实际栅格单元格编号（terra 的 values() 不保留 rownames，需用位置索引还原）
-valid_cells <- which(ok)
-# 适宜度 = logistic(0.001*年均温 + 0.0005*降水 - 0.1*降水季节性)
-lp <- 0.001 * v[, "bio1"] + 0.0005 * v[, "bio12"] - 0.1 * v[, "bio15"]
-prob <- plogis(scale(lp))
-occ_cells <- sample(valid_cells, size = 300, prob = prob)
-bg_cells  <- sample(valid_cells, size = 1000)
+v <- v[complete.cases(v), , drop = FALSE]
+valid_cells <- which(complete.cases(values(env, mat = TRUE)))
+lp <- 2 * v[, "x1"] - 2 * v[, "x2"]
+prob <- plogis(lp)
+occ_cells <- sample(valid_cells, size = 200, prob = prob)
+bg_cells  <- sample(valid_cells, size = 800)
 
 occ <- vect(xyFromCell(env, occ_cells))
 bg  <- vect(xyFromCell(env, bg_cells))
 cat("occurrences:", nrow(occ), " background:", nrow(bg), "\n")
 ```
 
-## 3. 环境子采样（去除空间/环境偏差）
+## 2. 环境子采样（去除空间/环境偏差）
 
 ```{r subsample}
 occ_sub <- env_subsample(occ, env, nbins = 20)
 cat("subsampled occurrences:", nrow(occ_sub), "of", nrow(occ), "\n")
 ```
 
-## 4. 建模：5 种算法统一接口
+## 3. 建模：5 种算法统一接口
 
 ```{r fit}
 m_glm  <- fit_sdm(occ_sub, env, bg = bg, method = "glm")
 m_gbm  <- fit_sdm(occ_sub, env, bg = bg, method = "gbm", n.trees = 300)
 m_max  <- fit_sdm(occ_sub, env, bg = bg, method = "maxnet", classes = "lq")
 
-# 预测到整个栅格
 suit_glm <- predict(m_glm, env)
 plot(suit_glm, main = "glm suitability")
 ```
 
-## 5. 评估与调优
+## 4. 评估与调优
 
 ```{r evaluate-tune}
 ev <- evaluate_sdm(m_glm, occ_sub, bg = bg)
@@ -116,7 +86,7 @@ tuned <- tune_sdm(occ_sub, env, bg = bg, method = "gbm",
 print(tuned$best_params)
 ```
 
-## 6. 多算法集成 + 逐像元不确定性
+## 5. 多算法集成 + 逐像元不确定性
 
 ```{r ensemble}
 ens <- fit_ensemble(occ_sub, env, bg = bg,
@@ -126,39 +96,66 @@ proj <- ensemble_project(ens, env,
 plot(proj, main = c("median", "mean", "sd", "cv"))
 ```
 
-## 7. 扩散约束投影（可侵入适宜度）
+## 6. 扩散约束投影（可侵入适宜度）
 
 megaSDM 用单一指数分布；`spatioSDM` 支持任意核 + 景观阻力。假设该物种年均
-扩散约 50 km：
+扩散约 5 个地图单位：
 
 ```{r dispersal}
-# 以 glm 预测的二值分布（maxTSS 阈值）为源
 src <- suit_glm >= ev$threshold
-inv <- constrain_dispersal(suit_glm, src, rate = 50, kernel = "exponential")
-plot(inv, main = "invadable suitability (rate = 50 km/yr)")
+inv <- constrain_dispersal(suit_glm, src, rate = 5, kernel = "exponential")
+plot(inv, main = "invadable suitability (exponential, rate = 5)")
 ```
 
 用厚尾核（对数正态，shape=1）对比——允许更远的长距离扩散：
 
 ```{r dispersal-heavy}
-inv_ln <- constrain_dispersal(suit_glm, src, rate = 50,
+inv_ln <- constrain_dispersal(suit_glm, src, rate = 5,
                               kernel = "log-normal", shape = 1)
 plot(c(inv, inv_ln), main = c("exponential", "log-normal (heavy tail)"))
 ```
 
-## 8. 时间步分布图与丰富度
+## 7. 时间步分布图与丰富度
 
 ```{r timemaps-richness}
-# 三个"时间步"的模拟二值图（演示 0/1 编码）
 t1 <- suit_glm >= ev$threshold
 t2 <- suit_glm >= (ev$threshold * 0.9)      # 更宽松 → 扩张
 t3 <- suit_glm >= (ev$threshold * 1.1)      # 更严格 → 收缩
 tm <- create_time_maps(c(t1, t2, t3), codes = "factor")
 plot(tm, main = "time map (101 = wane-wax)")
 
-# 丰富度：叠加多个"物种"的二值图
 rich <- stack_richness(list(t1, t2, t3))
 plot(rich, main = "stacked richness")
+```
+
+## 8. 并行加速（可选）
+
+```{r parallel, eval=FALSE}
+# 调优的 CV 循环与集成建模可并行（future 多进程，Windows 友好）
+future::plan(future::multisession, workers = 4)
+tuned_p <- tune_sdm(occ_sub, env, bg = bg, method = "gbm",
+                    param_grid = expand.grid(interaction.depth = c(1, 3),
+                                             n.trees = c(100, 300),
+                                             shrinkage = c(0.01)),
+                    k = 3, seed = 1, parallel = TRUE)
+future::plan(future::sequential)
+```
+
+## 附录：接入真实 WorldClim 数据
+
+下面的代码说明如何用真实生物气候数据替换上面的合成环境（需联网下载，故
+`eval=FALSE`）。首次运行会把数据缓存到本地：
+
+```{r worldclim, eval=FALSE}
+library(geodata)
+bioclim <- worldclim_global(var = "bio", res = 10, path = "path/to/cache")
+e <- ext(-95, -75, 25, 40)               # 美国东南部
+env <- crop(bioclim, e)
+env <- env[[c("wc2.1_10m_bio_1", "wc2.1_10m_bio_5",
+              "wc2.1_10m_bio_12", "wc2.1_10m_bio_15")]]
+names(env) <- c("bio1", "bio5", "bio12", "bio15")
+
+# 之后即可把 env / occ / bg 替换为真实数据，重复第 2–7 节
 ```
 
 ## 小结

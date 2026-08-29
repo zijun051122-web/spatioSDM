@@ -126,7 +126,14 @@ ensemble_project <- function(object, newdata,
   .aggregate_matrix(preds, metrics)
 }
 
-#' @rdname ensemble_project
+#' Predict from a fitted ensemble
+#'
+#' @param object A `spatioSDM_ensemble` object from [fit_ensemble()].
+#' @param newdata A SpatRaster of predictors, or a data.frame/matrix of
+#'   predictor values.
+#' @param ... Arguments passed to [ensemble_project()] (e.g. `metrics`).
+#'
+#' @return See [ensemble_project()].
 #' @export
 predict.spatioSDM_ensemble <- function(object, newdata, ...) {
   ensemble_project(object, newdata, ...)
