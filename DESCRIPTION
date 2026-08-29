@@ -1,0 +1,36 @@
+Package: spatioSDM
+Title: Dispersal-Constrained, Multi-Time-Step Species Distribution Modelling
+Version: 0.1.0
+Authors@R:
+    person(given = "zijun051122-web",
+           role = c("aut", "cre"),
+           email = "302676171+zijun051122-web@users.noreply.github.com")
+Description: An R package for building species distribution models that integrate
+    pluggable dispersal kernels, landscape resistance, time-step range dynamics and
+    spatial block cross-validation. It extends the ideas in the 'megaSDM' package
+    (Shipley et al. 2022, Ecography 2022: e05450) by replacing its single exponential
+    dispersal model with a family of user-selectable kernels, adding spatial block
+    cross-validation and uncertainty-friendly environmental subsampling, and providing
+    continuous 'invadable suitability' and species-richness stacking tools. Core
+    functionality is built on the 'terra' package and has no hard dependency on the
+    MaxEnt Java program.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Depends: R (>= 4.1.0)
+Imports:
+    terra (>= 1.7),
+    stats,
+    methods
+Suggests:
+    testthat (>= 3.0.0),
+    maxnet,
+    gbm,
+    mgcv,
+    randomForest,
+    future,
+    future.apply,
+    knitr,
+    rmarkdown
+Config/testthat/edition: 3
+Roxygen: list(markdown = TRUE)
+Config/roxygen2/version: 8.1.0

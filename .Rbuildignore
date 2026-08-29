@@ -1,0 +1,4 @@
+^DESIGN\.md$
+^\.github$
+^docs$
+^vignettes/.*\.html$

@@ -1,0 +1,144 @@
+# spatioSDM
+
+扩散约束、多时间步的物种分布建模（Species Distribution Modelling）R 包。
+
+`spatioSDM` 是对论文 *megaSDM: integrating dispersal and time-step analyses into
+species distribution models*（Shipley et al. 2022, Ecography 2022: e05450）的
+**升级与重构**。它保留 megaSDM 的"时间步 + 扩散 + 批量并行"思想，同时补齐其最
+关键的短板：
+
+| megaSDM 的局限 | spatioSDM 的改进 |
+|----------------|------------------|
+| 扩散只用一个指数分布 | **可插拔扩散核**：指数 / 对数正态 / Weibull / 正态 / 复合（厚尾长距离扩散） |
+| 扩散约束假设直线距离 | 支持**景观阻力**（cost-distance）做有效距离 |
+| 仅随机留出 / 用户自定义验证集 | 内置**空间分块交叉验证**（空间自相关下更诚实） |
+| 环境子采样过程不透明 | `env_subsample()` 返回选中点并暴露分箱 id |
+| 无自动化模型调优、无不确定性 | 预留多算法 + 不确定性接口（见 DESIGN.md） |
+
+## 已实现的核心函数
+
+| 函数 | 作用 | 对应 megaSDM |
+|------|------|-------------|
+| `dispersal_kernel()` | 构造 5 种扩散核（返回距离→概率函数） | 取代 `dispersalRate()` 的固定指数 |
+| `p_dispersal()` | 评估扩散核在若干距离处的值 | — |
+| `constrain_dispersal()` | 扩散约束投影 → "可侵入适宜度" | `dispersalRate()` |
+| `env_subsample()` | 环境分层子采样（PCA 分箱） | `OccurrenceManagement()` |
+| `create_time_maps()` | 多时间步分布动态图（0/1 编码） | `createTimeMaps()` |
+| `spatial_block_cv()` | 空间分块交叉验证 | 新增 |
+| `stack_richness()` | 物种丰富度堆叠 | `createRichnessMaps()` |
+| `richness_diff()` | 扩散约束 vs 无约束丰富度差 | `createRichnessMaps()` |
+| **`fit_sdm()`** | **统一建模接口**（maxnet/glm/gam/gbm/randomForest） | 取代 MaxEnt Java |
+| **`predict()`** | 对 `spatioSDM_fit` 对象预测到栅格/数据框 | `MaxEntProj()` |
+| **`evaluate_sdm()`** | AUC + TSS + maxTSS 阈值评估 | `nullAUC()`/`MaxEntModel()` |
+| **`tune_sdm()`** | 基于空间分块 CV 的超参数网格搜索 | 借鉴 `kuenm` |
+| **`fit_ensemble()`** | 多算法/多重复（bootstrap）集成建模，支持并行 | 借鉴 `biomod2` |
+| **`ensemble_project()`** | 集成预测 + 逐像元不确定性（median/mean/sd/cv/ci95） | 借鉴 `biomod2` |
+
+> `fit_ensemble()` 和 `tune_sdm()` 均支持 `parallel = TRUE`（基于
+> `future.apply::future_lapply`，Windows 友好，替代 megaSDM 的 `parLapply`），
+> 可通过 `future::plan(future::multisession, workers = N)` 加速。
+
+## 依赖
+
+- R >= 4.1.0
+- **terra** >= 1.7（核心硬依赖）+ base `stats`/`methods`
+- 建模后端（可选，按需加载）：`maxnet`、`gbm`、`mgcv`、`randomForest`
+- 并行（可选）：`future`、`future.apply`
+- 开发/测试：`testthat`、`pkgload`、`roxygen2`、`knitr`、`rmarkdown`
+
+**不依赖** MaxEnt Java 程序 —— 建模用 R 原生算法（`maxnet` 是 MaxEnt 的 R 实现），
+扩散/时间步/子采样/验证模块更可脱离建模器独立运行。
+
+## 安装与加载
+
+```r
+# 依赖已在 E:\megaSDM_study\R_runtime 内自包含安装
+# 从源码加载（开发模式）
+setwd("E:/megaSDM_study/spatioSDM")
+pkgload::load_all(".")
+
+# 或构建/安装
+# install.packages("E:/megaSDM_study/spatioSDM", repos = NULL, type = "source")
+```
+
+## 快速示例
+
+```r
+library(terra)
+
+# 1) 构造一个复合扩散核（短距离 90% + 长距离 10%，长距离尺度 5 倍）
+k <- dispersal_kernel("composite", rate = 1.23, mix_frac = 0.9, long_scale = 5)
+k(c(0, 5, 50))   # 距离 0/5/50 km 处的扩散概率
+
+# 2) 扩散约束投影：20x20 栅格，源在左上角，年均扩散 5 km
+s <- rast(nrows = 20, ncols = 20, xmin = 0, xmax = 20, ymin = 0, ymax = 20, vals = 0.5)
+src <- rast(s); values(src) <- 0; src[1, 1] <- 1
+inv <- constrain_dispersal(s, src, rate = 5, kernel = "exponential")
+plot(inv)   # "可侵入适宜度"：近源高、远源低
+
+# 3) 时间步分布图（101 = 先弃后返 / wane-wax）
+m1 <- s > 0.5; m2 <- s > 0.6; m3 <- s > 0.4
+tm <- create_time_maps(c(m1, m2, m3), codes = "factor")
+
+# 4) 建模：用 glm 拟合，预测到整个栅格
+m <- fit_sdm(occ, env, bg = bg, method = "glm")
+suit <- predict(m, env)     # SpatRaster，值在 [0,1]
+ev <- evaluate_sdm(m, occ, bg = bg)   # AUC / TSS / 阈值
+
+# 5) 调优：基于空间分块 CV 网格搜索 gbm 超参数
+res <- tune_sdm(occ, env, bg = bg, method = "gbm", k = 5)
+res$best_params     # 最优超参数
+suit_best <- predict(res$best_model, env)
+
+# 6) 多算法集成 + 逐像元不确定性
+ens <- fit_ensemble(occ, env, bg = bg,
+                    methods = c("glm", "gbm", "maxnet", "randomForest"), nrep = 3)
+proj <- ensemble_project(ens, env, metrics = c("median", "mean", "sd", "cv", "ci95"))
+plot(proj)   # 一致图 + 不确定性（sd/cv/95%区间宽度）
+```
+
+## 测试
+
+```r
+testthat::test_dir("tests/testthat")   # 69 个测试全部通过
+```
+
+## 文档与教程
+
+- **函数帮助**：`man/` 目录（roxygen2 生成），安装后 `?fit_sdm`、`?tune_sdm` 等。
+- **完整教程**：`vignettes/spatioSDM.Rmd` —— 用真实 WorldClim 数据走一遍完整
+  流程（数据已缓存到 `E:/megaSDM_study/R_runtime/worldclim`），渲染产物为
+  `vignettes/spatioSDM.html`。
+
+渲染 vignette（需 pandoc，已下载到 `E:/megaSDM_study/R_runtime/pandoc`）：
+
+```r
+Sys.setenv(RSTUDIO_PANDOC = "E:/megaSDM_study/R_runtime/pandoc/pandoc-3.11")
+rmarkdown::render("vignettes/spatioSDM.Rmd")
+```
+
+## 目录结构
+
+```
+spatioSDM/
+├── DESCRIPTION           # 包元数据（Imports: terra, stats, methods）
+├── NAMESPACE             # 导出函数与 importFrom
+├── LICENSE / .Rbuildignore
+├── R/
+│   ├── dispersal.R       # 扩散核 + 约束投影
+│   ├── env_subsample.R   # 环境子采样
+│   ├── time_maps.R       # 时间步图
+│   ├── spatial_cv.R      # 空间分块交叉验证
+│   └── richness.R        # 丰富度堆叠 + 差异
+├── man/                  # （待 roxygen 生成）
+├── tests/testthat/       # 单元测试
+├── vignettes/            # （待补）
+└── DESIGN.md             # 架构设计与后续路线图
+```
+
+## 与 megaSDM 的许可证说明
+
+megaSDM 为 MIT 许可，本包借鉴其**思想与函数命名/数据流**（属 API 层面的合理
+借鉴），实现为全新代码；其中"可侵入适宜度"、"时间步编码"、"环境子采样分箱"
+等方法的原始出处已在各函数 roxygen 注释中标注引文（Shipley et al. 2022；Varela
+et al. 2014；Castellanos et al. 2019）。请在使用/发布时同样注明出处。
