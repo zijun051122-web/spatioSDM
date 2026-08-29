@@ -28,6 +28,8 @@ export(invasion_risk)
 export(spread_rate)
 export(niche_shift)
 export(spread_paths)
+export(establishment_probability)
+export(invasion_front)
 
 S3method(predict, spatioSDM_fit)
 S3method(predict, spatioSDM_ensemble)

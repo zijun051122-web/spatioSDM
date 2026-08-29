@@ -69,6 +69,17 @@ test_that("spread_rate accepts numeric areas", {
   expect_gt(sr$radial_velocity, 0)
 })
 
+test_that("spread_rate computes centroid shift correctly (regression)", {
+  r <- terra::rast(nrows = 60, ncols = 60, xmin = 0, xmax = 60,
+                   ymin = 0, ymax = 60, crs = "EPSG:3857")
+  t1 <- r; terra::values(t1) <- 0; t1[1:20, ] <- 1   # south half
+  t2 <- r; terra::values(t2) <- 0; t2[1:40, ] <- 1   # expands northward
+  sr <- spread_rate(t1, t2, dt = 10)
+  expect_gt(sr$centroid_shift, 0)
+  expect_gt(sr$centroid_velocity, 0)
+  expect_gt(sr$radial_velocity, 0)
+})
+
 test_that("niche_shift distinguishes identical vs disjoint niches", {
   env <- make_invasion_env()
   # Identical environmental niche: same environmental values.
@@ -121,4 +132,30 @@ test_that("spread_paths detours around a barrier", {
   paths <- spread_paths(cost, from, to)
   expect_equal(nrow(paths), 1)
   expect_gt(paths$cost[1], 26)
+})
+
+test_that("establishment_probability is a saturating sigmoid", {
+  a <- terra::rast(nrows = 5, ncols = 1, vals = c(0, 5, 10, 20, 100))
+  p <- establishment_probability(a, threshold = 10)
+  v <- terra::values(p, mat = FALSE)
+  expect_true(all(v >= 0 & v <= 1, na.rm = TRUE))
+  # Monotonic: higher abundance -> higher establishment
+  expect_true(v[5] > v[2])
+  # At abundance = threshold, P = 0.5
+  expect_equal(p[3, 1][1, 1], 0.5, tolerance = 1e-6)
+})
+
+test_that("establishment_probability rejects bad threshold", {
+  a <- terra::rast(nrows = 3, ncols = 3, vals = 5)
+  expect_error(establishment_probability(a, threshold = -1), "positive")
+})
+
+test_that("invasion_front extracts boundary points", {
+  env <- make_invasion_env()
+  bin <- env[[1]] > 0.5
+  bin[is.na(env[[1]])] <- NA
+  front <- invasion_front(bin)
+  expect_s4_class(front, "SpatVector")
+  # Front should not be empty (occupation has a boundary)
+  expect_true(nrow(front) > 0)
 })

@@ -3,14 +3,16 @@
 # Invasive species differ from equilibrium SDMs in three ways: they are in
 # non-equilibrium spread, they depend on introduction pressure (ports, roads,
 # urban areas), and their native->invaded range transferability must be
-# assessed (niche shift). This module adds the four tools that follow from
-# those differences, built on terra + base stats only (no new dependencies):
+# assessed (niche shift). This module adds the tools that follow from those
+# differences, built on terra + base stats only (no new dependencies):
 #
-#   introduction_pressure() — distance-decay surface from introduction sources
-#   invasion_risk()         — suitability x pressure x dispersal reachability
+#   introduction_pressure()     — distance-decay surface from introduction sources
+#   invasion_risk()             — suitability x pressure x dispersal reachability
 #   spread_rate()           — Skellam radial velocity + centroid velocity
 #   niche_shift()           — Schoener's D and centroid shift (transferability)
 #   spread_paths()          — least-cost paths from sources to sensitive sites
+#   establishment_probability() — Allee-effect establishment (population size)
+#   invasion_front()        — invasion-front boundary extraction
 
 #' Introduction pressure surface
 #'
@@ -128,7 +130,8 @@ spread_rate <- function(t1, t2, dt) {
   }
   centroid_of <- function(x) {
     if (!inherits(x, "SpatRaster")) return(c(NA, NA))
-    cells_occ <- terra::cells(x > 0)
+    v <- terra::values(x, na.rm = FALSE)
+    cells_occ <- which(!is.na(v) & v > 0)
     if (length(cells_occ) == 0) return(c(NA, NA))
     xy <- terra::xyFromCell(x, cells_occ)
     colMeans(xy)
@@ -256,4 +259,57 @@ spread_paths <- function(cost, from, to, max_iter = 100000) {
   out$to <- seq_along(to_cells)
   out$cost <- terra::values(cum)[to_cells]
   out
+}
+
+#' Establishment probability (Allee effect)
+#'
+#' Models the probability that a founding population establishes, incorporating
+#' the Allee effect: small populations below a critical density often fail to
+#' establish (a key spread-modulating process highlighted by Gippet et al.
+#' 2025, Biological Reviews). Establishment is modelled as a saturating
+#' (sigmoidal) function of the local propagule/abundance input.
+#'
+#' @param abundance SpatRaster of expected propagule pressure or founding
+#'   population size (>= 0).
+#' @param threshold Numeric. The Allee threshold: abundance at which
+#'   establishment probability reaches 50%. Positive.
+#' @param shape Numeric. Steepness of the sigmoid (higher = sharper threshold).
+#'
+#' @return A SpatRaster in `[0, 1]`, named "establishment".
+#' @export
+establishment_probability <- function(abundance, threshold, shape = 1) {
+  if (!inherits(abundance, "SpatRaster")) {
+    stop("`abundance` must be a SpatRaster.")
+  }
+  if (!is.numeric(threshold) || threshold <= 0) {
+    stop("`threshold` must be positive.")
+  }
+  # Sigmoidal Allee response: P(establish) = a^s / (a^s + threshold^s).
+  p <- abundance^shape / (abundance^shape + threshold^shape)
+  names(p) <- "establishment"
+  p
+}
+
+#' Invasion front boundary
+#'
+#' Extracts the boundary between occupied and unoccupied cells (the invasion
+#' front) from a binary distribution map, as a SpatVector of lines.
+#'
+#' @param binary SpatRaster binary presence map (values > 0 = occupied).
+#'
+#' @return A SpatVector of line geometries along the invasion front.
+#' @export
+invasion_front <- function(binary) {
+  if (!inherits(binary, "SpatRaster")) stop("`binary` must be a SpatRaster.")
+  occ <- binary > 0
+  occ[is.na(binary)] <- NA
+  # Front = boundary of the occupied region (8-neighbour edge detection).
+  front <- terra::boundaries(occ, classes = TRUE, inner = FALSE)
+  # Convert boundary cells to lines.
+  cells_front <- terra::cells(front)
+  if (length(cells_front) == 0) {
+    return(terra::vect(cbind(NA, NA), type = "lines", crs = terra::crs(binary)))
+  }
+  xy <- terra::xyFromCell(front, cells_front)
+  terra::vect(xy, type = "points", crs = terra::crs(binary))
 }
