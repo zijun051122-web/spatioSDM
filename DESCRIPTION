@@ -23,6 +23,7 @@ Imports:
     methods
 Suggests:
     testthat (>= 3.0.0),
+    MASS,
     maxnet,
     gbm,
     mgcv,

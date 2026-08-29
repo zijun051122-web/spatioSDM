@@ -31,6 +31,11 @@
 #'   (`-1` leaves the default).
 #' @param interaction.depth,n.trees,shrinkage Numeric. `"gbm"` hyper-parameters.
 #' @param mtry Integer or `NULL`. `"randomForest"` `mtry` (NULL = default).
+#' @param weight Optional numeric vector of observation weights, one per
+#'   occurrence and (if supplied) background/absence row, in that order. This
+#'   enables integrating different data types (e.g. abundance or sampling
+#'   effort as weights; see `intSDM`, McQuillan et al. 2025). Supported by
+#'   `"glm"`, `"gam"` and `"gbm"`; other methods error if weights are given.
 #' @param ... Further arguments passed to the underlying model function.
 #'
 #' @return An object of class `"spatioSDM_fit"` with `model`, `method`,
@@ -46,13 +51,18 @@ fit_sdm <- function(occ, env, bg = NULL, absence = NULL,
                     method = c("maxnet", "glm", "gam", "gbm", "randomForest"),
                     classes = "lqph", regmult = 1, gam_k = -1,
                     interaction.depth = 1, n.trees = 500, shrinkage = 0.01,
-                    mtry = NULL, ...) {
+                    mtry = NULL, weight = NULL, ...) {
   method <- match.arg(method)
   if (!inherits(env, "SpatRaster")) stop("`env` must be a SpatRaster.")
 
-  prep <- .prepare_data(occ, env, bg, absence)
+  if (!is.null(weight) && method %in% c("maxnet", "randomForest")) {
+    stop(sprintf("`weight` is not supported by method = \"%s\".", method))
+  }
+
+  prep <- .prepare_data(occ, env, bg, absence, weight)
   dat <- prep$dat
   pres <- prep$pres
+  wt <- prep$weight
   fdat <- data.frame(dat, pres = pres)
   varnames <- names(dat)
 
@@ -64,22 +74,23 @@ fit_sdm <- function(occ, env, bg = NULL, absence = NULL,
       f <- maxnet::maxnet.formula(pres, dat, classes = classes)
       maxnet::maxnet(pres, dat, f = f, regmult = regmult, ...)
     },
-    glm = stats::glm(pres ~ ., data = fdat, family = stats::binomial(), ...),
+    glm = stats::glm(pres ~ ., data = fdat, family = stats::binomial(),
+                     weights = wt, ...),
     gam = {
       if (!requireNamespace("mgcv", quietly = TRUE)) {
         stop("Package 'mgcv' is required for method = \"gam\".")
       }
       rhs <- paste0("s(", varnames, ", k = ", gam_k, ")", collapse = " + ")
       f <- stats::as.formula(paste("pres ~", rhs))
-      mgcv::gam(f, data = fdat, family = stats::binomial(), ...)
+      mgcv::gam(f, data = fdat, family = stats::binomial(), weights = wt, ...)
     },
     gbm = {
       if (!requireNamespace("gbm", quietly = TRUE)) {
         stop("Package 'gbm' is required for method = \"gbm\".")
       }
       gbm::gbm(pres ~ ., data = fdat, distribution = "bernoulli",
-               interaction.depth = interaction.depth, n.trees = n.trees,
-               shrinkage = shrinkage, verbose = FALSE, ...)
+               weights = wt, interaction.depth = interaction.depth,
+               n.trees = n.trees, shrinkage = shrinkage, verbose = FALSE, ...)
     },
     randomForest = {
       if (!requireNamespace("randomForest", quietly = TRUE)) {
@@ -136,7 +147,7 @@ predict.spatioSDM_fit <- function(object, newdata, ...) {
 }
 
 # Build the model matrix and presence vector.
-.prepare_data <- function(occ, env, bg, absence) {
+.prepare_data <- function(occ, env, bg, absence, weight = NULL) {
   occ_env <- .extract_at(env, occ)
 
   if (!is.null(bg)) {
@@ -152,7 +163,21 @@ predict.spatioSDM_fit <- function(object, newdata, ...) {
   }
 
   if (nrow(occ_env) == 0) stop("No occurrences with complete environmental data.")
-  list(dat = as.data.frame(dat), pres = pres)
+
+  # Observation weights: one per row of `dat` (occ first, then bg/absence).
+  wt <- NULL
+  if (!is.null(weight)) {
+    if (length(weight) != nrow(dat)) {
+      stop(sprintf("`weight` has length %d but %d rows of data were prepared.",
+                   length(weight), nrow(dat)))
+    }
+    if (any(!is.finite(weight)) || any(weight < 0)) {
+      stop("`weight` must be finite and non-negative.")
+    }
+    wt <- weight
+  }
+
+  list(dat = as.data.frame(dat), pres = pres, weight = wt)
 }
 
 # Predict numeric suitability from a data.frame/matrix of predictor values.

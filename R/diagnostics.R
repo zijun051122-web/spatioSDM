@@ -93,7 +93,8 @@ response_curve <- function(object, variable, env = object$env, n = 50) {
 #' Common presence/absence thresholds
 #'
 #' Computes several widely used thresholds for converting a continuous
-#' suitability prediction into a binary map (following `dismo::threshold()`).
+#' suitability prediction into a binary map (following `dismo::threshold()` and
+#' the methods surveyed in Liu et al. 2025, Divers. Distrib., doi:10.1111/ddi.70019).
 #'
 #' @param object A `"spatioSDM_fit"` object from [fit_sdm()].
 #' @param occ Occurrence points.
@@ -103,8 +104,12 @@ response_curve <- function(object, variable, env = object$env, n = 50) {
 #'
 #' @return A named numeric vector with thresholds: `maxTSS` (maximise
 #'   sensitivity + specificity - 1), `kappa` (maximise Cohen's kappa),
-#'   `equal_sens_spec` (sensitivity = specificity), `no_omission` (highest
-#'   threshold with sensitivity = 1) and `sensitivity0.9` (sensitivity = 0.9).
+#'   `equal_sens_spec` (sensitivity = specificity), `MTP` (minimum training
+#'   presence; the minimum predicted value at a presence), `LPT` (lowest
+#'   presence threshold, the 10th percentile of presence predictions),
+#'   `sensitivity0.8` / `sensitivity0.9` / `sensitivity0.95` (thresholds giving
+#'   those sensitivities) and `specificity0.8` (threshold giving 0.8
+#'   specificity).
 #' @export
 thresholds <- function(object, occ, bg = NULL, absence = NULL, env = object$env) {
   p <- .predict_values(object, .extract_at(env, occ))
@@ -122,8 +127,10 @@ thresholds <- function(object, occ, bg = NULL, absence = NULL, env = object$env)
   max_tss <- -Inf; tss_t <- NA_real_
   max_kappa <- -Inf; kappa_t <- NA_real_
   eq_t <- NA_real_; eq_best <- Inf
-  no_om_t <- NA_real_
-  sens09_t <- NA_real_
+  mtp_t <- min(p)                       # minimum training presence (MTP)
+  lpt_t <- stats::quantile(p, 0.10, names = FALSE)   # lowest presence threshold
+  sens08_t <- NA_real_; sens09_t <- NA_real_; sens095_t <- NA_real_
+  spec08_t <- NA_real_
 
   n_p <- length(p); n_b <- length(b); N <- n_p + n_b
 
@@ -143,11 +150,14 @@ thresholds <- function(object, occ, bg = NULL, absence = NULL, env = object$env)
 
     if (abs(sens - spec) < eq_best) { eq_best <- abs(sens - spec); eq_t <- t }
 
-    if (sens == 1) no_om_t <- t
-
-    if (sens >= 0.9) sens09_t <- t
+    if (sens >= 0.80) sens08_t <- t
+    if (sens >= 0.90) sens09_t <- t
+    if (sens >= 0.95) sens095_t <- t
+    if (spec >= 0.80) spec08_t <- t
   }
 
   c(maxTSS = tss_t, kappa = kappa_t, equal_sens_spec = eq_t,
-    no_omission = no_om_t, sensitivity0.9 = sens09_t)
+    MTP = mtp_t, LPT = lpt_t,
+    sensitivity0.8 = sens08_t, sensitivity0.9 = sens09_t,
+    sensitivity0.95 = sens095_t, specificity0.8 = spec08_t)
 }

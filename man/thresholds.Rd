@@ -20,10 +20,15 @@ thresholds(object, occ, bg = NULL, absence = NULL, env = object$env)
 \value{
 A named numeric vector with thresholds: \code{maxTSS} (maximise
 sensitivity + specificity - 1), \code{kappa} (maximise Cohen's kappa),
-\code{equal_sens_spec} (sensitivity = specificity), \code{no_omission} (highest
-threshold with sensitivity = 1) and \code{sensitivity0.9} (sensitivity = 0.9).
+\code{equal_sens_spec} (sensitivity = specificity), \code{MTP} (minimum training
+presence; the minimum predicted value at a presence), \code{LPT} (lowest
+presence threshold, the 10th percentile of presence predictions),
+\code{sensitivity0.8} / \code{sensitivity0.9} / \code{sensitivity0.95} (thresholds giving
+those sensitivities) and \code{specificity0.8} (threshold giving 0.8
+specificity).
 }
 \description{
 Computes several widely used thresholds for converting a continuous
-suitability prediction into a binary map (following \code{dismo::threshold()}).
+suitability prediction into a binary map (following \code{dismo::threshold()} and
+the methods surveyed in Liu et al. 2025, Divers. Distrib., doi:10.1111/ddi.70019).
 }

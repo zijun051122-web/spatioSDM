@@ -18,9 +18,12 @@ export(variable_importance)
 export(response_curve)
 export(thresholds)
 export(get_occurrences)
+export(fit_adm)
+export(fit_nested_sdm)
 
 S3method(predict, spatioSDM_fit)
 S3method(predict, spatioSDM_ensemble)
+S3method(predict, spatioSDM_adm_fit)
 
 importFrom(methods, is)
 importFrom(stats, complete.cases, kmeans, plnorm, pnorm, prcomp,

@@ -17,6 +17,7 @@ fit_sdm(
   n.trees = 500,
   shrinkage = 0.01,
   mtry = NULL,
+  weight = NULL,
   ...
 )
 }
@@ -47,6 +48,12 @@ contrast to presence. Provide \code{bg} \emph{or} \code{absence}, not both.}
 \item{interaction.depth, n.trees, shrinkage}{Numeric. \code{"gbm"} hyper-parameters.}
 
 \item{mtry}{Integer or \code{NULL}. \code{"randomForest"} \code{mtry} (NULL = default).}
+
+\item{weight}{Optional numeric vector of observation weights, one per
+occurrence and (if supplied) background/absence row, in that order. This
+enables integrating different data types (e.g. abundance or sampling
+effort as weights; see \code{intSDM}, McQuillan et al. 2025). Supported by
+\code{"glm"}, \code{"gam"} and \code{"gbm"}; other methods error if weights are given.}
 
 \item{...}{Further arguments passed to the underlying model function.}
 }

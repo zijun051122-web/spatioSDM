@@ -47,12 +47,15 @@ test_that("response_curve rejects unknown variable", {
   expect_error(response_curve(m, "nope"), "variable")
 })
 
-test_that("thresholds returns the five named cutoffs", {
+test_that("thresholds returns the named cutoffs", {
   d <- make_sdm_data(n = 150)
   m <- fit_sdm(d$occ, d$env, bg = d$bg, method = "glm")
   th <- thresholds(m, d$occ, bg = d$bg)
   expect_named(th, c("maxTSS", "kappa", "equal_sens_spec",
-                     "no_omission", "sensitivity0.9"))
+                     "MTP", "LPT", "sensitivity0.8", "sensitivity0.9",
+                     "sensitivity0.95", "specificity0.8"))
   expect_true(all(th >= 0))
   expect_true(all(th <= 1))
+  expect_true(th["MTP"] <= th["sensitivity0.95"])
+  expect_true(th["LPT"] <= th["sensitivity0.8"])
 })

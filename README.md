@@ -23,6 +23,8 @@ species distribution models*（Shipley et al. 2022, Ecography 2022: e05450）的
 | `p_dispersal()` | 评估扩散核在若干距离处的值 | — |
 | `constrain_dispersal()` | 扩散约束投影 → "可侵入适宜度"（支持景观阻力/各向异性/风场漂移） | `dispersalRate()` |
 | `get_occurrences()` | 从 GBIF 下载并清洗分布点 | `OccurrenceCollection()` |
+| `fit_adm()` | 丰度型 SDM（Poisson/负二项/Poisson GAM 计数建模） | 借鉴 `adm`（2025） |
+| `fit_nested_sdm()` | 多尺度嵌套建模（coarse 预测作 fine 协变量） | 借鉴 `sabinaNSDM`（2024） |
 | `env_subsample()` | 环境分层子采样（PCA 分箱） | `OccurrenceManagement()` |
 | `create_time_maps()` | 多时间步分布动态图（0/1 编码） | `createTimeMaps()` |
 | `spatial_block_cv()` | 空间/环境分块交叉验证（k-means / 棋盘格 / 环境分块） | 借鉴 blockCV |
@@ -36,7 +38,8 @@ species distribution models*（Shipley et al. 2022, Ecography 2022: e05450）的
 | **`ensemble_project()`** | 集成预测 + 逐像元不确定性（median/mean/sd/cv/ci95） | 借鉴 `biomod2` |
 | **`variable_importance()`** | 置换变量重要性 | 借鉴 `dismo` |
 | **`response_curve()`** | 单变量响应曲线（部分依赖） | 借鉴 `dismo` |
-| **`thresholds()`** | 五种二值化阈值（maxTSS/kappa/等敏等异/无误判/0.9） | 借鉴 `dismo` |
+| **`thresholds()`** | 九种二值化阈值（maxTSS/kappa/等敏等异/MTP/LPT/固定灵敏特异度） | 借鉴 `dismo` + ddi.70019 |
+| **`fit_sdm(weight=)`** | 观测权重整合多种数据类型 | 借鉴 `intSDM`（2025） |
 
 > `fit_ensemble()` 和 `tune_sdm()` 均支持 `parallel = TRUE`（基于
 > `future.apply::future_lapply`，Windows 友好，替代 megaSDM 的 `parLapply`），
@@ -104,7 +107,7 @@ plot(proj)   # 一致图 + 不确定性（sd/cv/95%区间宽度）
 ## 测试
 
 ```r
-testthat::test_dir("tests/testthat")   # 110 个测试全部通过
+testthat::test_dir("tests/testthat")   # 131 个测试全部通过
 ```
 
 `R CMD check` 本地已通过（**Status: OK**，0 error 0 warning）。

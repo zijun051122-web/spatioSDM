@@ -35,6 +35,10 @@
 ⑬ 扩散层   dispersal_kernel()         ✓ 新增 gamma / cauchy / 任意多分量混合核
            constrain_dispersal()     ✓ 各向异性（方向+比）与风场/水流漂移
 ⑭ 数据层   get_occurrences()         ✓ GBIF 下载 + 清洗（去重/去零坐标/去低精度）
+⑮ 丰度层   fit_adm()                 ✓ 计数建模（Poisson/负二项/Poisson GAM，借鉴 adm）
+⑯ 嵌套层   fit_nested_sdm()          ✓ 多尺度嵌套（coarse→fine，借鉴 sabinaNSDM）
+⑰ 诊断层   thresholds()              ✓ 9 种阈值（含 MTP/LPT/固定灵敏特异度）
+⑱ 整合层   fit_sdm(weight=)          ✓ 观测权重整合多数据类型（借鉴 intSDM）
 ── 待实现 ──────────────────────────────────────────────────────────────────
 （核心功能已齐备；后续为工程化：CRAN 发布、更多后端、性能优化）
 ```

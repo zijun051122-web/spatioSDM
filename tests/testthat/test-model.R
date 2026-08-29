@@ -47,3 +47,28 @@ test_that("fit_sdm errors without bg or absence", {
   d <- make_sdm_data()
   expect_error(fit_sdm(d$occ, d$env), "bg|absence")
 })
+
+test_that("fit_sdm accepts observation weights for glm/gam/gbm", {
+  d <- make_sdm_data(n = 150)
+  n_occ <- nrow(d$occ); n_bg <- nrow(d$bg)
+  wt <- c(rep(2, n_occ), rep(1, n_bg))   # upweight presences
+
+  m <- fit_sdm(d$occ, d$env, bg = d$bg, method = "glm", weight = wt)
+  expect_s3_class(m, "spatioSDM_fit")
+  pr <- predict(m, d$env)
+  expect_true(all(terra::values(pr, mat = FALSE) >= 0, na.rm = TRUE))
+
+  # gbm also accepts weights.
+  m2 <- fit_sdm(d$occ, d$env, bg = d$bg, method = "gbm",
+                weight = wt, n.trees = 50)
+  expect_s3_class(m2, "spatioSDM_fit")
+})
+
+test_that("fit_sdm rejects weights for unsupported methods and bad length", {
+  d <- make_sdm_data(n = 150)
+  wt <- rep(1, nrow(d$occ) + nrow(d$bg))
+  expect_error(fit_sdm(d$occ, d$env, bg = d$bg, method = "maxnet", weight = wt),
+               "not supported")
+  expect_error(fit_sdm(d$occ, d$env, bg = d$bg, method = "glm", weight = 1:3),
+               "length")
+})
