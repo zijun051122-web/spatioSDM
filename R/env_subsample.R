@@ -58,15 +58,25 @@ env_subsample <- function(occ, env, nbins = 25, pca = TRUE) {
   use_pca <- pca && !has_cat
 
   if (use_pca) {
-    pc <- stats::prcomp(ex, scale = TRUE, center = TRUE)
-    # Choose number of axes: explicit number, else enough to explain >= 95%.
-    if (is.numeric(pca) && length(pca) == 1) {
-      nax <- min(as.integer(pca), ncol(pc$x))
+    # prcomp(scale=TRUE) fails on a single point or a zero-variance column;
+    # fall back to raw binning in those degenerate cases.
+    varcol <- apply(ex, 2, stats::var)
+    degenerate <- nrow(ex) < 2 || any(!is.finite(varcol) | varcol == 0)
+    if (degenerate) {
+      message("Degenerate environmental data (single point or zero-variance ",
+              "column); using raw binning.")
+      X <- as.matrix(ex)
     } else {
-      varex <- cumsum(pc$sdev^2 / sum(pc$sdev^2))
-      nax <- max(1, which(varex >= 0.95)[1])
+      pc <- stats::prcomp(ex, scale = TRUE, center = TRUE)
+      # Choose number of axes: explicit number, else enough to explain >= 95%.
+      if (is.numeric(pca) && length(pca) == 1) {
+        nax <- min(max(as.integer(pca), 1), ncol(pc$x))
+      } else {
+        varex <- cumsum(pc$sdev^2 / sum(pc$sdev^2))
+        nax <- max(1, which(varex >= 0.95)[1])
+      }
+      X <- pc$x[, seq_len(nax), drop = FALSE]
     }
-    X <- pc$x[, seq_len(nax), drop = FALSE]
   } else {
     X <- as.matrix(ex)
   }
@@ -77,13 +87,15 @@ env_subsample <- function(occ, env, nbins = 25, pca = TRUE) {
     if (rng[2] == rng[1]) return(rep(1L, nrow(X)))
     as.integer(cut(X[, j], breaks = nbins, labels = FALSE, include.lowest = TRUE))
   }, integer(nrow(X)))
+  # bin_ids may be a vector (single column) or matrix (multiple columns).
+  if (is.null(dim(bin_ids))) bin_ids <- matrix(bin_ids, ncol = 1)
 
   # Encode the multivariate bin as a single id (base-nbins).
-  bin <- apply(bin_ids, 1, function(row) {
-    sum((row - 1L) * nbins^(seq_along(row) - 1L)) + 1L
-  })
+  bin <- vapply(seq_len(nrow(bin_ids)), function(i) {
+    sum((bin_ids[i, ] - 1L) * nbins^(seq_len(ncol(bin_ids)) - 1L)) + 1L
+  }, numeric(1))
 
-  occ_v$.bin <- bin
+  occ_v$.bin <- as.integer(bin)
   # Keep the first point in each bin.
   occ_v <- occ_v[!duplicated(bin), ]
   occ_v

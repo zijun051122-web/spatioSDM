@@ -89,6 +89,10 @@ tune_sdm <- function(occ, env, bg = NULL, absence = NULL,
   results$auc_mean <- rowMeans(auc_mat, na.rm = TRUE)
   results$auc_sd <- apply(auc_mat, 1, stats::sd, na.rm = TRUE)
 
+  if (all(is.na(results$auc_mean))) {
+    stop("All cross-validation folds produced NA AUC; check that ",
+         "occurrence/background points fall on valid environmental cells.")
+  }
   best_idx <- which.max(results$auc_mean)
   best_params <- param_grid[best_idx, , drop = FALSE]
   best_model <- do.call(fit_sdm, c(list(occ = occ, env = env, bg = bg,

@@ -107,7 +107,9 @@ calibrate <- function(object, occ, bg = NULL, absence = NULL, env = object$env) 
   # Build a step-function lookup on the *sorted, deduplicated* knot points.
   # iso$x[iso$ord] is sorted x; iso$yf is already aligned to that sorted x
   # (isoreg returns yf in sorted-x order). Do NOT re-index yf with ord.
-  xs <- iso$x[iso$ord]
+  # When the input is already sorted, iso$ord is NULL and iso$x is already
+  # in sorted order.
+  xs <- if (is.null(iso$ord)) iso$x else iso$x[iso$ord]
   yf <- iso$yf
   keep <- c(TRUE, diff(xs) > 0)
   knot_x <- xs[keep]

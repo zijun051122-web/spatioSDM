@@ -26,6 +26,9 @@
 #' s3 <- r; terra::values(s3) <- c(1, 1, 1, 0, rep(0, 12))
 #' stack_richness(c(s1, s2, s3))
 stack_richness <- function(maps, group = NULL) {
+  if (is.list(maps) && length(maps) == 0) {
+    stop("`maps` must contain at least one raster.")
+  }
   r <- if (inherits(maps, "SpatRaster")) maps else terra::rast(maps)
   pres <- r > 0
   # Cells where every species layer is NA are "unknown", not "0 species";
@@ -42,6 +45,7 @@ stack_richness <- function(maps, group = NULL) {
   if (length(group) != terra::nlyr(r)) {
     stop("`group` must have one element per layer in `maps`.")
   }
+  if (anyNA(group)) stop("`group` must not contain NA values.")
   groups <- unique(as.character(group))
   layers <- lapply(groups, function(g) {
     idx <- which(as.character(group) == g)

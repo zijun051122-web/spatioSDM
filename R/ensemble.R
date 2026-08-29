@@ -160,26 +160,59 @@ predict.spatioSDM_ensemble <- function(object, newdata, ...) {
 }
 
 # One aggregator per metric, applied to a numeric vector (a pixel's predictions).
+# Each guards against all-NA input (min/max/mean would otherwise return
+# Inf/-Inf/NaN and silently corrupt the raster).
 .metric_fun <- function(metric) {
+  guard <- function(v, f) if (all(is.na(v))) NA_real_ else f(v)
   switch(metric,
-    median = function(v) stats::median(v, na.rm = TRUE),
-    mean   = function(v) mean(v, na.rm = TRUE),
-    sd     = function(v) stats::sd(v, na.rm = TRUE),
-    cv     = function(v) {
+    median = function(v) guard(v, function(v) stats::median(v, na.rm = TRUE)),
+    mean   = function(v) guard(v, function(v) mean(v, na.rm = TRUE)),
+    sd     = function(v) guard(v, function(v) stats::sd(v, na.rm = TRUE)),
+    cv     = function(v) guard(v, function(v) {
       m <- mean(v, na.rm = TRUE)
-      if (is.na(m) || m == 0) NA_real_ else stats::sd(v, na.rm = TRUE) / m
-    },
-    ci95   = function(v) {
+      if (is.na(m) || m == 0) {
+        NA_real_
+      } else {
+        stats::sd(v, na.rm = TRUE) / m
+      }
+    }),
+    ci95   = function(v) guard(v, function(v) {
       q <- stats::quantile(v, c(0.025, 0.975), na.rm = TRUE)
       as.numeric(q[2] - q[1])
-    },
-    min    = function(v) min(v, na.rm = TRUE),
-    max    = function(v) max(v, na.rm = TRUE),
+    }),
+    min    = function(v) guard(v, function(v) min(v, na.rm = TRUE)),
+    max    = function(v) guard(v, function(v) max(v, na.rm = TRUE)),
     stop("Unknown metric: ", metric)
   )
 }
 
 .aggregate_raster <- function(stack, metrics) {
+  # terra::app fails on single-layer rasters (fun receives a scalar, not a
+  # vector). Handle the single-layer case directly.
+  if (terra::nlyr(stack) == 1) {
+    single <- stack[[1]]
+    na_layer <- function() {
+      out <- single
+      terra::values(out) <- NA_real_
+      out
+    }
+    layers <- lapply(metrics, function(met) {
+      lyr <- switch(met,
+        median = single,
+        mean   = single,
+        min    = single,
+        max    = single,
+        sd     = na_layer(),
+        cv     = na_layer(),
+        ci95   = na_layer(),
+        stop("Unknown metric: ", met)
+      )
+      names(lyr) <- met
+      lyr
+    })
+    return(terra::rast(layers))
+  }
+
   layers <- lapply(metrics, function(met) {
     lyr <- terra::app(stack, .metric_fun(met))
     names(lyr) <- met

@@ -94,9 +94,11 @@ response_curve <- function(object, variable, env = object$env, n = 50) {
   }
   v <- terra::values(env, mat = TRUE)
   v <- v[stats::complete.cases(v), , drop = FALSE]
+  if (nrow(v) == 0) stop("No complete environmental cells to compute a response curve.")
   med <- apply(v, 2, stats::median)
 
   rng <- range(v[, variable], na.rm = TRUE)
+  if (!all(is.finite(rng))) stop("Environmental variable has no finite values.")
   grid_val <- seq(rng[1], rng[2], length.out = n)
 
   mat <- matrix(rep(med, n), ncol = length(med), byrow = TRUE)
@@ -179,7 +181,10 @@ thresholds <- function(object, occ, bg = NULL, absence = NULL, env = object$env)
     if (sens >= 0.80) sens08_t <- t
     if (sens >= 0.90) sens09_t <- t
     if (sens >= 0.95) sens095_t <- t
-    if (spec >= 0.80) spec08_t <- t
+    # specificity increases with t (unlike sensitivity), so record the FIRST
+    # threshold where spec reaches 0.80 (i.e. the smallest such t), not the
+    # largest.
+    if (spec >= 0.80 && is.na(spec08_t)) spec08_t <- t
   }
 
   c(maxTSS = tss_t, kappa = kappa_t, equal_sens_spec = eq_t,

@@ -60,9 +60,16 @@ dispersal_kernel <- function(kernel = c("exponential", "log-normal", "weibull",
   if (!is.numeric(rate) || length(rate) != 1 || rate <= 0) {
     stop("`rate` must be a single positive number.")
   }
+  if (!is.null(shape) && (!is.numeric(shape) || length(shape) != 1 || shape <= 0)) {
+    stop("`shape` must be a single positive number.")
+  }
 
   switch(kernel,
-    exponential = function(d) exp(-d / rate),
+    exponential = function(d) {
+      out <- exp(-d / rate)
+      out[d <= 0] <- 1
+      out
+    },
 
     "log-normal" = {
       sigma <- if (is.null(shape)) 0.5 else shape
@@ -274,6 +281,9 @@ constrain_dispersal <- function(suitability, source, rate,
       res_src[src_cells] <- -1
       dist <- terra::costDist(res_src, target = -1)
       dvals <- terra::values(dist, mat = FALSE)
+      # costDist returns metres on lon/lat rasters (same as terra::distance);
+      # normalise to km to match the Euclidean branch and `rate` (km).
+      if (terra::is.lonlat(suitability)) dvals <- dvals / 1000
     }
   } else {
     if (!is.null(resistance)) {
@@ -336,6 +346,12 @@ constrain_dispersal <- function(suitability, source, rate,
     dv <- terra::values(drift, mat = TRUE)
     drift_dx <- dv[, 1]; drift_dy <- dv[, 2]
     drift_dx[is.na(drift_dx)] <- 0; drift_dy[is.na(drift_dy)] <- 0
+    # For lon/lat, the drift components are in degrees; scale per-cell to km
+    # (same factor as XY) so they subtract from km-coordinate deltas correctly.
+    if (terra::is.lonlat(suitability)) {
+      drift_dx <- drift_dx * (111.32 * cos(XY[, 2] * pi / 180))
+      drift_dy <- drift_dy * 111.32
+    }
   }
 
   # Anisotropic transform: rotate by -direction, then shrink the principal axis

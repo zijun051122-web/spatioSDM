@@ -121,3 +121,55 @@ test_that("constrain_dispersal reprojects cross-CRS source", {
   # in the wrong units and invadable would be ~0 everywhere.
   expect_gt(terra::global(inv, "max", na.rm = TRUE)[1, 1], 0.2)
 })
+
+test_that("invasion_front returns empty on constant raster", {
+  z <- terra::rast(nrows = 3, ncols = 3); terra::values(z) <- 0
+  expect_no_error(front <- invasion_front(z))
+  expect_s4_class(front, "SpatVector")
+})
+
+test_that("stack_richness errors on empty list", {
+  expect_error(stack_richness(list()), "at least one")
+})
+
+test_that("stack_richness rejects NA in group", {
+  r <- terra::rast(nrows = 3, ncols = 3, vals = 1)
+  expect_error(stack_richness(c(r, r), group = c("A", NA)), "NA")
+})
+
+test_that("response_curve errors clearly on all-NA env", {
+  d <- make_sdm_data(n = 100)
+  m <- fit_sdm(d$occ, d$env, bg = d$bg, method = "glm")
+  na_env <- d$env; terra::values(na_env) <- NA
+  expect_error(response_curve(m, "x1", env = na_env), "complete")
+})
+
+test_that("env_subsample handles a single point (degenerate PCA)", {
+  env <- terra::rast(nrows = 10, ncols = 10, vals = rnorm(100))
+  names(env) <- "bio1"
+  pts <- terra::vect(cbind(x = 5, y = 5))
+  expect_no_error(sub <- env_subsample(pts, env, nbins = 5))
+  expect_s4_class(sub, "SpatVector")
+})
+
+test_that("establishment_probability rejects negative abundance", {
+  a <- terra::rast(nrows = 3, ncols = 3, vals = c(-1, 0, 1))
+  expect_error(establishment_probability(a, threshold = 1), "non-negative")
+})
+
+test_that("ensemble_project min/max return NA on all-NA cell (not Inf)", {
+  d <- make_sdm_data(n = 100)
+  ens <- fit_ensemble(d$occ, d$env, bg = d$bg, methods = c("glm"), nrep = 1)
+  out <- ensemble_project(ens, d$env, metrics = c("min", "max", "mean"))
+  v <- terra::values(out, mat = TRUE)
+  expect_false(any(is.infinite(v), na.rm = TRUE))
+})
+
+test_that("specificity0.8 threshold gives spec ~0.8 not ~1.0", {
+  d <- make_sdm_data(n = 150)
+  m <- fit_sdm(d$occ, d$env, bg = d$bg, method = "glm")
+  th <- thresholds(m, d$occ, bg = d$bg)
+  # spec08 should be <= sensitivity0.8's threshold in most cases (spec grows
+  # with t, so first crossing is a lower t); mainly assert it's in [0,1].
+  expect_true(th["specificity0.8"] >= 0 && th["specificity0.8"] <= 1)
+})

@@ -198,13 +198,20 @@ niche_shift <- function(native, invaded, env, nbins = 50) {
     stop("Need at least 5 complete occurrences per range.")
   }
 
-  # Shared PCA on the pooled environment.
+  # Shared PCA on the pooled environment. Drop zero-variance columns first
+  # (prcomp(scale=TRUE) fails on them).
   pooled <- rbind(n_env, i_env)
+  varcol <- apply(pooled, 2, stats::var)
+  keep_cols <- is.finite(varcol) & varcol > 0
+  if (!any(keep_cols)) {
+    stop("All environmental variables are constant; cannot compute niche shift.")
+  }
+  pooled <- pooled[, keep_cols, drop = FALSE]
   pc <- stats::prcomp(pooled, scale = TRUE, center = TRUE)
   varex <- cumsum(pc$sdev^2 / sum(pc$sdev^2))
   nax <- max(1, which(varex >= 0.95)[1])
-  n_scores <- stats::predict(pc, n_env)[, seq_len(nax), drop = FALSE]
-  i_scores <- stats::predict(pc, i_env)[, seq_len(nax), drop = FALSE]
+  n_scores <- stats::predict(pc, n_env[, keep_cols, drop = FALSE])[, seq_len(nax), drop = FALSE]
+  i_scores <- stats::predict(pc, i_env[, keep_cols, drop = FALSE])[, seq_len(nax), drop = FALSE]
 
   # Schoener's D per axis (histogram-based density overlap).
   per_axis_D <- vapply(seq_len(nax), function(j) {
@@ -323,6 +330,9 @@ establishment_probability <- function(abundance, threshold, shape = 1) {
   if (!is.numeric(threshold) || threshold <= 0) {
     stop("`threshold` must be positive.")
   }
+  if (any(terra::values(abundance, na.rm = TRUE) < 0, na.rm = TRUE)) {
+    stop("`abundance` must be non-negative.")
+  }
   # Sigmoidal Allee response: P(establish) = a^s / (a^s + threshold^s).
   p <- abundance^shape / (abundance^shape + threshold^shape)
   names(p) <- "establishment"
@@ -340,6 +350,13 @@ establishment_probability <- function(abundance, threshold, shape = 1) {
 #' @export
 invasion_front <- function(binary) {
   if (!inherits(binary, "SpatRaster")) stop("`binary` must be a SpatRaster.")
+  occ <- binary > 0
+  # If there is no occupied cell (or all cells occupied), there is no front;
+  # as.contour would error on a constant raster. Return an empty line vector.
+  vals <- terra::values(occ, na.rm = FALSE)
+  if (all(is.na(vals)) || length(unique(vals[!is.na(vals)])) < 2) {
+    return(terra::vect(cbind(NA, NA), type = "lines", crs = terra::crs(binary)))
+  }
   # The front is the 0/1 boundary, extracted as contour line(s) at 0.5.
-  terra::as.contour(binary > 0, levels = 0.5)
+  terra::as.contour(occ, levels = 0.5)
 }
