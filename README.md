@@ -117,10 +117,11 @@ proj <- ensemble_project(ens, env, metrics = c("median", "mean", "sd", "cv", "ci
 plot(proj)   # 一致图 + 不确定性（sd/cv/95%区间宽度）
 ```
 
-## 测试
+## 测试与覆盖率
 
 ```r
-testthat::test_dir("tests/testthat")   # 194 个测试全部通过
+testthat::test_dir("tests/testthat")   # 213 个测试全部通过
+covr::package_coverage()               # 86.8%
 ```
 
 `R CMD check` 本地已通过（**Status: OK**，0 error 0 warning）。
