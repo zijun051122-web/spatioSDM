@@ -103,19 +103,18 @@ plot(proj)   # 一致图 + 不确定性（sd/cv/95%区间宽度）
 testthat::test_dir("tests/testthat")   # 69 个测试全部通过
 ```
 
+`R CMD check` 本地已通过（**Status: OK**，0 error 0 warning）。
+
 ## 文档与教程
 
 - **函数帮助**：`man/` 目录（roxygen2 生成），安装后 `?fit_sdm`、`?tune_sdm` 等。
-- **完整教程**：`vignettes/spatioSDM.Rmd` —— 用真实 WorldClim 数据走一遍完整
-  流程（数据已缓存到 `E:/megaSDM_study/R_runtime/worldclim`），渲染产物为
-  `vignettes/spatioSDM.html`。
+- **完整教程**：`vignettes/spatioSDM.Rmd` —— 用合成数据走一遍完整流程（可离线
+  复现），文末附"接入真实 WorldClim 数据"章节。
 
-渲染 vignette（需 pandoc，已下载到 `E:/megaSDM_study/R_runtime/pandoc`）：
+## CI（GitHub Actions）
 
-```r
-Sys.setenv(RSTUDIO_PANDOC = "E:/megaSDM_study/R_runtime/pandoc/pandoc-3.11")
-rmarkdown::render("vignettes/spatioSDM.Rmd")
-```
+`.github/workflows/R-CMD-check.yaml` 在每次 push / PR 时自动运行 `R CMD check`
+（含全部 testthat 测试 + vignette 构建）。构建状态见仓库 Actions 页。
 
 ## 目录结构
 
@@ -123,16 +122,21 @@ rmarkdown::render("vignettes/spatioSDM.Rmd")
 spatioSDM/
 ├── DESCRIPTION           # 包元数据（Imports: terra, stats, methods）
 ├── NAMESPACE             # 导出函数与 importFrom
-├── LICENSE / .Rbuildignore
+├── LICENSE / .Rbuildignore / .gitignore / .gitattributes
+├── .github/workflows/    # GitHub Actions CI
 ├── R/
 │   ├── dispersal.R       # 扩散核 + 约束投影
 │   ├── env_subsample.R   # 环境子采样
 │   ├── time_maps.R       # 时间步图
 │   ├── spatial_cv.R      # 空间分块交叉验证
+│   ├── model.R           # fit_sdm 多算法建模后端
+│   ├── evaluate.R        # AUC / TSS 评估
+│   ├── tune.R            # 调优（并行）
+│   ├── ensemble.R        # 集成 + 不确定性（并行）
 │   └── richness.R        # 丰富度堆叠 + 差异
-├── man/                  # （待 roxygen 生成）
-├── tests/testthat/       # 单元测试
-├── vignettes/            # （待补）
+├── man/                  # roxygen2 生成的帮助页
+├── tests/testthat/       # 单元测试（69 个）
+├── vignettes/            # 教程
 └── DESIGN.md             # 架构设计与后续路线图
 ```
 
