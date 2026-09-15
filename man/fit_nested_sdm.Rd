@@ -2,7 +2,7 @@
 % Please edit documentation in R/nested.R
 \name{fit_nested_sdm}
 \alias{fit_nested_sdm}
-\title{Fit a spatially nested species distribution model}
+\title{拟合一个空间嵌套物种分布模型}
 \usage{
 fit_nested_sdm(
   occ,
@@ -15,30 +15,28 @@ fit_nested_sdm(
 )
 }
 \arguments{
-\item{occ}{Occurrence points (SpatVector or 2-column matrix/data.frame).}
+\item{occ}{分布点（SpatVector 或 2 列矩阵/数据框）。}
 
-\item{env_fine}{SpatRaster of fine-resolution predictors.}
+\item{env_fine}{细分辨率预测变量的 SpatRaster。}
 
-\item{bg}{Background points (or \code{absence} for true absences).}
+\item{bg}{背景点（或 \code{absence} 表示真实缺失）。}
 
-\item{absence}{Optional true-absence points.}
+\item{absence}{可选的真实缺失点。}
 
-\item{method}{Modelling method passed to both stages (see \code{\link[=fit_sdm]{fit_sdm()}}).}
+\item{method}{传给两个阶段的建模方法（见 \code{\link[=fit_sdm]{fit_sdm()}}）。}
 
-\item{coarse_fact}{Integer >= 2. Aggregation factor for the coarse stage.}
+\item{coarse_fact}{整数 >= 2。粗阶段的聚合因子。}
 
-\item{...}{Further arguments passed to \code{\link[=fit_sdm]{fit_sdm()}} for both stages.}
+\item{...}{传给两阶段 \code{\link[=fit_sdm]{fit_sdm()}} 的额外参数。}
 }
 \value{
-A \code{"spatioSDM_fit"} object (the fine-stage model). Its \code{env} field
-includes an extra \code{.coarse_pred} layer, so it can be \code{predict()}ed
-directly.
+一个 \code{"spatioSDM_fit"} 对象（细阶段模型）。其 \code{env} 字段含额外的
+\code{.coarse_pred} 层，所以可直接 \code{predict()}。
 }
 \description{
-Fits a two-stage model in the spirit of \code{sabinaNSDM}: (1) a coarse-scale
-model on aggregated environmental layers, and (2) a fine-scale model whose
-predictors include the coarse model's prediction (resampled to fine
-resolution) alongside the original fine-scale layers.
+按 \code{sabinaNSDM} 的精神拟合两阶段模型：(1) 在聚合环境层上的粗尺度模型，和
+(2) 一个细尺度模型，其预测变量除原细尺度层外，还包含粗模型预测（重采样到细
+分辨率）。
 }
 \examples{
 \dontrun{

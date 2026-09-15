@@ -2,32 +2,29 @@
 % Please edit documentation in R/invasion.R
 \name{invasion_risk}
 \alias{invasion_risk}
-\title{Invasive-species risk map}
+\title{入侵物种风险地图}
 \usage{
 invasion_risk(suitability, pressure, source, rate, kernel = "exponential", ...)
 }
 \arguments{
-\item{suitability}{SpatRaster of continuous habitat suitability in \verb{[0, 1]}.}
+\item{suitability}{\verb{[0, 1]} 内连续栖息地适宜度的 SpatRaster。}
 
-\item{pressure}{SpatRaster of introduction pressure in \verb{[0, 1]} (from
-\code{\link[=introduction_pressure]{introduction_pressure()}}).}
+\item{pressure}{\verb{[0, 1]} 内引入压力的 SpatRaster（来自
+\code{\link[=introduction_pressure]{introduction_pressure()}}）。}
 
-\item{source}{A SpatRaster, SpatVector or coordinate matrix of currently
-occupied cells from which dispersal proceeds.}
+\item{source}{扩散所依据的当前被占据单元的 SpatRaster、SpatVector 或坐标矩阵。}
 
-\item{rate}{Numeric. Dispersal rate (map units per time step).}
+\item{rate}{数值。扩散率（每个时间步的地图单位）。}
 
-\item{kernel}{Character passed to \code{\link[=dispersal_kernel]{dispersal_kernel()}}.}
+\item{kernel}{传给 \code{\link[=dispersal_kernel]{dispersal_kernel()}} 的字符串。}
 
-\item{...}{Further arguments to \code{\link[=constrain_dispersal]{constrain_dispersal()}} / \code{\link[=dispersal_kernel]{dispersal_kernel()}}.}
+\item{...}{传给 \code{\link[=constrain_dispersal]{constrain_dispersal()}} / \code{\link[=dispersal_kernel]{dispersal_kernel()}} 的额外参数。}
 }
 \value{
-A SpatRaster in \verb{[0, 1]}, named "invasion_risk".
+\verb{[0, 1]} 内的 SpatRaster，名为 "invasion_risk"。
 }
 \description{
-Combines habitat suitability, introduction pressure, and dispersal
-reachability into a single 0–1 risk surface. Risk is the product of
-suitability, introduction pressure, and the probability of dispersing from
-an occupied source (the "invadable suitability" of \code{\link[=constrain_dispersal]{constrain_dispersal()}}),
-normalised to \verb{[0, 1]} by its maximum.
+把栖息地适宜度、引入压力和扩散可达性组合成单一 0–1 风险面。风险是适宜度、引入
+压力、以及从被占据源扩散过来的概率（即 \code{\link[=constrain_dispersal]{constrain_dispersal()}} 的"可侵入适宜
+度"）的乘积，按其最大值归一化到 \verb{[0, 1]}。
 }

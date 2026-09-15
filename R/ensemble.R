@@ -1,49 +1,41 @@
-# Multi-model ensemble projection with pixel-wise uncertainty.
+# 多模型集成投影与逐像元不确定性。
 #
-# megaSDM ensembles *replicates* of a single MaxEnt model by taking the pixel
-# median; biomod2 generalises this to multi-algorithm ensembles and reports
-# variability across models. This module combines both: fit several algorithms
-# (optionally with bootstrapped replicates), then project and aggregate them
-# into a consensus map plus uncertainty layers (sd, coefficient of variation,
-# 95% CI width).
+# megaSDM 对单一 MaxEnt 模型的重复做集成，取像元中位数；biomod2 将其泛化到多算法
+# 集成并报告跨模型变异。本模块两者兼备：拟合多个算法（可选 bootstrap 重复），
+# 然后投影并聚合为共识图加上不确定性层（sd、变异系数、95% 置信区间宽度）。
 
-#' Fit a multi-model ensemble
+#' 拟合一个多模型集成
 #'
-#' Fits several modelling methods (optionally with multiple bootstrapped
-#' replicates per method) on the same data, returning a `spatioSDM_ensemble`
-#' object that [ensemble_project()] can aggregate.
+#' 在相同数据上拟合多个建模方法（可选每个方法多个 bootstrap 重复），返回一个
+#' 可由 [ensemble_project()] 聚合的 `spatioSDM_ensemble` 对象。
 #'
-#' @param occ Occurrence points (SpatVector or 2-column matrix/data.frame).
-#' @param env SpatRaster of predictors.
-#' @param bg Background points, or `absence` for true absences.
-#' @param absence Optional true-absence points.
-#' @param methods Character vector of methods passed to [fit_sdm()].
-#' @param nrep Integer >= 1. Number of bootstrapped replicates per method.
-#'   When `> 1`, background (or absence) points are resampled with replacement
-#'   per replicate to generate model diversity.
-#' @param seed Integer seed for reproducible replicate sampling.
-#' @param parallel Logical. If `TRUE`, the method x replicate fits are run in
-#'   parallel via `future.apply::future_lapply()`, using the plan configured by
-#'   the caller.
-#' @param workers Optional integer. When `parallel = TRUE` and `workers` is
-#'   given, a `multisession` plan with that many workers is set up for this call
-#'   and reset to `sequential` afterwards.
-#' @param ... Further arguments passed through to [fit_sdm()].
+#' @param occ 分布点（SpatVector 或 2 列矩阵/数据框）。
+#' @param env 预测变量的 SpatRaster。
+#' @param bg 背景点，或 `absence` 表示真实缺失。
+#' @param absence 可选的真实缺失点。
+#' @param methods 传给 [fit_sdm()] 的方法的字符向量。
+#' @param nrep 整数 >= 1。每个方法的 bootstrap 重复数。当 `> 1` 时，每个重复对
+#'   背景（或缺失）点有放回重采样，以产生模型多样性。
+#' @param seed 可复现重复采样的整数种子。
+#' @param parallel 逻辑值。若 `TRUE`，方法 x 重复的拟合通过
+#'   `future.apply::future_lapply()` 并行运行，使用调用者配置的计划。
+#' @param workers 可选整数。当 `parallel = TRUE` 且给了 `workers` 时，为此调用
+#'   设置具有该数量的 `multisession` 计划，之后重置为 `sequential`。
+#' @param ... 传给 [fit_sdm()] 的额外参数。
 #'
-#' @return A `spatioSDM_ensemble` object (a named list of `spatioSDM_fit`
-#'   objects, one per method x replicate).
+#' @return 一个 `spatioSDM_ensemble` 对象（`spatioSDM_fit` 对象的命名列表，
+#'   每个方法 x 重复一个）。
 #' @export
 fit_ensemble <- function(occ, env, bg = NULL, absence = NULL,
                          methods = c("glm", "gbm", "maxnet", "randomForest"),
                          nrep = 1, seed = 1, parallel = FALSE, workers = NULL,
                          ...) {
-  # Enumerate (method, replicate) combinations in column-major order so that
-  # each element maps back to a stable name.
+  # 以列主序枚举 (方法, 重复) 组合，使每个元素映射回稳定名字。
   combos <- expand.grid(rep = seq_len(nrep), method = methods,
                         stringsAsFactors = FALSE)
 
-  # terra objects are external C++ pointers that do not survive future's
-  # process serialisation; wrap() turns them into portable R data.
+  # terra 对象是外部 C++ 指针，无法经受 future 的进程序列化；wrap() 将它们
+  # 变成可移植的 R 数据。
   if (parallel) {
     env_w <- terra::wrap(env)
     occ_w <- terra::wrap(occ)
@@ -74,14 +66,14 @@ fit_ensemble <- function(occ, env, bg = NULL, absence = NULL,
 
     mod <- fit_sdm(occ, env, bg = bg_r, absence = absence_r,
                    method = m, ...)
-    # Wrap the embedded env raster so the fit object survives process transfer.
+    # wrap 内嵌的 env 栅格，使 fit 对象能经受进程传输。
     if (parallel) mod$env <- terra::wrap(mod$env)
     list(name = nm, model = mod)
   }, parallel = parallel, workers = workers)
 
   models <- lapply(model_list, `[[`, "model")
   names(models) <- vapply(model_list, `[[`, character(1), "name")
-  # Unwrap env rasters back to SpatRaster in the parent process.
+  # 在父进程中把 env 栅格 unwrap 回 SpatRaster。
   if (parallel) {
     models <- lapply(models, function(m) {
       m$env <- terra::unwrap(m$env)
@@ -91,24 +83,21 @@ fit_ensemble <- function(occ, env, bg = NULL, absence = NULL,
   structure(models, class = "spatioSDM_ensemble")
 }
 
-#' Project and aggregate a model ensemble
+#' 投影并聚合模型集成
 #'
-#' Predicts every model in an ensemble onto new data and aggregates the
-#' predictions into a consensus map plus uncertainty layers.
+#' 把集成里的每个模型预测到新数据上，并将预测聚合为共识图加上不确定性层。
 #'
-#' @param object A `spatioSDM_ensemble`, a `spatioSDM_fit`, or a list of
-#'   `spatioSDM_fit` objects.
-#' @param newdata A SpatRaster of predictors (returns a SpatRaster) or a
-#'   data.frame/matrix of predictor values (returns a data.frame).
-#' @param metrics Character vector naming which statistics to return. Any of
-#'   `"median"`, `"mean"`, `"sd"`, `"cv"` (coefficient of variation),
-#'   `"ci95"` (95% interval width), `"min"`, `"max"`.
+#' @param object 一个 `spatioSDM_ensemble`、一个 `spatioSDM_fit`，或
+#'   `spatioSDM_fit` 对象的列表。
+#' @param newdata 预测变量的 SpatRaster（返回 SpatRaster）或预测变量值的
+#'   数据框/矩阵（返回数据框）。
+#' @param metrics 命名要返回哪些统计量的字符向量。可取 `"median"`、`"mean"`、
+#'   `"sd"`、`"cv"`（变异系数）、`"ci95"`（95% 区间宽度）、`"min"`、`"max"`。
 #'
-#' @return A SpatRaster with one layer per metric, or a data.frame with one
-#'   column per metric.
+#' @return 每个指标一层的 SpatRaster，或每个指标一列的数据框。
 #' @export
 #' @examples
-#' # see tests/testthat/test-ensemble.R
+#' # 见 tests/testthat/test-ensemble.R
 ensemble_project <- function(object, newdata,
                              metrics = c("median", "mean", "sd")) {
   models <- .as_model_list(object)
@@ -118,25 +107,24 @@ ensemble_project <- function(object, newdata,
     return(.aggregate_raster(preds, metrics))
   }
 
-  # data.frame / matrix input
+  # data.frame / matrix 输入
   preds <- do.call(cbind, lapply(models, function(m) predict(m, newdata)))
   .aggregate_matrix(preds, metrics)
 }
 
-#' Predict from a fitted ensemble
+#' 从拟合的集成预测
 #'
-#' @param object A `spatioSDM_ensemble` object from [fit_ensemble()].
-#' @param newdata A SpatRaster of predictors, or a data.frame/matrix of
-#'   predictor values.
-#' @param ... Arguments passed to [ensemble_project()] (e.g. `metrics`).
+#' @param object 来自 [fit_ensemble()] 的 `spatioSDM_ensemble` 对象。
+#' @param newdata 预测变量的 SpatRaster，或预测变量值的数据框/矩阵。
+#' @param ... 传给 [ensemble_project()] 的参数（如 `metrics`）。
 #'
-#' @return See [ensemble_project()].
+#' @return 见 [ensemble_project()]。
 #' @export
 predict.spatioSDM_ensemble <- function(object, newdata, ...) {
   ensemble_project(object, newdata, ...)
 }
 
-# --- internal helpers ---------------------------------------------------------
+# --- 内部辅助函数 ---------------------------------------------------------
 
 .as_model_list <- function(object) {
   if (inherits(object, "spatioSDM_fit")) return(list(object))
@@ -159,9 +147,8 @@ predict.spatioSDM_ensemble <- function(object, newdata, ...) {
   m[sample.int(n, n, replace = TRUE), , drop = FALSE]
 }
 
-# One aggregator per metric, applied to a numeric vector (a pixel's predictions).
-# Each guards against all-NA input (min/max/mean would otherwise return
-# Inf/-Inf/NaN and silently corrupt the raster).
+# 每个指标一个聚合器，作用于数值向量（一个像元的预测）。每个都对全 NA 输入做
+# 防护（否则 min/max/mean 会返回 Inf/-Inf/NaN 并静默污染栅格）。
 .metric_fun <- function(metric) {
   guard <- function(v, f) if (all(is.na(v))) NA_real_ else f(v)
   switch(metric,
@@ -187,8 +174,7 @@ predict.spatioSDM_ensemble <- function(object, newdata, ...) {
 }
 
 .aggregate_raster <- function(stack, metrics) {
-  # terra::app fails on single-layer rasters (fun receives a scalar, not a
-  # vector). Handle the single-layer case directly.
+  # terra::app 对单层栅格会失败（fun 收到标量而非向量）。直接处理单层情形。
   if (terra::nlyr(stack) == 1) {
     single <- stack[[1]]
     na_layer <- function() {

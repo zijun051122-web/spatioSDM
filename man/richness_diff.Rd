@@ -2,19 +2,19 @@
 % Please edit documentation in R/richness.R
 \name{richness_diff}
 \alias{richness_diff}
-\title{Difference between two richness maps}
+\title{两个丰富度地图之间的差异}
 \usage{
 richness_diff(constrained, unconstrained)
 }
 \arguments{
-\item{constrained}{SpatRaster of richness with dispersal constraints applied.}
+\item{constrained}{施加了扩散约束的丰富度 SpatRaster。}
 
-\item{unconstrained}{SpatRaster of richness without dispersal constraints.}
+\item{unconstrained}{无扩散约束的丰富度 SpatRaster。}
 }
 \value{
-A SpatRaster of differences (\code{constrained - unconstrained}).
+差异（\code{constrained - unconstrained}）的 SpatRaster。
 }
 \description{
-Computes the dispersal-constrained minus unconstrained (or, generally, two
-stacked richness) difference, as in megaSDM's \code{createRichnessMaps()} Fig. 5d.
+计算扩散约束减无约束（或一般地，两个堆叠丰富度）的差异，如同 megaSDM 的
+\code{createRichnessMaps()} 图 5d。
 }

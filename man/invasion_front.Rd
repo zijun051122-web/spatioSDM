@@ -2,17 +2,16 @@
 % Please edit documentation in R/invasion.R
 \name{invasion_front}
 \alias{invasion_front}
-\title{Invasion front boundary}
+\title{入侵前沿边界}
 \usage{
 invasion_front(binary)
 }
 \arguments{
-\item{binary}{SpatRaster binary presence map (values > 0 = occupied).}
+\item{binary}{二值存在图 SpatRaster（值 > 0 = 被占据）。}
 }
 \value{
-A SpatVector of line geometries along the invasion front.
+沿入侵前沿的线几何 SpatVector。
 }
 \description{
-Extracts the boundary between occupied and unoccupied cells (the invasion
-front) from a binary distribution map, as a SpatVector of lines.
+从二值分布图提取被占据与未被占据单元之间的边界（入侵前沿），作为线的 SpatVector。
 }

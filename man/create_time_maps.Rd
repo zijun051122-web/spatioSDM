@@ -2,31 +2,27 @@
 % Please edit documentation in R/time_maps.R
 \name{create_time_maps}
 \alias{create_time_maps}
-\title{Create a time-step range-dynamics map}
+\title{创建一个时间步分布动态地图}
 \usage{
 create_time_maps(maps, codes = c("factor", "integer"), levels = NULL)
 }
 \arguments{
-\item{maps}{A SpatRaster with one layer per time period in chronological
-order, or a list of single-layer SpatRasters. Values \verb{> 0} are presence,
-otherwise absence; \code{NA} cells are treated as unknown and remain \code{NA}.}
+\item{maps}{每个时段一层、按时间顺序的 SpatRaster，或单层 SpatRaster 的列表。
+值 \verb{> 0} 为存在，否则缺失；\code{NA} 单元视为未知并保持 \code{NA}。}
 
-\item{codes}{\code{"factor"} (default) returns a categorical raster labelled with
-binary strings; \code{"integer"} returns the decimal encoding.}
+\item{codes}{\code{"factor"}（默认）返回带二进制串标签的分类栅格；\code{"integer"} 返回
+十进制编码。}
 
-\item{levels}{Optional named character vector mapping binary-string codes to
-human-readable labels (e.g. \code{c("101" = "wane-wax")}). Used only for factor
-output.}
+\item{levels}{可选的命名字符向量，把二进制串代码映射到人类可读标签（如
+\code{c("101" = "wane-wax")}）。仅用于 factor 输出。}
 }
 \value{
-A single-layer SpatRaster.
+单层 SpatRaster。
 }
 \description{
-Stacks a sequence of binary presence/absence rasters (one per time period)
-into a single raster whose cell values encode the presence/absence pattern
-across all periods. With \code{codes = "factor"} the cells carry the readable
-binary string (e.g. \code{"101"} = present, absent, present — "wane-wax");
-with \code{codes = "integer"} the string is stored as its decimal value.
+把一段二进制存在/缺失栅格序列（每时段一层）堆叠成单个栅格，其单元值编码所有
+时段的存在/缺失模式。\code{codes = "factor"} 时单元携带可读二进制串（如 \code{"101"} =
+存在、缺失、存在——"wane-wax"）；\code{codes = "integer"} 时字符串存为十进制值。
 }
 \examples{
 r <- terra::rast(nrows = 5, ncols = 5, xmin = 0, xmax = 5, ymin = 0, ymax = 5)

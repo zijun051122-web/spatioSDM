@@ -1,29 +1,25 @@
-# Abundance-based species distribution modelling (ADM).
+# 基于丰度的物种分布建模（ADM）。
 #
-# Inspired by the `adm` R package (Gagné & Guisan, Methods Ecol. Evol. 2025,
-# doi:10.1111/2041-210x.70074). Whereas `fit_sdm()` models presence/absence (or
-# presence/background), `fit_adm()` models *abundance* (counts) directly. The
-# modelling backends here are limited to count distributions (Poisson,
-# negative-binomial, and a Poisson GAM) to keep the dependency footprint small.
+# 借鉴 `adm` R 包（Gagné & Guisan, Methods Ecol. Evol. 2025,
+# doi:10.1111/2041-210x.70074）。`fit_sdm()` 建模存在/缺失（或存在/背景），
+# 而 `fit_adm()` 直接建模 *丰度*（计数）。这里建模后端限于计数分布（Poisson、
+# 负二项、Poisson GAM）以保持依赖足迹小。
 
-#' Fit an abundance-based species distribution model
+#' 拟合一个基于丰度的物种分布模型
 #'
-#' Models species abundance (counts) against environmental predictors using a
-#' count regression. This is the analogue of `fit_sdm()` for abundance data,
-#' following the approach of the `adm` package (Gagné & Guisan 2025).
+#' 用计数回归对物种丰度（计数）建模环境预测变量。这是 `fit_sdm()` 对丰度数据的
+#' 对应物，遵循 `adm` 包（Gagné & Guisan 2025）的方法。
 #'
-#' @param occ A SpatVector with an attribute column holding abundance counts, or
-#'   a 3-column matrix/data.frame `(x, y, abundance)`.
-#' @param field Character. Name of the SpatVector attribute column containing
-#'   abundance. Ignored when `occ` is a matrix/data.frame (third column is
-#'   used).
-#' @param env SpatRaster of environmental predictors.
-#' @param method Character. `"poisson"`, `"negbin"` (negative-binomial via
-#'   `MASS::glm.nb()`) or `"gam_poisson"` (Poisson GAM via `mgcv::gam()`).
-#' @param gam_k Numeric. Basis dimension for smooth terms (only `"gam_poisson"`).
-#' @param ... Further arguments passed to the underlying model function.
+#' @param occ 带丰度计数属性列的 SpatVector，或 3 列矩阵/数据框 `(x, y, abundance)`。
+#' @param field 字符串。含丰度的 SpatVector 属性列名。当 `occ` 是矩阵/数据框时忽略
+#'   （用第三列）。
+#' @param env 环境预测变量的 SpatRaster。
+#' @param method 字符串。`"poisson"`、`"negbin"`（经 `MASS::glm.nb()` 的负二项）或
+#'   `"gam_poisson"`（经 `mgcv::gam()` 的 Poisson GAM）。
+#' @param gam_k 数值。平滑项基维数（仅 `"gam_poisson"`）。
+#' @param ... 传给底层模型函数的额外参数。
 #'
-#' @return An object of class `"spatioSDM_adm_fit"` with a `predict()` method.
+#' @return `"spatioSDM_adm_fit"` 类对象，带 `predict()` 方法。
 #' @export
 #' @examples
 #' env <- terra::rast(list(x1 = terra::rast(nrows = 8, ncols = 8, vals = rnorm(64))))
@@ -64,14 +60,14 @@ fit_adm <- function(occ, env, field = "abund", method = c("poisson", "negbin",
             class = "spatioSDM_adm_fit")
 }
 
-#' Predict from a fitted abundance model
+#' 从拟合的丰度模型预测
 #'
-#' @param object A `"spatioSDM_adm_fit"` object from [fit_adm()].
-#' @param newdata A SpatRaster of predictors (returns a SpatRaster of predicted
-#'   abundance) or a data.frame/matrix of predictor values (numeric vector).
-#' @param ... Ignored.
-#' @return A SpatRaster (named "abundance") or a numeric vector of non-negative
-#'   predicted abundances (on the response scale, i.e. counts).
+#' @param object 来自 [fit_adm()] 的 `"spatioSDM_adm_fit"` 对象。
+#' @param newdata 预测变量的 SpatRaster（返回预测丰度的 SpatRaster）或预测变量值的
+#'   数据框/矩阵（数值向量）。
+#' @param ... 忽略。
+#' @return 一个 SpatRaster（名为 "abundance"）或非负预测丰度（响应尺度，即计数）的
+#'   数值向量。
 #' @export
 predict.spatioSDM_adm_fit <- function(object, newdata, ...) {
   if (inherits(newdata, "SpatRaster")) {
@@ -80,9 +76,9 @@ predict.spatioSDM_adm_fit <- function(object, newdata, ...) {
   .predict_adm_values(object, newdata)
 }
 
-# --- internal helpers ---------------------------------------------------------
+# --- 内部辅助函数 ---------------------------------------------------------
 
-# Extract (x, y, abundance) from SpatVector or 3-col matrix/data.frame.
+# 从 SpatVector 或 3 列矩阵/数据框提取 (x, y, abundance)。
 .prepare_adm_data <- function(occ, env, field) {
   if (inherits(occ, "SpatVector")) {
     if (!field %in% names(occ)) {
@@ -102,7 +98,7 @@ predict.spatioSDM_adm_fit <- function(object, newdata, ...) {
     stop("Abundance must be finite and non-negative.")
   }
 
-  # Extract environmental values once; keep rows with complete predictors.
+  # 提取一次环境值；保留预测变量完整的行。
   pts <- terra::vect(xy, crs = terra::crs(env))
   ex <- terra::extract(env, pts, ID = FALSE)
   ok <- stats::complete.cases(ex)

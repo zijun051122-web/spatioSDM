@@ -2,27 +2,26 @@
 % Please edit documentation in R/evaluate.R
 \name{evaluate_sdm}
 \alias{evaluate_sdm}
-\title{Evaluate a fitted SDM on held-out points}
+\title{在留出点上评估拟合的 SDM}
 \usage{
 evaluate_sdm(object, occ, bg = NULL, absence = NULL, env = object$env)
 }
 \arguments{
-\item{object}{A \code{"spatioSDM_fit"} object from \code{\link[=fit_sdm]{fit_sdm()}}.}
+\item{object}{来自 \code{\link[=fit_sdm]{fit_sdm()}} 的 \code{"spatioSDM_fit"} 对象。}
 
-\item{occ}{Occurrence points to evaluate (typically held-out).}
+\item{occ}{要评估的存在点（通常是留出点）。}
 
-\item{bg}{Background points, or \code{absence} for true absences.}
+\item{bg}{背景点，或 \code{absence} 表示真实缺失。}
 
-\item{absence}{Optional true-absence points.}
+\item{absence}{可选的真实缺失点。}
 
-\item{env}{SpatRaster of predictors (defaults to the training raster).}
+\item{env}{预测变量的 SpatRaster（默认用训练栅格）。}
 }
 \value{
-A named list with \code{auc}, \code{tss}, \code{threshold} (maxTSS cutoff),
-\code{n_pres} and \code{n_bg}.
+一个命名列表，含 \code{auc}、\code{tss}、\code{threshold}（maxTSS 阈值）、
+\code{n_pres} 与 \code{n_bg}。
 }
 \description{
-Computes the area under the ROC curve (AUC) and the true skill statistic
-(TSS, at the maxTSS threshold) of a fitted model on a set of occurrence and
-background/absence points.
+计算拟合模型在一组存在与背景/缺失点上的 ROC 曲线下面积（AUC）和真实技巧
+统计量（TSS，在 maxTSS 阈值处）。
 }

@@ -2,7 +2,7 @@
 % Please edit documentation in R/occurrence.R
 \name{get_occurrences}
 \alias{get_occurrences}
-\title{Download and clean species occurrences from GBIF}
+\title{从 GBIF 下载并清洗物种分布点}
 \usage{
 get_occurrences(
   scientific_name,
@@ -14,33 +14,29 @@ get_occurrences(
 )
 }
 \arguments{
-\item{scientific_name}{Character. Scientific name(s) to search GBIF for. A
-vector of length > 1 downloads each species and returns a named list (one
-SpatVector per species); a single name returns a SpatVector directly.}
+\item{scientific_name}{字符串。要在 GBIF 搜索的学名。长度 > 1 的向量逐物种下载
+并返回命名列表（每物种一个 SpatVector）；单个名字直接返回 SpatVector。}
 
-\item{limit}{Integer. Maximum number of records to request per species.
-Default 500.}
+\item{limit}{整数。每物种请求的最大记录数。默认 500。}
 
-\item{extent}{Optional SpatExtent to which coordinates are clipped.}
+\item{extent}{可选的 SpatExtent，坐标裁剪到它。}
 
-\item{max_uncertainty}{Numeric. Drop records with coordinate uncertainty
-(metres) above this. Default 100000. Use \code{Inf} to keep all.}
+\item{max_uncertainty}{数值。丢弃坐标不确定度（米）高于此值的记录。默认 100000。
+用 \code{Inf} 保留全部。}
 
-\item{drop_rounded}{Logical. Drop records whose longitude/latitude appear
-rounded to a coarse grid (e.g. 0.1 degrees). Default TRUE.}
+\item{drop_rounded}{逻辑值。丢弃经纬度似乎被舍入到粗网格（如 0.1 度）的记录。
+默认 TRUE。}
 
-\item{...}{Further arguments passed to \code{rgbif::occ_search()}.}
+\item{...}{传给 \code{rgbif::occ_search()} 的额外参数。}
 }
 \value{
-A SpatVector of cleaned occurrence points (CRS: WGS84 / lon-lat), or
-a named list of such SpatVectors when multiple species are requested.
+清洗后分布点的 SpatVector（CRS：WGS84 / 经纬度），或请求多物种时的此类
+SpatVector 的命名列表。
 }
 \description{
-Wraps \code{rgbif::occ_search()} to fetch geo-referenced occurrence records for one
-or more species, then cleans them: removes records without coordinates,
-duplicate coordinates, the (0, 0) coordinate, and records whose coordinate
-uncertainty exceeds \code{max_uncertainty}. Optionally restricts to a spatial
-extent and removes records with rounded (imprecise) coordinates.
+包装 \code{rgbif::occ_search()} 获取一个或多个物种的地理参考分布记录，然后清洗：去除
+无坐标记录、重复坐标、(0, 0) 坐标，以及坐标不确定度超过 \code{max_uncertainty} 的
+记录。可选地限制到空间范围并去除舍入（不精确）坐标的记录。
 }
 \examples{
 \dontrun{

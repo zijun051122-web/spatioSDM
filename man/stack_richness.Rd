@@ -2,25 +2,24 @@
 % Please edit documentation in R/richness.R
 \name{stack_richness}
 \alias{stack_richness}
-\title{Stack binary SDMs into a species-richness map}
+\title{把二值 SDM 堆叠成物种丰富度地图}
 \usage{
 stack_richness(maps, group = NULL)
 }
 \arguments{
-\item{maps}{A SpatRaster whose layers are species (values 0/1, \verb{> 0} counts
-as presence), or a list of single-layer SpatRasters.}
+\item{maps}{一个 SpatRaster，其图层为物种（值 0/1，\verb{> 0} 计为存在），或单层
+SpatRaster 的列表。}
 
-\item{group}{Optional factor/vector of length \code{nlyr(maps)} giving a grouping
-(e.g. taxon) for which separate richness maps are also computed.}
+\item{group}{可选的因子/向量，长度为 \code{nlyr(maps)}，给出分组（如类群），为其也
+计算单独丰富度地图。}
 }
 \value{
-If \code{group} is \code{NULL}, a single-layer SpatRaster of richness. If
-\code{group} is supplied, a SpatRaster with one layer per group plus a
-\code{"total"} layer.
+若 \code{group} 为 \code{NULL}，单层丰富度 SpatRaster。若提供了 \code{group}，一个
+每组一层的 SpatRaster 加上 \code{"total"} 层。
 }
 \description{
-Sums binary presence/absence rasters across species (and, if a \code{group}
-factor is supplied, within each group) to give per-pixel species richness.
+跨物种（若提供 \code{group} 因子，则在每组内）对二值存在/缺失栅格求和，得到逐像元
+物种丰富度。
 }
 \examples{
 r <- terra::rast(nrows = 4, ncols = 4, xmin = 0, xmax = 4, ymin = 0, ymax = 4)

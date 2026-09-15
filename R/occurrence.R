@@ -1,34 +1,28 @@
-# GBIF occurrence download and cleaning.
+# GBIF 分布点下载与清洗。
 #
-# megaSDM's OccurrenceCollection() wraps rgbif::occ_search() and adds quality
-# filtering (deduplication, removing rounded/zero coordinates, dropping
-# low-precision records). This module provides the same capability in a
-# self-contained way: `get_occurrences()` downloads from GBIF and cleans,
-# and the cleaning logic is exposed as `.clean_occurrences()` so it is testable
-# offline and re-usable on user-supplied data.
+# megaSDM 的 OccurrenceCollection() 包装 rgbif::occ_search() 并添加质量过滤（去重、
+# 去零坐标、去低精度记录）。本模块以自包含方式提供相同能力：`get_occurrences()` 从
+# GBIF 下载并清洗，清洗逻辑暴露为 `.clean_occurrences()` 以便离线测试和复用于用户
+# 提供的数据。
 
-#' Download and clean species occurrences from GBIF
+#' 从 GBIF 下载并清洗物种分布点
 #'
-#' Wraps `rgbif::occ_search()` to fetch geo-referenced occurrence records for one
-#' or more species, then cleans them: removes records without coordinates,
-#' duplicate coordinates, the (0, 0) coordinate, and records whose coordinate
-#' uncertainty exceeds `max_uncertainty`. Optionally restricts to a spatial
-#' extent and removes records with rounded (imprecise) coordinates.
+#' 包装 `rgbif::occ_search()` 获取一个或多个物种的地理参考分布记录，然后清洗：去除
+#' 无坐标记录、重复坐标、(0, 0) 坐标，以及坐标不确定度超过 `max_uncertainty` 的
+#' 记录。可选地限制到空间范围并去除舍入（不精确）坐标的记录。
 #'
-#' @param scientific_name Character. Scientific name(s) to search GBIF for. A
-#'   vector of length > 1 downloads each species and returns a named list (one
-#'   SpatVector per species); a single name returns a SpatVector directly.
-#' @param limit Integer. Maximum number of records to request per species.
-#'   Default 500.
-#' @param extent Optional SpatExtent to which coordinates are clipped.
-#' @param max_uncertainty Numeric. Drop records with coordinate uncertainty
-#'   (metres) above this. Default 100000. Use `Inf` to keep all.
-#' @param drop_rounded Logical. Drop records whose longitude/latitude appear
-#'   rounded to a coarse grid (e.g. 0.1 degrees). Default TRUE.
-#' @param ... Further arguments passed to `rgbif::occ_search()`.
+#' @param scientific_name 字符串。要在 GBIF 搜索的学名。长度 > 1 的向量逐物种下载
+#'   并返回命名列表（每物种一个 SpatVector）；单个名字直接返回 SpatVector。
+#' @param limit 整数。每物种请求的最大记录数。默认 500。
+#' @param extent 可选的 SpatExtent，坐标裁剪到它。
+#' @param max_uncertainty 数值。丢弃坐标不确定度（米）高于此值的记录。默认 100000。
+#'   用 `Inf` 保留全部。
+#' @param drop_rounded 逻辑值。丢弃经纬度似乎被舍入到粗网格（如 0.1 度）的记录。
+#'   默认 TRUE。
+#' @param ... 传给 `rgbif::occ_search()` 的额外参数。
 #'
-#' @return A SpatVector of cleaned occurrence points (CRS: WGS84 / lon-lat), or
-#'   a named list of such SpatVectors when multiple species are requested.
+#' @return 清洗后分布点的 SpatVector（CRS：WGS84 / 经纬度），或请求多物种时的此类
+#'   SpatVector 的命名列表。
 #' @export
 #' @examples
 #' \dontrun{
@@ -66,51 +60,51 @@ get_occurrences <- function(scientific_name, limit = 500, extent = NULL,
                      max_uncertainty = max_uncertainty, drop_rounded = drop_rounded)
 }
 
-#' Clean raw occurrence coordinates
+#' 清洗原始分布坐标
 #'
-#' Internal helper (exposed for offline testing and re-use) that applies the
-#' same filtering as [get_occurrences()] to raw coordinate vectors.
+#' 内部辅助函数（暴露以便离线测试和复用），对原始坐标向量应用与 [get_occurrences()]
+#' 相同的过滤。
 #'
-#' @param lon,lat Numeric vectors of coordinates.
-#' @param uncertainty Optional numeric vector of coordinate uncertainties (m).
-#' @param extent Optional SpatExtent to clip to.
-#' @param max_uncertainty Numeric; drop records above this uncertainty.
-#' @param drop_rounded Logical; drop records with rounded coordinates.
+#' @param lon,lat 坐标的数值向量。
+#' @param uncertainty 可选的坐标不确定度（米）数值向量。
+#' @param extent 可选的裁剪 SpatExtent。
+#' @param max_uncertainty 数值；丢弃高于此不确定度的记录。
+#' @param drop_rounded 逻辑值；丢弃舍入坐标的记录。
 #'
-#' @return A SpatVector of the retained points (WGS84).
+#' @return 保留点（WGS84）的 SpatVector。
 .clean_occurrences <- function(lon, lat, uncertainty = NULL, extent = NULL,
                                max_uncertainty = 100000, drop_rounded = TRUE) {
   keep <- !is.na(lon) & !is.na(lat)
   lon <- lon[keep]; lat <- lat[keep]
   if (!is.null(uncertainty)) uncertainty <- uncertainty[keep]
 
-  # Drop the (0, 0) sentinel coordinate (an obvious error unless extent is at 0).
+  # 丢弃 (0, 0) 哨兵坐标（除非 extent 在 0 处，否则是明显错误）。
   zero <- lon == 0 & lat == 0
   keep <- !zero
   lon <- lon[keep]; lat <- lat[keep]
   if (!is.null(uncertainty)) uncertainty <- uncertainty[keep]
 
-  # Drop records with excessive coordinate uncertainty.
+  # 丢弃坐标不确定度过高的记录。
   if (!is.null(uncertainty) && is.finite(max_uncertainty)) {
     ok_unc <- !is.na(uncertainty) & uncertainty <= max_uncertainty
-    # Keep records with missing uncertainty (cannot judge), drop known-bad.
+    # 保留不确定度缺失的记录（无法判断），丢弃已知差的。
     keep <- is.na(uncertainty) | ok_unc
     lon <- lon[keep]; lat <- lat[keep]
   }
 
-  # Drop rounded (coarse) coordinates.
+  # 丢弃舍入（粗）坐标。
   if (drop_rounded) {
     keep <- !.is_rounded(lon) & !.is_rounded(lat)
     lon <- lon[keep]; lat <- lat[keep]
   }
 
-  # Clip to extent if provided.
+  # 若提供则裁剪到范围。
   if (!is.null(extent)) {
     keep <- lon >= extent[1] & lon <= extent[2] & lat >= extent[3] & lat <= extent[4]
     lon <- lon[keep]; lat <- lat[keep]
   }
 
-  # Deduplicate coordinates.
+  # 坐标去重。
   dups <- duplicated(cbind(round(lon, 6), round(lat, 6)))
   lon <- lon[!dups]; lat <- lat[!dups]
 
@@ -120,14 +114,12 @@ get_occurrences <- function(scientific_name, limit = 500, extent = NULL,
   terra::vect(cbind(lon, lat), crs = "EPSG:4326", atts = data.frame(id = seq_along(lon)))
 }
 
-# A coordinate is "rounded" if it sits on a coarse grid (e.g. 0.1-degree
-# rounding: one decimal place). We flag values with exactly one non-zero decimal
-# digit after scaling, a common artifact of imprecise digitisation.
+# 若坐标落在粗网格上（如 0.1 度舍入：一位小数）则为"舍入"。缩放后若恰有且仅有一个
+# 非零小数位就标记——这是不精确数字化的常见伪影。
 .is_rounded <- function(x) {
   x_scaled <- abs(x) * 10
   near_integer <- abs(x_scaled - round(x_scaled)) < 1e-9
-  # Keep genuine whole degrees (e.g. exactly 34) but flag values like 34.1 that
-  # indicate rounding to one decimal. Simple heuristic: flag if scaled value is
-  # integer but the raw value is not itself an integer degree.
+  # 保留真正的整度（如恰好 34），但标记像 34.1 这样表示舍入到一位小数的值。简单
+  # 启发式：若缩放值是整数但原始值本身不是整度则标记。
   near_integer & (abs(x - round(x)) > 1e-9)
 }

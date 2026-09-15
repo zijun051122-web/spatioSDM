@@ -1,47 +1,40 @@
-# spatioSDM: pluggable dispersal kernels and dispersal-constrained projection
+# spatioSDM：可插拔扩散核与扩散约束投影
 #
-# The core upgrade over megaSDM. megaSDM models the probability of dispersal
-# over distance with a single exponential distribution (dispersalRate.R).
-# Here we provide a family of user-selectable kernels, including the heavy-tailed
-# kernels (log-normal, Weibull) that are needed to represent rare long-distance
-# dispersal events, plus a composite kernel that mixes a short- and a long-distance
-# component. `constrain_dispersal()` then applies a kernel to a continuous
-# suitability raster to produce "invadable suitability" (Shipley et al. 2022).
+# 对 megaSDM 的核心升级。megaSDM 用单一指数分布（dispersalRate.R）建模扩散概率
+# 随距离的变化。这里提供一族用户可选的核，包括表示罕见长距离扩散事件所需的厚尾
+# 核（对数正态、Weibull），以及混合短距离与长距离分量的复合核。
+# `constrain_dispersal()` 随后把核应用于连续适宜度栅格，产生"可侵入适宜度"
+# （Shipley et al. 2022）。
 
-#' Build a dispersal kernel
+#' 构造一个扩散核
 #'
-#' Returns a function of distance that gives the probability of dispersing *at
-#' least* that far per unit time (the tail / survival function of the dispersal
-#' distribution), normalised so that the kernel evaluates to 1 at distance 0.
+#' 返回一个距离的函数，给出每个时间单位"至少扩散这么远"的概率（扩散分布的尾 /
+#' 生存函数），并归一化使核在距离 0 处取值为 1。
 #'
-#' @param kernel Character. One of `"exponential"`, `"log-normal"`, `"weibull"`,
-#'   `"gamma"`, `"normal"` (alias `"gaussian"`), `"cauchy"`, `"composite"` (a
-#'   two-component exponential mixture) or `"mixture"` (an arbitrary mixture of
-#'   the other kernels).
-#' @param rate Numeric. Mean dispersal distance per time step, in map units
-#'   (e.g. km). For `"cauchy"` (which has no finite mean) it is the scale /
-#'   half-width at half-maximum. Not required for `"mixture"`. Positive.
-#' @param shape Numeric. Shape parameter: `"weibull"` (default 2), `"gamma"`
-#'   (default 1.5), `"log-normal"` standard deviation on the log scale (default
-#'   0.5), or `"normal"` standard deviation in map units (default `rate/3`).
-#' @param mix_frac Numeric in (0, 1). For `"composite"`, the weight of the
-#'   short-distance (exponential) component. Default 0.9.
-#' @param long_scale Numeric > 1. For `"composite"`, the long-distance component
-#'   scale as a multiple of `rate`. Default 5.
-#' @param components For `"mixture"`, a list of component specifications, each a
-#'   list with elements `kernel` (one of the single kernels above), `rate`,
-#'   `shape` (optional), and `weight` (positive). Weights are normalised to sum
-#'   to 1. Example: `list(list(kernel = "exponential", rate = 5, weight = 0.7),
-#'   list(kernel = "cauchy", rate = 50, weight = 0.3))`.
+#' @param kernel 字符串。取 `"exponential"`、`"log-normal"`、`"weibull"`、
+#'   `"gamma"`、`"normal"`（别名 `"gaussian"`）、`"cauchy"`、`"composite"`（双分量
+#'   指数混合）或 `"mixture"`（其他核的任意混合）之一。
+#' @param rate 数值。每个时间步的平均扩散距离，单位与地图一致（如 km）。对
+#'   `"cauchy"`（没有有限均值）它是尺度 / 半峰半宽。`"mixture"` 不需要。正值。
+#' @param shape 数值。形状参数：`"weibull"`（默认 2）、`"gamma"`（默认 1.5）、
+#'   `"log-normal"` 的对数尺度标准差（默认 0.5），或 `"normal"` 的地图单位标准差
+#'   （默认 `rate/3`）。
+#' @param mix_frac 数值，在 (0, 1) 内。对 `"composite"`，是短距离（指数）分量的
+#'   权重。默认 0.9。
+#' @param long_scale 数值 > 1。对 `"composite"`，长距离分量尺度是 `rate` 的倍数。
+#'   默认 5。
+#' @param components 对 `"mixture"`，分量规格的列表，每个是一个含 `kernel`（上述
+#'   单核之一）、`rate`、`shape`（可选）和 `weight`（正）元素的列表。权重归一化到
+#'   和为 1。例：`list(list(kernel = "exponential", rate = 5, weight = 0.7),
+#'   list(kernel = "cauchy", rate = 50, weight = 0.3))`。
 #'
-#' @return A function `f(d)` returning numeric values in `[0, 1]`. The returned
-#'   function is vectorised over `d`.
+#' @return 一个函数 `f(d)`，返回 `[0, 1]` 内的数值。返回的函数对 `d` 向量化。
 #' @export
 #' @examples
 #' k <- dispersal_kernel("exponential", rate = 1.23)
 #' k(c(0, 1, 10))
 #'
-#' # Heavy-tailed mixture: short-distance gamma + long-distance cauchy.
+#' # 厚尾混合：短距离 gamma + 长距离 cauchy。
 #' m <- dispersal_kernel("mixture", components = list(
 #'   list(kernel = "gamma", rate = 5, shape = 1.5, weight = 0.7),
 #'   list(kernel = "cauchy", rate = 50, weight = 0.3)))
@@ -73,7 +66,7 @@ dispersal_kernel <- function(kernel = c("exponential", "log-normal", "weibull",
 
     "log-normal" = {
       sigma <- if (is.null(shape)) 0.5 else shape
-      mu <- log(rate) - sigma^2 / 2   # mean = rate exactly
+      mu <- log(rate) - sigma^2 / 2   # 均值恰为 rate
       function(d) {
         out <- 1 - stats::plnorm(d, meanlog = mu, sdlog = sigma)
         out[d <= 0] <- 1
@@ -83,7 +76,7 @@ dispersal_kernel <- function(kernel = c("exponential", "log-normal", "weibull",
 
     weibull = {
       k <- if (is.null(shape)) 2 else shape
-      lambda <- rate / gamma(1 + 1 / k)   # solves Weibull mean equal to `rate`
+      lambda <- rate / gamma(1 + 1 / k)   # 解 Weibull 均值等于 `rate`
       function(d) {
         out <- 1 - stats::pweibull(d, shape = k, scale = lambda)
         out[d <= 0] <- 1
@@ -93,7 +86,7 @@ dispersal_kernel <- function(kernel = c("exponential", "log-normal", "weibull",
 
     gamma = {
       k <- if (is.null(shape)) 1.5 else shape
-      rate_param <- k / rate             # gamma mean = shape/rate = `rate`
+      rate_param <- k / rate             # gamma 均值 = shape/rate = `rate`
       function(d) {
         out <- stats::pgamma(d, shape = k, rate = rate_param, lower.tail = FALSE)
         out[d <= 0] <- 1
@@ -111,7 +104,7 @@ dispersal_kernel <- function(kernel = c("exponential", "log-normal", "weibull",
     },
 
     cauchy = {
-      # Cauchy has no finite mean; `rate` is the scale (half-width at half-max).
+      # Cauchy 没有有限均值；`rate` 是尺度（半峰半宽）。
       function(d) {
         out <- 1 - stats::pcauchy(d, location = 0, scale = rate)
         out[d <= 0] <- 1
@@ -132,8 +125,7 @@ dispersal_kernel <- function(kernel = c("exponential", "log-normal", "weibull",
   )
 }
 
-# Arbitrary mixture of kernels. Each component is built by recursively calling
-# dispersal_kernel() on the single-kernel branch.
+# 核的任意混合。每个分量通过递归调用 dispersal_kernel() 的单核分支构造。
 .mixture_kernel <- function(components) {
   if (is.null(components) || length(components) < 1 || !is.list(components)) {
     stop("`components` must be a non-empty list for kernel = \"mixture\".")
@@ -159,17 +151,17 @@ dispersal_kernel <- function(kernel = c("exponential", "log-normal", "weibull",
   }
 }
 
-# NULL-coalescing helper (base R >= 4.4 has `%||%`; define for compatibility).
+# NULL 合并辅助函数（base R >= 4.4 有 `%||%`；这里定义以兼容）。
 `%||%` <- function(x, y) if (is.null(x)) y else x
 
-#' Probability of dispersing at least a given distance
+#' 至少扩散给定距离的概率
 #'
-#' Thin convenience wrapper around `dispersal_kernel()`: evaluates a kernel at
-#' one or more distances. Provided mainly for readability in downstream code.
+#' `dispersal_kernel()` 的薄便捷封装：在一个或多个距离处评估核。主要为下游代码
+#' 的可读性提供。
 #'
-#' @param d Numeric vector of distances (same units as `rate`).
-#' @param ... Arguments passed to [dispersal_kernel()].
-#' @return Numeric vector of probabilities in `[0, 1]`.
+#' @param d 距离的数值向量（单位同 `rate`）。
+#' @param ... 传给 [dispersal_kernel()] 的参数。
+#' @return `[0, 1]` 内概率的数值向量。
 #' @export
 #' @examples
 #' p_dispersal(c(0, 1, 5, 50), "exponential", rate = 10)
@@ -178,43 +170,32 @@ p_dispersal <- function(d, ...) {
   f(d)
 }
 
-#' Constrain a suitability raster by dispersal (invadable suitability)
+#' 用扩散约束适宜度栅格（可侵入适宜度）
 #'
-#' Multiplies a continuous habitat-suitability raster by the probability of
-#' dispersing from an occupied source area, giving the "invadable suitability"
-#' of Shipley et al. (2022). This is the continuous, kernel-based generalisation
-#' of megaSDM's `dispersalRate()`: instead of a fixed exponential, any kernel
-#' from [dispersal_kernel()] may be used, and a landscape resistance layer can
-#' be passed so that effective distance follows cost distance rather than
-#' straight-line (Euclidean) distance.
+#' 把连续栖息地适宜度栅格乘以从被占据源区扩散过来的概率，得到 Shipley et al.
+#' (2022) 的"可侵入适宜度"。这是 megaSDM 的 `dispersalRate()` 的连续、基于核的
+#' 推广：不再用固定指数，任何 [dispersal_kernel()] 的核都可使用，且可传入景观阻力
+#' 层使有效距离遵循代价距离而非直线（欧氏）距离。
 #'
-#' @param suitability A SpatRaster of continuous habitat suitability in `[0, 1]`.
-#' @param source A SpatRaster, SpatVector or a 2-column matrix/data.frame of
-#'   coordinates from which dispersal starts. If a raster, cells with values > 0
-#'   are treated as occupied sources.
-#' @param rate Numeric. Mean dispersal distance per time step. For lon/lat
-#'   (EPSG:4326) rasters the unit is km; for projected rasters the unit is the
-#'   CRS's own unit (e.g. metres). Distances are normalised to this unit
-#'   internally.
-#' @param kernel Character passed to [dispersal_kernel()]. Default `"exponential"`.
-#' @param resistance Optional SpatRaster of positive resistance/cost values.
-#'   When supplied, distance is accumulated cost ("least-cost" in the sense of a
-#'   distance transform over the cost surface), otherwise Euclidean distance.
-#'   Cannot be combined with `direction`/`anisotropy`/`drift`.
-#' @param direction Numeric. Optional principal dispersal direction in degrees
-#'   (0 = east, counter-clockwise). Together with `anisotropy` it makes the
-#'   kernel non-isotropic: dispersal is easier along `direction`.
-#' @param anisotropy Numeric >= 1. Ratio of dispersal scale along `direction`
-#'   relative to the perpendicular direction. 1 = isotropic (default).
-#' @param drift Optional two-layer SpatRaster giving an advective flow field
-#'   (e.g. wind or water current), layers named/ordered as eastward and
-#'   northward components in map units per time step. The flow displaces the
-#'   effective position of each target cell before distance is computed,
-#'   modelling downstream transport.
-#' @param ... Further arguments to [dispersal_kernel()] (e.g. `shape`).
+#' @param suitability `[0, 1]` 内连续栖息地适宜度的 SpatRaster。
+#' @param source 扩散起点的 SpatRaster、SpatVector 或 2 列坐标矩阵/数据框。
+#'   若为栅格，值 > 0 的单元视为被占据的源。
+#' @param rate 数值。每个时间步的平均扩散距离。对经纬度（EPSG:4326）栅格单位是
+#'   km；对投影栅格单位是该 CRS 自身的单位（如米）。距离内部会归一化到此单位。
+#' @param kernel 传给 [dispersal_kernel()] 的字符串。默认 `"exponential"`。
+#' @param resistance 可选的正阻力/代价值的 SpatRaster。提供时，距离是累积代价
+#'   （在代价面上的"最小代价"意义下的距离变换），否则是欧氏距离。不能与
+#'   `direction`/`anisotropy`/`drift` 组合。
+#' @param direction 数值。可选的主扩散方向（度，0 = 东，逆时针）。与 `anisotropy`
+#'   一起使核非各向同性：沿 `direction` 扩散更容易。
+#' @param anisotropy 数值 >= 1。沿 `direction` 相对垂直方向的扩散尺度比。1 = 各向
+#'   同性（默认）。
+#' @param drift 可选的两层 SpatRaster，给出平流流场（如风或水流），图层命名为/按
+#'   顺序为东向与北向分量，单位是每个时间步的地图单位。流场在计算距离前先位移
+#'   每个目标单元的有效位置，以建模下游输运。
+#' @param ... 传给 [dispersal_kernel()] 的额外参数（如 `shape`）。
 #'
-#' @return A SpatRaster of invadable suitability in `[0, 1]` (product of
-#'   suitability and dispersal probability).
+#' @return `[0, 1]` 内可侵入适宜度的 SpatRaster（适宜度与扩散概率的乘积）。
 #' @export
 #' @examples
 #' s <- terra::rast(nrows = 20, ncols = 20, xmin = 0, xmax = 20, ymin = 0, ymax = 20)
@@ -224,7 +205,7 @@ p_dispersal <- function(d, ...) {
 #' inv <- constrain_dispersal(s, src, rate = 5, kernel = "exponential")
 #' terra::global(inv, "max", na.rm = TRUE)
 #'
-#' # Anisotropic: easier dispersal east-west (direction = 0).
+#' # 各向异性：东西向（direction = 0）扩散更容易。
 #' inv_a <- constrain_dispersal(s, src, rate = 5, direction = 0, anisotropy = 3)
 constrain_dispersal <- function(suitability, source, rate,
                                 kernel = "exponential", resistance = NULL,
@@ -237,7 +218,7 @@ constrain_dispersal <- function(suitability, source, rate,
     stop("`rate` must be a positive number.")
   }
 
-  # Normalise suitability to [0, 1] defensively (like megaSDM's assumption).
+  # 防御性地把适宜度归一化到 [0, 1]（如同 megaSDM 的假设）。
   v <- terra::values(suitability, mat = FALSE)
   if (!is.null(v) && any(!is.na(v)) && (min(v, na.rm = TRUE) < 0 || max(v, na.rm = TRUE) > 1)) {
     warning("Suitability values outside [0, 1] were rescaled.")
@@ -246,16 +227,15 @@ constrain_dispersal <- function(suitability, source, rate,
     if (mx > mn) {
       suitability <- (suitability - mn) / (mx - mn)
     } else {
-      # Constant suitability outside [0, 1]: clamp to the valid range.
+      # 恒定且超出 [0, 1] 的适宜度：钳制到有效范围。
       suitability <- terra::clamp(suitability, 0, 1, values = TRUE)
     }
   }
 
   anisotropic <- (!is.null(direction) && anisotropy > 1) || !is.null(drift)
 
-  # Distance surface from every cell to the nearest source cell. If the source
-  # is a SpatVector in a different CRS, reproject it to the suitability CRS
-  # (otherwise coords are silently relabelled and distances are wrong).
+  # 从每个单元到最近源单元的距离面。若源是不同 CRS 的 SpatVector，先重投影到
+  # 适宜度 CRS（否则坐标会被静默重贴标签，距离出错）。
   if (inherits(source, "SpatVector") &&
       !is.na(terra::crs(source, describe = FALSE)) &&
       !terra::same.crs(source, suitability)) {
@@ -264,36 +244,34 @@ constrain_dispersal <- function(suitability, source, rate,
   pts <- terra::vect(source_coords(source), crs = terra::crs(suitability))
 
   if (!anisotropic) {
-    # Fast path: isotropic distance (or isotropic cost distance).
+    # 快路径：各向同性距离（或各向同性代价距离）。
     if (is.null(resistance)) {
-      # terra::distance returns metres for lon/lat rasters but the dispersal
-      # `rate` is in km; normalise to km so the kernel input is unit-consistent.
+      # terra::distance 对经纬度栅格返回米，但扩散 `rate` 是 km；归一化到 km 使
+      # 核输入单位一致。
       dist <- terra::distance(suitability, pts)
       dvals <- terra::values(dist, mat = FALSE)
       if (terra::is.lonlat(suitability)) dvals <- dvals / 1000
     } else {
-      # costDist accumulates the resistance (cost) values along 8-neighbour
-      # paths. Use a negative sentinel (-1) to mark sources and target = -1,
-      # so any legitimate 0-cost cells in the resistance surface are NOT
-      # mistaken for sources.
+      # costDist 沿 8 邻域路径累加阻力（代价）值。用负哨兵（-1）标记源、target=-1，
+      # 使阻力面上任何合法的 0 代价单元都【不会】被误判为源。
       res_src <- resistance
       src_cells <- terra::cellFromXY(resistance, terra::crds(pts))
       res_src[src_cells] <- -1
       dist <- terra::costDist(res_src, target = -1)
       dvals <- terra::values(dist, mat = FALSE)
-      # costDist returns metres on lon/lat rasters (same as terra::distance);
-      # normalise to km to match the Euclidean branch and `rate` (km).
+      # costDist 在经纬度栅格上返回米（同 terra::distance）；归一化到 km 以匹配
+      # 欧氏分支和 `rate`（km）。
       if (terra::is.lonlat(suitability)) dvals <- dvals / 1000
     }
   } else {
     if (!is.null(resistance)) {
       stop("`resistance` cannot be combined with `direction`/`anisotropy`/`drift`.")
     }
-    # Effective distance accounting for anisotropy and/or advective drift.
+    # 计入各向异性和/或平流漂移的有效距离。
     dvals <- .effective_distance(suitability, source, direction, anisotropy, drift)
   }
 
-  # Apply the dispersal kernel element-wise and multiply by suitability.
+  # 逐元素应用扩散核并乘以适宜度。
   k <- dispersal_kernel(kernel, rate = rate, ...)
   p <- k(dvals)
   p_rast <- suitability
@@ -304,16 +282,14 @@ constrain_dispersal <- function(suitability, source, rate,
   invadable
 }
 
-# Effective distance with optional anisotropy and advective drift. O(ncell x
-# nsrc): fine for typical source footprints; the isotropic path above remains
-# the fast default.
+# 带可选各向异性和平流漂移的有效距离。O(ncell x nsrc)：对典型源足迹足够；
+# 上面的各向同性路径仍是快默认。
 .effective_distance <- function(suitability, source, direction, anisotropy, drift) {
   XY <- terra::xyFromCell(suitability, seq_len(terra::ncell(suitability)))
   srcXY <- source_coords(source)
 
-  # For lon/lat rasters, convert degree coordinates to kilometres so the
-  # Euclidean anisotropic distance is comparable to `rate` (in km). A degree
-  # of latitude is ~111.32 km; a degree of longitude is ~111.32*cos(lat) km.
+  # 对经纬度栅格，把度坐标转成公里，使欧氏各向异性距离可与 `rate`（km）比较。
+  # 1 度纬度约 111.32 km；1 度经度约 111.32*cos(lat) km。
   if (terra::is.lonlat(suitability)) {
     kx <- 111.32 * cos(XY[, 2] * pi / 180)
     ky <- 111.32
@@ -324,10 +300,9 @@ constrain_dispersal <- function(suitability, source, rate,
     srcXY[, 2] <- srcXY[, 2] * ky
   }
 
-  # Thin dense source sets deterministically: for a raster source the occupied
-  # cells are often a near-contiguous region; adjacent sources contribute nearly
-  # identical distances, so subsampling to <= 500 sources keeps the anisotropic
-  # O(nsrc x ncell) loop tractable with negligible accuracy loss.
+  # 确定性抽稀稠密源集：对栅格源，被占据单元常是近乎连片的区域；相邻源产生近乎
+  # 相同的距离，所以抽稀到 <= 500 个源使各向异性的 O(nsrc x ncell) 循环可控，而
+  # 精度损失可忽略。
   if (nrow(srcXY) > 500) {
     keep <- unique(round(seq(1, nrow(srcXY), length.out = 500)))
     srcXY <- srcXY[keep, , drop = FALSE]
@@ -338,24 +313,22 @@ constrain_dispersal <- function(suitability, source, rate,
     if (!inherits(drift, "SpatRaster") || terra::nlyr(drift) < 2) {
       stop("`drift` must be a two-layer SpatRaster (eastward, northward).")
     }
-    # Drift must match the suitability grid geometry, otherwise the component
-    # vectors silently misalign (R recycling) and distances are wrong.
+    # drift 必须匹配适宜度栅格几何，否则分量向量静默错位（R 回收）导致距离出错。
     if (!terra::compareGeom(drift, suitability, stopOnError = FALSE, res = TRUE)) {
       drift <- terra::resample(drift, suitability)
     }
     dv <- terra::values(drift, mat = TRUE)
     drift_dx <- dv[, 1]; drift_dy <- dv[, 2]
     drift_dx[is.na(drift_dx)] <- 0; drift_dy[is.na(drift_dy)] <- 0
-    # For lon/lat, the drift components are in degrees; scale per-cell to km
-    # (same factor as XY) so they subtract from km-coordinate deltas correctly.
+    # 对经纬度，drift 分量以度计；逐单元缩放到 km（与 XY 同因子），使它们能正确
+    # 从 km 坐标差中减去。
     if (terra::is.lonlat(suitability)) {
       drift_dx <- drift_dx * (111.32 * cos(XY[, 2] * pi / 180))
       drift_dy <- drift_dy * 111.32
     }
   }
 
-  # Anisotropic transform: rotate by -direction, then shrink the principal axis
-  # by 1/anisotropy so dispersal is easier along it.
+  # 各向异性变换：旋转 -direction，再把主轴缩小 1/anisotropy 使沿它扩散更容易。
   if (!is.null(direction) && anisotropy > 1) {
     th <- direction * pi / 180
     cth <- cos(th); sth <- sin(th)
@@ -364,27 +337,26 @@ constrain_dispersal <- function(suitability, source, rate,
     th <- 0; cth <- 1; sth <- 0; inv_a <- 1
   }
 
-  # Compute the effective distance to the NEAREST source only, rather than
-  # looping over all sources (O(nsrc x ncell)). Find each cell's nearest source
-  # via terra::distance(nearest = TRUE), then evaluate the anisotropic distance
-  # to that single source.
+  # 只计算到【最近】源的有效距离，而不是遍历所有源（O(nsrc x ncell)）。用
+  # terra::distance(nearest = TRUE) 找每个单元的最近源，再评估到那一个源的各向
+  # 异性距离。
   n <- nrow(XY)
   d <- rep(Inf, n)
   for (j in seq_len(nrow(srcXY))) {
     dx <- XY[, 1] - srcXY[j, 1] - drift_dx
     dy <- XY[, 2] - srcXY[j, 2] - drift_dy
-    # rotate into principal-axis frame, shrink the principal component
-    s <- dx * cth + dy * sth          # component along direction
-    t <- -dx * sth + dy * cth         # component perpendicular to direction
+    # 旋转到主轴系，缩小主分量
+    s <- dx * cth + dy * sth          # 沿 direction 的分量
+    t <- -dx * sth + dy * cth         # 垂直 direction 的分量
     d <- pmin(d, sqrt((s * inv_a)^2 + t^2))
   }
   d
 }
 
-# Internal: extract source coordinates (2-column matrix) from any accepted input.
+# 内部：从任意可接受输入提取源坐标（2 列矩阵）。
 source_coords <- function(source) {
   if (inherits(source, "SpatRaster")) {
-    # Cells with a value > 0 are occupied sources; all else is background.
+    # 值 > 0 的单元是被占据源；其余是背景。
     v <- terra::values(source, mat = FALSE)
     idx <- which(!is.na(v) & v > 0)
     if (length(idx) == 0) stop("`source` raster contains no occupied (>0) cells.")

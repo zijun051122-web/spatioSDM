@@ -2,7 +2,7 @@
 % Please edit documentation in R/dispersal.R
 \name{constrain_dispersal}
 \alias{constrain_dispersal}
-\title{Constrain a suitability raster by dispersal (invadable suitability)}
+\title{用扩散约束适宜度栅格（可侵入适宜度）}
 \usage{
 constrain_dispersal(
   suitability,
@@ -17,51 +17,40 @@ constrain_dispersal(
 )
 }
 \arguments{
-\item{suitability}{A SpatRaster of continuous habitat suitability in \verb{[0, 1]}.}
+\item{suitability}{\verb{[0, 1]} 内连续栖息地适宜度的 SpatRaster。}
 
-\item{source}{A SpatRaster, SpatVector or a 2-column matrix/data.frame of
-coordinates from which dispersal starts. If a raster, cells with values > 0
-are treated as occupied sources.}
+\item{source}{扩散起点的 SpatRaster、SpatVector 或 2 列坐标矩阵/数据框。
+若为栅格，值 > 0 的单元视为被占据的源。}
 
-\item{rate}{Numeric. Mean dispersal distance per time step. For lon/lat
-(EPSG:4326) rasters the unit is km; for projected rasters the unit is the
-CRS's own unit (e.g. metres). Distances are normalised to this unit
-internally.}
+\item{rate}{数值。每个时间步的平均扩散距离。对经纬度（EPSG:4326）栅格单位是
+km；对投影栅格单位是该 CRS 自身的单位（如米）。距离内部会归一化到此单位。}
 
-\item{kernel}{Character passed to \code{\link[=dispersal_kernel]{dispersal_kernel()}}. Default \code{"exponential"}.}
+\item{kernel}{传给 \code{\link[=dispersal_kernel]{dispersal_kernel()}} 的字符串。默认 \code{"exponential"}。}
 
-\item{resistance}{Optional SpatRaster of positive resistance/cost values.
-When supplied, distance is accumulated cost ("least-cost" in the sense of a
-distance transform over the cost surface), otherwise Euclidean distance.
-Cannot be combined with \code{direction}/\code{anisotropy}/\code{drift}.}
+\item{resistance}{可选的正阻力/代价值的 SpatRaster。提供时，距离是累积代价
+（在代价面上的"最小代价"意义下的距离变换），否则是欧氏距离。不能与
+\code{direction}/\code{anisotropy}/\code{drift} 组合。}
 
-\item{direction}{Numeric. Optional principal dispersal direction in degrees
-(0 = east, counter-clockwise). Together with \code{anisotropy} it makes the
-kernel non-isotropic: dispersal is easier along \code{direction}.}
+\item{direction}{数值。可选的主扩散方向（度，0 = 东，逆时针）。与 \code{anisotropy}
+一起使核非各向同性：沿 \code{direction} 扩散更容易。}
 
-\item{anisotropy}{Numeric >= 1. Ratio of dispersal scale along \code{direction}
-relative to the perpendicular direction. 1 = isotropic (default).}
+\item{anisotropy}{数值 >= 1。沿 \code{direction} 相对垂直方向的扩散尺度比。1 = 各向
+同性（默认）。}
 
-\item{drift}{Optional two-layer SpatRaster giving an advective flow field
-(e.g. wind or water current), layers named/ordered as eastward and
-northward components in map units per time step. The flow displaces the
-effective position of each target cell before distance is computed,
-modelling downstream transport.}
+\item{drift}{可选的两层 SpatRaster，给出平流流场（如风或水流），图层命名为/按
+顺序为东向与北向分量，单位是每个时间步的地图单位。流场在计算距离前先位移
+每个目标单元的有效位置，以建模下游输运。}
 
-\item{...}{Further arguments to \code{\link[=dispersal_kernel]{dispersal_kernel()}} (e.g. \code{shape}).}
+\item{...}{传给 \code{\link[=dispersal_kernel]{dispersal_kernel()}} 的额外参数（如 \code{shape}）。}
 }
 \value{
-A SpatRaster of invadable suitability in \verb{[0, 1]} (product of
-suitability and dispersal probability).
+\verb{[0, 1]} 内可侵入适宜度的 SpatRaster（适宜度与扩散概率的乘积）。
 }
 \description{
-Multiplies a continuous habitat-suitability raster by the probability of
-dispersing from an occupied source area, giving the "invadable suitability"
-of Shipley et al. (2022). This is the continuous, kernel-based generalisation
-of megaSDM's \code{dispersalRate()}: instead of a fixed exponential, any kernel
-from \code{\link[=dispersal_kernel]{dispersal_kernel()}} may be used, and a landscape resistance layer can
-be passed so that effective distance follows cost distance rather than
-straight-line (Euclidean) distance.
+把连续栖息地适宜度栅格乘以从被占据源区扩散过来的概率，得到 Shipley et al.
+(2022) 的"可侵入适宜度"。这是 megaSDM 的 \code{dispersalRate()} 的连续、基于核的
+推广：不再用固定指数，任何 \code{\link[=dispersal_kernel]{dispersal_kernel()}} 的核都可使用，且可传入景观阻力
+层使有效距离遵循代价距离而非直线（欧氏）距离。
 }
 \examples{
 s <- terra::rast(nrows = 20, ncols = 20, xmin = 0, xmax = 20, ymin = 0, ymax = 20)
@@ -71,6 +60,6 @@ src[1, 1] <- 1
 inv <- constrain_dispersal(s, src, rate = 5, kernel = "exponential")
 terra::global(inv, "max", na.rm = TRUE)
 
-# Anisotropic: easier dispersal east-west (direction = 0).
+# 各向异性：东西向（direction = 0）扩散更容易。
 inv_a <- constrain_dispersal(s, src, rate = 5, direction = 0, anisotropy = 3)
 }

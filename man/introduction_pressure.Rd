@@ -2,7 +2,7 @@
 % Please edit documentation in R/invasion.R
 \name{introduction_pressure}
 \alias{introduction_pressure}
-\title{Introduction pressure surface}
+\title{引入压力面}
 \usage{
 introduction_pressure(
   source,
@@ -13,23 +13,22 @@ introduction_pressure(
 )
 }
 \arguments{
-\item{source}{A SpatVector or 2-column matrix/data.frame of source
-coordinates, or a SpatRaster (cells > 0 are sources).}
+\item{source}{源坐标的 SpatVector 或 2 列矩阵/数据框，或 SpatRaster（值 > 0 的
+单元为源）。}
 
-\item{template}{SpatRaster defining extent/resolution for the output.}
+\item{template}{定义输出范围/分辨率的 SpatRaster。}
 
-\item{decay}{Character. \code{"exponential"} (default) or \code{"inverse"} (1/d).}
+\item{decay}{字符串。\code{"exponential"}（默认）或 \code{"inverse"}（1/d）。}
 
-\item{rate}{Numeric. Decay scale for \code{"exponential"} (pressure = exp(-d/rate)).
-Positive. Ignored for \code{"inverse"}.}
+\item{rate}{数值。\code{"exponential"} 的衰减尺度（压力 = exp(-d/rate)）。正值。
+\code{"inverse"} 忽略。}
 
-\item{max_dist}{Optional numeric. Cap pressure to 0 beyond this distance.}
+\item{max_dist}{可选数值。超过此距离把压力截为 0。}
 }
 \value{
-A SpatRaster in \verb{[0, 1]}, named "pressure".
+\verb{[0, 1]} 内的 SpatRaster，名为 "pressure"。
 }
 \description{
-Builds a 0–1 introduction-pressure raster as a distance-decay function away
-from introduction sources (e.g. ports, roads, urban areas): high near
-sources, decaying toward 0 with distance.
+构建 0–1 的引入压力栅格，作为距引入源（如港口、道路、城市区域）的距离衰减函数：
+源附近高，随距离衰减到 0。
 }

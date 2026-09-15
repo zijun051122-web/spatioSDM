@@ -12,11 +12,15 @@ species distribution models*（Shipley et al. 2022, Ecography 2022: e05450）的
 
 | megaSDM 的局限 | spatioSDM 的改进 |
 |----------------|------------------|
-| 扩散只用一个指数分布 | **可插拔扩散核**：指数 / 对数正态 / Weibull / 正态 / 复合（厚尾长距离扩散） |
-| 扩散约束假设直线距离 | 支持**景观阻力**（cost-distance）做有效距离 |
-| 仅随机留出 / 用户自定义验证集 | 内置**空间分块交叉验证**（空间自相关下更诚实） |
+| 扩散只用一个指数分布 | **8 种可插拔扩散核**：指数 / 对数正态 / Weibull / gamma / 正态 / cauchy / 复合 / 任意混合 |
+| 扩散约束假设直线距离 | 支持**景观阻力**（cost-distance）做有效距离，另有各向异性与风场漂移 |
+| 仅随机留出 / 用户自定义验证集 | 内置**空间分块交叉验证**（k-means / 棋盘格 / 环境分块） |
 | 环境子采样过程不透明 | `env_subsample()` 返回选中点并暴露分箱 id |
-| 无自动化模型调优、无不确定性 | 预留多算法 + 不确定性接口（见 DESIGN.md） |
+| 仅 MaxEnt 单一算法 | 统一接口 `fit_sdm()` 接入 5 种 R 原生算法（maxnet/glm/gam/gbm/randomForest） |
+| 无自动化模型调优 | `tune_sdm()` 基于空间分块 CV 的网格搜索 |
+| 无逐像元不确定性 | `ensemble_project()` 输出 median/mean/sd/cv/ci95 不确定性层 |
+| 无变量重要性 / 响应曲线 | `variable_importance()` 置换重要性 + `response_curve()` 部分依赖 |
+| 无物种入侵分析 | 7 个入侵函数：风险 / 传播速度 / 传播路径 / 生态位转移 / 建立概率 / 前沿 |
 
 ## 已实现的核心函数
 
@@ -120,8 +124,8 @@ plot(proj)   # 一致图 + 不确定性（sd/cv/95%区间宽度）
 ## 测试与覆盖率
 
 ```r
-testthat::test_dir("tests/testthat")   # 213 个测试全部通过
-covr::package_coverage()               # 86.8%
+testthat::test_dir("tests/testthat")   # 110 个 test_that 块 / 246 条断言，全部通过
+covr::package_coverage()               # 87.1%
 ```
 
 `R CMD check` 本地已通过（**Status: OK**，0 error 0 warning）。
@@ -142,21 +146,27 @@ covr::package_coverage()               # 86.8%
 ```
 spatioSDM/
 ├── DESCRIPTION           # 包元数据（Imports: terra, stats, methods）
-├── NAMESPACE             # 导出函数与 importFrom
+├── NAMESPACE             # 29 个导出函数与 importFrom
 ├── LICENSE / .Rbuildignore / .gitignore / .gitattributes
 ├── .github/workflows/    # GitHub Actions CI
-├── R/
-│   ├── dispersal.R       # 扩散核 + 约束投影
-│   ├── env_subsample.R   # 环境子采样
-│   ├── time_maps.R       # 时间步图
-│   ├── spatial_cv.R      # 空间分块交叉验证
-│   ├── model.R           # fit_sdm 多算法建模后端
+├── R/                    # 15 个源文件
+│   ├── dispersal.R       # 8 种扩散核 + 约束投影（阻力/各向异性/漂移）
+│   ├── occurrence.R      # get_occurrences：GBIF 下载 + 清洗
+│   ├── env_subsample.R   # 环境分层子采样（PCA 分箱）
+│   ├── model.R           # fit_sdm 统一建模接口 + predict
+│   ├── adm.R             # fit_adm 丰度建模
+│   ├── nested.R          # fit_nested_sdm 多尺度嵌套
+│   ├── ensemble.R        # 集成 + 逐像元不确定性（可并行）
 │   ├── evaluate.R        # AUC / TSS 评估
-│   ├── tune.R            # 调优（并行）
-│   ├── ensemble.R        # 集成 + 不确定性（并行）
-│   └── richness.R        # 丰富度堆叠 + 差异
-├── man/                  # roxygen2 生成的帮助页
-├── tests/testthat/       # 单元测试（69 个）
+│   ├── tune.R            # 空间 CV 网格搜索调优（可并行）
+│   ├── spatial_cv.R      # 空间分块交叉验证
+│   ├── diagnostics.R     # 变量重要性 / 响应曲线
+│   ├── time_maps.R       # 时间步分布动态（0/1 编码）
+│   ├── richness.R        # 丰富度堆叠 + 差异
+│   ├── invasion.R        # 入侵风险 / 速度 / 路径 / 生态位转移
+│   └── util.R            # 内部工具（阈值 / 二值化 / 校准 / 对比）
+├── man/                  # roxygen2 生成的帮助页（33 个）
+├── tests/testthat/       # 单元测试（15 个文件，110 块 / 246 断言）
 ├── vignettes/            # 教程
 └── DESIGN.md             # 架构设计与后续路线图
 ```

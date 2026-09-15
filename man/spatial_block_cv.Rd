@@ -2,7 +2,7 @@
 % Please edit documentation in R/spatial_cv.R
 \name{spatial_block_cv}
 \alias{spatial_block_cv}
-\title{Assign points to spatial or environmental blocks for cross-validation}
+\title{为交叉验证把点分配到空间或环境分块}
 \usage{
 spatial_block_cv(
   occ,
@@ -14,35 +14,31 @@ spatial_block_cv(
 )
 }
 \arguments{
-\item{occ}{A SpatVector or 2-column matrix/data.frame of (x, y) coordinates.}
+\item{occ}{(x, y) 坐标的 SpatVector 或 2 列矩阵/数据框。}
 
-\item{k}{Integer >= 2. Number of folds/blocks.}
+\item{k}{整数 >= 2。折/块数。}
 
-\item{seed}{Integer seed for reproducibility.}
+\item{seed}{可复现的种子。}
 
-\item{method}{Character. Blocking strategy (see Details).}
+\item{method}{字符串。分块策略（见 Details）。}
 
-\item{env}{SpatRaster of predictors. Required when \code{method = "environmental"}.}
+\item{env}{预测变量的 SpatRaster。\code{method = "environmental"} 时必需。}
 
-\item{size}{Numeric. Block size (edge length) in map units for
-\code{"checkerboard"}. If \code{NULL} (default), it is derived from the point extent
-so the grid has roughly \code{4 * k} occupied blocks.}
+\item{size}{数值。\code{"checkerboard"} 的块尺寸（边长，地图单位）。若 \code{NULL}
+（默认），从点范围推导，使网格约有 \code{4 * k} 个被占据块。}
 }
 \value{
-An integer vector of fold assignments (1..k), one per point.
+折分配的整数向量（1..k），每点一个。
 }
 \description{
-Partitions occurrence points into \code{k} folds using one of three blocking
-strategies (Valavi et al. 2019):
+用三种分块策略之一（Valavi et al. 2019）把分布点划分成 \code{k} 折：
 }
 \details{
 \itemize{
-\item \code{"kmeans"}: k-means on coordinates (fast, dependency-free approximation
-to contiguous spatial blocks).
-\item \code{"checkerboard"}: overlays a regular grid and assigns adjacent cells to
-different folds, so no two neighbouring blocks share a fold.
-\item \code{"environmental"}: k-means on standardised environmental values, grouping
-points with similar environments (environmental blocking, not spatial).
+\item \code{"kmeans"}：坐标上 k-means（快速、零依赖的连续空间分块近似）。
+\item \code{"checkerboard"}：叠加规则网格，相邻单元分到不同折，使任意两个相邻块不同折。
+\item \code{"environmental"}：标准化环境值上的 k-means，把环境相似的点归一组（环境分块，
+非空间）。
 }
 }
 \examples{

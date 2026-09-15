@@ -1,41 +1,35 @@
-# Model diagnostics inspired by the `dismo` package (Hijmans et al. 2017):
-# permutation variable importance, response (partial dependence) curves, and a
-# set of common binary thresholds. Unlike dismo, these operate on any
-# `spatioSDM_fit` object through its `predict()` method, so they work for every
-# modelling backend in this package.
+# 受 `dismo` 包（Hijmans et al. 2017）启发的模型诊断：置换变量重要性、响应（部分
+# 依赖）曲线、以及一组常见二值化阈值。与 dismo 不同，这些作用于任意 `spatioSDM_fit`
+# 对象（通过其 `predict()` 方法），所以对本包每个建模后端都有效。
 
-#' Permutation variable importance
+#' 置换变量重要性
 #'
-#' Quantifies the contribution of each predictor by permuting its values and
-#' measuring the resulting drop in AUC (mean over `n_perm` random permutations).
-#' A larger value indicates a more important variable.
+#' 通过置换每个预测变量的值并测量由此产生的 AUC 下降（`n_perm` 次随机置换的均值）来
+#' 量化其贡献。值越大表示变量越重要。
 #'
-#' @param object A `"spatioSDM_fit"` object from [fit_sdm()].
-#' @param occ Occurrence points (held-out or training).
-#' @param bg Background points (or `absence` for true absences).
-#' @param absence Optional true-absence points.
-#' @param n_perm Integer. Number of random permutations per variable. Default 20.
-#' @param seed Integer seed for reproducible permutations.
-#' @param env SpatRaster of predictors (defaults to the training raster).
+#' @param object 来自 [fit_sdm()] 的 `"spatioSDM_fit"` 对象。
+#' @param occ 分布点（留出或训练）。
+#' @param bg 背景点（或 `absence` 表示真实缺失）。
+#' @param absence 可选的真实缺失点。
+#' @param n_perm 整数。每变量的随机置换次数。默认 20。
+#' @param seed 可复现置换的整数种子。
+#' @param env 预测变量的 SpatRaster（默认用训练栅格）。
 #'
 #' @details
-#' **Choice of algorithm matters for interpretability.** In empirical testing
-#' (fire ant, ragweed, purple loosestrife, Asian tiger mosquito), `maxnet`
-#' produced much sharper, more interpretable importance rankings than
-#' `randomForest`, which spreads importance thinly across correlated predictors.
-#' The `maxnet` L1-regularisation suppresses redundant variables and concentrates
-#' importance on the true drivers. Prefer a `maxnet`-fitted model for variable
-#' importance; use other backends only when a strong a priori reason exists.
+#' **算法选择对可解释性很重要。** 经验测试（红火蚁、豚草、千屈菜、白纹伊蚊）中，
+#' `maxnet` 产生的重要性排序比 `randomForest` 清晰得多——后者会把重要性摊薄到强相关
+#' 的预测变量上。`maxnet` 的 L1 正则化抑制冗余变量、把重要性集中到真正主导者。
+#' 变量重要性分析优先用 `maxnet` 拟合的模型；仅在存在强先验理由时才用其他后端。
 #'
-#' @return A data.frame with columns `variable`, `importance` (mean AUC drop)
-#'   and `sd` (across permutations), sorted by decreasing importance.
+#' @return 一个数据框，含 `variable`、`importance`（AUC 下降均值）与 `sd`（跨置换），
+#'   按重要性降序排序。
 #' @export
 #' @examples
 #' env <- terra::rast(list(x1 = terra::rast(nrows = 8, ncols = 8, vals = rnorm(64)),
 #'                         x2 = terra::rast(nrows = 8, ncols = 8, vals = rnorm(64))))
 #' occ <- terra::vect(cbind(x = c(1, 2, 3), y = c(1, 2, 1)))
 #' bg <- terra::spatSample(terra::ext(env), 30, lonlat = FALSE)
-#' # Prefer maxnet for interpretable importance (see Details).
+#' # 为可解释的重要性优先用 maxnet（见 Details）。
 #' m <- fit_sdm(occ, env, bg = bg, method = "maxnet")
 #' variable_importance(m, occ, bg = bg, n_perm = 5, seed = 1)
 variable_importance <- function(object, occ, bg = NULL, absence = NULL,
@@ -74,18 +68,17 @@ variable_importance <- function(object, occ, bg = NULL, absence = NULL,
   out
 }
 
-#' Response (partial dependence) curve
+#' 响应（部分依赖）曲线
 #'
-#' Computes the predicted suitability along the range of one variable while
-#' holding all other predictors at their median (a partial-dependence curve).
-#' This is the analogue of `dismo::response()` for any `spatioSDM_fit` model.
+#' 在一个变量范围内、其他预测变量固定在中位数处，计算预测适宜度（部分依赖曲线）。
+#' 这是任意 `spatioSDM_fit` 模型的 `dismo::response()` 对应物。
 #'
-#' @param object A `"spatioSDM_fit"` object from [fit_sdm()].
-#' @param variable Character. Name of the predictor to vary.
-#' @param env SpatRaster of predictors (defaults to the training raster).
-#' @param n Integer. Number of points along the variable's range. Default 50.
+#' @param object 来自 [fit_sdm()] 的 `"spatioSDM_fit"` 对象。
+#' @param variable 字符串。要变化的预测变量名。
+#' @param env 预测变量的 SpatRaster（默认用训练栅格）。
+#' @param n 整数。沿变量范围的点数。默认 50。
 #'
-#' @return A data.frame with columns `value` and `suitability`.
+#' @return 一个数据框，含 `value` 与 `suitability` 列。
 #' @export
 response_curve <- function(object, variable, env = object$env, n = 50) {
   if (!variable %in% object$varnames) {
@@ -109,26 +102,22 @@ response_curve <- function(object, variable, env = object$env, n = 50) {
              suitability = .predict_values(object, as.data.frame(mat)))
 }
 
-#' Common presence/absence thresholds
+#' 常见存在/缺失阈值
 #'
-#' Computes several widely used thresholds for converting a continuous
-#' suitability prediction into a binary map (following `dismo::threshold()` and
-#' the methods surveyed in Liu et al. 2025, Divers. Distrib., doi:10.1111/ddi.70019).
+#' 计算几个广泛使用的、把连续适宜度预测转成二值地图的阈值（遵循 `dismo::threshold()`
+#' 和 Liu et al. 2025, Divers. Distrib., doi:10.1111/ddi.70019 综述的方法）。
 #'
-#' @param object A `"spatioSDM_fit"` object from [fit_sdm()].
-#' @param occ Occurrence points.
-#' @param bg Background points (or `absence` for true absences).
-#' @param absence Optional true-absence points.
-#' @param env SpatRaster of predictors (defaults to the training raster).
+#' @param object 来自 [fit_sdm()] 的 `"spatioSDM_fit"` 对象。
+#' @param occ 分布点。
+#' @param bg 背景点（或 `absence` 表示真实缺失）。
+#' @param absence 可选的真实缺失点。
+#' @param env 预测变量的 SpatRaster（默认用训练栅格）。
 #'
-#' @return A named numeric vector with thresholds: `maxTSS` (maximise
-#'   sensitivity + specificity - 1), `kappa` (maximise Cohen's kappa),
-#'   `equal_sens_spec` (sensitivity = specificity), `MTP` (minimum training
-#'   presence; the minimum predicted value at a presence), `LPT` (lowest
-#'   presence threshold, the 10th percentile of presence predictions),
-#'   `sensitivity0.8` / `sensitivity0.9` / `sensitivity0.95` (thresholds giving
-#'   those sensitivities) and `specificity0.8` (threshold giving 0.8
-#'   specificity).
+#' @return 含阈值的命名数值向量：`maxTSS`（最大化 灵敏度 + 特异度 - 1）、`kappa`
+#'   （最大化 Cohen's kappa）、`equal_sens_spec`（灵敏度 = 特异度）、`MTP`（最小训练
+#'   存在；存在点处的最小预测值）、`LPT`（最低存在阈值，存在预测的第 10 百分位）、
+#'   `sensitivity0.8` / `sensitivity0.9` / `sensitivity0.95`（给出那些灵敏度的阈值）
+#'   和 `specificity0.8`（给出 0.8 特异度的阈值）。
 #' @export
 thresholds <- function(object, occ, bg = NULL, absence = NULL, env = object$env) {
   p <- .predict_values(object, .extract_at(env, occ))
@@ -142,12 +131,12 @@ thresholds <- function(object, occ, bg = NULL, absence = NULL, env = object$env)
 
   cand <- sort(unique(c(p, b)))
 
-  # Scalar statistics over a threshold.
+  # 阈值上的标量统计量。
   max_tss <- -Inf; tss_t <- NA_real_
   max_kappa <- -Inf; kappa_t <- NA_real_
   eq_t <- NA_real_; eq_best <- Inf
-  mtp_t <- min(p)                       # minimum training presence (MTP)
-  lpt_t <- stats::quantile(p, 0.10, names = FALSE)   # lowest presence threshold
+  mtp_t <- min(p)                       # 最小训练存在（MTP）
+  lpt_t <- stats::quantile(p, 0.10, names = FALSE)   # 最低存在阈值
   sens08_t <- NA_real_; sens09_t <- NA_real_; sens095_t <- NA_real_
   spec08_t <- NA_real_
 
@@ -164,7 +153,7 @@ thresholds <- function(object, occ, bg = NULL, absence = NULL, env = object$env)
       tss_t <- t
     }
 
-    # Cohen's kappa.
+    # Cohen's kappa。
     p_obs <- (tp + tn) / N
     p_exp <- ((tp + fn) * (tp + fp) + (tn + fp) * (tn + fn)) / (N * N)
     kappa <- (p_obs - p_exp) / (1 - p_exp)
@@ -181,9 +170,8 @@ thresholds <- function(object, occ, bg = NULL, absence = NULL, env = object$env)
     if (sens >= 0.80) sens08_t <- t
     if (sens >= 0.90) sens09_t <- t
     if (sens >= 0.95) sens095_t <- t
-    # specificity increases with t (unlike sensitivity), so record the FIRST
-    # threshold where spec reaches 0.80 (i.e. the smallest such t), not the
-    # largest.
+    # 特异度随 t 增加（与灵敏度不同），所以记录 spec 首次达 0.80 的阈值（即最小的
+    # 这样的 t），而不是最大的。
     if (spec >= 0.80 && is.na(spec08_t)) spec08_t <- t
   }
 

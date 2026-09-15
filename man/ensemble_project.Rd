@@ -2,29 +2,26 @@
 % Please edit documentation in R/ensemble.R
 \name{ensemble_project}
 \alias{ensemble_project}
-\title{Project and aggregate a model ensemble}
+\title{投影并聚合模型集成}
 \usage{
 ensemble_project(object, newdata, metrics = c("median", "mean", "sd"))
 }
 \arguments{
-\item{object}{A \code{spatioSDM_ensemble}, a \code{spatioSDM_fit}, or a list of
-\code{spatioSDM_fit} objects.}
+\item{object}{一个 \code{spatioSDM_ensemble}、一个 \code{spatioSDM_fit}，或
+\code{spatioSDM_fit} 对象的列表。}
 
-\item{newdata}{A SpatRaster of predictors (returns a SpatRaster) or a
-data.frame/matrix of predictor values (returns a data.frame).}
+\item{newdata}{预测变量的 SpatRaster（返回 SpatRaster）或预测变量值的
+数据框/矩阵（返回数据框）。}
 
-\item{metrics}{Character vector naming which statistics to return. Any of
-\code{"median"}, \code{"mean"}, \code{"sd"}, \code{"cv"} (coefficient of variation),
-\code{"ci95"} (95\% interval width), \code{"min"}, \code{"max"}.}
+\item{metrics}{命名要返回哪些统计量的字符向量。可取 \code{"median"}、\code{"mean"}、
+\code{"sd"}、\code{"cv"}（变异系数）、\code{"ci95"}（95\% 区间宽度）、\code{"min"}、\code{"max"}。}
 }
 \value{
-A SpatRaster with one layer per metric, or a data.frame with one
-column per metric.
+每个指标一层的 SpatRaster，或每个指标一列的数据框。
 }
 \description{
-Predicts every model in an ensemble onto new data and aggregates the
-predictions into a consensus map plus uncertainty layers.
+把集成里的每个模型预测到新数据上，并将预测聚合为共识图加上不确定性层。
 }
 \examples{
-# see tests/testthat/test-ensemble.R
+# 见 tests/testthat/test-ensemble.R
 }

@@ -1,28 +1,23 @@
-# Time-step range-dynamics maps (megaSDM's createTimeMaps()).
+# 时间步分布动态地图（megaSDM 的 createTimeMaps()）。
 #
-# Each pixel's presence/absence across a sequence of time periods is encoded as
-# a binary string (e.g. "101"), so a single raster can represent non-monotonic
-# ("transitory") range dynamics — expansion followed by contraction, or
-# wane-wax dynamics — which unidirectional SDM outputs cannot show.
+# 每个像元跨一段时间序列的存在/缺失被编码成二进制串（如 "101"），使单个栅格就能
+# 表示非单调（"瞬态"）分布动态——先扩张后收缩，或 wane-wax 动态——而这是单向 SDM
+# 输出无法展示的。
 
-#' Create a time-step range-dynamics map
+#' 创建一个时间步分布动态地图
 #'
-#' Stacks a sequence of binary presence/absence rasters (one per time period)
-#' into a single raster whose cell values encode the presence/absence pattern
-#' across all periods. With `codes = "factor"` the cells carry the readable
-#' binary string (e.g. `"101"` = present, absent, present — "wane-wax");
-#' with `codes = "integer"` the string is stored as its decimal value.
+#' 把一段二进制存在/缺失栅格序列（每时段一层）堆叠成单个栅格，其单元值编码所有
+#' 时段的存在/缺失模式。`codes = "factor"` 时单元携带可读二进制串（如 `"101"` =
+#' 存在、缺失、存在——"wane-wax"）；`codes = "integer"` 时字符串存为十进制值。
 #'
-#' @param maps A SpatRaster with one layer per time period in chronological
-#'   order, or a list of single-layer SpatRasters. Values `> 0` are presence,
-#'   otherwise absence; `NA` cells are treated as unknown and remain `NA`.
-#' @param codes `"factor"` (default) returns a categorical raster labelled with
-#'   binary strings; `"integer"` returns the decimal encoding.
-#' @param levels Optional named character vector mapping binary-string codes to
-#'   human-readable labels (e.g. `c("101" = "wane-wax")`). Used only for factor
-#'   output.
+#' @param maps 每个时段一层、按时间顺序的 SpatRaster，或单层 SpatRaster 的列表。
+#'   值 `> 0` 为存在，否则缺失；`NA` 单元视为未知并保持 `NA`。
+#' @param codes `"factor"`（默认）返回带二进制串标签的分类栅格；`"integer"` 返回
+#'   十进制编码。
+#' @param levels 可选的命名字符向量，把二进制串代码映射到人类可读标签（如
+#'   `c("101" = "wane-wax")`）。仅用于 factor 输出。
 #'
-#' @return A single-layer SpatRaster.
+#' @return 单层 SpatRaster。
 #' @export
 #' @examples
 #' r <- terra::rast(nrows = 5, ncols = 5, xmin = 0, xmax = 5, ymin = 0, ymax = 5)
@@ -47,12 +42,12 @@ create_time_maps <- function(maps, codes = c("factor", "integer"), levels = NULL
   v <- terra::values(r, mat = TRUE)  # ncell x n
   pres <- v > 0
 
-  # Decimal encoding of the binary string, most-significant period first:
+  # 二进制串的十进制编码，最高有效时段在前：
   #   code = sum_{j=1..n} presence[,j] * 2^(n-j)
   weights <- 2^(n - seq_len(n))
   code_num <- as.integer(pres %*% weights)
 
-  # Preserve NA mask: any NA input -> NA code.
+  # 保留 NA 掩码：任一 NA 输入 -> NA 代码。
   code_num[apply(v, 1, function(row) any(is.na(row)))] <- NA_integer_
 
   out <- r[[1]]
@@ -63,7 +58,7 @@ create_time_maps <- function(maps, codes = c("factor", "integer"), levels = NULL
     return(out)
   }
 
-  # Categorical output labelled with readable binary strings (MSB first).
+  # 分类输出，用可读二进制串（MSB 在前）标注。
   all_codes <- vapply(0:(2^n - 1), function(x) {
     paste0(rev(as.integer(intToBits(x))[seq_len(n)]), collapse = "")
   }, character(1))
@@ -74,8 +69,8 @@ create_time_maps <- function(maps, codes = c("factor", "integer"), levels = NULL
     }
   }
 
-  # Attach categories via the exported set.cats (S3 `levels<-` cannot be
-  # called with `terra::`; set.cats modifies in place and returns logical).
+  # 通过导出的 set.cats 附加类别（S3 `levels<-` 不能用 `terra::` 调用；set.cats
+  # 原地修改并返回逻辑值）。
   cats <- data.frame(ID = seq_len(2^n) - 1L, label = all_codes)
   terra::set.cats(out, layer = 1, value = cats)
   out

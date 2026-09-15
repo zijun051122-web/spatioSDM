@@ -2,28 +2,26 @@
 % Please edit documentation in R/util.R
 \name{compare_models}
 \alias{compare_models}
-\title{Compare fitted SDMs side-by-side}
+\title{并排比较拟合的 SDM}
 \usage{
 compare_models(models, occ, bg = NULL, absence = NULL, env = NULL)
 }
 \arguments{
-\item{models}{A named list of \code{"spatioSDM_fit"} objects, or a
-\code{"spatioSDM_ensemble"}.}
+\item{models}{\code{"spatioSDM_fit"} 对象的命名列表，或 \code{"spatioSDM_ensemble"}。}
 
-\item{occ}{Occurrence points to evaluate on.}
+\item{occ}{用于评估的分布点。}
 
-\item{bg}{Background points, or \code{absence} for true absences.}
+\item{bg}{背景点，或 \code{absence} 表示真实缺失。}
 
-\item{absence}{Optional true-absence points.}
+\item{absence}{可选的真实缺失点。}
 
-\item{env}{SpatRaster of predictors (defaults to the first model's).}
+\item{env}{预测变量的 SpatRaster（默认用第一个模型的）。}
 }
 \value{
-A data.frame with one row per model, sorted by decreasing AUC, with
-columns \code{model}, \code{auc}, \code{tss} and \code{threshold}.
+每模型一行、按 AUC 降序的数据框，含 \code{model}、\code{auc}、\code{tss}、\code{threshold}
+列。
 }
 \description{
-Evaluates each model on the same occurrence/background (or absence) points
-and returns a data.frame of metrics (AUC, TSS, maxTSS threshold) ranked by
-AUC. Useful for model selection.
+在相同存在/背景（或缺失）点上评估每个模型，返回按 AUC 排序的指标数据框（AUC、
+TSS、maxTSS 阈值）。用于模型选择。
 }

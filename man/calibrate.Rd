@@ -2,28 +2,26 @@
 % Please edit documentation in R/util.R
 \name{calibrate}
 \alias{calibrate}
-\title{Probability calibration}
+\title{概率校准}
 \usage{
 calibrate(object, occ, bg = NULL, absence = NULL, env = object$env)
 }
 \arguments{
-\item{object}{A \code{"spatioSDM_fit"} object from \code{\link[=fit_sdm]{fit_sdm()}}.}
+\item{object}{来自 \code{\link[=fit_sdm]{fit_sdm()}} 的 \code{"spatioSDM_fit"} 对象。}
 
-\item{occ}{Calibration occurrence points (ideally held-out, or a subset).}
+\item{occ}{校准分布点（理想上留出，或子集）。}
 
-\item{bg}{Background points, or \code{absence} for true absences.}
+\item{bg}{背景点，或 \code{absence} 表示真实缺失。}
 
-\item{absence}{Optional true-absence points.}
+\item{absence}{可选的真实缺失点。}
 
-\item{env}{SpatRaster of predictors (defaults to the training raster).}
+\item{env}{预测变量的 SpatRaster（默认用训练栅格）。}
 }
 \value{
-A \code{"spatioSDM_fit"} object with an attached calibration map; its
-\code{predict()} method returns calibrated probabilities.
+带附加校准映射的 \code{"spatioSDM_fit"} 对象；其 \code{predict()} 方法返回校准后的
+概率。
 }
 \description{
-Applies isotonic (monotonic) regression to map a model's raw predicted
-probabilities to observed occurrence frequencies, correcting systematic
-over- or under-confidence. Returns a calibrated model object that is
-otherwise used identically via \code{predict()}.
+应用等渗（单调）回归把模型原始预测概率映射到观测出现频率，纠正系统性的过度或
+不足自信。返回一个校准后的模型对象，其余用法经 \code{predict()} 与原来相同。
 }

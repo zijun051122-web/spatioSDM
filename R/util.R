@@ -1,20 +1,16 @@
-# Utility functions that round out the modelling workflow: binarising a
-# suitability map, comparing fitted models side-by-side, and probability
-# calibration.
+# 补全建模工作流的工具函数：适宜度地图二值化、并排比较拟合模型、概率校准。
 
-#' Binarise a suitability map
+#' 二值化适宜度地图
 #'
-#' Converts a continuous suitability raster into a binary presence/absence map
-#' by applying a threshold (cells `>= threshold` become 1, else 0). This is the
-#' standard operation needed before dispersal-constrained projection,
-#' time-step maps and richness stacking.
+#' 通过应用阈值把连续适宜度栅格转成二值存在/缺失地图（单元 `>= threshold` 变 1，
+#' 否则 0）。这是扩散约束投影、时间步图和丰富度堆叠之前所需的标准操作。
 #'
-#' @param suitability A SpatRaster of continuous suitability in `[0, 1]`, or a
-#'   `"spatioSDM_fit"` object (whose prediction is used).
-#' @param threshold Numeric. Binarisation threshold (see [thresholds()]).
-#' @param ... For `"spatioSDM_fit"` input, arguments passed to `predict()`.
+#' @param suitability `[0, 1]` 内连续适宜度的 SpatRaster，或 `"spatioSDM_fit"` 对象
+#'   （用其预测）。
+#' @param threshold 数值。二值化阈值（见 [thresholds()]）。
+#' @param ... 对 `"spatioSDM_fit"` 输入，传给 `predict()` 的参数。
 #'
-#' @return A single-layer SpatRaster with values 0/1 (named "presence").
+#' @return 值 0/1 的单层 SpatRaster（名为 "presence"）。
 #' @export
 #' @examples
 #' s <- terra::rast(nrows = 5, ncols = 5, vals = seq(0, 1, length.out = 25))
@@ -34,21 +30,19 @@ binary_map <- function(suitability, threshold, ...) {
   out
 }
 
-#' Compare fitted SDMs side-by-side
+#' 并排比较拟合的 SDM
 #'
-#' Evaluates each model on the same occurrence/background (or absence) points
-#' and returns a data.frame of metrics (AUC, TSS, maxTSS threshold) ranked by
-#' AUC. Useful for model selection.
+#' 在相同存在/背景（或缺失）点上评估每个模型，返回按 AUC 排序的指标数据框（AUC、
+#' TSS、maxTSS 阈值）。用于模型选择。
 #'
-#' @param models A named list of `"spatioSDM_fit"` objects, or a
-#'   `"spatioSDM_ensemble"`.
-#' @param occ Occurrence points to evaluate on.
-#' @param bg Background points, or `absence` for true absences.
-#' @param absence Optional true-absence points.
-#' @param env SpatRaster of predictors (defaults to the first model's).
+#' @param models `"spatioSDM_fit"` 对象的命名列表，或 `"spatioSDM_ensemble"`。
+#' @param occ 用于评估的分布点。
+#' @param bg 背景点，或 `absence` 表示真实缺失。
+#' @param absence 可选的真实缺失点。
+#' @param env 预测变量的 SpatRaster（默认用第一个模型的）。
 #'
-#' @return A data.frame with one row per model, sorted by decreasing AUC, with
-#'   columns `model`, `auc`, `tss` and `threshold`.
+#' @return 每模型一行、按 AUC 降序的数据框，含 `model`、`auc`、`tss`、`threshold`
+#'   列。
 #' @export
 compare_models <- function(models, occ, bg = NULL, absence = NULL, env = NULL) {
   if (inherits(models, "spatioSDM_ensemble")) models <- unclass(models)
@@ -72,21 +66,19 @@ compare_models <- function(models, occ, bg = NULL, absence = NULL, env = NULL) {
   out
 }
 
-#' Probability calibration
+#' 概率校准
 #'
-#' Applies isotonic (monotonic) regression to map a model's raw predicted
-#' probabilities to observed occurrence frequencies, correcting systematic
-#' over- or under-confidence. Returns a calibrated model object that is
-#' otherwise used identically via `predict()`.
+#' 应用等渗（单调）回归把模型原始预测概率映射到观测出现频率，纠正系统性的过度或
+#' 不足自信。返回一个校准后的模型对象，其余用法经 `predict()` 与原来相同。
 #'
-#' @param object A `"spatioSDM_fit"` object from [fit_sdm()].
-#' @param occ Calibration occurrence points (ideally held-out, or a subset).
-#' @param bg Background points, or `absence` for true absences.
-#' @param absence Optional true-absence points.
-#' @param env SpatRaster of predictors (defaults to the training raster).
+#' @param object 来自 [fit_sdm()] 的 `"spatioSDM_fit"` 对象。
+#' @param occ 校准分布点（理想上留出，或子集）。
+#' @param bg 背景点，或 `absence` 表示真实缺失。
+#' @param absence 可选的真实缺失点。
+#' @param env 预测变量的 SpatRaster（默认用训练栅格）。
 #'
-#' @return A `"spatioSDM_fit"` object with an attached calibration map; its
-#'   `predict()` method returns calibrated probabilities.
+#' @return 带附加校准映射的 `"spatioSDM_fit"` 对象；其 `predict()` 方法返回校准后的
+#'   概率。
 #' @export
 calibrate <- function(object, occ, bg = NULL, absence = NULL, env = object$env) {
   p <- .predict_values(object, .extract_at(env, occ))
@@ -101,14 +93,12 @@ calibrate <- function(object, occ, bg = NULL, absence = NULL, env = object$env) 
   raw <- c(p, b)
   y <- c(rep(1, length(p)), rep(0, length(b)))
 
-  # Isotonic regression: monotonic mapping raw -> fitted frequencies.
+  # 等渗回归：单调映射 raw -> 拟合频率。
   iso <- stats::isoreg(raw, y)
 
-  # Build a step-function lookup on the *sorted, deduplicated* knot points.
-  # iso$x[iso$ord] is sorted x; iso$yf is already aligned to that sorted x
-  # (isoreg returns yf in sorted-x order). Do NOT re-index yf with ord.
-  # When the input is already sorted, iso$ord is NULL and iso$x is already
-  # in sorted order.
+  # 在 *排序、去重* 的节点上构建阶跃函数查找。iso$x[iso$ord] 是排序 x；iso$yf 已
+  # 对齐到该排序 x（isoreg 以排序 x 顺序返回 yf）。不要再用 ord 重新索引 yf。当输入
+  # 已排序时，iso$ord 为 NULL 且 iso$x 已按排序顺序。
   xs <- if (is.null(iso$ord)) iso$x else iso$x[iso$ord]
   yf <- iso$yf
   keep <- c(TRUE, diff(xs) > 0)

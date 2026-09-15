@@ -2,26 +2,22 @@
 % Please edit documentation in R/invasion.R
 \name{establishment_probability}
 \alias{establishment_probability}
-\title{Establishment probability (Allee effect)}
+\title{建立概率（Allee 效应）}
 \usage{
 establishment_probability(abundance, threshold, shape = 1)
 }
 \arguments{
-\item{abundance}{SpatRaster of expected propagule pressure or founding
-population size (>= 0).}
+\item{abundance}{期望繁殖体压力或创始种群规模（>= 0）的 SpatRaster。}
 
-\item{threshold}{Numeric. The Allee threshold: abundance at which
-establishment probability reaches 50\%. Positive.}
+\item{threshold}{数值。Allee 阈值：建立概率达 50\% 处的丰度。正值。}
 
-\item{shape}{Numeric. Steepness of the sigmoid (higher = sharper threshold).}
+\item{shape}{数值。sigmoid 的陡度（越高阈值越锐利）。}
 }
 \value{
-A SpatRaster in \verb{[0, 1]}, named "establishment".
+\verb{[0, 1]} 内的 SpatRaster，名为 "establishment"。
 }
 \description{
-Models the probability that a founding population establishes, incorporating
-the Allee effect: small populations below a critical density often fail to
-establish (a key spread-modulating process highlighted by Gippet et al.
-2025, Biological Reviews). Establishment is modelled as a saturating
-(sigmoidal) function of the local propagule/abundance input.
+建模一个创始种群建立的概率，纳入 Allee 效应：低于临界密度的小种群往往无法建立
+（Gippet et al. 2025, Biological Reviews 强调的关键扩散调制过程）。建立被建模为
+局部繁殖体/丰度输入的饱和（sigmoid）函数。
 }

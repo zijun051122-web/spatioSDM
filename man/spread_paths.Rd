@@ -2,27 +2,25 @@
 % Please edit documentation in R/invasion.R
 \name{spread_paths}
 \alias{spread_paths}
-\title{Least-cost spread paths (corridors)}
+\title{最小代价传播路径（廊道）}
 \usage{
 spread_paths(cost, from, to, max_iter = 1e+05)
 }
 \arguments{
-\item{cost}{SpatRaster of resistance/cost (higher = harder to traverse).}
+\item{cost}{阻力/代价的 SpatRaster（越高越难穿越）。}
 
-\item{from}{Introduction source points (SpatVector or coordinate matrix).}
+\item{from}{引入源点（SpatVector 或坐标矩阵）。}
 
-\item{to}{Sensitive target points (SpatVector or coordinate matrix).}
+\item{to}{敏感目标点（SpatVector 或坐标矩阵）。}
 
-\item{max_iter}{Integer. Maximum back-trace steps per path.}
+\item{max_iter}{整数。每条路径的最大回溯步数。}
 }
 \value{
-A SpatVector of line geometries, one per target, with attributes
-\code{from} (source index; always 1 — paths are traced to the nearest source
-but the specific source is not recorded for multi-source inputs), \code{to}
-(target index) and \code{cost} (cumulative cost).
+线几何的 SpatVector，每个目标一条，属性含 \code{from}（源索引；恒为 1——路径
+回溯到最近源，但对多源输入不记录具体哪个源）、\code{to}（目标索引）和 \code{cost}（累积
+代价）。
 }
 \description{
-Computes least-cost paths from introduction sources to sensitive sites over a
-resistance surface, using cumulative cost distance plus gradient back-tracing
-(an 8-neighbour approximation of a raster least-cost path; zero dependencies).
+在阻力面上计算从引入源到敏感位点的最小代价路径，用累积代价距离加梯度回溯（栅格
+最小代价路径的 8 邻域近似；零依赖）。
 }

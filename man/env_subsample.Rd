@@ -2,34 +2,28 @@
 % Please edit documentation in R/env_subsample.R
 \name{env_subsample}
 \alias{env_subsample}
-\title{Environmentally stratified subsampling of occurrences}
+\title{分布点的环境分层子采样}
 \usage{
 env_subsample(occ, env, nbins = 25, pca = TRUE)
 }
 \arguments{
-\item{occ}{A SpatVector of occurrence points, or a data.frame/matrix whose
-first two columns are x and y coordinates.}
+\item{occ}{分布点的 SpatVector，或前两列为 x 与 y 坐标的数据框/矩阵。}
 
-\item{env}{A SpatRaster (single- or multi-layer) of the environmental
-variables to stratify by. Values are extracted at each occurrence.}
+\item{env}{用于分层的环境变量的 SpatRaster（单层或多层）。在每个分布点处提取值。}
 
-\item{nbins}{Integer. Number of bins per variable. The total number of bins
-is \code{nbins^nvars} (many will be empty). Default 25.}
+\item{nbins}{整数。每变量的箱数。总箱数为 \code{nbins^nvars}（许多为空）。默认 25。}
 
-\item{pca}{Logical or numeric. If \code{TRUE} (default), a scaled PCA is computed
-and binning proceeds on PC axes explaining >= 95\% of the variance; if a
-number, exactly that many PC axes are used; if \code{FALSE}, binning is on the
-raw variables. Categorical layers force raw binning (megaSDM behaviour).}
+\item{pca}{逻辑值或数值。若 \code{TRUE}（默认），计算尺度化 PCA 并在解释 >= 95\% 方差
+的 PC 轴上分箱；若是数值，用恰好那么多 PC 轴；若 \code{FALSE}，在原始变量上分箱。
+分类图层强制原值分箱（megaSDM 行为）。}
 }
 \value{
-A \code{SpatVector} of the retained occurrences, with an added attribute
-column \code{.bin} giving the environmental bin id of each point.
+保留分布点的 \code{SpatVector}，带一个额外属性列 \code{.bin}，给出每点的环境箱 id。
 }
 \description{
-Bins occurrence points in environmental space and keeps one point per bin,
-removing clustered / oversampled records while preserving the environmental
-range. This is the technique of Varela et al. (2014) and Castellanos et al.
-(2019), first made broadly available by megaSDM's \code{OccurrenceManagement()}.
+在环境空间里给分布点分箱，每箱保留一个点，去除聚集/过采样记录，同时保留环境
+范围。这是 Varela et al. (2014) 与 Castellanos et al. (2019) 的技术，由 megaSDM
+的 \code{OccurrenceManagement()} 首次广泛提供。
 }
 \examples{
 r <- terra::rast(nrows = 10, ncols = 10, xmin = 0, xmax = 10, ymin = 0, ymax = 10,

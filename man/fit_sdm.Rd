@@ -2,7 +2,7 @@
 % Please edit documentation in R/model.R
 \name{fit_sdm}
 \alias{fit_sdm}
-\title{Fit a species distribution model}
+\title{拟合一个物种分布模型}
 \usage{
 fit_sdm(
   occ,
@@ -22,50 +22,45 @@ fit_sdm(
 )
 }
 \arguments{
-\item{occ}{Occurrence points: a SpatVector or 2-column matrix/data.frame of
-(x, y) coordinates.}
+\item{occ}{分布点：SpatVector 或 2 列 (x, y) 坐标的矩阵/数据框。}
 
-\item{env}{SpatRaster of environmental predictors. Layer names become the
-model's variable names and must be present (in any order) when predicting.}
+\item{env}{环境预测变量的 SpatRaster。图层名成为模型变量名，预测时必须存在
+（顺序不限）。}
 
-\item{bg}{Background (pseudo-absence) points, same accepted formats as \code{occ}.
-For presence-only modelling; background records are treated as the
-contrast to presence. Provide \code{bg} \emph{or} \code{absence}, not both.}
+\item{bg}{背景（伪缺失）点，可接受格式同 \code{occ}。用于仅存在型建模；背景记录
+作为与存在的对照。提供 \code{bg} \emph{或} \code{absence}，不要同时提供。}
 
-\item{absence}{Optional true-absence points (presence/absence modelling).}
+\item{absence}{可选的真实缺失点（存在/缺失建模）。}
 
-\item{method}{Character. One of \code{"maxnet"}, \code{"glm"}, \code{"gam"}, \code{"gbm"},
-\code{"randomForest"}.}
+\item{method}{字符串，取 \code{"maxnet"}、\code{"glm"}、\code{"gam"}、\code{"gbm"}、
+\code{"randomForest"} 之一。}
 
-\item{classes}{Character. Feature classes for \code{"maxnet"} (passed to
-\code{maxnet.formula}), e.g. \code{"l"}, \code{"lq"}, \code{"lqp"}, \code{"lqph"}, \code{"lqpht"}.}
+\item{classes}{字符串。\code{"maxnet"} 的特征类（传给 \code{maxnet.formula}），
+如 \code{"l"}、\code{"lq"}、\code{"lqp"}、\code{"lqph"}、\code{"lqpht"}。}
 
-\item{regmult}{Numeric. Regularisation multiplier for \code{"maxnet"}.}
+\item{regmult}{数值。\code{"maxnet"} 的正则化乘子。}
 
-\item{gam_k}{Numeric. Basis dimension \code{k} for the smooth terms of \code{"gam"}
-(\code{-1} leaves the default).}
+\item{gam_k}{数值。\code{"gam"} 平滑项的基维数 \code{k}（\code{-1} 表示用默认值）。}
 
-\item{interaction.depth, n.trees, shrinkage}{Numeric. \code{"gbm"} hyper-parameters.}
+\item{interaction.depth, n.trees, shrinkage}{数值。\code{"gbm"} 超参数。}
 
-\item{mtry}{Integer or \code{NULL}. \code{"randomForest"} \code{mtry} (NULL = default).}
+\item{mtry}{整数或 \code{NULL}。\code{"randomForest"} 的 \code{mtry}（NULL = 默认）。}
 
-\item{weight}{Optional numeric vector of observation weights, one per
-occurrence and (if supplied) background/absence row, in that order. This
-enables integrating different data types (e.g. abundance or sampling
-effort as weights; see \code{intSDM}, McQuillan et al. 2025). Supported by
-\code{"glm"}, \code{"gam"} and \code{"gbm"}; other methods error if weights are given.}
+\item{weight}{可选的观测权重数值向量，每个存在点一条，其后（若提供）每个
+背景/缺失点一条，按此顺序。这可用于整合不同数据类型（如以丰度或采样
+努力度作为权重；见 \code{intSDM}，McQuillan et al. 2025）。\code{"glm"}、\code{"gam"}、
+\code{"gbm"} 支持；其他方法若给权重则报错。}
 
-\item{...}{Further arguments passed to the underlying model function.}
+\item{...}{传给底层模型函数的额外参数。}
 }
 \value{
-An object of class \code{"spatioSDM_fit"} with \code{model}, \code{method},
-\code{varnames} and \code{env} components, and a \code{predict()} method.
+一个 \code{"spatioSDM_fit"} 类对象，含 \code{model}、\code{method}、\code{varnames}、
+\code{env} 组件，并带 \code{predict()} 方法。
 }
 \description{
-Fits a presence/background (or presence/absence) SDM using one of several
-algorithms: MaxEnt-like elastic-net (\code{"maxnet"}), logistic regression
-(\code{"glm"}), generalised additive model (\code{"gam"}), gradient boosting (\code{"gbm"})
-or random forest (\code{"randomForest"}).
+用以下几种算法之一拟合存在/背景（或存在/缺失）SDM：类 MaxEnt 弹性网络
+（\code{"maxnet"}）、逻辑回归（\code{"glm"}）、广义加性模型（\code{"gam"}）、梯度提升
+（\code{"gbm"}）或随机森林（\code{"randomForest"}）。
 }
 \examples{
 env <- terra::rast(list(x1 = terra::rast(nrows = 8, ncols = 8, vals = rnorm(64)),

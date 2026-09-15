@@ -2,7 +2,7 @@
 % Please edit documentation in R/adm.R
 \name{fit_adm}
 \alias{fit_adm}
-\title{Fit an abundance-based species distribution model}
+\title{拟合一个基于丰度的物种分布模型}
 \usage{
 fit_adm(
   occ,
@@ -14,29 +14,26 @@ fit_adm(
 )
 }
 \arguments{
-\item{occ}{A SpatVector with an attribute column holding abundance counts, or
-a 3-column matrix/data.frame \verb{(x, y, abundance)}.}
+\item{occ}{带丰度计数属性列的 SpatVector，或 3 列矩阵/数据框 \verb{(x, y, abundance)}。}
 
-\item{env}{SpatRaster of environmental predictors.}
+\item{env}{环境预测变量的 SpatRaster。}
 
-\item{field}{Character. Name of the SpatVector attribute column containing
-abundance. Ignored when \code{occ} is a matrix/data.frame (third column is
-used).}
+\item{field}{字符串。含丰度的 SpatVector 属性列名。当 \code{occ} 是矩阵/数据框时忽略
+（用第三列）。}
 
-\item{method}{Character. \code{"poisson"}, \code{"negbin"} (negative-binomial via
-\code{MASS::glm.nb()}) or \code{"gam_poisson"} (Poisson GAM via \code{mgcv::gam()}).}
+\item{method}{字符串。\code{"poisson"}、\code{"negbin"}（经 \code{MASS::glm.nb()} 的负二项）或
+\code{"gam_poisson"}（经 \code{mgcv::gam()} 的 Poisson GAM）。}
 
-\item{gam_k}{Numeric. Basis dimension for smooth terms (only \code{"gam_poisson"}).}
+\item{gam_k}{数值。平滑项基维数（仅 \code{"gam_poisson"}）。}
 
-\item{...}{Further arguments passed to the underlying model function.}
+\item{...}{传给底层模型函数的额外参数。}
 }
 \value{
-An object of class \code{"spatioSDM_adm_fit"} with a \code{predict()} method.
+\code{"spatioSDM_adm_fit"} 类对象，带 \code{predict()} 方法。
 }
 \description{
-Models species abundance (counts) against environmental predictors using a
-count regression. This is the analogue of \code{fit_sdm()} for abundance data,
-following the approach of the \code{adm} package (Gagné & Guisan 2025).
+用计数回归对物种丰度（计数）建模环境预测变量。这是 \code{fit_sdm()} 对丰度数据的
+对应物，遵循 \code{adm} 包（Gagné & Guisan 2025）的方法。
 }
 \examples{
 env <- terra::rast(list(x1 = terra::rast(nrows = 8, ncols = 8, vals = rnorm(64))))

@@ -2,7 +2,7 @@
 % Please edit documentation in R/diagnostics.R
 \name{variable_importance}
 \alias{variable_importance}
-\title{Permutation variable importance}
+\title{置换变量重要性}
 \usage{
 variable_importance(
   object,
@@ -15,44 +15,40 @@ variable_importance(
 )
 }
 \arguments{
-\item{object}{A \code{"spatioSDM_fit"} object from \code{\link[=fit_sdm]{fit_sdm()}}.}
+\item{object}{来自 \code{\link[=fit_sdm]{fit_sdm()}} 的 \code{"spatioSDM_fit"} 对象。}
 
-\item{occ}{Occurrence points (held-out or training).}
+\item{occ}{分布点（留出或训练）。}
 
-\item{bg}{Background points (or \code{absence} for true absences).}
+\item{bg}{背景点（或 \code{absence} 表示真实缺失）。}
 
-\item{absence}{Optional true-absence points.}
+\item{absence}{可选的真实缺失点。}
 
-\item{n_perm}{Integer. Number of random permutations per variable. Default 20.}
+\item{n_perm}{整数。每变量的随机置换次数。默认 20。}
 
-\item{seed}{Integer seed for reproducible permutations.}
+\item{seed}{可复现置换的整数种子。}
 
-\item{env}{SpatRaster of predictors (defaults to the training raster).}
+\item{env}{预测变量的 SpatRaster（默认用训练栅格）。}
 }
 \value{
-A data.frame with columns \code{variable}, \code{importance} (mean AUC drop)
-and \code{sd} (across permutations), sorted by decreasing importance.
+一个数据框，含 \code{variable}、\code{importance}（AUC 下降均值）与 \code{sd}（跨置换），
+按重要性降序排序。
 }
 \description{
-Quantifies the contribution of each predictor by permuting its values and
-measuring the resulting drop in AUC (mean over \code{n_perm} random permutations).
-A larger value indicates a more important variable.
+通过置换每个预测变量的值并测量由此产生的 AUC 下降（\code{n_perm} 次随机置换的均值）来
+量化其贡献。值越大表示变量越重要。
 }
 \details{
-\strong{Choice of algorithm matters for interpretability.} In empirical testing
-(fire ant, ragweed, purple loosestrife, Asian tiger mosquito), \code{maxnet}
-produced much sharper, more interpretable importance rankings than
-\code{randomForest}, which spreads importance thinly across correlated predictors.
-The \code{maxnet} L1-regularisation suppresses redundant variables and concentrates
-importance on the true drivers. Prefer a \code{maxnet}-fitted model for variable
-importance; use other backends only when a strong a priori reason exists.
+\strong{算法选择对可解释性很重要。} 经验测试（红火蚁、豚草、千屈菜、白纹伊蚊）中，
+\code{maxnet} 产生的重要性排序比 \code{randomForest} 清晰得多——后者会把重要性摊薄到强相关
+的预测变量上。\code{maxnet} 的 L1 正则化抑制冗余变量、把重要性集中到真正主导者。
+变量重要性分析优先用 \code{maxnet} 拟合的模型；仅在存在强先验理由时才用其他后端。
 }
 \examples{
 env <- terra::rast(list(x1 = terra::rast(nrows = 8, ncols = 8, vals = rnorm(64)),
                         x2 = terra::rast(nrows = 8, ncols = 8, vals = rnorm(64))))
 occ <- terra::vect(cbind(x = c(1, 2, 3), y = c(1, 2, 1)))
 bg <- terra::spatSample(terra::ext(env), 30, lonlat = FALSE)
-# Prefer maxnet for interpretable importance (see Details).
+# 为可解释的重要性优先用 maxnet（见 Details）。
 m <- fit_sdm(occ, env, bg = bg, method = "maxnet")
 variable_importance(m, occ, bg = bg, n_perm = 5, seed = 1)
 }

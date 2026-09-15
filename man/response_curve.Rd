@@ -2,24 +2,23 @@
 % Please edit documentation in R/diagnostics.R
 \name{response_curve}
 \alias{response_curve}
-\title{Response (partial dependence) curve}
+\title{响应（部分依赖）曲线}
 \usage{
 response_curve(object, variable, env = object$env, n = 50)
 }
 \arguments{
-\item{object}{A \code{"spatioSDM_fit"} object from \code{\link[=fit_sdm]{fit_sdm()}}.}
+\item{object}{来自 \code{\link[=fit_sdm]{fit_sdm()}} 的 \code{"spatioSDM_fit"} 对象。}
 
-\item{variable}{Character. Name of the predictor to vary.}
+\item{variable}{字符串。要变化的预测变量名。}
 
-\item{env}{SpatRaster of predictors (defaults to the training raster).}
+\item{env}{预测变量的 SpatRaster（默认用训练栅格）。}
 
-\item{n}{Integer. Number of points along the variable's range. Default 50.}
+\item{n}{整数。沿变量范围的点数。默认 50。}
 }
 \value{
-A data.frame with columns \code{value} and \code{suitability}.
+一个数据框，含 \code{value} 与 \code{suitability} 列。
 }
 \description{
-Computes the predicted suitability along the range of one variable while
-holding all other predictors at their median (a partial-dependence curve).
-This is the analogue of \code{dismo::response()} for any \code{spatioSDM_fit} model.
+在一个变量范围内、其他预测变量固定在中位数处，计算预测适宜度（部分依赖曲线）。
+这是任意 \code{spatioSDM_fit} 模型的 \code{dismo::response()} 对应物。
 }

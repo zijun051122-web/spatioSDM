@@ -2,21 +2,21 @@
 % Please edit documentation in R/dispersal.R
 \name{p_dispersal}
 \alias{p_dispersal}
-\title{Probability of dispersing at least a given distance}
+\title{至少扩散给定距离的概率}
 \usage{
 p_dispersal(d, ...)
 }
 \arguments{
-\item{d}{Numeric vector of distances (same units as \code{rate}).}
+\item{d}{距离的数值向量（单位同 \code{rate}）。}
 
-\item{...}{Arguments passed to \code{\link[=dispersal_kernel]{dispersal_kernel()}}.}
+\item{...}{传给 \code{\link[=dispersal_kernel]{dispersal_kernel()}} 的参数。}
 }
 \value{
-Numeric vector of probabilities in \verb{[0, 1]}.
+\verb{[0, 1]} 内概率的数值向量。
 }
 \description{
-Thin convenience wrapper around \code{dispersal_kernel()}: evaluates a kernel at
-one or more distances. Provided mainly for readability in downstream code.
+\code{dispersal_kernel()} 的薄便捷封装：在一个或多个距离处评估核。主要为下游代码
+的可读性提供。
 }
 \examples{
 p_dispersal(c(0, 1, 5, 50), "exponential", rate = 10)

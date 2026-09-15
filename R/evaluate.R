@@ -1,8 +1,7 @@
-# Model evaluation: AUC and TSS, dependency-free (rank-based AUC, threshold-
-# based TSS). Used by tune_sdm() for cross-validated selection and available
-# standalone via evaluate_sdm().
+# 模型评估：AUC 与 TSS，零依赖（基于秩的 AUC，基于阈值的 TSS）。供 tune_sdm()
+# 做交叉验证选择使用，也可通过 evaluate_sdm() 独立使用。
 
-# Area under the ROC curve by the Mann-Whitney U / rank formula.
+# 用 Mann-Whitney U / 秩公式计算 ROC 曲线下面积。
 .auc <- function(pres_pred, bg_pred) {
   n1 <- length(pres_pred); n0 <- length(bg_pred)
   if (n1 == 0 || n0 == 0) return(NA_real_)
@@ -10,7 +9,7 @@
   (sum(r[seq_len(n1)]) - n1 * (n1 + 1) / 2) / (n1 * n0)
 }
 
-# Threshold maximising sensitivity + specificity - 1 (maxTSS).
+# 最大化 灵敏度 + 特异度 - 1（maxTSS）的阈值。
 .max_tss_threshold <- function(pres_pred, bg_pred) {
   cand <- sort(unique(c(pres_pred, bg_pred)))
   best <- -Inf; best_thr <- NA_real_
@@ -26,20 +25,19 @@
   best_thr
 }
 
-#' Evaluate a fitted SDM on held-out points
+#' 在留出点上评估拟合的 SDM
 #'
-#' Computes the area under the ROC curve (AUC) and the true skill statistic
-#' (TSS, at the maxTSS threshold) of a fitted model on a set of occurrence and
-#' background/absence points.
+#' 计算拟合模型在一组存在与背景/缺失点上的 ROC 曲线下面积（AUC）和真实技巧
+#' 统计量（TSS，在 maxTSS 阈值处）。
 #'
-#' @param object A `"spatioSDM_fit"` object from [fit_sdm()].
-#' @param occ Occurrence points to evaluate (typically held-out).
-#' @param bg Background points, or `absence` for true absences.
-#' @param absence Optional true-absence points.
-#' @param env SpatRaster of predictors (defaults to the training raster).
+#' @param object 来自 [fit_sdm()] 的 `"spatioSDM_fit"` 对象。
+#' @param occ 要评估的存在点（通常是留出点）。
+#' @param bg 背景点，或 `absence` 表示真实缺失。
+#' @param absence 可选的真实缺失点。
+#' @param env 预测变量的 SpatRaster（默认用训练栅格）。
 #'
-#' @return A named list with `auc`, `tss`, `threshold` (maxTSS cutoff),
-#'   `n_pres` and `n_bg`.
+#' @return 一个命名列表，含 `auc`、`tss`、`threshold`（maxTSS 阈值）、
+#'   `n_pres` 与 `n_bg`。
 #' @export
 evaluate_sdm <- function(object, occ, bg = NULL, absence = NULL, env = object$env) {
   occ_pred <- .predict_points(object, occ, env)

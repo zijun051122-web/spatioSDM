@@ -2,33 +2,29 @@
 % Please edit documentation in R/diagnostics.R
 \name{thresholds}
 \alias{thresholds}
-\title{Common presence/absence thresholds}
+\title{常见存在/缺失阈值}
 \usage{
 thresholds(object, occ, bg = NULL, absence = NULL, env = object$env)
 }
 \arguments{
-\item{object}{A \code{"spatioSDM_fit"} object from \code{\link[=fit_sdm]{fit_sdm()}}.}
+\item{object}{来自 \code{\link[=fit_sdm]{fit_sdm()}} 的 \code{"spatioSDM_fit"} 对象。}
 
-\item{occ}{Occurrence points.}
+\item{occ}{分布点。}
 
-\item{bg}{Background points (or \code{absence} for true absences).}
+\item{bg}{背景点（或 \code{absence} 表示真实缺失）。}
 
-\item{absence}{Optional true-absence points.}
+\item{absence}{可选的真实缺失点。}
 
-\item{env}{SpatRaster of predictors (defaults to the training raster).}
+\item{env}{预测变量的 SpatRaster（默认用训练栅格）。}
 }
 \value{
-A named numeric vector with thresholds: \code{maxTSS} (maximise
-sensitivity + specificity - 1), \code{kappa} (maximise Cohen's kappa),
-\code{equal_sens_spec} (sensitivity = specificity), \code{MTP} (minimum training
-presence; the minimum predicted value at a presence), \code{LPT} (lowest
-presence threshold, the 10th percentile of presence predictions),
-\code{sensitivity0.8} / \code{sensitivity0.9} / \code{sensitivity0.95} (thresholds giving
-those sensitivities) and \code{specificity0.8} (threshold giving 0.8
-specificity).
+含阈值的命名数值向量：\code{maxTSS}（最大化 灵敏度 + 特异度 - 1）、\code{kappa}
+（最大化 Cohen's kappa）、\code{equal_sens_spec}（灵敏度 = 特异度）、\code{MTP}（最小训练
+存在；存在点处的最小预测值）、\code{LPT}（最低存在阈值，存在预测的第 10 百分位）、
+\code{sensitivity0.8} / \code{sensitivity0.9} / \code{sensitivity0.95}（给出那些灵敏度的阈值）
+和 \code{specificity0.8}（给出 0.8 特异度的阈值）。
 }
 \description{
-Computes several widely used thresholds for converting a continuous
-suitability prediction into a binary map (following \code{dismo::threshold()} and
-the methods surveyed in Liu et al. 2025, Divers. Distrib., doi:10.1111/ddi.70019).
+计算几个广泛使用的、把连续适宜度预测转成二值地图的阈值（遵循 \code{dismo::threshold()}
+和 Liu et al. 2025, Divers. Distrib., doi:10.1111/ddi.70019 综述的方法）。
 }

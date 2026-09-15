@@ -2,26 +2,24 @@
 % Please edit documentation in R/util.R
 \name{binary_map}
 \alias{binary_map}
-\title{Binarise a suitability map}
+\title{二值化适宜度地图}
 \usage{
 binary_map(suitability, threshold, ...)
 }
 \arguments{
-\item{suitability}{A SpatRaster of continuous suitability in \verb{[0, 1]}, or a
-\code{"spatioSDM_fit"} object (whose prediction is used).}
+\item{suitability}{\verb{[0, 1]} 内连续适宜度的 SpatRaster，或 \code{"spatioSDM_fit"} 对象
+（用其预测）。}
 
-\item{threshold}{Numeric. Binarisation threshold (see \code{\link[=thresholds]{thresholds()}}).}
+\item{threshold}{数值。二值化阈值（见 \code{\link[=thresholds]{thresholds()}}）。}
 
-\item{...}{For \code{"spatioSDM_fit"} input, arguments passed to \code{predict()}.}
+\item{...}{对 \code{"spatioSDM_fit"} 输入，传给 \code{predict()} 的参数。}
 }
 \value{
-A single-layer SpatRaster with values 0/1 (named "presence").
+值 0/1 的单层 SpatRaster（名为 "presence"）。
 }
 \description{
-Converts a continuous suitability raster into a binary presence/absence map
-by applying a threshold (cells \verb{>= threshold} become 1, else 0). This is the
-standard operation needed before dispersal-constrained projection,
-time-step maps and richness stacking.
+通过应用阈值把连续适宜度栅格转成二值存在/缺失地图（单元 \verb{>= threshold} 变 1，
+否则 0）。这是扩散约束投影、时间步图和丰富度堆叠之前所需的标准操作。
 }
 \examples{
 s <- terra::rast(nrows = 5, ncols = 5, vals = seq(0, 1, length.out = 25))

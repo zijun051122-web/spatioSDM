@@ -2,7 +2,7 @@
 % Please edit documentation in R/tune.R
 \name{tune_sdm}
 \alias{tune_sdm}
-\title{Tune an SDM by spatial block cross-validation}
+\title{用空间分块交叉验证调优 SDM}
 \usage{
 tune_sdm(
   occ,
@@ -19,41 +19,37 @@ tune_sdm(
 )
 }
 \arguments{
-\item{occ}{Occurrence points (SpatVector or 2-column matrix/data.frame).}
+\item{occ}{分布点（SpatVector 或 2 列矩阵/数据框）。}
 
-\item{env}{SpatRaster of predictors.}
+\item{env}{预测变量的 SpatRaster。}
 
-\item{bg}{Background points (or \code{absence} for true absences).}
+\item{bg}{背景点（或 \code{absence} 表示真实缺失）。}
 
-\item{absence}{Optional true-absence points.}
+\item{absence}{可选的真实缺失点。}
 
-\item{method}{Modelling method passed to \code{\link[=fit_sdm]{fit_sdm()}}.}
+\item{method}{传给 \code{\link[=fit_sdm]{fit_sdm()}} 的建模方法。}
 
-\item{k}{Integer >= 2. Number of spatial folds.}
+\item{k}{整数 >= 2。空间折叠数。}
 
-\item{seed}{Integer seed for fold assignment.}
+\item{seed}{折分配的种子。}
 
-\item{param_grid}{Optional data.frame of hyper-parameter combinations (one
-row per combination, columns named after \code{\link[=fit_sdm]{fit_sdm()}} arguments). If
-\code{NULL}, a method-specific default grid is used.}
+\item{param_grid}{可选的超参数组合数据框（每行一个组合，列名与 \code{\link[=fit_sdm]{fit_sdm()}}
+参数同名）。若为 \code{NULL}，使用方法专属的默认网格。}
 
-\item{parallel}{Logical. If \code{TRUE}, the (parameter x fold) evaluations are
-run in parallel via \code{future.apply::future_lapply()}, using the plan
-configured by the caller (e.g. \code{future::plan(future::multisession)}).}
+\item{parallel}{逻辑值。若 \code{TRUE}，(参数 x 折叠) 的评估通过
+\code{future.apply::future_lapply()} 并行运行，使用调用者配置的计划
+（如 \code{future::plan(future::multisession)}）。}
 
-\item{workers}{Optional integer. When \code{parallel = TRUE} and \code{workers} is
-given, a \code{multisession} plan with that many workers is set up for this call
-and reset to \code{sequential} afterwards.}
+\item{workers}{可选整数。当 \code{parallel = TRUE} 且给了 \code{workers} 时，为此调用
+设置具有该数量的 \code{multisession} 计划，之后重置为 \code{sequential}。}
 
-\item{...}{Additional arguments passed through to \code{\link[=fit_sdm]{fit_sdm()}}.}
+\item{...}{传给 \code{\link[=fit_sdm]{fit_sdm()}} 的额外参数。}
 }
 \value{
-A list with \code{best_params} (data.frame), \code{best_model}
-(\code{"spatioSDM_fit"}, refit on all data) and \code{results} (data.frame of the
-grid plus \code{auc_mean} and \code{auc_sd}).
+一个列表，含 \code{best_params}（数据框）、\code{best_model}（\code{"spatioSDM_fit"}，
+在全部数据上重拟合）与 \code{results}（网格加上 \code{auc_mean} 与 \code{auc_sd} 的数据框）。
 }
 \description{
-Grid-searches the hyper-parameters of a modelling method, evaluating each
-combination by the mean cross-validated AUC computed on spatially contiguous
-folds (via \code{\link[=spatial_block_cv]{spatial_block_cv()}}), then refits the best model on all data.
+网格搜索某个建模方法的超参数，每个组合用（通过 \code{\link[=spatial_block_cv]{spatial_block_cv()}} 得到的）
+空间连续折叠上的交叉验证 AUC 均值评估，然后在全部数据上重拟合最优模型。
 }

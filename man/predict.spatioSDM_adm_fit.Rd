@@ -2,22 +2,22 @@
 % Please edit documentation in R/adm.R
 \name{predict.spatioSDM_adm_fit}
 \alias{predict.spatioSDM_adm_fit}
-\title{Predict from a fitted abundance model}
+\title{从拟合的丰度模型预测}
 \usage{
 \method{predict}{spatioSDM_adm_fit}(object, newdata, ...)
 }
 \arguments{
-\item{object}{A \code{"spatioSDM_adm_fit"} object from \code{\link[=fit_adm]{fit_adm()}}.}
+\item{object}{来自 \code{\link[=fit_adm]{fit_adm()}} 的 \code{"spatioSDM_adm_fit"} 对象。}
 
-\item{newdata}{A SpatRaster of predictors (returns a SpatRaster of predicted
-abundance) or a data.frame/matrix of predictor values (numeric vector).}
+\item{newdata}{预测变量的 SpatRaster（返回预测丰度的 SpatRaster）或预测变量值的
+数据框/矩阵（数值向量）。}
 
-\item{...}{Ignored.}
+\item{...}{忽略。}
 }
 \value{
-A SpatRaster (named "abundance") or a numeric vector of non-negative
-predicted abundances (on the response scale, i.e. counts).
+一个 SpatRaster（名为 "abundance"）或非负预测丰度（响应尺度，即计数）的
+数值向量。
 }
 \description{
-Predict from a fitted abundance model
+从拟合的丰度模型预测
 }

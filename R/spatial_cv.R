@@ -1,34 +1,28 @@
-# Spatial (and environmental) block cross-validation.
+# 空间（与环境）分块交叉验证。
 #
-# megaSDM relies on random data-holdout or a user-supplied validation set, but
-# does not provide spatial blocking. Random splits leak information through
-# spatial autocorrelation and inflate apparent model performance. This module
-# provides three blocking schemes inspired by the `blockCV` package (Valavi
-# et al. 2019): k-means coordinate blocking, checkerboard blocking, and
-# environmental (k-means on predictors) blocking.
+# megaSDM 依赖随机数据留出或用户提供的验证集，但不提供空间分块。随机划分会通过
+# 空间自相关泄露信息、抬高表观模型性能。本模块提供受 `blockCV` 包（Valavi et al.
+# 2019）启发的三种分块方案：k-means 坐标分块、棋盘格分块、环境（预测变量上 k-means）
+# 分块。
 
-#' Assign points to spatial or environmental blocks for cross-validation
+#' 为交叉验证把点分配到空间或环境分块
 #'
-#' Partitions occurrence points into `k` folds using one of three blocking
-#' strategies (Valavi et al. 2019):
+#' 用三种分块策略之一（Valavi et al. 2019）把分布点划分成 `k` 折：
 #'
-#' - `"kmeans"`: k-means on coordinates (fast, dependency-free approximation
-#'   to contiguous spatial blocks).
-#' - `"checkerboard"`: overlays a regular grid and assigns adjacent cells to
-#'   different folds, so no two neighbouring blocks share a fold.
-#' - `"environmental"`: k-means on standardised environmental values, grouping
-#'   points with similar environments (environmental blocking, not spatial).
+#' - `"kmeans"`：坐标上 k-means（快速、零依赖的连续空间分块近似）。
+#' - `"checkerboard"`：叠加规则网格，相邻单元分到不同折，使任意两个相邻块不同折。
+#' - `"environmental"`：标准化环境值上的 k-means，把环境相似的点归一组（环境分块，
+#'   非空间）。
 #'
-#' @param occ A SpatVector or 2-column matrix/data.frame of (x, y) coordinates.
-#' @param k Integer >= 2. Number of folds/blocks.
-#' @param seed Integer seed for reproducibility.
-#' @param method Character. Blocking strategy (see Details).
-#' @param env SpatRaster of predictors. Required when `method = "environmental"`.
-#' @param size Numeric. Block size (edge length) in map units for
-#'   `"checkerboard"`. If `NULL` (default), it is derived from the point extent
-#'   so the grid has roughly `4 * k` occupied blocks.
+#' @param occ (x, y) 坐标的 SpatVector 或 2 列矩阵/数据框。
+#' @param k 整数 >= 2。折/块数。
+#' @param seed 可复现的种子。
+#' @param method 字符串。分块策略（见 Details）。
+#' @param env 预测变量的 SpatRaster。`method = "environmental"` 时必需。
+#' @param size 数值。`"checkerboard"` 的块尺寸（边长，地图单位）。若 `NULL`
+#'   （默认），从点范围推导，使网格约有 `4 * k` 个被占据块。
 #'
-#' @return An integer vector of fold assignments (1..k), one per point.
+#' @return 折分配的整数向量（1..k），每点一个。
 #' @export
 #' @examples
 #' xy <- cbind(x = runif(100, 0, 100), y = runif(100, 0, 100))
@@ -57,8 +51,8 @@ spatial_block_cv <- function(occ, k = 5, seed = 1,
   )
 }
 
-# Checkerboard blocking (Valavi et al. 2019): a regular grid over the extent,
-# with fold id = (row + col) mod k so adjacent cells land in different folds.
+# 棋盘格分块（Valavi et al. 2019）：范围上的规则网格，折 id = (行 + 列) mod k，
+# 使相邻单元落入不同折。
 .checkerboard_folds <- function(crd, k, size) {
   if (is.null(size)) {
     ext <- apply(crd, 2, function(z) diff(range(z)))
@@ -72,7 +66,7 @@ spatial_block_cv <- function(occ, k = 5, seed = 1,
   as.integer(((row + col) %% k) + 1L)
 }
 
-# Environmental blocking (Valavi et al. 2019): k-means on standardised env values.
+# 环境分块（Valavi et al. 2019）：标准化环境值上的 k-means。
 .environmental_folds <- function(occ, env, k, seed) {
   if (is.null(env) || !inherits(env, "SpatRaster")) {
     stop("`env` (SpatRaster) is required for method = \"environmental\".")
@@ -85,7 +79,7 @@ spatial_block_cv <- function(occ, k = 5, seed = 1,
   set.seed(seed)
   km <- stats::kmeans(scale(as.matrix(ex[ok, , drop = FALSE])),
                       centers = k, iter.max = 100, nstart = 5)
-  # Map back to original point order; points with missing env get fold NA.
+  # 映射回原点顺序；环境缺失的点折为 NA。
   full <- rep(NA_integer_, nrow(pts))
   full[ok] <- as.integer(km$cluster)
   full

@@ -1,38 +1,32 @@
-# Hyper-parameter tuning by spatial block cross-validation.
+# 基于空间分块交叉验证的超参数调优。
 #
-# megaSDM lets the user set MaxEnt parameters by hand but provides no automated
-# tuning; kuenm provides tuning but is tightly coupled to the MaxEnt Java
-# program. Here we do a generic grid search whose evaluation metric (AUC) is
-# computed on spatially blocked folds, so the selection is honest under spatial
-# autocorrelation.
+# megaSDM 让用户手动设置 MaxEnt 参数但没有自动化调优；kuenm 提供调优但紧耦合
+# MaxEnt Java 程序。这里做一个通用的网格搜索，其评估指标（AUC）在空间分块折叠
+# 上计算，使选择在空间自相关下诚实。
 
-#' Tune an SDM by spatial block cross-validation
+#' 用空间分块交叉验证调优 SDM
 #'
-#' Grid-searches the hyper-parameters of a modelling method, evaluating each
-#' combination by the mean cross-validated AUC computed on spatially contiguous
-#' folds (via [spatial_block_cv()]), then refits the best model on all data.
+#' 网格搜索某个建模方法的超参数，每个组合用（通过 [spatial_block_cv()] 得到的）
+#' 空间连续折叠上的交叉验证 AUC 均值评估，然后在全部数据上重拟合最优模型。
 #'
-#' @param occ Occurrence points (SpatVector or 2-column matrix/data.frame).
-#' @param env SpatRaster of predictors.
-#' @param bg Background points (or `absence` for true absences).
-#' @param absence Optional true-absence points.
-#' @param method Modelling method passed to [fit_sdm()].
-#' @param k Integer >= 2. Number of spatial folds.
-#' @param seed Integer seed for fold assignment.
-#' @param param_grid Optional data.frame of hyper-parameter combinations (one
-#'   row per combination, columns named after [fit_sdm()] arguments). If
-#'   `NULL`, a method-specific default grid is used.
-#' @param parallel Logical. If `TRUE`, the (parameter x fold) evaluations are
-#'   run in parallel via `future.apply::future_lapply()`, using the plan
-#'   configured by the caller (e.g. `future::plan(future::multisession)`).
-#' @param workers Optional integer. When `parallel = TRUE` and `workers` is
-#'   given, a `multisession` plan with that many workers is set up for this call
-#'   and reset to `sequential` afterwards.
-#' @param ... Additional arguments passed through to [fit_sdm()].
+#' @param occ 分布点（SpatVector 或 2 列矩阵/数据框）。
+#' @param env 预测变量的 SpatRaster。
+#' @param bg 背景点（或 `absence` 表示真实缺失）。
+#' @param absence 可选的真实缺失点。
+#' @param method 传给 [fit_sdm()] 的建模方法。
+#' @param k 整数 >= 2。空间折叠数。
+#' @param seed 折分配的种子。
+#' @param param_grid 可选的超参数组合数据框（每行一个组合，列名与 [fit_sdm()]
+#'   参数同名）。若为 `NULL`，使用方法专属的默认网格。
+#' @param parallel 逻辑值。若 `TRUE`，(参数 x 折叠) 的评估通过
+#'   `future.apply::future_lapply()` 并行运行，使用调用者配置的计划
+#'   （如 `future::plan(future::multisession)`）。
+#' @param workers 可选整数。当 `parallel = TRUE` 且给了 `workers` 时，为此调用
+#'   设置具有该数量的 `multisession` 计划，之后重置为 `sequential`。
+#' @param ... 传给 [fit_sdm()] 的额外参数。
 #'
-#' @return A list with `best_params` (data.frame), `best_model`
-#'   (`"spatioSDM_fit"`, refit on all data) and `results` (data.frame of the
-#'   grid plus `auc_mean` and `auc_sd`).
+#' @return 一个列表，含 `best_params`（数据框）、`best_model`（`"spatioSDM_fit"`，
+#'   在全部数据上重拟合）与 `results`（网格加上 `auc_mean` 与 `auc_sd` 的数据框）。
 #' @export
 tune_sdm <- function(occ, env, bg = NULL, absence = NULL,
                      method = c("maxnet", "glm", "gam", "gbm", "randomForest"),
@@ -41,7 +35,7 @@ tune_sdm <- function(occ, env, bg = NULL, absence = NULL,
   method <- match.arg(method)
   if (is.null(param_grid)) param_grid <- .default_grid(method)
 
-  # No tunable hyper-parameters: fit once and return.
+  # 无可调超参数：拟合一次并返回。
   if (is.null(param_grid) || nrow(param_grid) == 0) {
     m <- fit_sdm(occ, env, bg = bg, absence = absence, method = method, ...)
     return(list(best_params = data.frame(), best_model = m,
@@ -52,7 +46,7 @@ tune_sdm <- function(occ, env, bg = NULL, absence = NULL,
   folds <- spatial_block_cv(occ_v, k = k, seed = seed)
   npar <- nrow(param_grid)
 
-  # Wrap terra objects for process-safe transfer when parallel.
+  # 并行时 wrap terra 对象以便进程安全传输。
   if (parallel) {
     env_w <- terra::wrap(env)
     occ_w <- terra::wrap(occ_v)
@@ -60,8 +54,8 @@ tune_sdm <- function(occ, env, bg = NULL, absence = NULL,
     absence_w <- if (is.null(absence)) NULL else terra::wrap(absence)
   }
 
-  # One cross-validated AUC per (parameter, fold) pair. Returns the AUC only
-  # (a scalar), so no terra object crosses back out of the worker.
+  # 每个 (参数, 折叠) 对一个交叉验证 AUC。只返回 AUC（标量），
+  # 所以没有 terra 对象从 worker 中传出。
   eval_pair <- function(i, fold) {
     if (parallel) {
       env <- terra::unwrap(env_w)
@@ -83,7 +77,7 @@ tune_sdm <- function(occ, env, bg = NULL, absence = NULL,
                           function(idx) eval_pair(pairs$i[idx], pairs$fold[idx]),
                           parallel = parallel, workers = workers)
 
-  # Column-major: column j holds fold j's AUC for every parameter row.
+  # 列主序：第 j 列存放每个参数行在第 j 折上的 AUC。
   auc_mat <- matrix(unlist(aucs), nrow = npar, ncol = k)
   results <- param_grid
   results$auc_mean <- rowMeans(auc_mat, na.rm = TRUE)
@@ -102,10 +96,9 @@ tune_sdm <- function(occ, env, bg = NULL, absence = NULL,
   list(best_params = best_params, best_model = best_model, results = results)
 }
 
-# Internal: lapply over an index sequence, optionally in parallel via future.
-# Defined once and shared by tune_sdm() and fit_ensemble(). When parallel, the
-# RNG is seeded with L'Ecuyer-CMRG (future.seed = TRUE) so results are
-# reproducible across workers.
+# 内部：对索引序列做 lapply，可选通过 future 并行。定义一次，供 tune_sdm() 和
+# fit_ensemble() 共享。并行时用 L'Ecuyer-CMRG（future.seed = TRUE）给 RNG 播种，
+# 使结果跨 worker 可复现。
 .lapply_indexed <- function(x, FUN, parallel = FALSE, workers = NULL) {
   if (!parallel) return(lapply(x, FUN))
 
@@ -124,7 +117,7 @@ tune_sdm <- function(occ, env, bg = NULL, absence = NULL,
   future.apply::future_lapply(x, FUN, future.seed = TRUE)
 }
 
-# Method-specific default hyper-parameter grids.
+# 方法专属的默认超参数网格。
 .default_grid <- function(method) {
   switch(method,
     maxnet = expand.grid(regmult = c(0.5, 1, 2, 4),

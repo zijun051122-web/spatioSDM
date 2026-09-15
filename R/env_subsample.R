@@ -1,29 +1,21 @@
-# Environmental subsampling (Varela et al. 2014; Castellanos et al. 2019),
-# implemented on top of `terra`. This generalises megaSDM's
-# OccurrenceManagement() by returning the selected points as a SpatVector and
-# exposing the binning statistic, so the subsampling is transparent and
-# re-usable outside the full modelling workflow.
+# 环境子采样（Varela et al. 2014; Castellanos et al. 2019），基于 `terra` 实现。
+# 这泛化 megaSDM 的 OccurrenceManagement()：把选中点作为 SpatVector 返回并暴露
+# 分箱统计量，使子采样透明、且可在完整建模工作流之外复用。
 
-#' Environmentally stratified subsampling of occurrences
+#' 分布点的环境分层子采样
 #'
-#' Bins occurrence points in environmental space and keeps one point per bin,
-#' removing clustered / oversampled records while preserving the environmental
-#' range. This is the technique of Varela et al. (2014) and Castellanos et al.
-#' (2019), first made broadly available by megaSDM's `OccurrenceManagement()`.
+#' 在环境空间里给分布点分箱，每箱保留一个点，去除聚集/过采样记录，同时保留环境
+#' 范围。这是 Varela et al. (2014) 与 Castellanos et al. (2019) 的技术，由 megaSDM
+#' 的 `OccurrenceManagement()` 首次广泛提供。
 #'
-#' @param occ A SpatVector of occurrence points, or a data.frame/matrix whose
-#'   first two columns are x and y coordinates.
-#' @param env A SpatRaster (single- or multi-layer) of the environmental
-#'   variables to stratify by. Values are extracted at each occurrence.
-#' @param nbins Integer. Number of bins per variable. The total number of bins
-#'   is `nbins^nvars` (many will be empty). Default 25.
-#' @param pca Logical or numeric. If `TRUE` (default), a scaled PCA is computed
-#'   and binning proceeds on PC axes explaining >= 95% of the variance; if a
-#'   number, exactly that many PC axes are used; if `FALSE`, binning is on the
-#'   raw variables. Categorical layers force raw binning (megaSDM behaviour).
+#' @param occ 分布点的 SpatVector，或前两列为 x 与 y 坐标的数据框/矩阵。
+#' @param env 用于分层的环境变量的 SpatRaster（单层或多层）。在每个分布点处提取值。
+#' @param nbins 整数。每变量的箱数。总箱数为 `nbins^nvars`（许多为空）。默认 25。
+#' @param pca 逻辑值或数值。若 `TRUE`（默认），计算尺度化 PCA 并在解释 >= 95% 方差
+#'   的 PC 轴上分箱；若是数值，用恰好那么多 PC 轴；若 `FALSE`，在原始变量上分箱。
+#'   分类图层强制原值分箱（megaSDM 行为）。
 #'
-#' @return A `SpatVector` of the retained occurrences, with an added attribute
-#'   column `.bin` giving the environmental bin id of each point.
+#' @return 保留分布点的 `SpatVector`，带一个额外属性列 `.bin`，给出每点的环境箱 id。
 #' @export
 #' @examples
 #' r <- terra::rast(nrows = 10, ncols = 10, xmin = 0, xmax = 10, ymin = 0, ymax = 10,
@@ -37,11 +29,11 @@ env_subsample <- function(occ, env, nbins = 25, pca = TRUE) {
     stop("`env` must be a SpatRaster.")
   }
 
-  # Coerce occurrences to a SpatVector and extract environment at each point.
+  # 把分布点强转为 SpatVector 并在每点提取环境。
   occ_v <- if (inherits(occ, "SpatVector")) occ else terra::vect(as.matrix(occ))
   ex <- terra::extract(env, occ_v, ID = FALSE)
 
-  # Drop points with any missing environmental value.
+  # 丢弃任一环境值缺失的点。
   keep <- stats::complete.cases(ex)
   if (any(!keep)) {
     message(sprintf("Dropping %d occurrence(s) with missing environmental data.",
@@ -53,13 +45,12 @@ env_subsample <- function(occ, env, nbins = 25, pca = TRUE) {
     stop("No occurrences with complete environmental data remain.")
   }
 
-  # Categorical layers -> raw binning (PCA invalid for factors).
+  # 分类图层 -> 原值分箱（PCA 对因子无效）。
   has_cat <- any(terra::is.factor(env))
   use_pca <- pca && !has_cat
 
   if (use_pca) {
-    # prcomp(scale=TRUE) fails on a single point or a zero-variance column;
-    # fall back to raw binning in those degenerate cases.
+    # prcomp(scale=TRUE) 对单点或零方差列会失败；在这些退化情况下回退原值分箱。
     varcol <- apply(ex, 2, stats::var)
     degenerate <- nrow(ex) < 2 || any(!is.finite(varcol) | varcol == 0)
     if (degenerate) {
@@ -68,7 +59,7 @@ env_subsample <- function(occ, env, nbins = 25, pca = TRUE) {
       X <- as.matrix(ex)
     } else {
       pc <- stats::prcomp(ex, scale = TRUE, center = TRUE)
-      # Choose number of axes: explicit number, else enough to explain >= 95%.
+      # 选择轴数：显式数字，否则取解释 >= 95% 方差的足够多轴。
       if (is.numeric(pca) && length(pca) == 1) {
         nax <- min(max(as.integer(pca), 1), ncol(pc$x))
       } else {
@@ -81,22 +72,22 @@ env_subsample <- function(occ, env, nbins = 25, pca = TRUE) {
     X <- as.matrix(ex)
   }
 
-  # Bin each variable into nbins equal-width intervals (min/max per column).
+  # 把每变量分 nbins 个等宽区间（每列 min/max）。
   bin_ids <- vapply(seq_len(ncol(X)), function(j) {
     rng <- range(X[, j], na.rm = TRUE)
     if (rng[2] == rng[1]) return(rep(1L, nrow(X)))
     as.integer(cut(X[, j], breaks = nbins, labels = FALSE, include.lowest = TRUE))
   }, integer(nrow(X)))
-  # bin_ids may be a vector (single column) or matrix (multiple columns).
+  # bin_ids 可能是向量（单列）或矩阵（多列）。
   if (is.null(dim(bin_ids))) bin_ids <- matrix(bin_ids, ncol = 1)
 
-  # Encode the multivariate bin as a single id (base-nbins).
+  # 把多变量箱编码为单 id（base-nbins）。
   bin <- vapply(seq_len(nrow(bin_ids)), function(i) {
     sum((bin_ids[i, ] - 1L) * nbins^(seq_len(ncol(bin_ids)) - 1L)) + 1L
   }, numeric(1))
 
   occ_v$.bin <- as.integer(bin)
-  # Keep the first point in each bin.
+  # 每箱保留第一个点。
   occ_v <- occ_v[!duplicated(bin), ]
   occ_v
 }

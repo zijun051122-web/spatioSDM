@@ -2,25 +2,23 @@
 % Please edit documentation in R/invasion.R
 \name{niche_shift}
 \alias{niche_shift}
-\title{Niche shift / transferability between native and invaded ranges}
+\title{原生与入侵分布区之间的生态位转移 / 可转移性}
 \usage{
 niche_shift(native, invaded, env, nbins = 50)
 }
 \arguments{
-\item{native, invaded}{SpatVector or 2-column matrix of occurrence points.}
+\item{native, invaded}{分布点的 SpatVector 或 2 列矩阵。}
 
-\item{env}{SpatRaster of shared environmental predictors.}
+\item{env}{共享环境预测变量的 SpatRaster。}
 
-\item{nbins}{Integer. Number of histogram bins for density estimation.}
+\item{nbins}{整数。密度估计的直方图箱数。}
 }
 \value{
-A list with \code{per_axis_D} (Schoener's D per PCA axis), \code{mean_D}
-(mean across axes) and \code{centroid_shift} (Euclidean distance between the
-two niche centroids in PCA space).
+一个列表，含 \code{per_axis_D}（每个 PCA 轴的 Schoener's D）、\code{mean_D}（跨轴
+均值）和 \code{centroid_shift}（两生态位质心在 PCA 空间里的欧氏距离）。
 }
 \description{
-Quantifies niche overlap (Schoener's D) and niche-centroid shift between two
-sets of occurrences (e.g. native vs invaded range) in shared environmental
-space. High D (~1) and small centroid shift indicate the niche is conserved
-and the model is transferable; low D with large shift indicates niche shift.
+在共享环境空间里量化两组分布点（如原生 vs 入侵分布区）的生态位重叠（Schoener's
+D）和生态位质心偏移。高 D（~1）和小质心偏移表明生态位保守、模型可转移；低 D 加
+大偏移表明生态位转移。
 }

@@ -2,7 +2,7 @@
 % Please edit documentation in R/occurrence.R
 \name{.clean_occurrences}
 \alias{.clean_occurrences}
-\title{Clean raw occurrence coordinates}
+\title{清洗原始分布坐标}
 \usage{
 .clean_occurrences(
   lon,
@@ -14,20 +14,20 @@
 )
 }
 \arguments{
-\item{lon, lat}{Numeric vectors of coordinates.}
+\item{lon, lat}{坐标的数值向量。}
 
-\item{uncertainty}{Optional numeric vector of coordinate uncertainties (m).}
+\item{uncertainty}{可选的坐标不确定度（米）数值向量。}
 
-\item{extent}{Optional SpatExtent to clip to.}
+\item{extent}{可选的裁剪 SpatExtent。}
 
-\item{max_uncertainty}{Numeric; drop records above this uncertainty.}
+\item{max_uncertainty}{数值；丢弃高于此不确定度的记录。}
 
-\item{drop_rounded}{Logical; drop records with rounded coordinates.}
+\item{drop_rounded}{逻辑值；丢弃舍入坐标的记录。}
 }
 \value{
-A SpatVector of the retained points (WGS84).
+保留点（WGS84）的 SpatVector。
 }
 \description{
-Internal helper (exposed for offline testing and re-use) that applies the
-same filtering as \code{\link[=get_occurrences]{get_occurrences()}} to raw coordinate vectors.
+内部辅助函数（暴露以便离线测试和复用），对原始坐标向量应用与 \code{\link[=get_occurrences]{get_occurrences()}}
+相同的过滤。
 }

@@ -2,21 +2,20 @@
 % Please edit documentation in R/ensemble.R
 \name{predict.spatioSDM_ensemble}
 \alias{predict.spatioSDM_ensemble}
-\title{Predict from a fitted ensemble}
+\title{从拟合的集成预测}
 \usage{
 \method{predict}{spatioSDM_ensemble}(object, newdata, ...)
 }
 \arguments{
-\item{object}{A \code{spatioSDM_ensemble} object from \code{\link[=fit_ensemble]{fit_ensemble()}}.}
+\item{object}{来自 \code{\link[=fit_ensemble]{fit_ensemble()}} 的 \code{spatioSDM_ensemble} 对象。}
 
-\item{newdata}{A SpatRaster of predictors, or a data.frame/matrix of
-predictor values.}
+\item{newdata}{预测变量的 SpatRaster，或预测变量值的数据框/矩阵。}
 
-\item{...}{Arguments passed to \code{\link[=ensemble_project]{ensemble_project()}} (e.g. \code{metrics}).}
+\item{...}{传给 \code{\link[=ensemble_project]{ensemble_project()}} 的参数（如 \code{metrics}）。}
 }
 \value{
-See \code{\link[=ensemble_project]{ensemble_project()}}.
+见 \code{\link[=ensemble_project]{ensemble_project()}}。
 }
 \description{
-Predict from a fitted ensemble
+从拟合的集成预测
 }

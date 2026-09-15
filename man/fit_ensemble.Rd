@@ -2,7 +2,7 @@
 % Please edit documentation in R/ensemble.R
 \name{fit_ensemble}
 \alias{fit_ensemble}
-\title{Fit a multi-model ensemble}
+\title{拟合一个多模型集成}
 \usage{
 fit_ensemble(
   occ,
@@ -18,38 +18,34 @@ fit_ensemble(
 )
 }
 \arguments{
-\item{occ}{Occurrence points (SpatVector or 2-column matrix/data.frame).}
+\item{occ}{分布点（SpatVector 或 2 列矩阵/数据框）。}
 
-\item{env}{SpatRaster of predictors.}
+\item{env}{预测变量的 SpatRaster。}
 
-\item{bg}{Background points, or \code{absence} for true absences.}
+\item{bg}{背景点，或 \code{absence} 表示真实缺失。}
 
-\item{absence}{Optional true-absence points.}
+\item{absence}{可选的真实缺失点。}
 
-\item{methods}{Character vector of methods passed to \code{\link[=fit_sdm]{fit_sdm()}}.}
+\item{methods}{传给 \code{\link[=fit_sdm]{fit_sdm()}} 的方法的字符向量。}
 
-\item{nrep}{Integer >= 1. Number of bootstrapped replicates per method.
-When \verb{> 1}, background (or absence) points are resampled with replacement
-per replicate to generate model diversity.}
+\item{nrep}{整数 >= 1。每个方法的 bootstrap 重复数。当 \verb{> 1} 时，每个重复对
+背景（或缺失）点有放回重采样，以产生模型多样性。}
 
-\item{seed}{Integer seed for reproducible replicate sampling.}
+\item{seed}{可复现重复采样的整数种子。}
 
-\item{parallel}{Logical. If \code{TRUE}, the method x replicate fits are run in
-parallel via \code{future.apply::future_lapply()}, using the plan configured by
-the caller.}
+\item{parallel}{逻辑值。若 \code{TRUE}，方法 x 重复的拟合通过
+\code{future.apply::future_lapply()} 并行运行，使用调用者配置的计划。}
 
-\item{workers}{Optional integer. When \code{parallel = TRUE} and \code{workers} is
-given, a \code{multisession} plan with that many workers is set up for this call
-and reset to \code{sequential} afterwards.}
+\item{workers}{可选整数。当 \code{parallel = TRUE} 且给了 \code{workers} 时，为此调用
+设置具有该数量的 \code{multisession} 计划，之后重置为 \code{sequential}。}
 
-\item{...}{Further arguments passed through to \code{\link[=fit_sdm]{fit_sdm()}}.}
+\item{...}{传给 \code{\link[=fit_sdm]{fit_sdm()}} 的额外参数。}
 }
 \value{
-A \code{spatioSDM_ensemble} object (a named list of \code{spatioSDM_fit}
-objects, one per method x replicate).
+一个 \code{spatioSDM_ensemble} 对象（\code{spatioSDM_fit} 对象的命名列表，
+每个方法 x 重复一个）。
 }
 \description{
-Fits several modelling methods (optionally with multiple bootstrapped
-replicates per method) on the same data, returning a \code{spatioSDM_ensemble}
-object that \code{\link[=ensemble_project]{ensemble_project()}} can aggregate.
+在相同数据上拟合多个建模方法（可选每个方法多个 bootstrap 重复），返回一个
+可由 \code{\link[=ensemble_project]{ensemble_project()}} 聚合的 \code{spatioSDM_ensemble} 对象。
 }

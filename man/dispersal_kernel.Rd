@@ -2,7 +2,7 @@
 % Please edit documentation in R/dispersal.R
 \name{dispersal_kernel}
 \alias{dispersal_kernel}
-\title{Build a dispersal kernel}
+\title{构造一个扩散核}
 \usage{
 dispersal_kernel(
   kernel = c("exponential", "log-normal", "weibull", "gamma", "normal", "cauchy",
@@ -15,44 +15,39 @@ dispersal_kernel(
 )
 }
 \arguments{
-\item{kernel}{Character. One of \code{"exponential"}, \code{"log-normal"}, \code{"weibull"},
-\code{"gamma"}, \code{"normal"} (alias \code{"gaussian"}), \code{"cauchy"}, \code{"composite"} (a
-two-component exponential mixture) or \code{"mixture"} (an arbitrary mixture of
-the other kernels).}
+\item{kernel}{字符串。取 \code{"exponential"}、\code{"log-normal"}、\code{"weibull"}、
+\code{"gamma"}、\code{"normal"}（别名 \code{"gaussian"}）、\code{"cauchy"}、\code{"composite"}（双分量
+指数混合）或 \code{"mixture"}（其他核的任意混合）之一。}
 
-\item{rate}{Numeric. Mean dispersal distance per time step, in map units
-(e.g. km). For \code{"cauchy"} (which has no finite mean) it is the scale /
-half-width at half-maximum. Not required for \code{"mixture"}. Positive.}
+\item{rate}{数值。每个时间步的平均扩散距离，单位与地图一致（如 km）。对
+\code{"cauchy"}（没有有限均值）它是尺度 / 半峰半宽。\code{"mixture"} 不需要。正值。}
 
-\item{shape}{Numeric. Shape parameter: \code{"weibull"} (default 2), \code{"gamma"}
-(default 1.5), \code{"log-normal"} standard deviation on the log scale (default
-0.5), or \code{"normal"} standard deviation in map units (default \code{rate/3}).}
+\item{shape}{数值。形状参数：\code{"weibull"}（默认 2）、\code{"gamma"}（默认 1.5）、
+\code{"log-normal"} 的对数尺度标准差（默认 0.5），或 \code{"normal"} 的地图单位标准差
+（默认 \code{rate/3}）。}
 
-\item{mix_frac}{Numeric in (0, 1). For \code{"composite"}, the weight of the
-short-distance (exponential) component. Default 0.9.}
+\item{mix_frac}{数值，在 (0, 1) 内。对 \code{"composite"}，是短距离（指数）分量的
+权重。默认 0.9。}
 
-\item{long_scale}{Numeric > 1. For \code{"composite"}, the long-distance component
-scale as a multiple of \code{rate}. Default 5.}
+\item{long_scale}{数值 > 1。对 \code{"composite"}，长距离分量尺度是 \code{rate} 的倍数。
+默认 5。}
 
-\item{components}{For \code{"mixture"}, a list of component specifications, each a
-list with elements \code{kernel} (one of the single kernels above), \code{rate},
-\code{shape} (optional), and \code{weight} (positive). Weights are normalised to sum
-to 1. Example: \code{list(list(kernel = "exponential", rate = 5, weight = 0.7), list(kernel = "cauchy", rate = 50, weight = 0.3))}.}
+\item{components}{对 \code{"mixture"}，分量规格的列表，每个是一个含 \code{kernel}（上述
+单核之一）、\code{rate}、\code{shape}（可选）和 \code{weight}（正）元素的列表。权重归一化到
+和为 1。例：\code{list(list(kernel = "exponential", rate = 5, weight = 0.7), list(kernel = "cauchy", rate = 50, weight = 0.3))}。}
 }
 \value{
-A function \code{f(d)} returning numeric values in \verb{[0, 1]}. The returned
-function is vectorised over \code{d}.
+一个函数 \code{f(d)}，返回 \verb{[0, 1]} 内的数值。返回的函数对 \code{d} 向量化。
 }
 \description{
-Returns a function of distance that gives the probability of dispersing \emph{at
-least} that far per unit time (the tail / survival function of the dispersal
-distribution), normalised so that the kernel evaluates to 1 at distance 0.
+返回一个距离的函数，给出每个时间单位"至少扩散这么远"的概率（扩散分布的尾 /
+生存函数），并归一化使核在距离 0 处取值为 1。
 }
 \examples{
 k <- dispersal_kernel("exponential", rate = 1.23)
 k(c(0, 1, 10))
 
-# Heavy-tailed mixture: short-distance gamma + long-distance cauchy.
+# 厚尾混合：短距离 gamma + 长距离 cauchy。
 m <- dispersal_kernel("mixture", components = list(
   list(kernel = "gamma", rate = 5, shape = 1.5, weight = 0.7),
   list(kernel = "cauchy", rate = 50, weight = 0.3)))

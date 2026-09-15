@@ -1,23 +1,21 @@
-# Species-richness stacking (megaSDM's createRichnessMaps()).
+# 物种丰富度堆叠（megaSDM 的 createRichnessMaps()）。
 #
-# Richness maps are produced by summing thresholded binary SDMs. megaSDM also
-# compares dispersal-constrained vs. unconstrained richness; here we provide
-# that difference as a first-class function (`richness_diff`) and let the
-# stacker accept a SpatRaster collection or a directory of rasters.
+# 丰富度地图由阈值化二值 SDM 求和得到。megaSDM 也比较扩散约束 vs 无约束丰富度；
+# 这里把该差异作为一等函数（`richness_diff`）提供，并让堆叠器接受 SpatRaster 集合
+# 或栅格目录。
 
-#' Stack binary SDMs into a species-richness map
+#' 把二值 SDM 堆叠成物种丰富度地图
 #'
-#' Sums binary presence/absence rasters across species (and, if a `group`
-#' factor is supplied, within each group) to give per-pixel species richness.
+#' 跨物种（若提供 `group` 因子，则在每组内）对二值存在/缺失栅格求和，得到逐像元
+#' 物种丰富度。
 #'
-#' @param maps A SpatRaster whose layers are species (values 0/1, `> 0` counts
-#'   as presence), or a list of single-layer SpatRasters.
-#' @param group Optional factor/vector of length `nlyr(maps)` giving a grouping
-#'   (e.g. taxon) for which separate richness maps are also computed.
+#' @param maps 一个 SpatRaster，其图层为物种（值 0/1，`> 0` 计为存在），或单层
+#'   SpatRaster 的列表。
+#' @param group 可选的因子/向量，长度为 `nlyr(maps)`，给出分组（如类群），为其也
+#'   计算单独丰富度地图。
 #'
-#' @return If `group` is `NULL`, a single-layer SpatRaster of richness. If
-#'   `group` is supplied, a SpatRaster with one layer per group plus a
-#'   `"total"` layer.
+#' @return 若 `group` 为 `NULL`，单层丰富度 SpatRaster。若提供了 `group`，一个
+#'   每组一层的 SpatRaster 加上 `"total"` 层。
 #' @export
 #' @examples
 #' r <- terra::rast(nrows = 4, ncols = 4, xmin = 0, xmax = 4, ymin = 0, ymax = 4)
@@ -31,9 +29,9 @@ stack_richness <- function(maps, group = NULL) {
   }
   r <- if (inherits(maps, "SpatRaster")) maps else terra::rast(maps)
   pres <- r > 0
-  # Cells where every species layer is NA are "unknown", not "0 species";
-  # sum(..., na.rm=TRUE) would silently turn them into 0. Mask them back to NA.
-  known <- sum(!is.na(pres)) > 0   # at least one layer has a value
+  # 每个物种层都 NA 的单元是"未知"，而非"0 物种"；sum(..., na.rm=TRUE) 会静默
+  # 把它们变 0。把它们掩码回 NA。
+  known <- sum(!is.na(pres)) > 0   # 至少一层有值
 
   if (is.null(group)) {
     out <- sum(pres, na.rm = TRUE)
@@ -60,14 +58,14 @@ stack_richness <- function(maps, group = NULL) {
   terra::rast(c(layers, list(total)))
 }
 
-#' Difference between two richness maps
+#' 两个丰富度地图之间的差异
 #'
-#' Computes the dispersal-constrained minus unconstrained (or, generally, two
-#' stacked richness) difference, as in megaSDM's `createRichnessMaps()` Fig. 5d.
+#' 计算扩散约束减无约束（或一般地，两个堆叠丰富度）的差异，如同 megaSDM 的
+#' `createRichnessMaps()` 图 5d。
 #'
-#' @param constrained SpatRaster of richness with dispersal constraints applied.
-#' @param unconstrained SpatRaster of richness without dispersal constraints.
-#' @return A SpatRaster of differences (`constrained - unconstrained`).
+#' @param constrained 施加了扩散约束的丰富度 SpatRaster。
+#' @param unconstrained 无扩散约束的丰富度 SpatRaster。
+#' @return 差异（`constrained - unconstrained`）的 SpatRaster。
 #' @export
 richness_diff <- function(constrained, unconstrained) {
   out <- constrained - unconstrained

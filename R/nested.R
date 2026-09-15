@@ -1,29 +1,26 @@
-# Spatially nested species distribution models (NSDM).
+# 空间嵌套物种分布模型（NSDM）。
 #
-# Inspired by the `sabinaNSDM` R package (Jiménez-Valverde et al., Methods Ecol.
-# Evol. 2024, doi:10.1111/2041-210x.14417). A coarse-scale model captures the
-# broad niche from a large extent; its prediction is then supplied as an
-# additional covariate to a fine-scale model that resolves local detail. This is
-# a pragmatic, non-Bayesian approximation of the hierarchical NSDM idea.
+# 借鉴 `sabinaNSDM` R 包（Jiménez-Valverde et al., Methods Ecol. Evol. 2024,
+# doi:10.1111/2041-210x.14417）。粗尺度模型从大范围捕捉广域生态位；其预测随后作为
+# 额外协变量提供给解析局部细节的细尺度模型。这是层级 NSDM 思想的一种务实的、
+# 非贝叶斯近似。
 
-#' Fit a spatially nested species distribution model
+#' 拟合一个空间嵌套物种分布模型
 #'
-#' Fits a two-stage model in the spirit of `sabinaNSDM`: (1) a coarse-scale
-#' model on aggregated environmental layers, and (2) a fine-scale model whose
-#' predictors include the coarse model's prediction (resampled to fine
-#' resolution) alongside the original fine-scale layers.
+#' 按 `sabinaNSDM` 的精神拟合两阶段模型：(1) 在聚合环境层上的粗尺度模型，和
+#' (2) 一个细尺度模型，其预测变量除原细尺度层外，还包含粗模型预测（重采样到细
+#' 分辨率）。
 #'
-#' @param occ Occurrence points (SpatVector or 2-column matrix/data.frame).
-#' @param env_fine SpatRaster of fine-resolution predictors.
-#' @param bg Background points (or `absence` for true absences).
-#' @param absence Optional true-absence points.
-#' @param method Modelling method passed to both stages (see [fit_sdm()]).
-#' @param coarse_fact Integer >= 2. Aggregation factor for the coarse stage.
-#' @param ... Further arguments passed to [fit_sdm()] for both stages.
+#' @param occ 分布点（SpatVector 或 2 列矩阵/数据框）。
+#' @param env_fine 细分辨率预测变量的 SpatRaster。
+#' @param bg 背景点（或 `absence` 表示真实缺失）。
+#' @param absence 可选的真实缺失点。
+#' @param method 传给两个阶段的建模方法（见 [fit_sdm()]）。
+#' @param coarse_fact 整数 >= 2。粗阶段的聚合因子。
+#' @param ... 传给两阶段 [fit_sdm()] 的额外参数。
 #'
-#' @return A `"spatioSDM_fit"` object (the fine-stage model). Its `env` field
-#'   includes an extra `.coarse_pred` layer, so it can be `predict()`ed
-#'   directly.
+#' @return 一个 `"spatioSDM_fit"` 对象（细阶段模型）。其 `env` 字段含额外的
+#'   `.coarse_pred` 层，所以可直接 `predict()`。
 #' @export
 #' @examples
 #' \dontrun{
@@ -39,20 +36,19 @@ fit_nested_sdm <- function(occ, env_fine, bg = NULL, absence = NULL,
     stop("`coarse_fact` must be an integer >= 2.")
   }
 
-  # Stage 1: coarse model on aggregated layers.
+  # 阶段 1：在聚合层上的粗模型。
   env_coarse <- terra::aggregate(env_fine, fact = coarse_fact, fun = "mean")
   coarse <- fit_sdm(occ, env_coarse, bg = bg, absence = absence, method = method, ...)
   coarse_pred <- predict(coarse, env_coarse)
 
-  # Resample the coarse prediction to fine resolution and add it as a covariate.
+  # 把粗预测重采样到细分辨率并作为协变量加入。
   coarse_pred_fine <- terra::resample(coarse_pred, env_fine)
   names(coarse_pred_fine) <- ".coarse_pred"
   env_aug <- c(env_fine, coarse_pred_fine)
 
-  # Stage 2: fine model on original layers + coarse prediction.
+  # 阶段 2：在原层 + 粗预测上的细模型。
   fine <- fit_sdm(occ, env_aug, bg = bg, absence = absence, method = method, ...)
-  # Store the augmented environment so `predict(m)` works without re-supplying
-  # the coarse prediction; it already contains `.coarse_pred`.
+  # 存储增广环境，使 `predict(m)` 无需重新提供粗预测即可工作；它已含 `.coarse_pred`。
   fine$env <- env_aug
   fine
 }

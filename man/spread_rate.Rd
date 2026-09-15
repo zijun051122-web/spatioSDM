@@ -2,23 +2,21 @@
 % Please edit documentation in R/invasion.R
 \name{spread_rate}
 \alias{spread_rate}
-\title{Invasive spread rate}
+\title{入侵传播速度}
 \usage{
 spread_rate(t1, t2, dt)
 }
 \arguments{
-\item{t1, t2}{SpatRaster binary presence maps at time 1 and time 2 (values
-\verb{> 0} = occupied). Alternatively, numeric area values (in map units^2).}
+\item{t1, t2}{时刻 1 与时刻 2 的二值存在图 SpatRaster（值 \verb{> 0} = 被占据）。
+或数值面积值（地图单位^2）。}
 
-\item{dt}{Numeric. Time interval between the two maps (in years, or the
-units of \code{rate}).}
+\item{dt}{数值。两图之间的时间间隔（年，或 \code{rate} 的单位）。}
 }
 \value{
-A data.frame with columns \code{area_t1}, \code{area_t2}, \code{delta_area},
-\code{centroid_shift}, \code{radial_velocity} and \code{centroid_velocity}.
+一个数据框，含 \code{area_t1}、\code{area_t2}、\code{delta_area}、\code{centroid_shift}、
+\code{radial_velocity} 与 \code{centroid_velocity}。
 }
 \description{
-Estimates invasion speed from two binary distribution maps at different
-times, using the Skellam (circular-area) radial velocity and the centroid
-displacement velocity.
+从两个不同时刻的二值分布图估算入侵速度，用 Skellam（圆面积）径向速度和质心
+位移速度。
 }

@@ -2,22 +2,21 @@
 % Please edit documentation in R/model.R
 \name{predict.spatioSDM_fit}
 \alias{predict.spatioSDM_fit}
-\title{Predict from a fitted SDM}
+\title{从拟合的 SDM 预测}
 \usage{
 \method{predict}{spatioSDM_fit}(object, newdata, ...)
 }
 \arguments{
-\item{object}{A \code{"spatioSDM_fit"} object from \code{\link[=fit_sdm]{fit_sdm()}}.}
+\item{object}{来自 \code{\link[=fit_sdm]{fit_sdm()}} 的 \code{"spatioSDM_fit"} 对象。}
 
-\item{newdata}{A SpatRaster of the environmental predictors, or a data.frame
-/ matrix of predictor values. When a raster, returns a suitability raster
-in \verb{[0, 1]}; when a data.frame, a numeric vector.}
+\item{newdata}{环境预测变量的 SpatRaster，或预测变量值的数据框/矩阵。
+栅格时返回 \verb{[0, 1]} 内的适宜度栅格；数据框时返回数值向量。}
 
-\item{...}{Ignored.}
+\item{...}{忽略。}
 }
 \value{
-A SpatRaster (single layer, named "suitability") or a numeric vector.
+一个 SpatRaster（单层，名为 "suitability"）或数值向量。
 }
 \description{
-Predict from a fitted SDM
+从拟合的 SDM 预测
 }
