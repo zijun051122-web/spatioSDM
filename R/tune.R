@@ -6,14 +6,18 @@
 
 #' 用空间分块交叉验证调优 SDM
 #'
-#' 网格搜索某个建模方法的超参数，每个组合用（通过 [spatial_block_cv()] 得到的）
+#' 网格搜索**单个**建模方法的超参数，每个组合用（通过 [spatial_block_cv()] 得到的）
 #' 空间连续折叠上的交叉验证 AUC 均值评估，然后在全部数据上重拟合最优模型。
+#'
+#' 若要**比较多个方法**并选优，请用 [compare_models()]：本函数只接受单个
+#' `method`，传入多个会报错。
 #'
 #' @param occ 分布点（SpatVector 或 2 列矩阵/数据框）。
 #' @param env 预测变量的 SpatRaster。
 #' @param bg 背景点（或 `absence` 表示真实缺失）。
 #' @param absence 可选的真实缺失点。
-#' @param method 传给 [fit_sdm()] 的建模方法。
+#' @param method 传给 [fit_sdm()] 的建模方法。**单值**——调优只针对一个方法；
+#'   比较多个方法请用 [compare_models()]。
 #' @param k 整数 >= 2。空间折叠数。
 #' @param seed 折分配的种子。
 #' @param param_grid 可选的超参数组合数据框（每行一个组合，列名与 [fit_sdm()]
@@ -32,7 +36,20 @@ tune_sdm <- function(occ, env, bg = NULL, absence = NULL,
                      method = c("maxnet", "glm", "gam", "gbm", "randomForest"),
                      k = 5, seed = 1, param_grid = NULL,
                      parallel = FALSE, workers = NULL, ...) {
-  method <- match.arg(method)
+  # 本函数调优【单个】方法的超参数。传多个方法时 match.arg() 只会给出
+  # "'arg' must be of length 1"，看不出该怎么做，故换成明确的提示并指向
+  # 正确的函数。对其它 match.arg 错误原样抛出；不传 method 时仍按原语义
+  # 取默认（"maxnet"）。
+  method <- tryCatch(match.arg(method), error = function(e) {
+    if (length(method) > 1L) {
+      stop("`tune_sdm()` tunes the hyper-parameters of a single method, but ",
+           "`method` has length ", length(method), ".\n",
+           "  - To tune one method, pass a single value, e.g. method = \"maxnet\".\n",
+           "  - To compare several methods, use `compare_models()` instead.",
+           call. = FALSE)
+    }
+    stop(e)
+  })
   if (is.null(param_grid)) param_grid <- .default_grid(method)
 
   # 无可调超参数：拟合一次并返回。

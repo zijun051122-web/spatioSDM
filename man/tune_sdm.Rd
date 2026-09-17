@@ -27,7 +27,8 @@ tune_sdm(
 
 \item{absence}{可选的真实缺失点。}
 
-\item{method}{传给 \code{\link[=fit_sdm]{fit_sdm()}} 的建模方法。}
+\item{method}{传给 \code{\link[=fit_sdm]{fit_sdm()}} 的建模方法。\strong{单值}——调优只针对一个方法；
+比较多个方法请用 \code{\link[=compare_models]{compare_models()}}。}
 
 \item{k}{整数 >= 2。空间折叠数。}
 
@@ -50,6 +51,10 @@ tune_sdm(
 在全部数据上重拟合）与 \code{results}（网格加上 \code{auc_mean} 与 \code{auc_sd} 的数据框）。
 }
 \description{
-网格搜索某个建模方法的超参数，每个组合用（通过 \code{\link[=spatial_block_cv]{spatial_block_cv()}} 得到的）
+网格搜索\strong{单个}建模方法的超参数，每个组合用（通过 \code{\link[=spatial_block_cv]{spatial_block_cv()}} 得到的）
 空间连续折叠上的交叉验证 AUC 均值评估，然后在全部数据上重拟合最优模型。
+}
+\details{
+若要\strong{比较多个方法}并选优，请用 \code{\link[=compare_models]{compare_models()}}：本函数只接受单个
+\code{method}，传入多个会报错。
 }

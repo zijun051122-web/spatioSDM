@@ -39,3 +39,22 @@ test_that("tune_sdm best_params is the argmax row", {
   best_row <- which.max(res$results$auc_mean)
   expect_equal(res$results$auc_mean[best_row], best_auc)
 })
+
+test_that("tune_sdm rejects multiple methods and points to compare_models", {
+  d <- make_sdm_data(n = 120)
+  # tune_sdm tunes ONE method; several methods -> compare_models() instead.
+  # The error must say so rather than match.arg's "'arg' must be of length 1".
+  expect_error(
+    tune_sdm(d$occ, d$env, bg = d$bg, method = c("glm", "maxnet"), k = 3),
+    "compare_models")
+  expect_error(
+    tune_sdm(d$occ, d$env, bg = d$bg, method = c("glm", "maxnet"), k = 3),
+    "single method")
+})
+
+test_that("tune_sdm defaults to a single method when method is omitted", {
+  d <- make_sdm_data(n = 120)
+  # Omitting `method` must still work (defaults to maxnet), not error out.
+  res <- tune_sdm(d$occ, d$env, bg = d$bg, k = 3, seed = 1)
+  expect_s3_class(res$best_model, "spatioSDM_fit")
+})
