@@ -134,7 +134,10 @@ covr::package_coverage()               # 87.1%
 
 - **函数帮助**：`man/` 目录（roxygen2 生成），安装后 `?fit_sdm`、`?tune_sdm` 等。
 - **完整教程**：`vignettes/spatioSDM.Rmd` —— 用合成数据走一遍完整流程（可离线
-  复现），文末附"接入真实 WorldClim 数据"章节。
+  复现）。
+- **真实数据教程**：`vignettes/real-data.Rmd` —— 同一流程改用 GBIF 分布记录与
+  WorldClim 气候层，覆盖数据获取、去偏子采样、空间分块调优、扩散约束投影与
+  时间步动态。各代码块为 `eval = FALSE`（需联网与栅格缓存，构建时不执行）。
 
 ## CI（GitHub Actions）
 
@@ -167,7 +170,7 @@ spatioSDM/
 │   └── util.R            # 内部工具（阈值 / 二值化 / 校准 / 对比）
 ├── man/                  # roxygen2 生成的帮助页（33 个）
 ├── tests/testthat/       # 单元测试（15 个文件，110 块 / 246 断言）
-├── vignettes/            # 教程
+├── vignettes/            # 教程（合成数据 + 真实数据各一篇）
 └── DESIGN.md             # 架构设计与后续路线图
 ```
 

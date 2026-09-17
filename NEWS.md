@@ -1,6 +1,10 @@
 # spatioSDM 0.1.0
 
 * Initial development release.
+* Vignettes: a synthetic-data walkthrough (`spatioSDM.Rmd`, builds offline) and a
+  real-data walkthrough (`real-data.Rmd`) covering GBIF occurrence retrieval,
+  environmental subsampling, spatial block tuning, dispersal-constrained
+  projection and time-step range dynamics.
 * Core modelling: `fit_sdm()` (maxnet/glm/gam/gbm/randomForest), `fit_adm()`
   (Poisson/negative-binomial/Poisson GAM abundance models), `fit_nested_sdm()`
   (two-stage coarse-to-fine hierarchical model), `fit_ensemble()` +
