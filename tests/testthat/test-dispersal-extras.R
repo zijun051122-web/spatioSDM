@@ -35,8 +35,9 @@ test_that("mixture kernel rejects bad input", {
 })
 
 test_that("anisotropic dispersal stretches along the principal direction", {
+  # 显式 CRS，避免像元被当作"度"而让内核退化（见 test-dispersal.R 的说明）。
   s <- terra::rast(nrows = 41, ncols = 41, xmin = -20, xmax = 20, ymin = -20, ymax = 20,
-                   vals = 0.5)
+                   crs = "EPSG:3857", vals = 0.5)
   src <- terra::rast(s); terra::values(src) <- 0
   src[21, 21] <- 1   # centre
 
@@ -58,7 +59,7 @@ test_that("anisotropic dispersal stretches along the principal direction", {
 
 test_that("drift field displaces dispersal downstream", {
   s <- terra::rast(nrows = 41, ncols = 41, xmin = -20, xmax = 20, ymin = -20, ymax = 20,
-                   vals = 0.5)
+                   crs = "EPSG:3857", vals = 0.5)
   src <- terra::rast(s); terra::values(src) <- 0
   src[21, 21] <- 1
 
@@ -80,6 +81,31 @@ test_that("resistance cannot combine with anisotropy", {
   expect_error(constrain_dispersal(s, src, rate = 5, resistance = s,
                                    direction = 0, anisotropy = 2),
                "resistance")
+})
+
+test_that("scale diagnostic warns when the kernel is too narrow for the grid", {
+  # 像元 10（map units）而 rate 远小于像元：连相邻像元都到不了。
+  s <- terra::rast(nrows = 40, ncols = 40, xmin = 0, xmax = 400,
+                   ymin = 0, ymax = 400, crs = "EPSG:3857", vals = 0.5)
+  src <- terra::rast(s); terra::values(src) <- 0; src[1, 1] <- 1
+  expect_warning(constrain_dispersal(s, src, rate = 0.01), "too narrow")
+})
+
+test_that("scale diagnostic warns when the constraint has almost no effect", {
+  # rate 远大于全幅（对角半径约 283）：核几乎不削减任何适宜度，约束形同虚设。
+  # efficacy 实测约 1.5e-4，低于 0.01 阈值故触发「饱和」一侧的警告。
+  s <- terra::rast(nrows = 40, ncols = 40, xmin = 0, xmax = 400,
+                   ymin = 0, ymax = 400, crs = "EPSG:3857", vals = 0.5)
+  src <- terra::rast(s); terra::values(src) <- 0; src[20, 20] <- 1
+  expect_warning(constrain_dispersal(s, src, rate = 1e6), "almost no effect")
+})
+
+test_that("scale diagnostic stays quiet when rate matches the cell size", {
+  # rate 与像元同量级：既未阻断也未饱和，不应产生尺度警告。
+  s <- terra::rast(nrows = 40, ncols = 40, xmin = 0, xmax = 400,
+                   ymin = 0, ymax = 400, crs = "EPSG:3857", vals = 0.5)
+  src <- terra::rast(s); terra::values(src) <- 0; src[20, 20] <- 1
+  expect_silent(constrain_dispersal(s, src, rate = 10))
 })
 
 test_that("anisotropic dispersal with dense source thins correctly", {

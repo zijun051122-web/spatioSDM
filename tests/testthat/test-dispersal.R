@@ -29,8 +29,10 @@ test_that("invalid inputs error", {
 })
 
 test_that("constrain_dispersal produces invadable suitability", {
+  # 显式 CRS：无 CRS 的栅格会被 terra::is.lonlat() 判为经纬度，像元 1 单位即
+  # 被当作 1 度（约 111 km），使 rate 与像元尺度差 5 个数量级而静默退化。
   s <- terra::rast(nrows = 20, ncols = 20, xmin = 0, xmax = 20,
-                   ymin = 0, ymax = 20, vals = 0.5)
+                   ymin = 0, ymax = 20, crs = "EPSG:3857", vals = 0.5)
   src <- terra::rast(s)
   terra::values(src) <- 0
   src[1, 1] <- 1

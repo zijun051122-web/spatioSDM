@@ -23,7 +23,15 @@ constrain_dispersal(
 若为栅格，值 > 0 的单元视为被占据的源。}
 
 \item{rate}{数值。每个时间步的平均扩散距离。对经纬度（EPSG:4326）栅格单位是
-km；对投影栅格单位是该 CRS 自身的单位（如米）。距离内部会归一化到此单位。}
+km；对投影栅格单位是该 CRS 自身的单位（如米）。距离内部会归一化到此单位。
+
+\strong{\code{rate} 必须与栅格的像元尺寸处于同一量级}，否则扩散约束会静默失效：
+远大于像元则该核铺满整个分析范围（等于不约束），远小于像元则连相邻像元都
+到不了（等于只剩源区）。两种情形都不产生错误，只是结果失去意义。
+\code{\link[=constrain_dispersal]{constrain_dispersal()}} 会在检测到这两种情形时给出警告。
+
+注意本参数的粒度是\strong{每个时间步}的平均距离，与 megaSDM 的 km/年不同：
+若要套用某物种的 km/年扩散率，应先乘上时间步的间隔年数。}
 
 \item{kernel}{传给 \code{\link[=dispersal_kernel]{dispersal_kernel()}} 的字符串。默认 \code{"exponential"}。}
 
@@ -53,7 +61,10 @@ km；对投影栅格单位是该 CRS 自身的单位（如米）。距离内部�
 层使有效距离遵循代价距离而非直线（欧氏）距离。
 }
 \examples{
-s <- terra::rast(nrows = 20, ncols = 20, xmin = 0, xmax = 20, ymin = 0, ymax = 20)
+# 显式 CRS：无 CRS 的栅格会被 terra::is.lonlat() 判为经纬度，像元 1 单位即
+# 被当作 1 度（约 111 km），使 rate 与像元尺度差 5 个数量级。
+s <- terra::rast(nrows = 20, ncols = 20, xmin = 0, xmax = 20, ymin = 0, ymax = 20,
+                 crs = "EPSG:3857")
 terra::values(s) <- 0.5
 src <- terra::rast(s); terra::values(src) <- 0
 src[1, 1] <- 1

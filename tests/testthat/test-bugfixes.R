@@ -6,7 +6,9 @@ test_that("invasion_risk does NOT square suitability", {
   terra::values(s) <- 0.5
   press <- s; terra::values(press) <- 1
   src <- terra::rast(s); terra::values(src) <- 0; src[5, 5] <- 1
-  risk <- invasion_risk(s, press, src, rate = 50)
+  # rate 与栅格尺度同量级（全幅对角线约 14 单位）：rate 过大时扩散核在整个
+  # 范围内饱和，约束等于不生效，虽不影响本测试的对齐断言，但会让夹具失去意义。
+  risk <- invasion_risk(s, press, src, rate = 5)
   # At the source cell, suitability=0.5, pressure=1, dispersal=1 -> risk should
   # normalise to 1.0, NOT 0.5 (which would indicate suitability was squared).
   expect_equal(terra::global(risk, "max", na.rm = TRUE)[1, 1], 1, tolerance = 1e-6)
@@ -78,7 +80,7 @@ test_that("stack_richness masks all-NA cells as NA (not 0)", {
 })
 
 test_that("constrain_dispersal clamps constant suitability > 1", {
-  s <- terra::rast(nrows = 10, ncols = 10, vals = 2)   # constant 2 (> 1)
+  s <- terra::rast(nrows = 10, ncols = 10, crs = "EPSG:3857", vals = 2)   # constant 2 (> 1)
   src <- terra::rast(s); terra::values(src) <- 0; src[1, 1] <- 1
   expect_warning(inv <- constrain_dispersal(s, src, rate = 5), "rescaled")
   expect_true(max(terra::values(inv, na.rm = TRUE), na.rm = TRUE) <= 1)

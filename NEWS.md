@@ -22,3 +22,14 @@
 * Data: GBIF download and cleaning (`get_occurrences()`), environmental
   subsampling (`env_subsample()`).
 * Parallelism via `future.apply` in `tune_sdm()` and `fit_ensemble()`.
+* Scale diagnostics for dispersal: `constrain_dispersal()` now warns when the
+  kernel is too narrow for the grid (no cell beyond the source is reachable) or
+  when the constraint removes almost no habitat (suitability-weighted efficacy
+  below 1%). Both used to fail silently, producing valid-looking but
+  meaningless maps. Efficacy is computed from the actual suitability and
+  distance fields rather than the grid extent, so it stays sensitive regardless
+  of study-area size and avoids having to define a "target habitat" threshold.
+  The `rate` documentation now states the unit contract explicitly and notes
+  that the grain is per time step, not per year (multiply by the interval in
+  years to reuse a km/year rate). Test fixtures were given explicit CRSes so
+  their cell sizes are no longer silently interpreted as degrees.

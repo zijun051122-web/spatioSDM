@@ -170,6 +170,95 @@ p_dispersal <- function(d, ...) {
   f(d)
 }
 
+# 按 constrain_dispersal() 的工作单位返回相邻像元的距离（用于判断"能否迈出
+# 一格"）。经纬度栅格按源所在纬度折算为公里，与 terra::distance 在该路径上
+# 除以 1000 的做法一致。
+.cell_size <- function(suitability, src_xy) {
+  rs <- terra::res(suitability)
+  if (terra::is.lonlat(suitability)) {
+    # 经度的公里数随纬度收缩；纬度取源的平均纬度。
+    kmx <- 111.32 * cos(mean(src_xy[, 2]) * pi / 180)
+    kmy <- 111.32
+    min(rs[1] * kmx, rs[2] * kmy)
+  } else {
+    # 投影栅格：terra::distance 返回 CRS 的线性单位，与 res() 同单位。
+    min(rs[1], rs[2])
+  }
+}
+
+# 约束的有效性：总适宜度中【被扩散削减掉】的占比。
+#
+#   efficacy = 1 - sum(suit * p) / sum(suit)      （非源区像元）
+#
+# 含义是"扩散约束把多少适宜栖息地变成了不可达"。它同时用上了实际的距离场与
+# 适宜度分布，故不受"研究区多大"影响——这是它优于按栅格范围判断的地方：
+#
+#   efficacy ≈ 0  → 核太宽，几乎没削减任何栖息地，约束形同虚设
+#   efficacy ≈ 1  → 核太窄，几乎全部栖息地被阻断，结果只剩源区
+#   中间取值      → 约束在真正起作用
+#
+# 低适宜度像元在加权和中权重自然很小，故【无需人为设定"目标生境"阈值】——这
+# 正是按"源到目标生境的实际距离"判断，却不必遍历目标像元的做法。
+.efficacy <- function(suit_vals, p_vals, source_idx) {
+  keep <- !is.na(suit_vals) & !is.na(p_vals)
+  if (length(source_idx)) keep[source_idx] <- FALSE
+  if (!any(keep)) return(NA_real_)
+  s <- suit_vals[keep]; p <- p_vals[keep]
+  tot <- sum(s)
+  if (!is.finite(tot) || tot <= 0) return(NA_real_)
+  1 - sum(s * p) / tot
+}
+
+# 扩散核与栅格尺度的匹配诊断。
+#
+# 扩散核是尺度族：只要 rate 与距离同单位，取值就正确。但 rate 与像元尺寸相差
+# 数个数量级时，约束会【静默】失效——过大则核在研究区内饱和，过小则连相邻像元
+# 都到不了。两种情形都不报错，只是让结果失去意义，故显式提示。
+#
+# 「过窄」按最朴素的判据：到达相邻像元的概率 < 0.01（连一格都迈不出去）。
+# 「形同虚设」不用栅格范围作探针，而用 .efficacy() 的适宜度加权削减率：
+# 以栅格范围（无论对角线还是半程）作尺度基准都不稳妥——研究区越大越不敏感，
+# 且"目标生境"如何定义会直接决定结论（实测同一份数据在 76–1369 km 间摆动）。
+# 而真正要回答的是"约束有没有削减掉实际的栖息地"。
+#
+# 实测（合成栅格 40x40、每格 10 km、单点源、适宜度全 0.5，kernel = exponential）
+# 的削减率随核尺度的变化：
+#
+#   rate     0.5格    3格    10格    30格   100格   1000格
+#   efficacy 0.9994  0.9654 0.7443  0.3888 0.1406  0.0152
+#
+# 单调且跨越两个数量级，可作为连续指标；低于 0.01 时约束实质上已不改变结果。
+# 注意口径：本函数对 kernel = "exponential" 用的是【单步】指数核 exp(-d/rate)，
+# 与 megaSDM 按年累加得到的 gamma 核（shape = 间隔年数）不是同一模型，故同一
+# rate 数值下两者的约束强度不可直接比较。
+.check_kernel_scale <- function(kernel_fn, cell_dist, unit_label = "map units",
+                                efficacy = NA_real_) {
+  # 过窄：连相邻像元都到不了。此判据最直接，优先给出。
+  if (is.finite(cell_dist) && cell_dist > 0) {
+    k_near <- kernel_fn(cell_dist)
+    if (k_near < 0.01) {
+      warning(sprintf(
+        paste0("Dispersal kernel is too narrow for this grid: the probability of ",
+               "reaching the nearest neighbouring cell (~%s %s) is %.3g, so the ",
+               "constraint collapses to the source cells. Increase `rate` or use a ",
+               "finer grid (see ?constrain_dispersal)."),
+        signif(cell_dist, 3), unit_label, k_near), call. = FALSE)
+      return(invisible(NULL))
+    }
+  }
+  # 饱和：约束削减掉的栖息地太少，形同虚设。按实际适宜度与距离场判断，
+  # 与栅格范围无关，故研究区大小不影响灵敏度。
+  if (is.finite(efficacy) && efficacy < 0.01) {
+    warning(sprintf(
+      paste0("Dispersal constraint has almost no effect: it removes only %.2f%% of ",
+             "the total suitability-weighted habitat, so the result is barely ",
+             "constrained. `rate` is likely too large for the distances involved, or ",
+             "not in the grid's units (see ?constrain_dispersal)."),
+      100 * efficacy), call. = FALSE)
+  }
+  invisible(NULL)
+}
+
 #' 用扩散约束适宜度栅格（可侵入适宜度）
 #'
 #' 把连续栖息地适宜度栅格乘以从被占据源区扩散过来的概率，得到 Shipley et al.
@@ -182,6 +271,14 @@ p_dispersal <- function(d, ...) {
 #'   若为栅格，值 > 0 的单元视为被占据的源。
 #' @param rate 数值。每个时间步的平均扩散距离。对经纬度（EPSG:4326）栅格单位是
 #'   km；对投影栅格单位是该 CRS 自身的单位（如米）。距离内部会归一化到此单位。
+#'
+#'   **`rate` 必须与栅格的像元尺寸处于同一量级**，否则扩散约束会静默失效：
+#'   远大于像元则该核铺满整个分析范围（等于不约束），远小于像元则连相邻像元都
+#'   到不了（等于只剩源区）。两种情形都不产生错误，只是结果失去意义。
+#'   [constrain_dispersal()] 会在检测到这两种情形时给出警告。
+#'
+#'   注意本参数的粒度是**每个时间步**的平均距离，与 megaSDM 的 km/年不同：
+#'   若要套用某物种的 km/年扩散率，应先乘上时间步的间隔年数。
 #' @param kernel 传给 [dispersal_kernel()] 的字符串。默认 `"exponential"`。
 #' @param resistance 可选的正阻力/代价值的 SpatRaster。提供时，距离是累积代价
 #'   （在代价面上的"最小代价"意义下的距离变换），否则是欧氏距离。不能与
@@ -198,7 +295,10 @@ p_dispersal <- function(d, ...) {
 #' @return `[0, 1]` 内可侵入适宜度的 SpatRaster（适宜度与扩散概率的乘积）。
 #' @export
 #' @examples
-#' s <- terra::rast(nrows = 20, ncols = 20, xmin = 0, xmax = 20, ymin = 0, ymax = 20)
+#' # 显式 CRS：无 CRS 的栅格会被 terra::is.lonlat() 判为经纬度，像元 1 单位即
+#' # 被当作 1 度（约 111 km），使 rate 与像元尺度差 5 个数量级。
+#' s <- terra::rast(nrows = 20, ncols = 20, xmin = 0, xmax = 20, ymin = 0, ymax = 20,
+#'                  crs = "EPSG:3857")
 #' terra::values(s) <- 0.5
 #' src <- terra::rast(s); terra::values(src) <- 0
 #' src[1, 1] <- 1
@@ -274,6 +374,17 @@ constrain_dispersal <- function(suitability, source, rate,
   # 逐元素应用扩散核并乘以适宜度。
   k <- dispersal_kernel(kernel, rate = rate, ...)
   p <- k(dvals)
+
+  # 尺度诊断：核相对栅格过窄、或约束削减掉的栖息地太少时，都会静默失效。
+  # 后者按实际适宜度与距离场计算（.efficacy），与栅格范围无关。
+  cell_sz <- .cell_size(suitability, terra::crds(pts))
+  src_cells_idx <- terra::cellFromXY(suitability, terra::crds(pts))
+  eff <- .efficacy(terra::values(suitability, mat = FALSE), p,
+                   src_cells_idx[!is.na(src_cells_idx)])
+  .check_kernel_scale(k, cell_sz,
+                      if (terra::is.lonlat(suitability)) "km" else "map units",
+                      efficacy = eff)
+
   p_rast <- suitability
   terra::values(p_rast) <- p
 

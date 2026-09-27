@@ -124,8 +124,8 @@ plot(proj)   # 一致图 + 不确定性（sd/cv/95%区间宽度）
 ## 测试与覆盖率
 
 ```r
-testthat::test_dir("tests/testthat")   # 110 个 test_that 块 / 246 条断言，全部通过
-covr::package_coverage()               # 87.1%
+testthat::test_dir("tests/testthat")   # 115 个 test_that 块 / 251 条断言，全部通过
+covr::package_coverage()               # 87.6%
 ```
 
 `R CMD check` 本地已通过（**Status: OK**，0 error 0 warning）。

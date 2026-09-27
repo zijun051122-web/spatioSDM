@@ -18,7 +18,8 @@ test_that("dispersal kernel composite rejects invalid mix_frac", {
 })
 
 test_that("constrain_dispersal warns and rescales out-of-range suitability", {
-  s <- terra::rast(nrows = 10, ncols = 10, xmin = 0, xmax = 10, ymin = 0, ymax = 10)
+  s <- terra::rast(nrows = 10, ncols = 10, xmin = 0, xmax = 10, ymin = 0, ymax = 10,
+                   crs = "EPSG:3857")
   terra::values(s) <- seq(0, 2, length.out = 100)   # > 1
   src <- terra::rast(s); terra::values(src) <- 0; src[1, 1] <- 1
   expect_warning(inv <- constrain_dispersal(s, src, rate = 5), "rescaled")

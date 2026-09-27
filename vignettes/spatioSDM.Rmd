@@ -34,7 +34,10 @@ library(terra)
 
 ```{r data}
 set.seed(42)
-env <- rast(nrows = 30, ncols = 30, xmin = 0, xmax = 30, ymin = 0, ymax = 30)
+# 显式 CRS：无 CRS 的栅格会被 terra::is.lonlat() 判为经纬度，像元 1 单位即
+# 被当作 1 度（约 111 km），使后面 rate = 5 的扩散核连一格都到不了。
+env <- rast(nrows = 30, ncols = 30, xmin = 0, xmax = 30, ymin = 0, ymax = 30,
+            crs = "EPSG:3857")
 x <- init(env, "col") / 30; names(x) <- "x1"   # 西→东 0..1
 y <- init(env, "row") / 30; names(y) <- "x2"   # 北→南 0..1
 env <- c(x, y)
@@ -98,8 +101,9 @@ plot(proj, main = c("median", "mean", "sd", "cv"))
 
 ## 6. 扩散约束投影（可侵入适宜度）
 
-megaSDM 用单一指数分布；`spatioSDM` 支持任意核 + 景观阻力。假设该物种年均
-扩散约 5 个地图单位：
+megaSDM 用单一指数分布；`spatioSDM` 支持任意核 + 景观阻力。假设该物种**每个
+时间步**扩散约 5 个地图单位（注意是每个时间步，不是每年；若手头是 km/年 的
+扩散率，先乘时间步的间隔年数）：
 
 ```{r dispersal}
 src <- suit_glm >= ev$threshold
