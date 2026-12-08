@@ -21,6 +21,10 @@ species distribution models*（Shipley et al. 2022, Ecography 2022: e05450）的
 | 无逐像元不确定性 | `ensemble_project()` 输出 median/mean/sd/cv/ci95 不确定性层 |
 | 无变量重要性 / 响应曲线 | `variable_importance()` 置换重要性 + `response_curve()` 部分依赖 |
 | 无物种入侵分析 | 7 个入侵函数：风险 / 传播速度 / 传播路径 / 生态位转移 / 建立概率 / 前沿 |
+| 扩散率是单点值，没有不确定性 | `dispersal_uncertainty()` 把年均距离当随机变量传播，输出可达概率与范围指标区间 |
+| 不同核的参数不在同一生态尺度 | `dispersal_kernel_spec()` 统一用年均扩散距离参数化，多年累计有解析/数值卷积 |
+| 无法判断扩散率是否真的限制了景观 | `dispersal_diagnostics()` 报告候选距离、到达概率分位数与饱和指数 |
+| 只有单步扩散，没有逐代推进 | `dispersal_series()` 按时间步接力扩散，支持新种群成熟期 |
 
 ## 已实现的核心函数
 
@@ -46,7 +50,10 @@ species distribution models*（Shipley et al. 2022, Ecography 2022: e05450）的
 | `richness_diff()` | 扩散约束 vs 无约束丰富度差 | `createRichnessMaps()` |
 | **`fit_sdm()`** | **统一建模接口**（maxnet/glm/gam/gbm/randomForest） | 取代 MaxEnt Java |
 | **`predict()`** | 对 `spatioSDM_fit` 对象预测到栅格/数据框 | `MaxEntProj()` |
-| **`evaluate_sdm()`** | AUC + TSS + maxTSS 阈值评估 | `nullAUC()`/`MaxEntModel()` |
+| **`evaluate_sdm()`** | AUC + TSS + maxTSS 阈值评估 | `MaxEntModel()` |
+| **`null_auc()`** | 零模型显著性检验（随机重定位重复建模，返回 p 值与百分位） | `nullAUC()` |
+| **`align_env()`** | 环境层对齐到目标网格（CRS/分辨率/范围，拒绝粗化插值） | `TrainStudyEnv`/`PredictEnv` |
+| **`align_scenario()`** | 未来情景层对齐到基准网格 | `PredictEnv` |
 | **`tune_sdm()`** | 基于空间分块 CV 的超参数网格搜索 | 借鉴 `kuenm` |
 | **`fit_ensemble()`** | 多算法/多重复（bootstrap）集成建模，支持并行 | 借鉴 `biomod2` |
 | **`ensemble_project()`** | 集成预测 + 逐像元不确定性（median/mean/sd/cv/ci95） | 借鉴 `biomod2` |
@@ -162,11 +169,12 @@ out$stats[, c("year", "NumberCells")]
 ## 测试与覆盖率
 
 ```r
-testthat::test_dir("tests/testthat")   # 115 个 test_that 块 / 251 条断言，全部通过
-covr::package_coverage()               # 87.6%
+testthat::test_dir("tests/testthat")   # 184 个 test_that 块 / 482 条断言，全部通过
+covr::package_coverage()               # 86.6%
 ```
 
-`R CMD check` 本地已通过（**Status: OK**，0 error 0 warning）。
+`R CMD build` 后的源码 tarball 经 `R CMD check --no-manual` 本地通过
+（**Status: OK**，0 error 0 warning，含测试与 vignette 重建）。
 
 ## 文档与教程
 
@@ -187,18 +195,23 @@ covr::package_coverage()               # 87.6%
 ```
 spatioSDM/
 ├── DESCRIPTION           # 包元数据（Imports: terra, stats, methods）
-├── NAMESPACE             # 29 个导出函数与 importFrom
+├── NAMESPACE             # 40 个导出函数与 importFrom
 ├── LICENSE / .Rbuildignore / .gitignore / .gitattributes
 ├── .github/workflows/    # GitHub Actions CI
-├── R/                    # 15 个源文件
-│   ├── dispersal.R       # 8 种扩散核 + 约束投影（阻力/各向异性/漂移）
+├── R/                    # 20 个源文件
+│   ├── dispersal.R       # 8 种扩散核 + 约束投影 + dispersal_series
+│   ├── kernel_spec.R     # 年度核规格 / 多年累计 / 生存函数
+│   ├── uncertainty.R     # 扩散率不确定性采样与传播
+│   ├── diagnose_dispersal.R # 尺度感知的扩散饱和诊断
 │   ├── occurrence.R      # get_occurrences：GBIF 下载 + 清洗
 │   ├── env_subsample.R   # 环境分层子采样（PCA 分箱）
+│   ├── align_env.R       # 环境层与情景层对齐
 │   ├── model.R           # fit_sdm 统一建模接口 + predict
 │   ├── adm.R             # fit_adm 丰度建模
 │   ├── nested.R          # fit_nested_sdm 多尺度嵌套
 │   ├── ensemble.R        # 集成 + 逐像元不确定性（可并行）
 │   ├── evaluate.R        # AUC / TSS 评估
+│   ├── null_model.R      # null_auc 零模型 AUC
 │   ├── tune.R            # 空间 CV 网格搜索调优（可并行）
 │   ├── spatial_cv.R      # 空间分块交叉验证
 │   ├── diagnostics.R     # 变量重要性 / 响应曲线
@@ -206,9 +219,10 @@ spatioSDM/
 │   ├── richness.R        # 丰富度堆叠 + 差异
 │   ├── invasion.R        # 入侵风险 / 速度 / 路径 / 生态位转移
 │   └── util.R            # 内部工具（阈值 / 二值化 / 校准 / 对比）
-├── man/                  # roxygen2 生成的帮助页（33 个）
-├── tests/testthat/       # 单元测试（15 个文件，110 块 / 246 断言）
+├── man/                  # 帮助页（44 个，与 NAMESPACE 手工同步维护）
+├── tests/testthat/       # 单元测试（20 个文件，184 块 / 482 断言）
 ├── vignettes/            # 教程（合成数据 + 真实数据各一篇）
+├── DEVELOPMENT.md        # 开发约定（手工维护 NAMESPACE/Rd、构建与检查流程）
 └── DESIGN.md             # 架构设计与后续路线图
 ```
 
