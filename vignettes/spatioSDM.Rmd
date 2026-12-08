@@ -1,6 +1,8 @@
 ---
 title: "spatioSDM: dispersal-constrained, multi-time-step species distribution modelling"
-output: rmarkdown::html_vignette
+output:
+  rmarkdown::html_vignette:
+    mathjax: null
 vignette: >
   %\VignetteIndexEntry{spatioSDM: dispersal-constrained, multi-time-step species distribution modelling}
   %\VignetteEngine{knitr::rmarkdown}
@@ -9,7 +11,8 @@ vignette: >
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(collapse = TRUE, comment = "#>", eval = TRUE,
-                      message = FALSE, warning = FALSE)
+                      message = FALSE, warning = TRUE)
+options(warn = 2)  # The offline tutorial must build without warnings.
 library(spatioSDM)
 library(terra)
 ```

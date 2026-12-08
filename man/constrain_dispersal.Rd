@@ -7,12 +7,14 @@
 constrain_dispersal(
   suitability,
   source,
-  rate,
+  rate = NULL,
   kernel = "exponential",
   resistance = NULL,
   direction = NULL,
   anisotropy = 1,
   drift = NULL,
+  elapsed_years = 1,
+  return_probability = FALSE,
   ...
 )
 }
@@ -33,7 +35,7 @@ km；对投影栅格单位是该 CRS 自身的单位（如米）。距离内部�
 注意本参数的粒度是\strong{每个时间步}的平均距离，与 megaSDM 的 km/年不同：
 若要套用某物种的 km/年扩散率，应先乘上时间步的间隔年数。}
 
-\item{kernel}{传给 \code{\link[=dispersal_kernel]{dispersal_kernel()}} 的字符串。默认 \code{"exponential"}。}
+\item{kernel}{核名称（默认指数核），或 \code{\link{dispersal_kernel_spec}} 年度核规格。规格内的年均距离单位固定为 km/年，使用规格时省略速率参数。}
 
 \item{resistance}{可选的正阻力/代价值的 SpatRaster。提供时，距离是累积代价
 （在代价面上的"最小代价"意义下的距离变换），否则是欧氏距离。不能与
@@ -49,16 +51,27 @@ km；对投影栅格单位是该 CRS 自身的单位（如米）。距离内部�
 顺序为东向与北向分量，单位是每个时间步的地图单位。流场在计算距离前先位移
 每个目标单元的有效位置，以建模下游输运。}
 
-\item{...}{传给 \code{\link[=dispersal_kernel]{dispersal_kernel()}} 的额外参数（如 \code{shape}）。}
+\item{elapsed_years}{扩散窗口的长度，默认一年。使用年度核规格时须为正整数。}
+
+\item{return_probability}{逻辑值。\code{TRUE} 时返回\strong{原始扩散概率}栅格
+（\code{kernel(距离)}），不乘以适宜度。默认 \code{FALSE}，返回可侵入适宜度。}
+
+\item{...}{传给 \code{\link[=dispersal_kernel]{dispersal_kernel()}} 的额外参数（如 \code{shape}）。当
+\code{kernel = "exponential"} 且 \code{elapsed_years > 1} 时核由 Gamma 公式直接构造，
+故这些参数不参与该情形。}
 }
 \value{
-\verb{[0, 1]} 内可侵入适宜度的 SpatRaster（适宜度与扩散概率的乘积）。
+默认 \verb{[0, 1]} 内可侵入适宜度的 SpatRaster（适宜度与扩散概率的乘积）；
+\code{return_probability = TRUE} 时返回 \verb{[0, 1]} 内原始扩散概率栅格。
 }
 \description{
 把连续栖息地适宜度栅格乘以从被占据源区扩散过来的概率，得到 Shipley et al.
 (2022) 的"可侵入适宜度"。这是 megaSDM 的 \code{dispersalRate()} 的连续、基于核的
 推广：不再用固定指数，任何 \code{\link[=dispersal_kernel]{dispersal_kernel()}} 的核都可使用，且可传入景观阻力
 层使有效距离遵循代价距离而非直线（欧氏）距离。
+}
+\details{
+年度核规格将独立、同分布的年度扩散距离相加。指数和 Gamma 核采用精确 Gamma 分布，Weibull 和对数正态核采用 FFT 数值卷积。距离和表示向外推进的距离预算。核尾概率衡量从最近源到目标的可达性，不能单独估计繁殖体落入特定像元并成功定殖的概率。字符串接口沿用原时间窗定义：指数核在多年窗口使用 Gamma 累计，其余字符串核直接采用窗口尺度。
 }
 \examples{
 # 显式 CRS：无 CRS 的栅格会被 terra::is.lonlat() 判为经纬度，像元 1 单位即

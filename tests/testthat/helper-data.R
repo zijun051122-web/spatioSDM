@@ -20,3 +20,14 @@ make_sdm_data <- function(n = 300) {
 
   list(env = env, occ = occ, bg = bg)
 }
+
+# 带 CRS 的合成栅格，供 align_env()/align_scenario() 测试用（这两个函数需要
+# terra::project() 生效，make_sdm_data() 的无 CRS 栅格无法测投影/裁剪路径）。
+make_geo_rasters <- function(res_deg = 0.1, xmin = 100, xmax = 110,
+                             ymin = 20, ymax = 30) {
+  r <- terra::rast(xmin = xmin, xmax = xmax, ymin = ymin, ymax = ymax,
+                   resolution = res_deg, crs = "EPSG:4326")
+  terra::values(r) <- rnorm(terra::ncell(r))
+  names(r) <- "bio1"
+  r
+}

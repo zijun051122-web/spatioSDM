@@ -1,6 +1,10 @@
 # spatioSDM 0.1.0
 
 * Initial development release.
+* Raster projections and recursive range projections accept annual kernel
+  specifications in km/year, using the same multi-year distribution as
+  dispersal diagnostics. Optional `maturity_years` delays onward spread from
+  newly occupied cells. The README includes a three-cell example.
 * Vignettes: a synthetic-data walkthrough (`spatioSDM.Rmd`, builds offline) and a
   real-data walkthrough (`real-data.Rmd`) covering GBIF occurrence retrieval,
   environmental subsampling, spatial block tuning, dispersal-constrained
@@ -14,6 +18,45 @@
 * Pluggable dispersal kernels (`dispersal_kernel()`: exponential, log-normal,
   Weibull, gamma, normal, Cauchy, composite, arbitrary mixture) with
   anisotropic and advective-drift projection (`constrain_dispersal()`).
+* Scale-aware dispersal saturation diagnostics (`dispersal_diagnostics()`):
+  quantifies whether a given dispersal rate actually constrains a landscape,
+  using only the new colonization candidates (future-suitable cells outside the
+  current range). Reports candidate-distance and reach-probability
+  distributions, reach-distance quantiles (`d10`/`d50`/`d90`), fraction
+  reachable (`F10`/`F50`/`F90`), saturation indices, and a `binary_saturation`
+  flag distinct from probability-level saturation.
+* Ecologically standardized multi-kernel framework: `dispersal_kernel_spec()`
+  parameterizes exponential / gamma / Weibull / log-normal kernels by a single
+  **annual mean dispersal distance** `E[D_annual]` (so kernels share the same
+  ecological scale), `multi_year_kernel()` propagates the annual kernel to the
+  n-year cumulative displacement (exact Gamma convolution for exponential and
+  gamma; FFT numerical convolution for Weibull and log-normal, flagged
+  `method = "fft"`), and `kernel_survival()` is the unified `P(S_n >= d)` query.
+  `dispersal_diagnostics()` is now kernel-aware and accepts a `spec`.
+* Dispersal-rate uncertainty propagation: `dispersal_uncertainty_spec()`
+  describes the annual mean dispersal distance `R` as a positive random variable
+  (fixed / empirical samples / log-normal / truncated-normal / gamma),
+  `sample_dispersal_rates()` draws from it reproducibly, and
+  `dispersal_uncertainty()` propagates the draws through the verified
+  `kernel_spec` -> `multi_year_kernel` -> `kernel_survival` pipeline (one latent
+  rate per trajectory) to yield a pixel **accessibility probability** raster
+  (distinct from the mean reach probability), `saturation_probability` with its
+  Monte-Carlo standard error, and range-metric uncertainty intervals. `R` > 0 is
+  enforced by construction. Stage 3 isolates rate uncertainty (kernel fixed).
+* Multi-time-step dispersal propagation (`dispersal_series()`): the
+  generation-by-generation forward projection of megaSDM's `dispersalRate()`
+  loop, with the source updated at each step and the kernel accumulated over
+  the step interval, returning binary/invadable raster series and a
+  range-dynamics statistics table.
+* `dispersal_series()` and `constrain_dispersal()` reproduce megaSDM's official
+  multi-year semantics when `kernel = "exponential"`: annual exponential
+  increments are convolved into a Gamma distribution over `elapsed_years`
+  (`1 - pgamma(d, shape = elapsed, rate = elapsed / rate)`), not approximated
+  by scaling a single exponential. `dispersal_series(suitability_mode = "binary")`
+  (now the default) also reproduces megaSDM's binarisation gate
+  (`dispersal probability * binary suitability >= 0.5`). The previous default
+  behaviour (single scaled exponential + continuous-suitability gate) is kept
+  as the explicitly non-megaSDM `suitability_mode = "continuous"` extension.
 * Time-step range-dynamics maps (`create_time_maps()`), richness stacking
   (`stack_richness()`, `richness_diff()`).
 * Diagnostics: permutation variable importance (`variable_importance()`),

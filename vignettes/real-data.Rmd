@@ -1,6 +1,8 @@
 ---
 title: "Working with real occurrence data"
-output: rmarkdown::html_vignette
+output:
+  rmarkdown::html_vignette:
+    mathjax: null
 vignette: >
   %\VignetteIndexEntry{Working with real occurrence data}
   %\VignetteEngine{knitr::rmarkdown}

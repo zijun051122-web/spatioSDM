@@ -155,7 +155,7 @@ test_that("env_subsample handles a single point (degenerate PCA)", {
 })
 
 test_that("establishment_probability rejects negative abundance", {
-  a <- terra::rast(nrows = 3, ncols = 3, vals = c(-1, 0, 1))
+  a <- terra::rast(nrows = 3, ncols = 3, vals = rep(c(-1, 0, 1), 3))
   expect_error(establishment_probability(a, threshold = 1), "non-negative")
 })
 

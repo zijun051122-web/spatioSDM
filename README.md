@@ -28,7 +28,14 @@ species distribution models*（Shipley et al. 2022, Ecography 2022: e05450）的
 |------|------|-------------|
 | `dispersal_kernel()` | 构造 8 种扩散核（指数/对数正态/Weibull/gamma/正态/cauchy/复合/任意混合） | 取代 `dispersalRate()` 的固定指数 |
 | `p_dispersal()` | 评估扩散核在若干距离处的值 | — |
-| `constrain_dispersal()` | 扩散约束投影 → "可侵入适宜度"（支持景观阻力/各向异性/风场漂移） | `dispersalRate()` |
+| `constrain_dispersal()` | 扩散约束投影 → "可侵入适宜度"（支持景观阻力/各向异性/风场漂移）；`elapsed_years>1` 时指数核按 Gamma 累计 | `dispersalRate()` |
+| `dispersal_series()` | 多时间步逐代扩散推进（源逐步更新、核按间隔累计为 Gamma、`suitability_mode="binary"` 默认复刻官方二值门、输出动态统计表） | `dispersalRate()` 的时间步循环 |
+| `dispersal_diagnostics()` | 尺度感知的扩散饱和诊断（新增定殖候选距离分布、到达概率、d10/d50/d90、F10/F50/F90、饱和指数、binary vs probability saturation）；支持 4 个核 | 新增方法 |
+| `dispersal_kernel_spec()` | 以**年均扩散距离**统一参数化 exponential/gamma/weibull/log-normal（同一生态尺度可比） | 新增方法 |
+| `multi_year_kernel()` | 年度核 → n 年累计位移（exponential/gamma 精确 Gamma 卷积；weibull/log-normal FFT 数值卷积） | 新增方法 |
+| `kernel_survival()` | 统一的 `P(S_n >= d)` 查询接口（上层不再判分布公式） | 新增方法 |
+| `dispersal_uncertainty_spec()` | 把年均扩散距离描述为正随机变量（fixed/samples/lognormal/truncated-normal/gamma） | 新增方法 |
+| `dispersal_uncertainty()` | 扩散率不确定性传播 → 逐像元 accessibility probability、saturation probability（含 MCSE）、范围指标区间 | 新增方法 |
 | `get_occurrences()` | 从 GBIF 下载并清洗分布点 | `OccurrenceCollection()` |
 | `fit_adm()` | 丰度型 SDM（Poisson/负二项/Poisson GAM 计数建模） | 借鉴 `adm`（2025） |
 | `fit_nested_sdm()` | 多尺度嵌套建模（coarse 预测作 fine 协变量） | 借鉴 `sabinaNSDM`（2024） |
@@ -120,6 +127,37 @@ ens <- fit_ensemble(occ, env, bg = bg,
 proj <- ensemble_project(ens, env, metrics = c("median", "mean", "sd", "cv", "ci95"))
 plot(proj)   # 一致图 + 不确定性（sd/cv/95%区间宽度）
 ```
+
+## 扩散距离和新种群成熟期
+
+假定三个相邻像元 A、B、C 的中心相距 1 km。起初仅 A 有成熟种群，第一年末 A 失去适宜性，B 被占据，C 仍为空。此时能否继续向 C 推进，取决于 B 何时开始产生繁殖体。以下合成例子让 B 在定殖满两年后获得扩散能力。
+
+```r
+library(spatioSDM)
+r <- terra::rast(nrows = 1, ncols = 3, xmin = 0, xmax = 3000,
+                 ymin = 0, ymax = 1000, crs = "EPSG:3857", vals = 1)
+src <- r
+terra::values(src) <- c(1, 0, 0)
+future <- r
+terra::values(future) <- c(0, 1, 1)
+habitat <- c(r, future, future, future, future)
+
+k <- dispersal_kernel_spec("exponential", annual_mean = 1.6)  # km/年
+out <- dispersal_series(habitat, 2000:2004, source = src,
+                        kernel = k, maturity_years = 2)
+out$stats[, c("year", "NumberCells")]
+# 2000–2004 年的占据像元数依次为 1、1、1、1、2。
+```
+
+在这个例子里，一年推进至少 1 km 的概率约为 0.535，至少 2 km 的概率约为 0.287。以 0.5 为阈值，A 可以到达 B。B 于 2001 年末定殖，2003 年达到成熟条件，在 2003–2004 年的扩散中首次到达 C。若将成熟期设为 0，C 在 2002 年即可被占据。模型只在输入年份更新占据状态，研究逐年接力扩散需要相应时间分辨率的适宜度图层。
+
+比较核形状时，可将示例中的 `k` 换成 `dispersal_kernel_spec("weibull", annual_mean = 1.6, shape = 2)`，再把同一个 `k` 传给 `dispersal_diagnostics(src, future, spec = k, elapsed_years = 1)`。规格中的速率统一为 km/年。对多年窗口，指数与 Gamma 年度距离的和有解析解，Weibull 与对数正态采用数值卷积。字符串核接口继续支持原有的时间窗计算。
+
+**解读与依据。** 这里的距离是沿扩张方向可推进的标量预算，核尾部描述从最近合格源跨越给定距离的能力。像元的成功定殖还取决于繁殖体数量、方向和建立过程。示例中的速率、成熟期和阈值均用于演示。
+
+- Shipley 等（2022，*Ecography*）把扩散限制与逐时间步分布预测结合，作为本包递推的基线。[论文](https://doi.org/10.1111/ecog.05450)
+- Engler、Hordijk 和 Guisan（2012，*Ecography*）在 MigClim 中令繁殖体产出随定殖年龄变化。本包采用简化的成熟年龄阈值。[论文](https://doi.org/10.1111/j.1600-0587.2012.07608.x)
+- Bullock 等（2017，*Journal of Ecology*）比较了 168 组植物种子扩散数据，不同数据集的核拟合表现不同。对具体物种，应以相应尺度的数据约束核形状；单粒种子的移动距离与种群年扩张距离需要分别估计。[论文](https://doi.org/10.1111/1365-2745.12666)
 
 ## 测试与覆盖率
 
