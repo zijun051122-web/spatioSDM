@@ -50,6 +50,10 @@ test_that("the pivot correction is optional, mean-preserving and bounded", {
   expect_error(fit_pivot_kernel(c(0,0)),"positive")
 })
 test_that("pivot predictions respect time and measurement units", {
+  yr <- rep(2011:2014,each=3)
+  expect_equal(fit_pivot_kernel(1:12,group=rep(1:3,4),year=yr)$parameters,
+               fit_pivot_kernel(1:12,year=yr)$parameters)
+  expect_error(fit_pivot_kernel(1:12,group=1:3,year=yr),"group")
   x <- c(0,rep(1,12),1,1,20)
   y <- rep(2011:2014,each=4)
   f <- fit_pivot_kernel(x,year=y)

@@ -71,7 +71,7 @@
 #' @export
 fit_pivot_kernel <- function(distance,elapsed_years=1,group=NULL,year=NULL,
                              recent=!is.null(year),power=1) {
-  a <- .transfer_setup(distance,elapsed_years,group,year,recent,power)
+  a <- .transfer_setup(distance,elapsed_years,group,year,recent,power,fit_shape=FALSE)
   .pivot_fit(a,!is.null(year),recent)
 }
 

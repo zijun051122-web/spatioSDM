@@ -5,7 +5,16 @@
 
 扩散约束、多时间步的物种分布建模（Species Distribution Modelling）R 包。
 
-**未来年份与未见起源组的扩散预测**　[研究报告](docs/transferable-study.md) ·
+**同均值单指数与有限样本形状校准**　[四个新研究站](docs/pivot-study.md) ·
+[交互图表](docs/pivot-report.html) · [风险推导和反例](docs/pivot-proof.md) ·
+[冻结方案](docs/pivot-design.md) · [复算](docs/pivot-run.R)
+
+`fit_pivot_kernel()` 保留均值与零点概率，依据训练正距离的分布调整形状。
+4 个多年项目共 2,113 个个体，679 个后期个体均参与两种前推评估。
+相对单指数，跨年和跨年跨组的归一化 CRPS 分别降低 2.571% 和 2.396%。
+相对变带宽核分别高 2.169% 和 2.005%。尚无未知总体平均风险更低的证据，默认方法不变。
+
+**上一版稳定核的跨年与未见起源组预测**　[研究报告](docs/transferable-study.md) ·
 [交互图表](docs/transferable-report.html) · [有限样本证明与共同反例](docs/transferable-proof.md) ·
 [冻结方案](docs/transferable-design.md) · [复算](docs/transferable-run.R)
 

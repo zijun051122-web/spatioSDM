@@ -1,0 +1,337 @@
+"batch","dataset","series","rank","parts","year","n"
+"supplement","yamamoto_masu","Oncorhynchus masou",1,2,2010,116
+"supplement","yamamoto_masu","Oncorhynchus masou",1,2,2015,91
+"primary","davis_spotted","Ambystoma maculatum",10,5,2015,77
+"primary","davis_spotted","Ambystoma maculatum",11,5,2015,167
+"primary","davis_spotted","Ambystoma maculatum",12,5,2015,8
+"supplement","yamamoto_masu","Oncorhynchus masou",2,2,2016,145
+"primary","davis_spotted","Ambystoma maculatum",1,5,2016,15
+"primary","davis_spotted","Ambystoma maculatum",2,5,2016,32
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",2,5,2016,1
+"primary","davis_spotted","Ambystoma maculatum",3,5,2016,24
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",3,5,2016,1
+"primary","davis_spotted","Ambystoma maculatum",4,5,2016,20
+"primary","davis_spotted","Ambystoma maculatum",5,5,2016,51
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",5,5,2016,1
+"primary","davis_spotted","Ambystoma maculatum",6,5,2016,14
+"primary","davis_spotted","Ambystoma maculatum",7,5,2016,18
+"primary","davis_spotted","Ambystoma maculatum",8,5,2016,14
+"primary","davis_spotted","Ambystoma maculatum",9,5,2016,58
+"primary","davis_spotted","Ambystoma maculatum",10,5,2016,149
+"primary","davis_spotted","Ambystoma maculatum",11,5,2016,88
+"primary","davis_spotted","Ambystoma maculatum",12,5,2016,21
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",14,5,2016,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",15,5,2016,2
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",19,5,2016,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",20,5,2016,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",28,5,2016,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",30,5,2016,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",35,5,2016,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",36,5,2016,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",38,5,2016,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",47,5,2016,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",55,5,2016,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",61,5,2016,2
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",62,5,2016,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",64,5,2016,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",65,5,2016,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",68,5,2016,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",69,5,2016,2
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",70,5,2016,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",74,5,2016,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",78,5,2016,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",80,5,2016,2
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",81,5,2016,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",85,5,2016,2
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",86,5,2016,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",87,5,2016,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",89,5,2016,2
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",95,5,2016,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",99,5,2016,2
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",102,5,2016,2
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",103,5,2016,2
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",104,5,2016,2
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",108,5,2016,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",111,5,2016,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",112,5,2016,2
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",118,5,2016,2
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",119,5,2016,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",122,5,2016,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",125,5,2016,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",128,5,2016,2
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",130,5,2016,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",137,5,2016,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",140,5,2016,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",141,5,2016,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",145,5,2016,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",146,5,2016,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",149,5,2016,1
+"primary","davis_spotted","Ambystoma maculatum",1,5,2017,1
+"primary","davis_spotted","Ambystoma maculatum",2,5,2017,13
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",2,5,2017,1
+"primary","davis_spotted","Ambystoma maculatum",3,5,2017,7
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",3,5,2017,1
+"primary","davis_spotted","Ambystoma maculatum",4,5,2017,10
+"primary","davis_spotted","Ambystoma maculatum",5,5,2017,14
+"primary","davis_spotted","Ambystoma maculatum",6,5,2017,3
+"primary","davis_spotted","Ambystoma maculatum",7,5,2017,10
+"primary","davis_spotted","Ambystoma maculatum",8,5,2017,10
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",8,5,2017,1
+"primary","davis_spotted","Ambystoma maculatum",9,5,2017,55
+"primary","davis_spotted","Ambystoma maculatum",10,5,2017,128
+"primary","davis_spotted","Ambystoma maculatum",11,5,2017,203
+"primary","davis_spotted","Ambystoma maculatum",12,5,2017,14
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",12,5,2017,2
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",16,5,2017,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",19,5,2017,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",23,5,2017,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",25,5,2017,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",31,5,2017,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",33,5,2017,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",39,5,2017,2
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",40,5,2017,2
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",41,5,2017,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",45,5,2017,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",46,5,2017,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",47,5,2017,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",50,5,2017,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",63,5,2017,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",66,5,2017,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",70,5,2017,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",75,5,2017,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",77,5,2017,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",82,5,2017,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",86,5,2017,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",88,5,2017,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",90,5,2017,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",91,5,2017,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",94,5,2017,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",96,5,2017,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",98,5,2017,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",111,5,2017,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",112,5,2017,2
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",115,5,2017,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",116,5,2017,2
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",117,5,2017,2
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",120,5,2017,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",127,5,2017,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",129,5,2017,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",133,5,2017,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",138,5,2017,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",148,5,2017,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",150,5,2017,2
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",154,5,2017,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",155,5,2017,2
+"primary","davis_spotted","Ambystoma maculatum",1,5,2018,7
+"primary","davis_spotted","Ambystoma maculatum",2,5,2018,13
+"primary","davis_spotted","Ambystoma maculatum",3,5,2018,4
+"primary","davis_spotted","Ambystoma maculatum",4,5,2018,9
+"primary","davis_spotted","Ambystoma maculatum",5,5,2018,15
+"primary","davis_spotted","Ambystoma maculatum",6,5,2018,3
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",6,5,2018,1
+"primary","davis_spotted","Ambystoma maculatum",7,5,2018,13
+"primary","davis_spotted","Ambystoma maculatum",8,5,2018,8
+"primary","davis_spotted","Ambystoma maculatum",9,5,2018,27
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",9,5,2018,1
+"primary","davis_spotted","Ambystoma maculatum",10,5,2018,115
+"primary","davis_spotted","Ambystoma maculatum",11,5,2018,99
+"primary","davis_spotted","Ambystoma maculatum",12,5,2018,8
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",21,5,2018,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",26,5,2018,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",27,5,2018,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",29,5,2018,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",30,5,2018,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",32,5,2018,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",34,5,2018,2
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",38,5,2018,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",43,5,2018,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",44,5,2018,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",48,5,2018,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",52,5,2018,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",53,5,2018,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",55,5,2018,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",57,5,2018,2
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",70,5,2018,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",71,5,2018,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",73,5,2018,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",82,5,2018,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",83,5,2018,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",94,5,2018,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",97,5,2018,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",98,5,2018,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",100,5,2018,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",105,5,2018,2
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",107,5,2018,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",110,5,2018,2
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",114,5,2018,2
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",117,5,2018,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",122,5,2018,2
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",124,5,2018,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",131,5,2018,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",132,5,2018,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",135,5,2018,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",136,5,2018,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",144,5,2018,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",151,5,2018,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",153,5,2018,1
+"primary","davis_spotted","Ambystoma maculatum",1,5,2019,6
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",1,5,2019,1
+"primary","davis_spotted","Ambystoma maculatum",2,5,2019,13
+"primary","davis_spotted","Ambystoma maculatum",3,5,2019,6
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",3,5,2019,1
+"primary","davis_spotted","Ambystoma maculatum",4,5,2019,3
+"primary","davis_spotted","Ambystoma maculatum",5,5,2019,7
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",5,5,2019,1
+"primary","davis_spotted","Ambystoma maculatum",6,5,2019,2
+"primary","davis_spotted","Ambystoma maculatum",7,5,2019,8
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",7,5,2019,1
+"primary","davis_spotted","Ambystoma maculatum",8,5,2019,9
+"primary","davis_spotted","Ambystoma maculatum",9,5,2019,22
+"primary","davis_spotted","Ambystoma maculatum",10,5,2019,68
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",10,5,2019,1
+"primary","davis_spotted","Ambystoma maculatum",11,5,2019,71
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",11,5,2019,1
+"primary","davis_spotted","Ambystoma maculatum",12,5,2019,5
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",18,5,2019,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",24,5,2019,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",33,5,2019,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",41,5,2019,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",45,5,2019,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",51,5,2019,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",56,5,2019,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",59,5,2019,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",61,5,2019,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",65,5,2019,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",70,5,2019,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",72,5,2019,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",74,5,2019,2
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",78,5,2019,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",79,5,2019,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",84,5,2019,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",87,5,2019,2
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",88,5,2019,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",92,5,2019,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",96,5,2019,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",100,5,2019,2
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",103,5,2019,2
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",104,5,2019,2
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",108,5,2019,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",121,5,2019,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",122,5,2019,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",123,5,2019,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",126,5,2019,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",127,5,2019,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",132,5,2019,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",141,5,2019,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",143,5,2019,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",144,5,2019,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",145,5,2019,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",147,5,2019,1
+"primary","pendleton_vireo","Vireo bellii pusillus",1,5,2020,1
+"primary","pendleton_vireo","Vireo bellii pusillus",2,5,2020,1
+"primary","pendleton_vireo","Vireo bellii pusillus",3,5,2020,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",4,5,2020,1
+"primary","pendleton_vireo","Vireo bellii pusillus",4,5,2020,1
+"primary","pendleton_vireo","Vireo bellii pusillus",5,5,2020,1
+"primary","pendleton_vireo","Vireo bellii pusillus",6,5,2020,1
+"primary","pendleton_vireo","Vireo bellii pusillus",7,5,2020,1
+"primary","pendleton_vireo","Vireo bellii pusillus",8,5,2020,1
+"primary","pendleton_vireo","Vireo bellii pusillus",9,5,2020,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",13,5,2020,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",17,5,2020,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",19,5,2020,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",20,5,2020,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",22,5,2020,2
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",36,5,2020,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",37,5,2020,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",42,5,2020,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",49,5,2020,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",50,5,2020,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",53,5,2020,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",54,5,2020,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",56,5,2020,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",58,5,2020,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",60,5,2020,2
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",61,5,2020,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",67,5,2020,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",70,5,2020,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",74,5,2020,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",75,5,2020,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",76,5,2020,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",78,5,2020,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",81,5,2020,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",85,5,2020,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",86,5,2020,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",87,5,2020,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",91,5,2020,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",93,5,2020,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",98,5,2020,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",100,5,2020,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",101,5,2020,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",103,5,2020,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",105,5,2020,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",106,5,2020,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",109,5,2020,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",113,5,2020,2
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",116,5,2020,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",118,5,2020,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",124,5,2020,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",125,5,2020,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",134,5,2020,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",137,5,2020,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",139,5,2020,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",142,5,2020,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",147,5,2020,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",152,5,2020,1
+"primary","westerholz_blue_tit","Cyanistes_caeruleus",156,5,2020,1
+"primary","pinedale_songbirds","BRSP",5,5,2021,1
+"primary","pinedale_songbirds","BRSP",6,5,2021,2
+"primary","pendleton_vireo","Vireo bellii pusillus",10,5,2021,1
+"primary","pendleton_vireo","Vireo bellii pusillus",11,5,2021,2
+"primary","pendleton_vireo","Vireo bellii pusillus",12,5,2021,1
+"primary","pinedale_songbirds","BRSP",1,5,2022,1
+"primary","pinedale_songbirds","SABS",2,5,2022,1
+"primary","pinedale_songbirds","BRSP",3,5,2022,1
+"primary","pinedale_songbirds","SABS",3,5,2022,2
+"primary","pinedale_songbirds","SABS",4,5,2022,1
+"primary","pinedale_songbirds","BRSP",5,5,2022,1
+"primary","pinedale_songbirds","SABS",5,5,2022,4
+"primary","pendleton_vireo","Vireo bellii pusillus",13,5,2022,2
+"primary","pendleton_vireo","Vireo bellii pusillus",14,5,2022,1
+"primary","pendleton_vireo","Vireo bellii pusillus",15,5,2022,1
+"primary","pendleton_vireo","Vireo bellii pusillus",16,5,2022,1
+"primary","pendleton_vireo","Vireo bellii pusillus",17,5,2022,1
+"primary","pendleton_vireo","Vireo bellii pusillus",18,5,2022,1
+"primary","pendleton_vireo","Vireo bellii pusillus",19,5,2022,1
+"primary","pendleton_vireo","Vireo bellii pusillus",20,5,2022,1
+"primary","pinedale_songbirds","BRSP",1,5,2023,2
+"primary","pinedale_songbirds","SABS",1,5,2023,4
+"primary","pinedale_songbirds","SATH",1,5,2023,1
+"primary","pinedale_songbirds","BRSP",2,5,2023,4
+"primary","pinedale_songbirds","SABS",2,5,2023,2
+"primary","pinedale_songbirds","BRSP",3,5,2023,1
+"primary","pinedale_songbirds","SABS",3,5,2023,1
+"primary","pinedale_songbirds","SATH",3,5,2023,1
+"primary","pinedale_songbirds","BRSP",4,5,2023,3
+"primary","pinedale_songbirds","SABS",4,5,2023,1
+"primary","pinedale_songbirds","SATH",4,5,2023,2
+"primary","pinedale_songbirds","BRSP",5,5,2023,4
+"primary","pinedale_songbirds","SABS",5,5,2023,1
+"primary","pinedale_songbirds","BRSP",6,5,2023,4
+"primary","pinedale_songbirds","SABS",6,5,2023,1
+"primary","pendleton_vireo","Vireo bellii pusillus",21,5,2023,1
+"primary","pendleton_vireo","Vireo bellii pusillus",22,5,2023,1
+"primary","pinedale_songbirds","BRSP",1,5,2024,1
+"primary","pinedale_songbirds","SATH",1,5,2024,2
+"primary","pinedale_songbirds","BRSP",3,5,2024,1
+"primary","pinedale_songbirds","SATH",3,5,2024,1
+"primary","pinedale_songbirds","BRSP",4,5,2024,1
+"primary","pinedale_songbirds","SABS",4,5,2024,3
+"primary","pinedale_songbirds","BRSP",5,5,2024,4
+"primary","pinedale_songbirds","BRSP",6,5,2024,2
+"primary","pinedale_songbirds","SATH",6,5,2024,1
+"primary","pendleton_vireo","Vireo bellii pusillus",20,5,2024,1
+"primary","pendleton_vireo","Vireo bellii pusillus",23,5,2024,1
+"primary","pendleton_vireo","Vireo bellii pusillus",24,5,2024,1
+"primary","pendleton_vireo","Vireo bellii pusillus",25,5,2024,1
+"primary","pendleton_vireo","Vireo bellii pusillus",26,5,2024,1

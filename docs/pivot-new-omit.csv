@@ -1,0 +1,9 @@
+"batch","dataset","series","mode","fold","test_missing"
+"primary","pinedale_songbirds","SABS","joint",1,0
+"primary","pinedale_songbirds","SABS","joint",2,0
+"primary","pinedale_songbirds","SABS","joint",3,0
+"primary","pinedale_songbirds","SABS","joint",5,0
+"primary","pinedale_songbirds","SATH","joint",2,0
+"primary","pinedale_songbirds","SATH","joint",4,0
+"primary","pinedale_songbirds","SATH","joint",5,0
+"supplement","yamamoto_masu","Oncorhynchus masou","joint",1,0

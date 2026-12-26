@@ -10,8 +10,8 @@ pivot_crps(spec, distance, elapsed_years = 1)
 \arguments{
 \item{distance}{非负、有限距离向量，单位 km。训练时至少一个正距离。}
 \item{elapsed_years}{正整数，标量或与距离等长。一次定居或重捕事件取 1。}
-\item{group}{可选组标识，与距离等长。用于共用训练设置的分组检查。}
-\item{year}{可选数值时期向量。与 group 同时给出时，共用前推校准要求至少有一折保留历史训练资料。}
+\item{group}{可选组标识，与距离等长。检查输入，预测新组时须在拟合前移除留出组。}
+\item{year}{可选数值时期向量，允许同一组在每一期重复出现。}
 \item{recent}{有时期时是否对近期观测增权，作用于概率和尺度。}
 \item{power}{时间幂次，0 至 2 或 \code{"estimate"}。}
 \item{spec}{由 \code{fit_pivot_kernel} 拟合的对象。}

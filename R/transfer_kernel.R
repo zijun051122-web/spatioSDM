@@ -210,7 +210,7 @@ fit_transfer_kernel <- function(distance,elapsed_years=1,group=NULL,year=NULL,
   .fit_transfer(distance,elapsed_years,group,year,recent,power,FALSE,FALSE)
 }
 
-.transfer_setup <- function(distance,elapsed_years,group,year,recent,power) {
+.transfer_setup <- function(distance,elapsed_years,group,year,recent,power,fit_shape=TRUE) {
   if (!is.numeric(distance) || !is.null(dim(distance)) || !length(distance) ||
       any(!is.finite(distance) | distance<0) || !any(distance>0))
     stop("distance must be finite and non-negative with at least one positive value.")
@@ -239,6 +239,8 @@ fit_transfer_kernel <- function(distance,elapsed_years=1,group=NULL,year=NULL,
   g <- match(group,unique(group))
   s <- .transfer_period(distance,time,year,recent,power)
   id <- if(is.null(year)) g else match(year,unique(year))
+  # A fixed exponential reference requires no out-of-group Gamma fit.
+  if (!fit_shape) return(list(s=s,n=n,id=id))
   mass <- sum(rowsum(s$w,id)^2)
   multiple <- max(id)>1L
   folds <- .transfer_folds(distance,time,g,year,recent,power)
