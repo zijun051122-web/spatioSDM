@@ -1,6 +1,8 @@
 # spatioSDM 0.1.0
 
 * Initial development release.
+* `fit_stable_kernel()` estimates a mean-preserving distance distribution
+  with a penalty on changes in score across historical groups or years.
 * `fit_shoulder_kernel()` uses two local rank neighbourhoods, a smoothed
   CRPS projection, grouped or forward bandwidth selection and an analytic
   limit on excess loss relative to the matched Gamma kernel.
