@@ -1,6 +1,9 @@
 # spatioSDM 0.1.0
 
 * Initial development release.
+* `fit_pivot_kernel()` corrects the shape of a mean-matched exponential
+  using a finite-sample reference for normalized positive distances.
+  `pivot_crps()` returns paired predictions' CRPS and bounds on their gain.
 * `fit_stable_kernel()` estimates a mean-preserving distance distribution
   with a penalty on changes in score across historical groups or years.
 * `fit_shoulder_kernel()` uses two local rank neighbourhoods, a smoothed
