@@ -227,6 +227,15 @@ fit_transfer_kernel <- function(distance,elapsed_years=1,group=NULL,year=NULL,
   if (!identical(power,"estimate") && (!is.numeric(power) || !is.null(dim(power)) || length(power)!=1L ||
       !is.finite(power) || power<0 || power>2)) stop("power must be in [0,2] or 'estimate'.")
   time <- rep_len(elapsed_years,n)
+  # Estimating the time exponent and then the Gamma shape can amplify
+  # summation-order roundoff. Canonicalize the archive before both fits.
+  if (!is.null(year) && identical(power,"estimate")) {
+    ix <- order(year,time,distance,as.character(group),method="radix")
+    distance <- distance[ix]
+    time <- time[ix]
+    year <- year[ix]
+    group <- group[ix]
+  }
   g <- match(group,unique(group))
   s <- .transfer_period(distance,time,year,recent,power)
   id <- if(is.null(year)) g else match(year,unique(year))

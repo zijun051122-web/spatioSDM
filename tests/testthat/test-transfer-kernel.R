@@ -149,6 +149,8 @@ test_that("rolling validation excludes linked groups, later years and the held-o
   perm <- fit_transfer_kernel(y[ix], t[ix], group[ix], year[ix], power = "estimate")
   expect_equal(perm$annual_mean, spec$annual_mean)
   expect_equal(perm$fit$cv, spec$fit$cv, tolerance = 1e-7)
+  expect_identical(perm$parameters$shape, spec$parameters$shape)
+  expect_identical(perm$fit$cv, spec$fit$cv)
   expect_equal(.transfer_period(c(1, 1e6), c(1, 10), NULL, FALSE, "estimate")$b, 2)
   expect_equal(.transfer_period(c(1e6, 1), c(1, 10), NULL, FALSE, "estimate")$b, 0)
 })
