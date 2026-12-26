@@ -1,0 +1,176 @@
+"dataset","series","mode","fold","strategy","fallback","reason","model","folds","crps","excess","paired_se","eligible","selected"
+"davis_spotted","Ambystoma maculatum","later",2,"forward",FALSE,"First candidate within one paired standard error.","exponential",2,0.983684120480905,0.00648356328460853,0.0136961528073987,TRUE,TRUE
+"davis_spotted","Ambystoma maculatum","later",2,"forward",FALSE,"First candidate within one paired standard error.","gamma",2,0.983624261331299,0.00642370413500337,0.00784697827442871,TRUE,FALSE
+"davis_spotted","Ambystoma maculatum","later",2,"forward",FALSE,"First candidate within one paired standard error.","lognormal",2,0.98349801779439,0.00629746059809366,0.00797619973493169,TRUE,FALSE
+"davis_spotted","Ambystoma maculatum","later",2,"forward",FALSE,"First candidate within one paired standard error.","pivot",2,0.977200557196296,0,0,TRUE,FALSE
+"davis_spotted","Ambystoma maculatum","later",2,"forward",FALSE,"First candidate within one paired standard error.","local",2,0.979220839815061,0.00202028261876475,0.00489069216141486,TRUE,FALSE
+"davis_spotted","Ambystoma maculatum","joint",1,"forward",FALSE,"First candidate within one paired standard error.","exponential",2,1.71709885245387,0.00194761301523538,0.0439183130488212,TRUE,TRUE
+"davis_spotted","Ambystoma maculatum","joint",1,"forward",FALSE,"First candidate within one paired standard error.","gamma",2,1.72037609839614,0.00522485895750546,0.00755684065091894,TRUE,FALSE
+"davis_spotted","Ambystoma maculatum","joint",1,"forward",FALSE,"First candidate within one paired standard error.","lognormal",2,1.719781925383,0.00463068594437099,0.00746122377618547,TRUE,FALSE
+"davis_spotted","Ambystoma maculatum","joint",1,"forward",FALSE,"First candidate within one paired standard error.","pivot",2,1.72269698760405,0.00754574816542175,0.0383201778986348,TRUE,FALSE
+"davis_spotted","Ambystoma maculatum","joint",1,"forward",FALSE,"First candidate within one paired standard error.","local",2,1.71515123943863,0,0,TRUE,FALSE
+"davis_spotted","Ambystoma maculatum","joint",2,"forward",FALSE,"First candidate within one paired standard error.","exponential",2,0.993603972701407,0.00668176876699889,0.0128238281341444,TRUE,TRUE
+"davis_spotted","Ambystoma maculatum","joint",2,"forward",FALSE,"First candidate within one paired standard error.","gamma",2,0.992497361751093,0.00557515781668483,0.00650712333190045,TRUE,FALSE
+"davis_spotted","Ambystoma maculatum","joint",2,"forward",FALSE,"First candidate within one paired standard error.","lognormal",2,0.992504238018401,0.00558203408399272,0.00675649593241939,TRUE,FALSE
+"davis_spotted","Ambystoma maculatum","joint",2,"forward",FALSE,"First candidate within one paired standard error.","pivot",2,0.986922203934408,0,0,TRUE,FALSE
+"davis_spotted","Ambystoma maculatum","joint",2,"forward",FALSE,"First candidate within one paired standard error.","local",2,0.988148596562464,0.00122639262805535,0.00391755191436227,TRUE,FALSE
+"davis_spotted","Ambystoma maculatum","joint",3,"forward",FALSE,"First candidate within one paired standard error.","exponential",2,0.943942212218279,0.00408762564203402,0.0112561895558912,TRUE,TRUE
+"davis_spotted","Ambystoma maculatum","joint",3,"forward",FALSE,"First candidate within one paired standard error.","gamma",2,0.944407812493186,0.00455322591694074,0.00569625424224768,TRUE,FALSE
+"davis_spotted","Ambystoma maculatum","joint",3,"forward",FALSE,"First candidate within one paired standard error.","lognormal",2,0.944689359646226,0.00483477306998115,0.00587989612975104,TRUE,FALSE
+"davis_spotted","Ambystoma maculatum","joint",3,"forward",FALSE,"First candidate within one paired standard error.","pivot",2,0.939854586576245,0,0,TRUE,FALSE
+"davis_spotted","Ambystoma maculatum","joint",3,"forward",FALSE,"First candidate within one paired standard error.","local",2,0.941399998080234,0.00154541150398901,0.00351584645935743,TRUE,FALSE
+"davis_spotted","Ambystoma maculatum","joint",4,"forward",FALSE,"First candidate within one paired standard error.","exponential",2,0.940639683846546,0.00794531466120629,0.0167211415943918,TRUE,TRUE
+"davis_spotted","Ambystoma maculatum","joint",4,"forward",FALSE,"First candidate within one paired standard error.","gamma",2,0.93943697495934,0.00674260577400054,0.00849085186453125,TRUE,FALSE
+"davis_spotted","Ambystoma maculatum","joint",4,"forward",FALSE,"First candidate within one paired standard error.","lognormal",2,0.93897816819921,0.00628379901387077,0.00852900976804533,TRUE,FALSE
+"davis_spotted","Ambystoma maculatum","joint",4,"forward",FALSE,"First candidate within one paired standard error.","pivot",2,0.93269436918534,0,0,TRUE,FALSE
+"davis_spotted","Ambystoma maculatum","joint",4,"forward",FALSE,"First candidate within one paired standard error.","local",2,0.934866020577301,0.00217165139196163,0.0057837505467313,TRUE,FALSE
+"davis_spotted","Ambystoma maculatum","joint",5,"forward",FALSE,"First candidate within one paired standard error.","exponential",2,0.907369524523381,0.00307951842646348,0.00575577064427551,TRUE,TRUE
+"davis_spotted","Ambystoma maculatum","joint",5,"forward",FALSE,"First candidate within one paired standard error.","gamma",2,0.906815870508571,0.00252586441165337,0.0012618342129444,FALSE,FALSE
+"davis_spotted","Ambystoma maculatum","joint",5,"forward",FALSE,"First candidate within one paired standard error.","lognormal",2,0.906506244211532,0.0022162381146138,0.00174563516324699,FALSE,FALSE
+"davis_spotted","Ambystoma maculatum","joint",5,"forward",FALSE,"First candidate within one paired standard error.","pivot",2,0.904290006096918,0,0,TRUE,FALSE
+"davis_spotted","Ambystoma maculatum","joint",5,"forward",FALSE,"First candidate within one paired standard error.","local",2,0.905272621603415,0.000982615506497697,0.000741221480743237,FALSE,FALSE
+"davis_spotted","Ambystoma maculatum","fixed",2,"group",FALSE,"First candidate within one paired standard error.","exponential",5,1.07104820940564,0.0359184646326403,0.026863360743229,FALSE,FALSE
+"davis_spotted","Ambystoma maculatum","fixed",2,"group",FALSE,"First candidate within one paired standard error.","gamma",5,1.09308999909172,0.0579602543187225,0.0363179238705972,FALSE,FALSE
+"davis_spotted","Ambystoma maculatum","fixed",2,"group",FALSE,"First candidate within one paired standard error.","lognormal",5,1.08417507237998,0.0490453276069807,0.0332431934953995,FALSE,FALSE
+"davis_spotted","Ambystoma maculatum","fixed",2,"group",FALSE,"First candidate within one paired standard error.","pivot",5,1.035129744773,0,0,TRUE,TRUE
+"davis_spotted","Ambystoma maculatum","fixed",2,"group",FALSE,"First candidate within one paired standard error.","local",5,1.07295561850096,0.0378258737279611,0.0276555670372469,FALSE,FALSE
+"pendleton_vireo","Vireo bellii pusillus","later",2,"forward",FALSE,"First candidate within one paired standard error.","exponential",2,0.32813254137686,0.0763541850074473,0.0124198690248494,FALSE,FALSE
+"pendleton_vireo","Vireo bellii pusillus","later",2,"forward",FALSE,"First candidate within one paired standard error.","gamma",2,0.29816967684762,0.0463913204782077,0.00769922070034915,FALSE,FALSE
+"pendleton_vireo","Vireo bellii pusillus","later",2,"forward",FALSE,"First candidate within one paired standard error.","lognormal",2,0.251778356369413,0,0,TRUE,TRUE
+"pendleton_vireo","Vireo bellii pusillus","later",2,"forward",FALSE,"First candidate within one paired standard error.","pivot",2,0.31926155980884,0.0674832034394274,0.0156668252795002,FALSE,FALSE
+"pendleton_vireo","Vireo bellii pusillus","later",2,"forward",FALSE,"First candidate within one paired standard error.","local",2,0.255626612117482,0.00384825574806946,0.00419427529224241,TRUE,FALSE
+"pendleton_vireo","Vireo bellii pusillus","joint",1,"forward",FALSE,"First candidate within one paired standard error.","exponential",2,0.344737026034278,0.104930981374475,0.00424298731115076,FALSE,FALSE
+"pendleton_vireo","Vireo bellii pusillus","joint",1,"forward",FALSE,"First candidate within one paired standard error.","gamma",2,0.288078577876275,0.0482725332164722,0.0137849427573325,FALSE,FALSE
+"pendleton_vireo","Vireo bellii pusillus","joint",1,"forward",FALSE,"First candidate within one paired standard error.","lognormal",2,0.239806044659802,0,0,TRUE,TRUE
+"pendleton_vireo","Vireo bellii pusillus","joint",1,"forward",FALSE,"First candidate within one paired standard error.","pivot",2,0.336018223393353,0.0962121787335509,0.00117042909145972,FALSE,FALSE
+"pendleton_vireo","Vireo bellii pusillus","joint",1,"forward",FALSE,"First candidate within one paired standard error.","local",2,0.248853174649915,0.0090471299901122,0.000114234196505289,FALSE,FALSE
+"pendleton_vireo","Vireo bellii pusillus","joint",2,"forward",FALSE,"First candidate within one paired standard error.","exponential",2,0.34995794417533,0.0951099346239326,0.0222051658273452,FALSE,FALSE
+"pendleton_vireo","Vireo bellii pusillus","joint",2,"forward",FALSE,"First candidate within one paired standard error.","gamma",2,0.305047306426795,0.050199296875397,0.0167234158886669,FALSE,FALSE
+"pendleton_vireo","Vireo bellii pusillus","joint",2,"forward",FALSE,"First candidate within one paired standard error.","lognormal",2,0.254848009551398,0,0,TRUE,TRUE
+"pendleton_vireo","Vireo bellii pusillus","joint",2,"forward",FALSE,"First candidate within one paired standard error.","pivot",2,0.336902924974502,0.0820549154231048,0.0257261979761065,FALSE,FALSE
+"pendleton_vireo","Vireo bellii pusillus","joint",2,"forward",FALSE,"First candidate within one paired standard error.","local",2,0.260823400732604,0.00597539118120621,0.00597919045174418,TRUE,FALSE
+"pendleton_vireo","Vireo bellii pusillus","joint",3,"forward",FALSE,"First candidate within one paired standard error.","exponential",2,0.314756917364469,0.130173513337777,0.0135296432288206,FALSE,FALSE
+"pendleton_vireo","Vireo bellii pusillus","joint",3,"forward",FALSE,"First candidate within one paired standard error.","gamma",2,0.238957365434629,0.0543739614079372,0.0142223053953453,FALSE,FALSE
+"pendleton_vireo","Vireo bellii pusillus","joint",3,"forward",FALSE,"First candidate within one paired standard error.","lognormal",2,0.184583404026692,0,0,TRUE,TRUE
+"pendleton_vireo","Vireo bellii pusillus","joint",3,"forward",FALSE,"First candidate within one paired standard error.","pivot",2,0.296473600137362,0.11189019611067,0.00742787107213746,FALSE,FALSE
+"pendleton_vireo","Vireo bellii pusillus","joint",3,"forward",FALSE,"First candidate within one paired standard error.","local",2,0.200827273890396,0.0162438698637036,0.000362117208956458,FALSE,FALSE
+"pendleton_vireo","Vireo bellii pusillus","joint",4,"forward",FALSE,"First candidate within one paired standard error.","exponential",2,0.364207086817422,0,0,TRUE,TRUE
+"pendleton_vireo","Vireo bellii pusillus","joint",4,"forward",FALSE,"First candidate within one paired standard error.","gamma",2,0.381548612982973,0.0173415261655507,0.0159846641410417,FALSE,FALSE
+"pendleton_vireo","Vireo bellii pusillus","joint",4,"forward",FALSE,"First candidate within one paired standard error.","lognormal",2,0.375335775433314,0.0111286886158912,0.0103199261142307,FALSE,FALSE
+"pendleton_vireo","Vireo bellii pusillus","joint",4,"forward",FALSE,"First candidate within one paired standard error.","pivot",2,0.364207086817422,0,0,TRUE,FALSE
+"pendleton_vireo","Vireo bellii pusillus","joint",4,"forward",FALSE,"First candidate within one paired standard error.","local",2,0.384561024182196,0.0203539373647738,0.0220116066890701,TRUE,FALSE
+"pendleton_vireo","Vireo bellii pusillus","joint",5,"forward",FALSE,"First candidate within one paired standard error.","exponential",2,0.310825290567401,0.0702101494115636,0.0212535023053973,FALSE,FALSE
+"pendleton_vireo","Vireo bellii pusillus","joint",5,"forward",FALSE,"First candidate within one paired standard error.","gamma",2,0.287045252688521,0.0464301115326834,0.00291595189435297,FALSE,FALSE
+"pendleton_vireo","Vireo bellii pusillus","joint",5,"forward",FALSE,"First candidate within one paired standard error.","lognormal",2,0.240615141155838,0,0,TRUE,TRUE
+"pendleton_vireo","Vireo bellii pusillus","joint",5,"forward",FALSE,"First candidate within one paired standard error.","pivot",2,0.305067827662849,0.0644526865070117,0.0246980139655155,FALSE,FALSE
+"pendleton_vireo","Vireo bellii pusillus","joint",5,"forward",FALSE,"First candidate within one paired standard error.","local",2,0.246243162884617,0.00562802172877935,0.0103283505103857,TRUE,FALSE
+"pendleton_vireo","Vireo bellii pusillus","fixed",2,"group",FALSE,"First candidate within one paired standard error.","exponential",5,1.12228436055853,0.0139600741935462,0.0552855676069783,TRUE,TRUE
+"pendleton_vireo","Vireo bellii pusillus","fixed",2,"group",FALSE,"First candidate within one paired standard error.","gamma",5,1.13079701002804,0.0224727236630544,0.0146094147627012,FALSE,FALSE
+"pendleton_vireo","Vireo bellii pusillus","fixed",2,"group",FALSE,"First candidate within one paired standard error.","lognormal",5,1.10832428636499,0,0,TRUE,FALSE
+"pendleton_vireo","Vireo bellii pusillus","fixed",2,"group",FALSE,"First candidate within one paired standard error.","pivot",5,1.1231072260119,0.0147829396469108,0.0532081773266739,TRUE,FALSE
+"pendleton_vireo","Vireo bellii pusillus","fixed",2,"group",FALSE,"First candidate within one paired standard error.","local",5,1.11709409977215,0.00876981340716054,0.00837012275897608,FALSE,FALSE
+"pinedale_songbirds","BRSP","later",2,"forward",TRUE,"Fewer than two usable folds. Refit the matched exponential.","exponential",0,NA,NA,NA,FALSE,TRUE
+"pinedale_songbirds","BRSP","later",2,"forward",TRUE,"Fewer than two usable folds. Refit the matched exponential.","gamma",0,NA,NA,NA,FALSE,FALSE
+"pinedale_songbirds","BRSP","later",2,"forward",TRUE,"Fewer than two usable folds. Refit the matched exponential.","lognormal",0,NA,NA,NA,FALSE,FALSE
+"pinedale_songbirds","BRSP","later",2,"forward",TRUE,"Fewer than two usable folds. Refit the matched exponential.","pivot",0,NA,NA,NA,FALSE,FALSE
+"pinedale_songbirds","BRSP","later",2,"forward",TRUE,"Fewer than two usable folds. Refit the matched exponential.","local",0,NA,NA,NA,FALSE,FALSE
+"pinedale_songbirds","BRSP","joint",1,"forward",TRUE,"Fewer than two usable folds. Refit the matched exponential.","exponential",0,NA,NA,NA,FALSE,TRUE
+"pinedale_songbirds","BRSP","joint",1,"forward",TRUE,"Fewer than two usable folds. Refit the matched exponential.","gamma",0,NA,NA,NA,FALSE,FALSE
+"pinedale_songbirds","BRSP","joint",1,"forward",TRUE,"Fewer than two usable folds. Refit the matched exponential.","lognormal",0,NA,NA,NA,FALSE,FALSE
+"pinedale_songbirds","BRSP","joint",1,"forward",TRUE,"Fewer than two usable folds. Refit the matched exponential.","pivot",0,NA,NA,NA,FALSE,FALSE
+"pinedale_songbirds","BRSP","joint",1,"forward",TRUE,"Fewer than two usable folds. Refit the matched exponential.","local",0,NA,NA,NA,FALSE,FALSE
+"pinedale_songbirds","BRSP","joint",2,"forward",TRUE,"Fewer than two usable folds. Refit the matched exponential.","exponential",0,NA,NA,NA,FALSE,TRUE
+"pinedale_songbirds","BRSP","joint",2,"forward",TRUE,"Fewer than two usable folds. Refit the matched exponential.","gamma",0,NA,NA,NA,FALSE,FALSE
+"pinedale_songbirds","BRSP","joint",2,"forward",TRUE,"Fewer than two usable folds. Refit the matched exponential.","lognormal",0,NA,NA,NA,FALSE,FALSE
+"pinedale_songbirds","BRSP","joint",2,"forward",TRUE,"Fewer than two usable folds. Refit the matched exponential.","pivot",0,NA,NA,NA,FALSE,FALSE
+"pinedale_songbirds","BRSP","joint",2,"forward",TRUE,"Fewer than two usable folds. Refit the matched exponential.","local",0,NA,NA,NA,FALSE,FALSE
+"pinedale_songbirds","BRSP","joint",3,"forward",TRUE,"Fewer than two usable folds. Refit the matched exponential.","exponential",0,NA,NA,NA,FALSE,TRUE
+"pinedale_songbirds","BRSP","joint",3,"forward",TRUE,"Fewer than two usable folds. Refit the matched exponential.","gamma",0,NA,NA,NA,FALSE,FALSE
+"pinedale_songbirds","BRSP","joint",3,"forward",TRUE,"Fewer than two usable folds. Refit the matched exponential.","lognormal",0,NA,NA,NA,FALSE,FALSE
+"pinedale_songbirds","BRSP","joint",3,"forward",TRUE,"Fewer than two usable folds. Refit the matched exponential.","pivot",0,NA,NA,NA,FALSE,FALSE
+"pinedale_songbirds","BRSP","joint",3,"forward",TRUE,"Fewer than two usable folds. Refit the matched exponential.","local",0,NA,NA,NA,FALSE,FALSE
+"pinedale_songbirds","BRSP","joint",4,"forward",TRUE,"Fewer than two usable folds. Refit the matched exponential.","exponential",0,NA,NA,NA,FALSE,TRUE
+"pinedale_songbirds","BRSP","joint",4,"forward",TRUE,"Fewer than two usable folds. Refit the matched exponential.","gamma",0,NA,NA,NA,FALSE,FALSE
+"pinedale_songbirds","BRSP","joint",4,"forward",TRUE,"Fewer than two usable folds. Refit the matched exponential.","lognormal",0,NA,NA,NA,FALSE,FALSE
+"pinedale_songbirds","BRSP","joint",4,"forward",TRUE,"Fewer than two usable folds. Refit the matched exponential.","pivot",0,NA,NA,NA,FALSE,FALSE
+"pinedale_songbirds","BRSP","joint",4,"forward",TRUE,"Fewer than two usable folds. Refit the matched exponential.","local",0,NA,NA,NA,FALSE,FALSE
+"pinedale_songbirds","BRSP","joint",5,"forward",TRUE,"Fewer than two usable folds. Refit the matched exponential.","exponential",0,NA,NA,NA,FALSE,TRUE
+"pinedale_songbirds","BRSP","joint",5,"forward",TRUE,"Fewer than two usable folds. Refit the matched exponential.","gamma",0,NA,NA,NA,FALSE,FALSE
+"pinedale_songbirds","BRSP","joint",5,"forward",TRUE,"Fewer than two usable folds. Refit the matched exponential.","lognormal",0,NA,NA,NA,FALSE,FALSE
+"pinedale_songbirds","BRSP","joint",5,"forward",TRUE,"Fewer than two usable folds. Refit the matched exponential.","pivot",0,NA,NA,NA,FALSE,FALSE
+"pinedale_songbirds","BRSP","joint",5,"forward",TRUE,"Fewer than two usable folds. Refit the matched exponential.","local",0,NA,NA,NA,FALSE,FALSE
+"pinedale_songbirds","BRSP","fixed",2,"group",FALSE,"First candidate within one paired standard error.","exponential",3,0.367621819466582,0,0,TRUE,TRUE
+"pinedale_songbirds","BRSP","fixed",2,"group",FALSE,"First candidate within one paired standard error.","gamma",3,0.39239385803789,0.0247720385713083,0.0485602129573792,TRUE,FALSE
+"pinedale_songbirds","BRSP","fixed",2,"group",FALSE,"First candidate within one paired standard error.","lognormal",3,0.405226389773847,0.0376045703072652,0.0389362423614136,TRUE,FALSE
+"pinedale_songbirds","BRSP","fixed",2,"group",FALSE,"First candidate within one paired standard error.","pivot",3,0.369020703873865,0.0013988844072832,0.00139888440728323,TRUE,FALSE
+"pinedale_songbirds","BRSP","fixed",2,"group",FALSE,"First candidate within one paired standard error.","local",3,0.393963372530219,0.0263415530636369,0.0458015623577045,TRUE,FALSE
+"pinedale_songbirds","SABS","later",2,"forward",TRUE,"Fewer than two usable folds. Refit the matched exponential.","exponential",1,1.66486682381156,NA,NA,FALSE,TRUE
+"pinedale_songbirds","SABS","later",2,"forward",TRUE,"Fewer than two usable folds. Refit the matched exponential.","gamma",1,1.66761160242164,NA,NA,FALSE,FALSE
+"pinedale_songbirds","SABS","later",2,"forward",TRUE,"Fewer than two usable folds. Refit the matched exponential.","lognormal",1,1.69449046839981,NA,NA,FALSE,FALSE
+"pinedale_songbirds","SABS","later",2,"forward",TRUE,"Fewer than two usable folds. Refit the matched exponential.","pivot",1,1.66486682381156,NA,NA,FALSE,FALSE
+"pinedale_songbirds","SABS","later",2,"forward",TRUE,"Fewer than two usable folds. Refit the matched exponential.","local",1,1.65224784649809,NA,NA,FALSE,FALSE
+"pinedale_songbirds","SABS","joint",4,"forward",TRUE,"Fewer than two usable folds. Refit the matched exponential.","exponential",1,2.1127036621035,NA,NA,FALSE,TRUE
+"pinedale_songbirds","SABS","joint",4,"forward",TRUE,"Fewer than two usable folds. Refit the matched exponential.","gamma",1,2.11483972528203,NA,NA,FALSE,FALSE
+"pinedale_songbirds","SABS","joint",4,"forward",TRUE,"Fewer than two usable folds. Refit the matched exponential.","lognormal",1,2.15815647453522,NA,NA,FALSE,FALSE
+"pinedale_songbirds","SABS","joint",4,"forward",TRUE,"Fewer than two usable folds. Refit the matched exponential.","pivot",1,2.1127036621035,NA,NA,FALSE,FALSE
+"pinedale_songbirds","SABS","joint",4,"forward",TRUE,"Fewer than two usable folds. Refit the matched exponential.","local",1,2.09217219279353,NA,NA,FALSE,FALSE
+"pinedale_songbirds","SABS","fixed",2,"group",FALSE,"First candidate within one paired standard error.","exponential",3,0.698482435127402,0,0,TRUE,TRUE
+"pinedale_songbirds","SABS","fixed",2,"group",FALSE,"First candidate within one paired standard error.","gamma",3,0.727257990323425,0.0287755551960226,0.04650826112169,TRUE,FALSE
+"pinedale_songbirds","SABS","fixed",2,"group",FALSE,"First candidate within one paired standard error.","lognormal",3,0.736560733823314,0.0380782986959123,0.0623349668137116,TRUE,FALSE
+"pinedale_songbirds","SABS","fixed",2,"group",FALSE,"First candidate within one paired standard error.","pivot",3,0.698482435127402,0,0,TRUE,FALSE
+"pinedale_songbirds","SABS","fixed",2,"group",FALSE,"First candidate within one paired standard error.","local",3,0.73095560612327,0.032473170995868,0.0421686163161748,TRUE,FALSE
+"pinedale_songbirds","SATH","later",2,"group",TRUE,"Fewer than two usable folds. Refit the matched exponential.","exponential",0,NA,NA,NA,FALSE,TRUE
+"pinedale_songbirds","SATH","later",2,"group",TRUE,"Fewer than two usable folds. Refit the matched exponential.","gamma",0,NA,NA,NA,FALSE,FALSE
+"pinedale_songbirds","SATH","later",2,"group",TRUE,"Fewer than two usable folds. Refit the matched exponential.","lognormal",0,NA,NA,NA,FALSE,FALSE
+"pinedale_songbirds","SATH","later",2,"group",TRUE,"Fewer than two usable folds. Refit the matched exponential.","pivot",0,NA,NA,NA,FALSE,FALSE
+"pinedale_songbirds","SATH","later",2,"group",TRUE,"Fewer than two usable folds. Refit the matched exponential.","local",0,NA,NA,NA,FALSE,FALSE
+"pinedale_songbirds","SATH","joint",1,"group",TRUE,"Fewer than two usable folds. Refit the matched exponential.","exponential",0,NA,NA,NA,FALSE,TRUE
+"pinedale_songbirds","SATH","joint",1,"group",TRUE,"Fewer than two usable folds. Refit the matched exponential.","gamma",0,NA,NA,NA,FALSE,FALSE
+"pinedale_songbirds","SATH","joint",1,"group",TRUE,"Fewer than two usable folds. Refit the matched exponential.","lognormal",0,NA,NA,NA,FALSE,FALSE
+"pinedale_songbirds","SATH","joint",1,"group",TRUE,"Fewer than two usable folds. Refit the matched exponential.","pivot",0,NA,NA,NA,FALSE,FALSE
+"pinedale_songbirds","SATH","joint",1,"group",TRUE,"Fewer than two usable folds. Refit the matched exponential.","local",0,NA,NA,NA,FALSE,FALSE
+"pinedale_songbirds","SATH","joint",3,"group",TRUE,"Fewer than two usable folds. Refit the matched exponential.","exponential",0,NA,NA,NA,FALSE,TRUE
+"pinedale_songbirds","SATH","joint",3,"group",TRUE,"Fewer than two usable folds. Refit the matched exponential.","gamma",0,NA,NA,NA,FALSE,FALSE
+"pinedale_songbirds","SATH","joint",3,"group",TRUE,"Fewer than two usable folds. Refit the matched exponential.","lognormal",0,NA,NA,NA,FALSE,FALSE
+"pinedale_songbirds","SATH","joint",3,"group",TRUE,"Fewer than two usable folds. Refit the matched exponential.","pivot",0,NA,NA,NA,FALSE,FALSE
+"pinedale_songbirds","SATH","joint",3,"group",TRUE,"Fewer than two usable folds. Refit the matched exponential.","local",0,NA,NA,NA,FALSE,FALSE
+"pinedale_songbirds","SATH","fixed",2,"group",TRUE,"Fewer than two usable folds. Refit the matched exponential.","exponential",0,NA,NA,NA,FALSE,TRUE
+"pinedale_songbirds","SATH","fixed",2,"group",TRUE,"Fewer than two usable folds. Refit the matched exponential.","gamma",0,NA,NA,NA,FALSE,FALSE
+"pinedale_songbirds","SATH","fixed",2,"group",TRUE,"Fewer than two usable folds. Refit the matched exponential.","lognormal",0,NA,NA,NA,FALSE,FALSE
+"pinedale_songbirds","SATH","fixed",2,"group",TRUE,"Fewer than two usable folds. Refit the matched exponential.","pivot",0,NA,NA,NA,FALSE,FALSE
+"pinedale_songbirds","SATH","fixed",2,"group",TRUE,"Fewer than two usable folds. Refit the matched exponential.","local",0,NA,NA,NA,FALSE,FALSE
+"westerholz_blue_tit","Cyanistes_caeruleus","later",2,"forward",FALSE,"First candidate within one paired standard error.","exponential",2,0.491753500227798,0.0242530088548339,0.0102560891203703,FALSE,FALSE
+"westerholz_blue_tit","Cyanistes_caeruleus","later",2,"forward",FALSE,"First candidate within one paired standard error.","gamma",2,0.492087650679702,0.0245871593067383,0.00237806871464061,FALSE,FALSE
+"westerholz_blue_tit","Cyanistes_caeruleus","later",2,"forward",FALSE,"First candidate within one paired standard error.","lognormal",2,0.485070429915418,0.0175699385424544,0.00065008465778546,FALSE,FALSE
+"westerholz_blue_tit","Cyanistes_caeruleus","later",2,"forward",FALSE,"First candidate within one paired standard error.","pivot",2,0.467500491372964,0,0,TRUE,TRUE
+"westerholz_blue_tit","Cyanistes_caeruleus","later",2,"forward",FALSE,"First candidate within one paired standard error.","local",2,0.470752935897199,0.00325244452423568,0.00411787903337316,TRUE,FALSE
+"westerholz_blue_tit","Cyanistes_caeruleus","joint",1,"forward",FALSE,"First candidate within one paired standard error.","exponential",2,0.509667723396741,0.0231195636620954,0.015437947288671,FALSE,FALSE
+"westerholz_blue_tit","Cyanistes_caeruleus","joint",1,"forward",FALSE,"First candidate within one paired standard error.","gamma",2,0.524259815764192,0.0377116560295468,0.00539606496361753,FALSE,FALSE
+"westerholz_blue_tit","Cyanistes_caeruleus","joint",1,"forward",FALSE,"First candidate within one paired standard error.","lognormal",2,0.516786516718476,0.0302383569838306,0.00746870367743096,FALSE,FALSE
+"westerholz_blue_tit","Cyanistes_caeruleus","joint",1,"forward",FALSE,"First candidate within one paired standard error.","pivot",2,0.486548159734645,0,0,TRUE,TRUE
+"westerholz_blue_tit","Cyanistes_caeruleus","joint",1,"forward",FALSE,"First candidate within one paired standard error.","local",2,0.497890489835361,0.0113423301007157,0.00249955768252619,FALSE,FALSE
+"westerholz_blue_tit","Cyanistes_caeruleus","joint",2,"forward",FALSE,"First candidate within one paired standard error.","exponential",2,0.499364863924498,0.0262027386694782,0.0014950172634659,FALSE,FALSE
+"westerholz_blue_tit","Cyanistes_caeruleus","joint",2,"forward",FALSE,"First candidate within one paired standard error.","gamma",2,0.490898569116503,0.0177364438614828,0.000626243660967918,FALSE,FALSE
+"westerholz_blue_tit","Cyanistes_caeruleus","joint",2,"forward",FALSE,"First candidate within one paired standard error.","lognormal",2,0.481531309121105,0.00836918386608504,0.000224656051216604,FALSE,FALSE
+"westerholz_blue_tit","Cyanistes_caeruleus","joint",2,"forward",FALSE,"First candidate within one paired standard error.","pivot",2,0.477313294885877,0.00415116963085671,2.2600722800914e-05,FALSE,FALSE
+"westerholz_blue_tit","Cyanistes_caeruleus","joint",2,"forward",FALSE,"First candidate within one paired standard error.","local",2,0.47316212525502,0,0,TRUE,TRUE
+"westerholz_blue_tit","Cyanistes_caeruleus","joint",3,"forward",FALSE,"First candidate within one paired standard error.","exponential",2,0.442136608690912,0.0216371481236987,0.0110548565023983,FALSE,FALSE
+"westerholz_blue_tit","Cyanistes_caeruleus","joint",3,"forward",FALSE,"First candidate within one paired standard error.","gamma",2,0.450522979851794,0.0300235192845807,0.000386484305481133,FALSE,FALSE
+"westerholz_blue_tit","Cyanistes_caeruleus","joint",3,"forward",FALSE,"First candidate within one paired standard error.","lognormal",2,0.441234293481652,0.0207348329144385,0.00307538101586277,FALSE,FALSE
+"westerholz_blue_tit","Cyanistes_caeruleus","joint",3,"forward",FALSE,"First candidate within one paired standard error.","pivot",2,0.420499460567213,0,0,TRUE,TRUE
+"westerholz_blue_tit","Cyanistes_caeruleus","joint",3,"forward",FALSE,"First candidate within one paired standard error.","local",2,0.42529452662638,0.00479506605916724,0.00283899574844898,FALSE,FALSE
+"westerholz_blue_tit","Cyanistes_caeruleus","joint",4,"forward",FALSE,"First candidate within one paired standard error.","exponential",2,0.439254990999377,0.0238944077750232,0.0149555202459799,FALSE,FALSE
+"westerholz_blue_tit","Cyanistes_caeruleus","joint",4,"forward",FALSE,"First candidate within one paired standard error.","gamma",2,0.458690241373033,0.0433296581486792,0.00537551193387634,FALSE,FALSE
+"westerholz_blue_tit","Cyanistes_caeruleus","joint",4,"forward",FALSE,"First candidate within one paired standard error.","lognormal",2,0.453206335541629,0.0378457523172752,0.0125291088990098,FALSE,FALSE
+"westerholz_blue_tit","Cyanistes_caeruleus","joint",4,"forward",FALSE,"First candidate within one paired standard error.","pivot",2,0.415360583224354,0,0,TRUE,TRUE
+"westerholz_blue_tit","Cyanistes_caeruleus","joint",4,"forward",FALSE,"First candidate within one paired standard error.","local",2,0.423680565155617,0.00831998193126265,0.00415635706030612,FALSE,FALSE
+"westerholz_blue_tit","Cyanistes_caeruleus","joint",5,"forward",FALSE,"First candidate within one paired standard error.","exponential",2,0.618451757870633,0.0269961578612473,0.00680545611076611,FALSE,FALSE
+"westerholz_blue_tit","Cyanistes_caeruleus","joint",5,"forward",FALSE,"First candidate within one paired standard error.","gamma",2,0.596592604968487,0.00513700495910108,0.0102034678328969,TRUE,TRUE
+"westerholz_blue_tit","Cyanistes_caeruleus","joint",5,"forward",FALSE,"First candidate within one paired standard error.","lognormal",2,0.592863555361294,0.00140795535190807,0.0083314074524084,TRUE,FALSE
+"westerholz_blue_tit","Cyanistes_caeruleus","joint",5,"forward",FALSE,"First candidate within one paired standard error.","pivot",2,0.591455600009386,0,0,TRUE,FALSE
+"westerholz_blue_tit","Cyanistes_caeruleus","joint",5,"forward",FALSE,"First candidate within one paired standard error.","local",2,0.592270183951631,0.000814583942245206,0.00408667810548652,TRUE,FALSE
+"westerholz_blue_tit","Cyanistes_caeruleus","fixed",2,"group",FALSE,"First candidate within one paired standard error.","exponential",5,0.517535360303619,0.029588368097394,0.00835834869461605,FALSE,FALSE
+"westerholz_blue_tit","Cyanistes_caeruleus","fixed",2,"group",FALSE,"First candidate within one paired standard error.","gamma",5,0.495322640051511,0.00737564784528588,0.0037703257403585,FALSE,FALSE
+"westerholz_blue_tit","Cyanistes_caeruleus","fixed",2,"group",FALSE,"First candidate within one paired standard error.","lognormal",5,0.491113332090486,0.00316633988426102,0.00179232685059225,FALSE,FALSE
+"westerholz_blue_tit","Cyanistes_caeruleus","fixed",2,"group",FALSE,"First candidate within one paired standard error.","pivot",5,0.492579893925122,0.00463290171889752,0.0034700608455449,FALSE,FALSE
+"westerholz_blue_tit","Cyanistes_caeruleus","fixed",2,"group",FALSE,"First candidate within one paired standard error.","local",5,0.487946992206225,0,0,TRUE,TRUE

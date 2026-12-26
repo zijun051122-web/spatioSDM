@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.11" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>spatioSDM·多物种跨期预测与官方对照</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+  :root{color-scheme:light;--ink:#172f3a;--teal:#006e68;--grey:#526b76;--line:#cfdddf}
+  *{box-sizing:border-box}html{background:#f6f8f7;color:var(--ink)}
+  body{margin:auto;padding:30px 5vw 120px;max-width:1160px;font:16px/1.85 "Segoe UI","Microsoft YaHei",sans-serif;background:white}
+  header{border-bottom:3px solid var(--teal);margin-bottom:1em}
+  .title{font-size:1rem;letter-spacing:.12em;margin:0;padding:0 0 .6em;border:0;color:var(--teal)}
+  nav>ul{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:0;font-size:.95em}
+  nav>ul>li{list-style:none;background:#f0f6f5;padding:10px 16px;border-radius:5px}nav ul ul{display:none}
+  a{color:var(--teal);text-underline-offset:.2em}a:hover{color:#a04425}nav a{text-decoration:none}
+  h1,h2,h3{line-height:1.45;break-after:avoid}h1{margin:2em 0 .6em;font-size:1.85rem;border-top:2px solid var(--teal);padding-top:1.2em}
+  #results{border:0;margin-top:.75em;padding-top:.3em}h2{margin:2em 0 .75em;font-size:1.4em}h3{font-size:1.05em;color:var(--teal)}li{margin-bottom:.5em}
+  body{overflow-wrap:anywhere}table{display:block;width:100%!important;overflow-x:auto;border-collapse:collapse;font-size:.94em;font-variant-numeric:tabular-nums;margin:1.2rem 0}
+  th,td{padding:7px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+  th{color:white;background:#204354}tr:nth-child(even){background:#f2f7f7}td strong{color:var(--teal)}
+  code{background:#f0f5f5;font-size:.92em;overflow-wrap:anywhere;padding:1px 3px}
+  pre{background:#f0f5f5;overflow:auto;padding:14px;line-height:1.6;font-size:.95rem}
+  math{font-family:"Cambria Math",math}math[display=block]{display:block;max-width:100%;padding:.7em 0;overflow-x:auto;overflow-y:hidden}
+  .forest{border:1px solid var(--line);padding:20px;border-radius:8px;break-inside:avoid}.label{font-weight:700;display:inline-block;margin:0 20px 8px 0}
+  .forest label{font-size:.94rem;cursor:pointer;padding-right:.76em;white-space:nowrap}.forest input:checked+label{font-weight:700;color:var(--teal)}.forest input{accent-color:var(--teal)}
+  .forest p{font-size:.9em;margin:.6em 0 0;color:var(--grey)}.panel{display:none;margin:.65em 0;font-size:.91em}
+  #h1:checked~.p1,#h2:checked~.p2,#h3:checked~.p3,#h4:checked~.p4,#h5:checked~.p5,#h6:checked~.p6{display:block}.row{display:grid;grid-template-columns:9em 1fr 6.5em;align-items:center;gap:12px;font-variant-numeric:tabular-nums}
+  .row>:last-child{text-align:right}.axis{color:var(--grey)}.axis>div{display:flex;justify-content:space-between}
+  .dual{border-left:1px solid var(--grey);background:#f2f6f6}.dual i{display:block;height:13px;margin:6px 0}.track{height:33px;position:relative;background:linear-gradient(90deg,#fbf3ec 50%,#eaf5f3 50%);border-bottom:1px solid white}
+  .track:before{content:"";position:absolute;left:50%;height:100%;border-left:1px dashed #47747c}
+  .track i,.track b{position:absolute;top:50%;background:#126969;height:13px;transform:translateY(-50%)}.track b{transform:translate(-50%,-50%);height:11px;width:11px;border-radius:50%;border:1px solid white}
+  .curves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.curves svg{width:100%}
+  @media(max-width:650px){.curves{grid-template-columns:1fr}body{font-size:15px;padding:16px}nav>ul{grid-template-columns:1fr}h1{font-size:1.45rem}.forest{padding:10px}.row{font-size:.86em;gap:5px;grid-template-columns:7.5em 1fr 6.2em}}
+  @media print{body{font-size:10pt;padding:0}h1:not(.title):not(#results){break-before:page}nav{display:none}tr{break-inside:avoid}th{background:white;color:black}math[display=block]{font-size:9pt}}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">spatioSDM·多物种跨期预测与官方对照</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#results" id="toc-results">多物种跨期预测与官方 megaSDM
+实测</a></li>
+<li><a href="#theory" id="toc-theory">哪些优势可以证明</a></li>
+<li><a href="#evidence"
+id="toc-evidence">多物种跨期预测的依据与功能边界</a></li>
+</ul>
+</nav>
+<h1 id="results">多物种跨期预测与官方 megaSDM 实测</h1>
+<p><strong>主对照没有胜出。</strong>
+共同观测源下，本包自动选核流程的连续均方误差为 0.214928，官方为
+0.209235，平均高 2.721%。本包赢 7/12 个物种，但只有 1/3
+个项目。共用同一适宜度、门限和传播引擎，单独换核降低了
+1.707%，三个项目均降低。仅用同一标量年率的窗口指数核又比自动选核好。三者回答不同问题。当前可确证的优势是能严格兑现可行的抽样配额、减少重复投影和加快阈值搜索。未知项目的平均预测优势没有获证。</p>
+<p><a href="atlas-scores.csv">逐物种与年份</a> · <a
+href="atlas-project.csv">项目表</a> · <a
+href="atlas-overall.csv">汇总表</a> · <a
+href="atlas-audit.csv">配对核查</a> · <a href="#theory">风险界</a> · <a
+href="#evidence">研究与软件依据</a></p>
+<h2 id="跨期结果">跨期结果</h2>
+<div class="forest"><div class="label">与对照相比的均方误差降幅</div><br><input id="h1" name="split" type="radio" checked><label for="h1">主分析</label><input id="h2" name="split" type="radio"><label for="h2">气温回放</label><input id="h3" name="split" type="radio"><label for="h3">原生起点</label><input id="h4" name="split" type="radio"><label for="h4">共图换核</label><input id="h5" name="split" type="radio"><label for="h5">统一阈值规则</label><input id="h6" name="split" type="radio"><label for="h6">同用 0.5</label><div class="panel p1"><div class="row axis"><span>监测项目</span><div><span>−8%</span><span>0</span><span>+8% </span></div><span>改善</span></div><div class="row"><span>法国鱼类</span><div class="track"><i style="left:50.0000%;width:13.8512%;background:#057268"></i></div><strong>+2.216%</strong></div><div class="row"><span>森林鸟类</span><div class="track"><i style="left:38.5888%;width:11.4112%;background:#b45829"></i></div><strong>-1.826%</strong></div><div class="row"><span>明州两栖类</span><div class="track"><i style="left:0.2858%;width:49.7142%;background:#b45829"></i></div><strong>-7.954%</strong></div><hr><div class="row axis"><span>预测期</span><div><span>−8%</span><span>0</span><span>+8% </span></div><span>改善</span></div><div class="row"><span>第一个后期</span><div class="track"><i style="left:50.0000%;width:15.3417%;background:#057268"></i></div><strong>+2.455%</strong></div><div class="row"><span>第二个后期</span><div class="track"><i style="left:1.1547%;width:48.8453%;background:#b45829"></i></div><strong>-7.815%</strong></div><div class="row"><strong>汇总改善</strong><span></span><strong>-2.721%</strong></div><p>参照 <code>mega</code>　候选 <code>ours</code></p></div><div class="panel p2"><div class="row axis"><span>监测项目</span><div><span>−21%</span><span>0</span><span>+21% </span></div><span>改善</span></div><div class="row"><span>法国鱼类</span><div class="track"><i style="left:50.0000%;width:5.6818%;background:#057268"></i></div><strong>+2.386%</strong></div><div class="row"><span>森林鸟类</span><div class="track"><i style="left:1.8905%;width:48.1095%;background:#b45829"></i></div><strong>-20.206%</strong></div><div class="row"><span>明州两栖类</span><div class="track"><i style="left:28.5735%;width:21.4265%;background:#b45829"></i></div><strong>-8.999%</strong></div><hr><div class="row axis"><span>预测期</span><div><span>−24%</span><span>0</span><span>+24% </span></div><span>改善</span></div><div class="row"><span>第一个后期</span><div class="track"><i style="left:50.0000%;width:6.0043%;background:#057268"></i></div><strong>+2.882%</strong></div><div class="row"><span>第二个后期</span><div class="track"><i style="left:0.5589%;width:49.4411%;background:#b45829"></i></div><strong>-23.732%</strong></div><div class="row"><strong>汇总改善</strong><span></span><strong>-10.547%</strong></div><p>参照 <code>mega</code>　候选 <code>ours</code></p></div><div class="panel p3"><div class="row axis"><span>监测项目</span><div><span>−15%</span><span>0</span><span>+15% </span></div><span>改善</span></div><div class="row"><span>法国鱼类</span><div class="track"><i style="left:50.0000%;width:1.1916%;background:#057268"></i></div><strong>+0.357%</strong></div><div class="row"><span>森林鸟类</span><div class="track"><i style="left:31.0131%;width:18.9869%;background:#b45829"></i></div><strong>-5.696%</strong></div><div class="row"><span>明州两栖类</span><div class="track"><i style="left:1.1711%;width:48.8289%;background:#b45829"></i></div><strong>-14.649%</strong></div><hr><div class="row axis"><span>预测期</span><div><span>−8%</span><span>0</span><span>+8% </span></div><span>改善</span></div><div class="row"><span>第一个后期</span><div class="track"><i style="left:1.1555%;width:48.8445%;background:#b45829"></i></div><strong>-7.815%</strong></div><div class="row"><span>第二个后期</span><div class="track"><i style="left:9.3357%;width:40.6643%;background:#b45829"></i></div><strong>-6.506%</strong></div><div class="row"><strong>汇总改善</strong><span></span><strong>-7.171%</strong></div><p>参照 <code>mega_native</code>　候选 <code>ours_native</code></p></div><div class="panel p4"><div class="row axis"><span>监测项目</span><div><span>−4%</span><span>0</span><span>+4% </span></div><span>改善</span></div><div class="row"><span>法国鱼类</span><div class="track"><i style="left:50.0000%;width:26.0899%;background:#057268"></i></div><strong>+2.087%</strong></div><div class="row"><span>森林鸟类</span><div class="track"><i style="left:50.0000%;width:0.3252%;background:#057268"></i></div><strong>+0.026%</strong></div><div class="row"><span>明州两栖类</span><div class="track"><i style="left:50.0000%;width:40.9158%;background:#057268"></i></div><strong>+3.273%</strong></div><hr><div class="row axis"><span>预测期</span><div><span>−3%</span><span>0</span><span>+3% </span></div><span>改善</span></div><div class="row"><span>第一个后期</span><div class="track"><i style="left:50.0000%;width:40.8518%;background:#057268"></i></div><strong>+2.451%</strong></div><div class="row"><span>第二个后期</span><div class="track"><i style="left:50.0000%;width:16.2385%;background:#057268"></i></div><strong>+0.974%</strong></div><div class="row"><strong>汇总改善</strong><span></span><strong>+1.707%</strong></div><p>参照 <code>common_annual</code>　候选 <code>common_selector</code></p></div><div class="panel p5"><div class="row axis"><span>监测项目</span><div><span>−3%</span><span>0</span><span>+3% </span></div><span>改善</span></div><div class="row"><span>法国鱼类</span><div class="track"><i style="left:50.0000%;width:35.9712%;background:#057268"></i></div><strong>+2.158%</strong></div><div class="row"><span>森林鸟类</span><div class="track"><i style="left:50.0000%;width:1.1389%;background:#057268"></i></div><strong>+0.068%</strong></div><div class="row"><span>明州两栖类</span><div class="track"><i style="left:50.0000%;width:36.6319%;background:#057268"></i></div><strong>+2.198%</strong></div><hr><div class="row axis"><span>预测期</span><div><span>−3%</span><span>0</span><span>+3% </span></div><span>改善</span></div><div class="row"><span>第一个后期</span><div class="track"><i style="left:50.0000%;width:40.9112%;background:#057268"></i></div><strong>+2.455%</strong></div><div class="row"><span>第二个后期</span><div class="track"><i style="left:50.0000%;width:7.3781%;background:#057268"></i></div><strong>+0.443%</strong></div><div class="row"><strong>汇总改善</strong><span></span><strong>+1.401%</strong></div><p>参照 <code>aligned_annual</code>　候选 <code>ours</code></p></div><div class="panel p6"><div class="row axis"><span>监测项目</span><div><span>−3%</span><span>0</span><span>+3% </span></div><span>改善</span></div><div class="row"><span>法国鱼类</span><div class="track"><i style="left:50.0000%;width:36.6140%;background:#057268"></i></div><strong>+2.197%</strong></div><div class="row"><span>森林鸟类</span><div class="track"><i style="left:47.9447%;width:2.0553%;background:#b45829"></i></div><strong>-0.123%</strong></div><div class="row"><span>明州两栖类</span><div class="track"><i style="left:50.0000%;width:46.2131%;background:#057268"></i></div><strong>+2.773%</strong></div><hr><div class="row axis"><span>预测期</span><div><span>−3%</span><span>0</span><span>+3% </span></div><span>改善</span></div><div class="row"><span>第一个后期</span><div class="track"><i style="left:50.0000%;width:40.9112%;background:#057268"></i></div><strong>+2.455%</strong></div><div class="row"><span>第二个后期</span><div class="track"><i style="left:50.0000%;width:10.5349%;background:#057268"></i></div><strong>+0.632%</strong></div><div class="row"><strong>汇总改善</strong><span></span><strong>+1.527%</strong></div><p>参照 <code>fixed05_mega</code>　候选 <code>fixed05_ours</code></p></div><p>绿色向右表示候选误差更低，橙色向左表示参照误差更低。各图横轴随选项调整。汇总按后期、物种和项目逐层等权。除气温回放外，均使用基期环境。</p></div>
+<p>三个多年监测项目共有 2,898 个项目内唯一站点、12
+个物种，各留出两个后期。基期使用 5,548 条站点物种记录，选核训练使用
+3,739 条表观位移。7,280 条复访中，基期未检出 4,004 条，基期检出 3,276
+条，后来净新增检出 982 条、净消失检出 905 条。16
+个预测方案在每个情景都覆盖全部复访行，未因预测结果删除任何一行。以下以连续均方误差为主，正百分数表示本包或候选相对参照的误差下降。</p>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr>
+<th>同一基期环境下的比较</th>
+<th style="text-align: right;">参照 MSE</th>
+<th style="text-align: right;">候选 MSE</th>
+<th style="text-align: right;">降幅</th>
+<th style="text-align: right;">候选胜出项目</th>
+<th style="text-align: right;">候选胜出物种</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>官方与本包，统一观测起点，主分析</td>
+<td style="text-align: right;">0.209235</td>
+<td style="text-align: right;">0.214928</td>
+<td style="text-align: right;">−2.721%</td>
+<td style="text-align: right;">1/3</td>
+<td style="text-align: right;">7/12</td>
+</tr>
+<tr>
+<td>官方与本包，各用原生起点</td>
+<td style="text-align: right;">0.220414</td>
+<td style="text-align: right;">0.236219</td>
+<td style="text-align: right;">−7.171%</td>
+<td style="text-align: right;">1/3</td>
+<td style="text-align: right;">7/12</td>
+</tr>
+<tr>
+<td>锁定官方图与门限，年度卷积换为自动选核</td>
+<td style="text-align: right;">0.209235</td>
+<td style="text-align: right;">0.205664</td>
+<td style="text-align: right;">+1.707%</td>
+<td style="text-align: right;">3/3</td>
+<td style="text-align: right;">9/12</td>
+</tr>
+<tr>
+<td>锁定本包图与门限，年度卷积换为自动选核</td>
+<td style="text-align: right;">0.217591</td>
+<td style="text-align: right;">0.214928</td>
+<td style="text-align: right;">+1.224%</td>
+<td style="text-align: right;">2/3</td>
+<td style="text-align: right;">8/12</td>
+</tr>
+<tr>
+<td>双方适宜度门均为 0.5</td>
+<td style="text-align: right;">0.211356</td>
+<td style="text-align: right;">0.208128</td>
+<td style="text-align: right;">+1.527%</td>
+<td style="text-align: right;">2/3</td>
+<td style="text-align: right;">6/12</td>
+</tr>
+<tr>
+<td>双方在实际输出尺度用同一最大 TSS 规则</td>
+<td style="text-align: right;">0.217981</td>
+<td style="text-align: right;">0.214928</td>
+<td style="text-align: right;">+1.401%</td>
+<td style="text-align: right;">3/3</td>
+<td style="text-align: right;">8/12</td>
+</tr>
+<tr>
+<td>锁定官方图与门限，窗口指数换为自动选核</td>
+<td style="text-align: right;">0.199321</td>
+<td style="text-align: right;">0.205664</td>
+<td style="text-align: right;">−3.182%</td>
+<td style="text-align: right;">1/3</td>
+<td style="text-align: right;">4/12</td>
+</tr>
+<tr>
+<td>训练转移频率与本包自动选核</td>
+<td style="text-align: right;">0.191036</td>
+<td style="text-align: right;">0.214928</td>
+<td style="text-align: right;">−12.506%</td>
+<td style="text-align: right;">0/3</td>
+<td style="text-align: right;">5/12</td>
+</tr>
+</tbody>
+</table>
+<p>表中统一最大 TSS
+尺度与窗口指数属追加诊断，使用共同引擎的基线不能替代实际运行的官方软件。完整数值和第二情景见<a
+href="atlas-risk.csv">配对风险表</a>。保持基期状态的朴素预测 MSE 为
+0.240950，二值错误率为
+24.095%，新增与消失召回均为零。这说明二值总错误率可以掩盖完全不会识别变化的问题。</p>
+<h3 id="哪里出了问题">哪里出了问题</h3>
+<table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr>
+<th>共同观测起点</th>
+<th style="text-align: right;">官方 MSE</th>
+<th style="text-align: right;">本包 MSE</th>
+<th style="text-align: right;">整条流程降幅</th>
+<th style="text-align: right;">共用官方图后换核降幅</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>法国鱼类</td>
+<td style="text-align: right;">0.180232</td>
+<td style="text-align: right;">0.176238</td>
+<td style="text-align: right;">+2.216%</td>
+<td style="text-align: right;">+2.087%</td>
+</tr>
+<tr>
+<td>Hubbard Brook 鸟类</td>
+<td style="text-align: right;">0.236951</td>
+<td style="text-align: right;">0.241277</td>
+<td style="text-align: right;">−1.826%</td>
+<td style="text-align: right;">+0.026%</td>
+</tr>
+<tr>
+<td>明尼苏达两栖类</td>
+<td style="text-align: right;">0.210522</td>
+<td style="text-align: right;">0.227268</td>
+<td style="text-align: right;">−7.954%</td>
+<td style="text-align: right;">+3.273%</td>
+</tr>
+<tr>
+<td>第一个后期</td>
+<td style="text-align: right;">0.207592</td>
+<td style="text-align: right;">0.202496</td>
+<td style="text-align: right;">+2.455%</td>
+<td style="text-align: right;">+2.451%</td>
+</tr>
+<tr>
+<td>第二个后期</td>
+<td style="text-align: right;">0.210878</td>
+<td style="text-align: right;">0.227359</td>
+<td style="text-align: right;">−7.815%</td>
+<td style="text-align: right;">+0.974%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>主要损失在第二期。</strong>
+第一期从相同的实测检出格出发，二值门不直接影响该期连续分数。第二期改用各自第一期的二值源图，门限差异因而进入连续结果。在主分析里，先固定年度卷积，仅换成我们的后端和门限，MSE
+增加 0.008356。再切换到自动核，MSE 减少 0.002663，抵消约
+32%。复现官方年度卷积在 7,280
+行中二值差异为零，逐物种后期平均的连续绝对差约
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.9</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>7</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1.9\times10^{-7}</annotation></semantics></math>。重算同尺度阈值后，上述增量大幅改变。这是当前数据中门限影响的证据，不能把整包差异全归给扩散形状。</p>
+<p><strong>项目和物种不均衡。</strong> 去掉两栖类，主分析仍高
+0.080%。去掉法国鱼类或美国鸟类，分别高 4.709% 和
+3.263%。美国蟾蜍（<code>Anaxyrus americanus</code>）单物种 MSE 高
+27.03%。该种在第一期形成的源格，官方有 24,885 个，本包仅 6,070
+个。以第二期复访的 491 站回看第一期源图，官方覆盖 469 站，本包覆盖 240
+站。这会影响第二期对已检出站的保留预测。</p>
+<p><strong>识别变化有取舍。</strong> 本包的二值错误率为 35.58%，官方为
+37.47%。AUC 为 0.7054 对 0.7049，TSS 为 0.2975 对 0.2827。净消失召回率由
+12.74% 升至 29.10%，净新增召回率由 85.05% 降至
+57.37%。按原始权重拆分，总收益 −0.005692 中，基期未检出组贡献
++0.001137，已检出组贡献 −0.006830。只换核时，7,280 行仅有 186
+个二值预测改变，连续改善主要来自基期未检出组，其组内 MSE 下降
+0.005251，基期检出组反而高 0.000567。</p>
+<p><strong>实测气温回放。</strong> 本包 MSE 为 0.250209，官方为
+0.226337，高 10.547%。第一期降低 2.882%，第二期反升
+23.732%，森林鸟类平均高 20.206%。共用官方图与原阈值时，换核降低
+1.664%，两个项目受益。两边固定 0.5 时下降 2.215%，重算同尺度最大 TSS
+规则时下降 2.138%。后两项只能用于判断结果对门限的敏感性。</p>
+<p><strong>更简单的方案值得保留。</strong>
+共用官方适宜度和阈值，整段窗口使用同均值指数形状，主情景 MSE 为
+0.199321，比年度独立卷积低 4.738%，气温回放也低
+4.385%。这项追加对照在本次数据中优于自动选核，不能据此回改候选顺序或把最佳方案冒充原计划。实际应用建议将它和训练转移频率一起作为外层参照，再用新地区独立比较以距离
+CRPS 和以后期检出误差选核的差别。</p>
+<p><strong>实际样本能证明多少。</strong>
+只有三个项目，允许簇内任意相关。主分析的实测差值已为负。对表现较好的共图换核，样本平均改善为
+0.003571。即使固定训练数据、预测和复访安排，单侧 95% 下界仍为
+−0.012906。还可构造总体改善恰为零的独立项目分布，以至少 57.97%
+的概率得到这份完整后期档案。这个概率来自反例，并非模型失败概率。 详见<a
+href="#theory">有限样本推导与可复算反例</a>。</p>
+<h2
+id="为什么需要分开看后端阈值和扩散核">为什么需要分开看后端、阈值和扩散核</h2>
+<p><strong>投影尺度。</strong> <a
+href="https://github.com/brshipley/megaSDM/blob/ff0bf9a9c5a807b391e5492f551a98c8df6828aa/R/MaxEntProj.R">官方
+MaxEntProj</a>读取名称带 <code>Logistic.threshold</code>
+的训练阈值，投影由独立的 <code>density.Project</code>
+生成。对每一物种的全部阳性训练点，把 Java 保存的 logistic 分数
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ℓ</mi><annotation encoding="application/x-tex">\ell</annotation></semantics></math>
+与基期连续栅格值比较，直接差的平均绝对值为 0.13 左右，变换为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mrow><mi mathvariant="normal">exp</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mi>ℓ</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>ℓ</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">1-\exp[-\ell/(1-\ell)]</annotation></semantics></math>
+后，各物种的平均绝对差均低于
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>5</mn></mrow></msup><annotation encoding="application/x-tex">10^{-5}</annotation></semantics></math>。本次栅格与
+cloglog
+尺度吻合。阈值对同一概率排序的重标度很敏感，在第一期改变二值图后还会改变第二期的距离源。此判断限于当前版本、JAR
+和调用方式。<a href="atlas-kernels.csv">逐物种核验</a></p>
+<p><strong>同等条件分为三层。</strong></p>
+<ul>
+<li><code>mega_native / ours_native</code>
+保留各自基期预测图。<code>mega / ours</code>
+使用共同观测源，并保留双方各自的适宜度及阈值流程。<code>mega_free / ours_free</code>
+直接评价无扩散约束的适宜度。</li>
+<li><code>common_annual / common_selector / common_window</code>
+在同一传播引擎中共用官方图、原阈值、观测源和均值年率。第一种是官方的年度独立指数增量卷积，第二种是训练档案选核，第三种是同均值、形状固定的整段窗口指数。<code>ours_annual</code>
+改用本包图和阈值，保留年度独立指数。它是只给年率时的对照。</li>
+<li><code>aligned_annual / aligned_selector</code>
+在官方实际投影尺度上，用与本包相同的训练点和排序算法重新求最大
+TSS。<code>fixed05_mega / fixed05_ours</code> 固定适宜度门为
+0.5。后两种敏感性分析均在本包传播引擎运行，不能标作官方原生结果。</li>
+</ul>
+<p><strong>基线。</strong> <code>persistence</code>
+沿用基期检出状态。<code>markov</code> 只用训练期同站相邻年的转移比例
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>∣</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">a=P(1\mid0)</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>∣</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">b=P(0\mid1)</annotation></semantics></math>，估计
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+年后检出分数
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mo>+</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>Y</mi><mn>0</mn></msub><mo>−</mo><mi>π</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>a</mi><mo>−</mo><mi>b</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>t</mi></msup></mrow><annotation encoding="application/x-tex">\pi+(Y_0-\pi)(1-a-b)^t</annotation></semantics></math>，其中
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mo>=</mo><mi>a</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\pi=a/(a+b)</annotation></semantics></math>。它利用更多年份的检出状态，不用环境图，无法直接预测从未调查的格子。两个基线帮助判断模型是否真正学到了变化。</p>
+<p><strong>选核的目标。</strong> 十二个训练档案选出四次
+Gamma、五次变带宽和三次对数正态。验证折优化的是相邻年表观位移分布的归一化
+CRPS。分布拟合好不必然意味着多年后某站检出更准确，尤其当源站的到达概率饱和、环境适宜度占主要作用，或群体状态变化被漏检混淆时。另用<a
+href="atlas-selector.md">曾经分析过的四个个体研究回放</a>，自动选择相对同均值窗口指数的跨年、跨年留组损失分别低
+2.627%、3.521%，但相对变带宽分别高
+2.111%、0.828%。这些旧数据没有计入新增的三个分布项目。</p>
+<h2 id="数据预测期与公平性">数据、预测期与公平性</h2>
+<table>
+<colgroup>
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 23%" />
+<col style="width: 23%" />
+</colgroup>
+<thead>
+<tr>
+<th>独立监测项目</th>
+<th>实际资料</th>
+<th>基期 → 第一期 → 第二期</th>
+<th style="text-align: right;">栅格</th>
+<th style="text-align: right;">同站复访的物种记录</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>法国淡水鱼</td>
+<td>1995–2018，完整电捕记录与报告物种数一致，4,815 站年</td>
+<td>2006 → 2011 → 2016</td>
+<td style="text-align: right;">5 km</td>
+<td style="text-align: right;">1,176</td>
+</tr>
+<tr>
+<td>Hubbard Brook 森林鸟类</td>
+<td>2005–2018，每站年两次有效调查，4,471 站年</td>
+<td>2012 → 2015 → 2018</td>
+<td style="text-align: right;">50 m</td>
+<td style="text-align: right;">2,156</td>
+</tr>
+<tr>
+<td>美国明尼苏达两栖类</td>
+<td>2006–2015，全年三个有效听音时窗，9,964 站年</td>
+<td>2011 → 2013 → 2015</td>
+<td style="text-align: right;">1 km</td>
+<td style="text-align: right;">3,948</td>
+</tr>
+</tbody>
+</table>
+<p>三个项目各四个物种，合计 77,000
+条合格站点物种年记录，包含训练、测试及未入选年份。<a
+href="https://doi.org/10.5281/zenodo.5095656">法国电捕档案，Danet
+等</a>保留原始物种代码 ANG、CHE、GAR、PER。<a
+href="https://github.com/cran/AHMbook/blob/0.2.12/man/data_HubbardBrook.Rd">Hubbard
+Brook 鸟类数据字典</a>与 <a href="https://doi.org/10.5066/F7G44NG0">USGS
+NAAMP 监测档案</a>的清洗、物种名和坐标局限见<a
+href="atlas-data/README.md">数据说明</a>。数据来自独立项目，同项目四个物种的调查设计相同。三种尺度不能当作相同生态过程的重复测量。每次复访的零表示规定调查次数内未检出，净新增、净消失都相对基期计算。训练样本不要求未来继续被访问，未访问不算零。测试只评价基期已经调查过的站，无法替代对全新地区的检验。</p>
+<p><strong>环境。</strong>
+基期站点确定等距方位投影和研究范围，每格按站号字节序保留一站。气候基准为
+<a href="https://www.worldclim.org/data/worldclim21.html">WorldClim
+2.1</a> 10 角分 BIO1、4、12、15，按 <a
+href="https://data.giss.nasa.gov/gistemp/">GISTEMP v4</a> 的 2°
+月资料估算各年相对 1970–2000
+的年均气温异常，双线性投影。仅温度随年变化。Hubbard Brook 范围小，用 <a
+href="https://registry.opendata.aws/terrain-tiles/">Terrain Tiles
+高程</a> 推算坡度、坡向余弦及相对网格平均高程每米 −0.0065°C
+的温度调整。它是近似地形订正。1 km 与 50 m
+网格不会增加原始气候资料的信息量。河流连通性、实际湿地边界、局地天气和漏检模型尚未纳入。</p>
+<p><strong>训练与推进。</strong>
+两边均用基期检出站作出现样本、未检出站作背景对照，使用相同坐标、同来源图层、线性及二次特征、正则倍数
+1、单次拟合、不作内部随机留出。拟合和阈值均不使用后期标签。官方运行 Java
+MaxEnt，本包使用
+maxnet。引擎的优化、默认设置和栅格读写精度仍可能不同。每个预测期只用上期预测源，绝不把第一期实测结果送入第二期。主情景
+<code>static</code> 将基期环境保持到两个后期。<code>replay</code>
+使用当年实测温度异常，属于回顾性检验，两次评分共享同一批复访。基础环境资料也是事后整理的历史版本，不能等同于当年实际发布的业务预报。</p>
+<p><strong>共同扩散尺度。</strong>
+在基期及以前，逐年查找从未检出转检出的同站记录，计算到前一年最近检出格中心的正距离。两包都用其算术均值作年率，时间幂次为
+1，可达门为
+0.5。本包能进一步使用这些距离的形状，按较早年度向前验证，验证站的历史记录从该折训练中移除，关闭近期加权。该指标受到站距、漏检及环境变化影响，不能解释为个体行程。其均值和形状来自相同调查来源，官方年率接口只接收一个标量。若严格只允许一个标量，应看
+<code>ours_annual</code>。按期估计的年度指数和以整段窗口为单位的指数在多年时有不同分布，见<a
+href="#evidence">方法对照</a>。</p>
+<p><strong>官方执行。</strong> 使用<a
+href="https://github.com/brshipley/megaSDM/tree/ff0bf9a9c5a807b391e5492f551a98c8df6828aa">官方
+megaSDM 2.0.0 固定提交</a>和随包 maxent.jar。<a
+href="atlas-official.R">脚本</a>校验版本和
+JAR，有参考源时还逐一核对四个函数体。每物种隔离工作目录，依次执行
+<code>MaxEntModel</code>、<code>MaxEntProj</code>、<code>createTimeMaps</code>、<code>dispersalRate</code>。原生输出保留。另建一份副本仅把初始二值图换为双方共同的观测检出格，再运行官方的后两步。官方日志有阈值字符串转数值、删除临时图、已存在的输出目录和
+Java
+类别参数警告。用文件存在、坐标与输出尺度、可用行、同引擎重算逐层复核。<a
+href="atlas-check-maps.R">逐图检查</a>核对 12
+个物种的坐标、训练环境值、共同起点和 192
+张官方扩散后地图。所有对照按共同有效复访评分。</p>
+<p><strong>计分与权重。</strong>
+先在物种和后期内逐站计算连续可侵入适宜度与实际 0/1
+检出的均方误差（MSE），再等权平均两个后期、四个物种和三个项目。适宜度为出现背景分数，不能直接解释为校准占据概率。二值错误率、TSS、新增和消失检出召回率来自各自的二值图，AUC
+用连续分数和并列平均秩。召回率分母为空时记缺失，汇总时只平均有定义的单元。相对改善统一按
+1 减候选和参照的汇总损失之比，正数为改善。先记录了<a
+href="atlas-design.md">内部分析方案</a>，不构成外部预注册。<code>aligned_*</code>、<code>common_window</code>、尺度审计和背景配额实验是追加诊断。</p>
+<h2 id="背景点与计算代价">背景点与计算代价</h2>
+<p>实际调查提供了共同的未检出站，两套主模型都不用随机背景。为了单独检验背景模块，对
+12
+个物种使用三个固定种子，分别在完整有效域和仅含基期未检出格的稀疏域抽样。排除出现格，目标数为未检出格数的一半向下取整且最多
+100。每种方法、每种域共 36 次，目标总数
+3,078。核对每格位置、可用性、唯一性、返回的环境值。共 360
+次，无重复、越界或阳性格混入。<a
+href="atlas-background.csv">完整抽样记录</a></p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th style="text-align: right;">完整域恰好达标</th>
+<th style="text-align: right;">完整域格数</th>
+<th style="text-align: right;">稀疏域恰好达标</th>
+<th style="text-align: right;">稀疏域格数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>官方 random</td>
+<td style="text-align: right;">36/36</td>
+<td style="text-align: right;">3,078</td>
+<td style="text-align: right;">6/36</td>
+<td style="text-align: right;">602</td>
+</tr>
+<tr>
+<td>官方 Varela</td>
+<td style="text-align: right;">0/36</td>
+<td style="text-align: right;">2,942</td>
+<td style="text-align: right;">6/36</td>
+<td style="text-align: right;">1,946</td>
+</tr>
+<tr>
+<td>本包 random</td>
+<td style="text-align: right;">36/36</td>
+<td style="text-align: right;">3,078</td>
+<td style="text-align: right;">36/36</td>
+<td style="text-align: right;">3,078</td>
+</tr>
+<tr>
+<td>本包 environment</td>
+<td style="text-align: right;">36/36</td>
+<td style="text-align: right;">3,078</td>
+<td style="text-align: right;">36/36</td>
+<td style="text-align: right;">3,078</td>
+</tr>
+<tr>
+<td>本包 hybrid</td>
+<td style="text-align: right;">36/36</td>
+<td style="text-align: right;">3,078</td>
+<td style="text-align: right;">36/36</td>
+<td style="text-align: right;">3,078</td>
+</tr>
+</tbody>
+</table>
+<p>在当前 terra 1.9.46 中，稀疏域有 30 次满足总格数大于目标数 250
+倍。在这些组合中，<a
+href="atlas-quota.R">按同一随机种子抽取五倍候选再过滤</a>逐次复现官方随机输出数量。这
+30 次共请求 2,508 格，只返回 32 格，其中 12 次为空。其余六次共返回 570
+格。Varela 以覆盖环境组合为目的，配额是近似目标，全域有 8
+次超额，稀疏域有 3
+次超额。不能把点数偏差当成预测失败。新模块要求候选足够，不足会明确报错。<a
+href="#theory">抽样证明</a>给出不放回和配额保证。</p>
+<p><strong>相同输出下的计时。</strong> 本机 R 4.6.1、terra
+1.9.46、maxnet 0.1.4。两个合成物种，15,000
+格、四个因子、三期，串行内存路径交替运行四次取中位。包含拟合、投影、逐期传播与丰富度。缓存前后清单、阈值、统计及全部栅格数值完全一致。<a
+href="atlas-bench.R">可运行基准</a>与<a
+href="atlas-bench.csv">逐项计时</a></p>
+<table>
+<thead>
+<tr>
+<th>工作负载</th>
+<th style="text-align: right;">投影调用</th>
+<th style="text-align: right;">关闭缓存</th>
+<th style="text-align: right;">开启缓存</th>
+<th style="text-align: right;">整批用时减少</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>两情景</td>
+<td style="text-align: right;">12 → 6</td>
+<td style="text-align: right;">2.395 秒</td>
+<td style="text-align: right;">1.875 秒</td>
+<td style="text-align: right;">21.7%</td>
+</tr>
+<tr>
+<td>四情景</td>
+<td style="text-align: right;">24 → 10</td>
+<td style="text-align: right;">4.220 秒</td>
+<td style="text-align: right;">3.235 秒</td>
+<td style="text-align: right;">23.3%</td>
+</tr>
+</tbody>
+</table>
+<p>另外，阈值搜索用排序与累积计数取代逐阈值扫描，三个测试分别加速
+91.16、350.00、10.69 倍，均限于该子步骤。<a
+href="atlas-speed.csv">范围与方向距离</a>的五个测试快 1.24 至 5
+倍。米制投影下较密集的欧氏最近源查询可使用 FNN 精确 k-d
+树。经纬度与阻力路径不走此分支。并行进程启动、地图落盘、缓存占用、官方
+Java 额外图件等都会影响计时，不能由此宣称本包相对官方整包快多少倍。</p>
+<h2 id="复算">复算</h2>
+<p>在包根目录运行。需 R、terra、FNN、maxnet、pkgload、Java 17 和上述官方
+megaSDM 及其依赖。可用 <code>ATLAS_MEGA</code>
+指向上游本地源，<code>ATLAS_WC</code> 指向 WorldClim TIFF 目录，缺省时用
+geodata 下载。实测采用 Windows、JDK 17.0.20.1。确保 Java
+允许常规图形环境启动。工作目录须是仓库以外的新目录，保留缓存、日志和完整地图，按本机资源指定工作进程数。使用
+<code>ATLAS_CACHE</code> 指向该目录可单独复跑
+<code>atlas-evaluation.R</code>。原始调查数据由脚本下载并校验，不随 Git
+仓库发布。旧版气候异常的区域摘录保存在<a
+href="atlas-anomalies.csv">冻结数据</a>，避免上游月度更新改变回放。</p>
+<pre class="sh"><code>Rscript --vanilla docs/atlas-run.R ../atlas-replication 4
+Rscript --vanilla docs/atlas-check-maps.R ../atlas-replication
+Rscript --vanilla docs/atlas-background.R ../atlas-replication --varela
+Rscript --vanilla docs/atlas-quota.R ../atlas-replication
+python docs/atlas-verify.py --write
+python docs/atlas-verify.py
+Rscript --vanilla docs/atlas-bench.R
+Rscript --vanilla docs/atlas-speed.R
+Rscript --vanilla docs/render-atlas.R</code></pre>
+<p>只复核仓库数字时，用 Python 3.9 或以上直接执行
+<code>python docs/atlas-verify.py</code>。该程序检查配对样本、混淆矩阵、分组损失恒等式、多层等权汇总及有限样本反例，不依赖
+R、Java 或网络。交互图表另需 Pandoc 3。</p>
+<h1 id="theory">哪些优势可以证明</h1>
+<p><a
+href="#results">跨期结果</a>使用同一批配对复访。以下把计算保证、抽样保证、预测风险分开。计算上的严格改进不能直接推出生态预测更准确。</p>
+<h2 id="相同投影结果所需的计算量">1　相同投影结果所需的计算量</h2>
+<p>设物种
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+有一个固定的、确定性的适宜度模型
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mi>s</mi></msub><annotation encoding="application/x-tex">f_s</annotation></semantics></math>，各情景包含基期在内共有
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>s</mi></msub><annotation encoding="application/x-tex">L_s</annotation></semantics></math>
+个时间位置，只引用
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>U</mi><mi>s</mi></msub><annotation encoding="application/x-tex">U_s</annotation></semantics></math>
+个环境键。每个键唯一对应一组已对齐的预测因子。固定同一数值后端、输入、初值和参数。</p>
+<p>对任意位置，缓存命中时读取的就是先前计算的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>s</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f_s(X_k)</annotation></semantics></math>。归纳地，若上一期占据图和成熟状态相同，使用相同的当期适宜度、距离核及门限，下一期占据和成熟状态也相同。初值相同，故整条路径的地图、动态统计和最终丰富度均相同。缓存只针对适宜度，上一期状态留在各情景内部。该结论不包含重新抽样预测或隐式改变环境层的模型。</p>
+<p>若第
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+个键在该物种的所有路径出现
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>m</mi><mrow><mi>s</mi><mi>k</mi></mrow></msub><annotation encoding="application/x-tex">m_{sk}</annotation></semantics></math>
+次，单次投影代价为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mrow><mi>s</mi><mi>k</mi></mrow></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">C_{sk}&gt;0</annotation></semantics></math>，节约的投影计算量为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>∑</mo><mi>s</mi></munder><munder><mo>∑</mo><mi>k</mi></munder><mo stretchy="false" form="prefix">(</mo><msub><mi>m</mi><mrow><mi>s</mi><mi>k</mi></mrow></msub><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><msub><mi>C</mi><mrow><mi>s</mi><mi>k</mi></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\sum_s\sum_k (m_{sk}-1) C_{sk}.
+</annotation></semantics></math></p>
+<p>只要存在重复键，就严格减少投影工作。从
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>s</mi></msub><msub><mi>L</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">\sum_s L_s</annotation></semantics></math>
+次降为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>s</mi></msub><msub><mi>U</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">\sum_s U_s</annotation></semantics></math>
+次。任何仅能查询任意黑盒模型的精确算法，在最坏情况下必须查询每个不同输入至少一次，否则可构造两个只在未查询输入上不同的模型，二者应输出不同地图而算法无法区分。这里的下界针对彼此不同的输入。若不同键内容碰巧相同，当前实现不会做昂贵的逐像元比对。缓存占用内存或磁盘，整批墙钟时间还含拟合、验证、传播和读写。</p>
+<h3 id="最大-tss-的精确搜索">最大 TSS 的精确搜索</h3>
+<p>给定
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mn>1</mn></msub><annotation encoding="application/x-tex">n_1</annotation></semantics></math>
+个阳性分数、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mn>0</mn></msub><annotation encoding="application/x-tex">n_0</annotation></semantics></math>
+个对照分数，约定分数不小于阈值即阳性。令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">A_i(t)</annotation></semantics></math>
+表示第
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+类中严格小于
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+的分数个数，则</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">TSS</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><msub><mi>n</mi><mn>1</mn></msub><mo>−</mo><msub><mi>A</mi><mn>1</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><msub><mi>n</mi><mn>1</mn></msub></mfrac><mo>+</mo><mfrac><mrow><msub><mi>A</mi><mn>0</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><msub><mi>n</mi><mn>0</mn></msub></mfrac><mo>−</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\operatorname{TSS}(t)
+=\frac{n_1-A_1(t)}{n_1}+\frac{A_0(t)}{n_0}-1.
+</annotation></semantics></math></p>
+<p>每个不同分数第一次出现前的两类累积计数就是
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mn>1</mn></msub><mo>,</mo><msub><mi>A</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">A_1,A_0</annotation></semantics></math>。升序检查每个不同值可精确保留并列取最小阈值的约定。设
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><msub><mi>n</mi><mn>0</mn></msub><mo>+</mo><msub><mi>n</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">N=n_0+n_1</annotation></semantics></math>，有
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>
+个不同值，逐阈值扫描需
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false" form="prefix">(</mo><mi>N</mi><mi>K</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\Theta(NK)</annotation></semantics></math>
+次比较，连续分数最坏为二次。排序加一次扫描可在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>N</mi><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>N</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(N\log N)</annotation></semantics></math>
+时间和
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>N</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(N)</annotation></semantics></math>
+空间内完成，固定宽度数值还可采用基数排序。包内计数和原式使用相同的加减顺序。<a
+href="atlas-bench.R">基准脚本</a>检查了 1,521
+对短向量、连续和带并列的分数，并核对缓存前后全图结果。</p>
+<h2
+id="足够候选格时严格兑现背景配额">2　足够候选格时严格兑现背景配额</h2>
+<p>每个可用像元有正的努力权重
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>w</mi><mi>i</mi></msub><annotation encoding="application/x-tex">w_i</annotation></semantics></math>。独立抽取
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>U</mi><mi>i</mi></msub><annotation encoding="application/x-tex">U_i</annotation></semantics></math>
+在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,1)</annotation></semantics></math>
+上均匀，令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>i</mi></msub><mo>=</mo><mi>−</mi><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><msub><mi>U</mi><mi>i</mi></msub><mi>/</mi><msub><mi>w</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">T_i=-\log U_i/w_i</annotation></semantics></math>。代码按
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><msub><mi>T</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\log T_i</annotation></semantics></math>
+排序，以格号打破浮点并列。独立指数变量的最小值满足</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">Pr</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">{</mo><mi>i</mi><mo>=</mo><mrow><mi mathvariant="normal">arg</mi><mo>&#8289;</mo></mrow><munder><mi mathvariant="normal">min</mi><mi>j</mi></munder><msub><mi>T</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">}</mo><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><msub><mi>w</mi><mi>i</mi></msub><msup><mi>e</mi><mrow><mi>−</mi><mi>t</mi><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>w</mi><mi>j</mi></msub></mrow></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mo>=</mo><mfrac><msub><mi>w</mi><mi>i</mi></msub><mrow><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>w</mi><mi>j</mi></msub></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\Pr\{i=\arg\min_j T_j\}
+=\int_0^\infty w_i e^{-t\sum_j w_j}\,dt
+=\frac{w_i}{\sum_jw_j}.
+</annotation></semantics></math></p>
+<p>由无记忆性，删除首个点后，余下点再次按剩余权重比例抽取。故随机部分为按权重逐次不放回抽样，权重相同即等概率抽样。单点最终入样概率通常不等于
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><msub><mi>w</mi><mi>i</mi></msub><mi>/</mi><msub><mo>∑</mo><mi>j</mi></msub><msub><mi>w</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">n w_i/\sum_j w_j</annotation></semantics></math>。环境分层额外约束了次序，不能套用全域等概率结论。</p>
+<p>在任一区域，需
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+个点，其中
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+个按环境分层。分层按各箱内的时钟排名、时钟值、格号依次排序，逐轮取点。加入新块后，各箱第
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+小的时钟只可能变小或保持原值。一个已落在前
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+之外的点不会越过原有的前
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+个排名位置。故按块保留前
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+与全量排序一致。独立随机流另外保留前
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+个点，其中最多有
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+个已被分层抽走，至少还剩
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>−</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">q-h</annotation></semantics></math>
+个互异候选。只要各区有足够候选，合并后恰为指定配额，且没有任何重复。候选不足则明示短缺。缓冲区内外互斥，结论可逐区相加。</p>
+<p>比较一个从全域
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+个格子中先随机选
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+个互异候选、再过滤且不补抽的过程。若仅
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>
+个可用，保留下来的数量
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
+服从超几何分布，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false" form="prefix">[</mo><mi>X</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mi>m</mi><mi>M</mi><mi>/</mi><mi>N</mi></mrow><annotation encoding="application/x-tex">E[X]=mM/N</annotation></semantics></math>。于是</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">Pr</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>≥</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mfrac><mrow><mi>m</mi><mi>M</mi></mrow><mrow><mi>N</mi><mi>q</mi></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\Pr(X\ge q)\le \min\!\left(1,\frac{mM}{Nq}\right).
+</annotation></semantics></math></p>
+<p>只要
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>≥</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">M\ge q</annotation></semantics></math>
+且
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mi>M</mi><mo>&lt;</mo><mi>N</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">mM&lt;Nq</annotation></semantics></math>，本包在取满概率上严格占优。这个界只适用于上述候选生成过程。不同
+terra 版本、自动转全量扫描和 Varela
+近似目标数的设计需单独核查。实测结果见<a
+href="atlas-background.csv">背景对照</a>。扫描全部候选需要付出读取成本，抽满本身也不保证生态代表性。</p>
+<h2
+id="只换扩散核什么时候能降低均方风险">3　只换扩散核，什么时候能降低均方风险</h2>
+<p>设
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>,</mo><mi>p</mi><mo>∈</mo><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">b,p\in[0,1]</annotation></semantics></math>
+分别为参照和待评估流程在同一站、物种、后期的连续输出，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math>
+是调查检出。单次配对收益的精确恒等式为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>−</mo><mi>Y</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>−</mo><mi>Y</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>−</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>+</mo><mi>p</mi><mo>−</mo><mn>2</mn><mi>Y</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+G=(b-Y)^2-(p-Y)^2=(b-p)(b+p-2Y).
+</annotation></semantics></math></p>
+<p>在共同信息下，设条件检出率为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>η</mi><annotation encoding="application/x-tex">\eta</annotation></semantics></math>。取条件期望后，正收益恰好等价于
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+比
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+更接近
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>η</mi><annotation encoding="application/x-tex">\eta</annotation></semantics></math>。固定非负适宜度
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>
+和共同源时，写
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mi>u</mi><msub><mi>S</mi><mn>0</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">b=uS_0(d)</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mi>u</mi><msub><mi>S</mi><mn>1</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p=uS_1(d)</annotation></semantics></math>。当
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">u&gt;0</annotation></semantics></math>
+且新核提高可达性时，只有
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>&gt;</mo><mi>u</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>S</mi><mn>0</mn></msub><mo>+</mo><msub><mi>S</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\eta&gt;u(S_0+S_1)/2</annotation></semantics></math>
+才严格改善。降低可达性时不等号反向。若两者在源上均取 1，或适宜度为
+0，核形状无法产生差异。多年递推会改变源，第一条损失恒等式仍然成立。分布距离评分较低也不会自动推出站点检出误差较小。</p>
+<p>令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+为固定流程选核后的输出，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+为同后端年度独立指数输出，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>
+为同一引擎使用官方适宜度、官方阈值及年度独立指数的输出，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+为未改官方函数输出。任意固定权重下</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo stretchy="false" form="prefix">(</mo><mi>B</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>R</mi><mo stretchy="false" form="prefix">(</mo><mi>P</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">[</mo><mi>R</mi><mo stretchy="false" form="prefix">(</mo><mi>B</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>R</mi><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mo>+</mo><mo stretchy="false" form="prefix">[</mo><mi>R</mi><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>R</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mo>+</mo><mo stretchy="false" form="prefix">[</mo><mi>R</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>R</mi><mo stretchy="false" form="prefix">(</mo><mi>P</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+R(B)-R(P)=[R(B)-R(C)]+[R(C)-R(A)]+[R(A)-R(P)].
+</annotation></semantics></math></p>
+<p>三项分别衡量复现误差、适宜度与门限的联合影响、在本包后端换核的影响。若将中间项换成共用官方适宜度的选核结果，可得到另一条路径。两条路径的换核贡献不同意味着存在交互。<code>common_window</code>
+把正距离的窗口指数形状固定下来，帮助区分年度增量卷积和窗口形状变化。</p>
+<h2 id="保留研究权重的有限样本推断">4　保留研究权重的有限样本推断</h2>
+<p>设
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>=</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>J</mi></mrow><annotation encoding="application/x-tex">j=1,\ldots,J</annotation></semantics></math>
+表示项目。项目内先平均每个物种后期的复访行，再等权平均两个后期和四个物种。以
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mi>j</mi></msub><annotation encoding="application/x-tex">G_j</annotation></semantics></math>
+表示项目配对收益。允许同项目内年份、站点、物种任意相关，项目分布不必相同。设原项目权重为非负
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>w</mi><mi>j</mi></msub><annotation encoding="application/x-tex">w_j</annotation></semantics></math>，和为
+1，本次均为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">1/3</annotation></semantics></math>。未知总体目标为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mo>=</mo><msub><mo>∑</mo><mi>j</mi></msub><msub><mi>w</mi><mi>j</mi></msub><mi>E</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>G</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\Delta=\sum_j w_j E[G_j]</annotation></semantics></math>。以下独立性只要求项目之间独立，不能由站点数量替代。</p>
+<p>取一个确定的下界
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>j</mi></msub><mo>≤</mo><msub><mi>G</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">a_j\le G_j</annotation></semantics></math>，例如不对新项目作额外假设时取
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math>。记
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>a</mi><mo accent="true">‾</mo></mover><mo>=</mo><msub><mo>∑</mo><mi>j</mi></msub><msub><mi>w</mi><mi>j</mi></msub><msub><mi>a</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">\bar a=\sum_j w_j a_j</annotation></semantics></math>。由非负性、独立性和算术几何均值不等式，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">[</mo><munderover><mo>∏</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>J</mi></munderover><mi>J</mi><msub><mi>w</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>G</mi><mi>j</mi></msub><mo>−</mo><msub><mi>a</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><munderover><mo>∏</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>J</mi></munderover><mi>J</mi><msub><mi>w</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>G</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">]</mo><mo>−</mo><msub><mi>a</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Δ</mi><mo>−</mo><mover><mi>a</mi><mo accent="true">‾</mo></mover><msup><mo stretchy="false" form="postfix">)</mo><mi>J</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+E\!\left[\prod_{j=1}^J Jw_j(G_j-a_j)\right]
+=\prod_{j=1}^J Jw_j(E[G_j]-a_j)
+\le(\Delta-\bar a)^J.
+</annotation></semantics></math></p>
+<p>据此用 Markov 不等式得到单侧
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">1-\alpha</annotation></semantics></math>
+下置信界</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mover><mi>a</mi><mo accent="true">‾</mo></mover><mo>+</mo><msup><mrow><mo stretchy="true" form="prefix">{</mo><mi>α</mi><munderover><mo>∏</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>J</mi></munderover><mi>J</mi><msub><mi>w</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>G</mi><mi>j</mi></msub><mo>−</mo><msub><mi>a</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">}</mo></mrow><mrow><mn>1</mn><mi>/</mi><mi>J</mi></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+L=\bar a+
+\left\{\alpha\prod_{j=1}^J Jw_j(G_j-a_j)\right\}^{1/J}.
+</annotation></semantics></math></p>
+<p>若
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mo>=</mo><mover><mi>a</mi><mo accent="true">‾</mo></mover></mrow><annotation encoding="application/x-tex">\Delta=\bar a</annotation></semantics></math>
+则有正权的增量几乎处处为 0，结论仍成立。实际三项目等权时，即使每项
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>j</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">G_j=1</annotation></semantics></math>，取
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>j</mi></msub><mo>=</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">a_j=-1</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>0.05</mn></mrow><annotation encoding="application/x-tex">\alpha=0.05</annotation></semantics></math>
+也只能得到
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>≤</mo><mi>−</mi><mn>1</mn><mo>+</mo><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mn>0.05</mn><msup><mo stretchy="false" form="postfix">)</mo><mrow><mn>1</mn><mi>/</mi><mn>3</mn></mrow></msup><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">L\le -1+2(0.05)^{1/3}&lt;0</annotation></semantics></math>。这说明该界的能力有限。并非说任何有限样本检验都不能拒绝。</p>
+<h3 id="保持全部预测不变的反例">保持全部预测不变的反例</h3>
+<p>进一步固定训练档案、环境、访问安排和每个输出。在每个复访位置取
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>Y</mi><mo>*</mo></msup><mo>=</mo><mn mathvariant="bold">𝟏</mn><mo stretchy="false" form="prefix">{</mo><mi>b</mi><mo>&gt;</mo><mi>p</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">Y^*=\mathbf1\{b&gt;p\}</annotation></semantics></math>，逐项最小收益为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>−</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>+</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>−</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>+</mo><mi>p</mi><mo>−</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\min\{(b-p)(b+p),(b-p)(b+p-2)\}</annotation></semantics></math>。以相同权重汇总得到
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>a</mi><mi>j</mi><mo>*</mo></msubsup><annotation encoding="application/x-tex">a_j^*</annotation></semantics></math>。它可用作固定预测条件下更紧的下界，不能当成未来未见研究的先验界。</p>
+<p>构造三个相互独立的项目。每个以概率
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+生成实际观察的整个后期检出档案，余下概率生成上述最不利档案。不同项目内部的相关性不受约束。设
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>G</mi><mo accent="true">‾</mo></mover><annotation encoding="application/x-tex">\bar G</annotation></semantics></math>
+为实测加权增益，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mover><mi>a</mi><mo accent="true">‾</mo></mover><mo>*</mo></msup><annotation encoding="application/x-tex">\bar a^*</annotation></semantics></math>
+为最不利加权增益。当
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>G</mi><mo accent="true">‾</mo></mover><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\bar G&gt;0</annotation></semantics></math>
+时取</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mfrac><mrow><mi>−</mi><msup><mover><mi>a</mi><mo accent="true">‾</mo></mover><mo>*</mo></msup></mrow><mrow><mover><mi>G</mi><mo accent="true">‾</mo></mover><mo>−</mo><msup><mover><mi>a</mi><mo accent="true">‾</mo></mover><mo>*</mo></msup></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+q=\frac{-\bar a^*}{\bar G-\bar a^*}.
+</annotation></semantics></math></p>
+<p>此时总体增益为 0，且重现实测档案的概率至少
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>q</mi><mn>3</mn></msup><annotation encoding="application/x-tex">q^3</annotation></semantics></math>。若实测均值已非正，可直接取
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">q=1</annotation></semantics></math>。当
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>q</mi><mn>3</mn></msup><mo>&gt;</mo><mn>0.05</mn></mrow><annotation encoding="application/x-tex">q^3&gt;0.05</annotation></semantics></math>
+时，任何仅凭这些资料在该样本上直接断言优越的确定性检验，在这个零假设分布下都违反
+5%
+水平。此反例不需要假定差值对称、项目间变化极小、或限制分布扰动幅度。它描述与现有观测相容的可能总体，不估计真实发生概率。由此可区分实际样本的平均改善和对新研究作出的保证。计算见<a
+href="atlas-verify.py">独立校验程序</a>与<a
+href="atlas-risk.csv">结果</a>。</p>
+<h1 id="evidence">多物种跨期预测的依据与功能边界</h1>
+<p><strong>需要分别验证距离分布、后期分布和分布变化。</strong>
+欧洲鸟类环志研究在处理迁徙与报告偏差后，发现长距离扩散普遍存在，支持把不同尾部形状纳入候选集。<a
+href="https://doi.org/10.1111/1365-2656.13838">Standardised empirical
+dispersal kernels emphasise the pervasiveness of long-distance dispersal
+in European birds，Journal of Animal Ecology，2023</a></p>
+<p>即使气候模型预测对了分布移动方向，观测到的移动速度也可能更快。进一步限制可达性会有低估扩张的风险，因此保留无扩散约束对照。<a
+href="https://doi.org/10.1073/pnas.2515903123">Species range shifts
+often speed ahead of their modeled climatic niches，PNAS，2026</a>
+瑞典植物的跨期验证发现，持续出现比定殖和局地消失更容易预测。因此在同站复访中，除了总体误差，还需按基期检出状态拆分，分别检查新增与消失。<a
+href="https://doi.org/10.1111/ddi.13834">Underprediction of extirpation
+and colonisation following climate and land-use change using species
+distribution models，Diversity and Distributions，2024</a></p>
+<p>背景点也会改变适宜度。环境分层与调查努力加权分别针对环境覆盖不均和观测机会不均，需在独立数据上检验。<a
+href="https://doi.org/10.1016/j.ecolmodel.2024.110754">How sensitive are
+species distribution models to different background point selection
+strategies? A test with species at various equilibrium
+levels，Ecological Modelling，2024</a> <a
+href="https://doi.org/10.1002/ecog.08202">Species-observer link and
+kernel density estimation of background points allow for sampling bias
+correction in bird species distribution models，Ecography，2025</a></p>
+<h2 id="对照官方实现">对照官方实现</h2>
+<p>以 <a
+href="https://github.com/brshipley/megaSDM/tree/ff0bf9a9c5a807b391e5492f551a98c8df6828aa">megaSDM
+2.0.0 固定源码</a> 为准。本地参考包的 <code>DESCRIPTION</code> 和全部
+<code>R/*.R</code> 与该提交在统一换行符后逐字节一致。原始框架见 <a
+href="https://doi.org/10.1111/ecog.05450">megaSDM: integrating dispersal
+and time-step analyses into species distribution
+models，Ecography，2022</a>。</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>环节</th>
+<th>megaSDM 2.0.0</th>
+<th>spatioSDM 已实现</th>
+<th>差异与限制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>背景点</td>
+<td><code>BackgroundBuffers</code>
+可估算半径、限制陆海域。<code>BackgroundPoints</code> 支持随机、Varela
+分箱和可选主成分分析。</td>
+<td><a href="../R/background.R">sample_background</a>
+按块无放回抽样，可选环境分层、随机补足、调查努力权重和可达域。</td>
+<td>官方把缓冲区样本与全域样本混合。本包分别指定区内外配额，环境分层使用原变量。半径、陆海掩膜和努力面由调用者提供。</td>
+</tr>
+<tr>
+<td>多物种投影</td>
+<td><code>MaxEntModel</code> 调用 Java MaxEnt，<code>MaxEntProj</code>
+支持重复拟合结果的筛选与汇总。</td>
+<td><a href="../R/batch.R">run_sdm_batch</a>
+按物种并行，每个物种拟合一次，跨情景复用同一环境输入的预测，可写出栅格和失败清单。</td>
+<td>批处理要求预先对齐环境栅格，不自动执行重复模型筛选。即使特征与正则一致，<code>maxnet</code>
+和 Java 的输出尺度也可能不同。</td>
+</tr>
+<tr>
+<td>时间推进</td>
+<td><a
+href="https://github.com/brshipley/megaSDM/blob/ff0bf9a9c5a807b391e5492f551a98c8df6828aa/R/dispersalRate.R">dispersalRate</a>
+将独立年度指数增量相加，多年为 Gamma 分布。</td>
+<td>传 <code>rate_km</code> 沿用年度增量假设。传 <code>distances</code>
+则由 <a href="../R/select_kernel.R">select_dispersal_kernel</a>
+比较指数、Gamma、对数正态、<code>pivot</code> 与
+<code>local</code>。</td>
+<td>自动选择中的指数指窗口正距离服从指数分布，可另含零点质量。多年与年度独立卷积的形状不同。</td>
+</tr>
+<tr>
+<td>变化与丰富度</td>
+<td>后续距离由上期二值图更新，但增减和重叠统计对照基期。<code>createRichnessMaps</code>
+可按类群汇总。</td>
+<td><a href="../R/dispersal.R">dispersal_series</a>
+用相邻期计算增减和重叠，<code>CellChange</code>
+对照基期。批处理中全体物种成功后才叠加丰富度。</td>
+<td>直接比较同名统计列可能混用参照期。跨包应从各期地图相对同一基期重算，按类群汇总需另行指定物种集合。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="怎样判断扩散核的贡献">怎样判断扩散核的贡献</h2>
+<p>选核按训练档案留组或按年向前验证。提供年份和站号时默认排除验证站的历史记录。各候选共用训练集估计的窗口均值，以该均值归一化连续分级概率评分（CRPS），再对验证折等权平均。默认按配对标准误和预设次序选择，可用折不足时退回窗口指数。该规则用于选型，不能替代独立后期检验。</p>
+<p><a
+href="atlas-design.md">跨期方案</a>在基期冻结拟合，后续使用上期预测源。主情景保持基期环境不变，使用后期实测气温的情景仅作历史回放。双方都用基期未检出站作背景，因而这项比较不检验自动背景抽样。要单独判断扩散核的贡献，需固定适宜度、初始源、年均尺度及二值门限再替换扩散核。</p>
+<p><a
+href="atlas-input.R">训练资料</a>取相邻年度中从未检出转为检出的站点，计算到上年最近检出格的正距离。漏检、站距与环境变化都能影响这项表观位移，不能由此推断个体年行程。连续可侵入适宜度也不直接等同于校准后的占据概率。</p>
+</body>
+</html>
