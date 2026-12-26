@@ -32,6 +32,7 @@ Suggests:
     randomForest,
     future,
     future.apply,
+    FNN,
     knitr,
     rmarkdown,
     geodata,

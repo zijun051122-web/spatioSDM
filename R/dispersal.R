@@ -400,9 +400,19 @@ constrain_dispersal <- function(suitability, source, rate = NULL,
     if (is.null(resistance)) {
       # terra::distance 对经纬度栅格返回米，但扩散 `rate` 是 km；归一化到 km 使
       # 核输入单位一致。
-      dist <- terra::distance(suitability, pts)
-      dvals <- terra::values(dist, mat = FALSE)
-      dvals <- dvals / (1000 * km_per_unit)
+      if (identical(lonlat, FALSE) && km_per_unit == 0.001 &&
+          nrow(pts) >= 128L && terra::ncell(suitability) >= 2048L &&
+          requireNamespace("FNN", quietly = TRUE)) {
+        # Exact Euclidean nearest neighbours in metre-based projections.
+        # Keep the geodesic, cost-distance and non-metre paths unchanged.
+        xy <- terra::xyFromCell(suitability, seq_len(terra::ncell(suitability)))
+        dvals <- as.numeric(FNN::get.knnx(terra::crds(pts), xy, k = 1L,
+                                           algorithm = "kd_tree")$nn.dist)
+      } else {
+        dist <- terra::distance(suitability, pts)
+        dvals <- terra::values(dist, mat = FALSE)
+        dvals <- dvals / (1000 * km_per_unit)
+      }
     } else {
       # costDist 沿 8 邻域路径累加阻力（代价）值。用负哨兵（-1）标记源、target=-1，
       # 使阻力面上任何合法的 0 代价单元都【不会】被误判为源。
@@ -489,26 +499,31 @@ constrain_dispersal <- function(suitability, source, rate = NULL,
     th <- 0; cth <- 1; sth <- 0; inv_a <- 1
   }
 
-  # 只计算到【最近】源的有效距离，而不是遍历所有源（O(nsrc x ncell)）。用
-  # terra::distance(nearest = TRUE) 找每个单元的最近源，再评估到那一个源的各向
-  # 异性距离。
-  n <- nrow(XY)
-  d <- rep(Inf, n)
+  # 最近的欧氏源未必是最近的方向性源。仍比较所有源，复用坐标列与
+  # 中点纬度的公共项，且只在选出最小平方距离后开方一次。
+  x <- XY[, 1]
+  y <- XY[, 2]
+  if (lonlat) latitude <- y - drift_dy
+  d2 <- rep(Inf, length(x))
   for (j in seq_len(nrow(srcXY))) {
-    dx <- XY[, 1] - srcXY[j, 1] - drift_dx
-    dy <- XY[, 2] - srcXY[j, 2] - drift_dy
+    dx <- x - srcXY[j, 1]
+    dy <- y - srcXY[j, 2]
+    if (!is.null(drift)) {
+      dx <- dx - drift_dx
+      dy <- dy - drift_dy
+    }
     # 旋转到主轴系，缩小主分量
     if (lonlat) {
       # Local tangent-plane approximation for directional movement, in km.
-      mid_lat <- (XY[, 2] - drift_dy + srcXY[j, 2]) / 2
+      mid_lat <- (latitude + srcXY[j, 2]) / 2
       dx <- ((dx + 180) %% 360 - 180) * 111.32 * cos(mid_lat * pi / 180)
       dy <- dy * 111.32
     }
     s <- dx * cth + dy * sth          # 沿 direction 的分量
     t <- -dx * sth + dy * cth         # 垂直 direction 的分量
-    d <- pmin(d, sqrt((s * inv_a)^2 + t^2))
+    d2 <- pmin.int(d2, (s * inv_a)^2 + t^2)
   }
-  d
+  sqrt(d2)
 }
 
 # 内部：从任意可接受输入提取源坐标（2 列矩阵）。
@@ -568,19 +583,24 @@ source_coords <- function(source) {
 # 逐时间步的分布动态统计（对应 megaSDM 的 Results_Dispersal.csv）。
 # T1notT2 = 上一步有、这一步没有（收缩）；T2notT1 = 扩张；Overlap = 保留。
 .range_stats <- function(prev, cur, base_n, year) {
-  pv <- terra::values(prev, mat = FALSE)
-  cv <- terra::values(cur, mat = FALSE)
-  p1 <- !is.na(pv) & pv > 0
-  c1 <- !is.na(cv) & cv > 0
-  n_cur <- sum(c1)
-  xy <- if (n_cur) terra::xyFromCell(cur, which(c1))
+  # which() excludes NA/NaN; keep the old centroid order and arithmetic.
+  idx <- which(terra::values(cur, mat = FALSE) > 0)
+  n_cur <- length(idx)
+  if (identical(prev, cur)) {
+    n_prev <- overlap <- n_cur
+  } else {
+    occupied <- terra::values(prev, mat = FALSE) > 0
+    n_prev <- sum(occupied, na.rm = TRUE)
+    overlap <- sum(occupied[idx], na.rm = TRUE)
+  }
+  xy <- if (n_cur) terra::xyFromCell(cur, idx)
   data.frame(
     year = year,
     NumberCells = n_cur,
     CellChange = n_cur - base_n,
-    T1notT2 = sum(p1 & !c1),
-    T2notT1 = sum(!p1 & c1),
-    Overlap = sum(p1 & c1),
+    T1notT2 = n_prev - overlap,
+    T2notT1 = n_cur - overlap,
+    Overlap = overlap,
     CentroidX = if (n_cur) mean(xy[, 1]) else NA_real_,
     CentroidY = if (n_cur) mean(xy[, 2]) else NA_real_
   )

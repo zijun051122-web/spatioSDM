@@ -11,18 +11,18 @@
 
 # 最大化 灵敏度 + 特异度 - 1（maxTSS）的阈值。
 .max_tss_threshold <- function(pres_pred, bg_pred) {
-  cand <- sort(unique(c(pres_pred, bg_pred)))
-  best <- -Inf; best_thr <- NA_real_
-  for (t in cand) {
-    sens <- mean(pres_pred >= t)
-    spec <- mean(bg_pred < t)
-    tss <- sens + spec - 1
-    if (tss > best) {
-      best <- tss
-      best_thr <- t
-    }
-  }
-  best_thr
+  n <- length(pres_pred)
+  m <- length(bg_pred)
+  if (!n || !m) return(NA_real_)
+  x <- c(pres_pred, bg_pred)
+  if (anyNA(x)) stop("Missing prediction in threshold search.")
+  i <- order(x, method = "radix")
+  # Use counts strictly below each distinct score. Ascending order and
+  # which.max keep the original smallest-cutoff tie break, including ties at 0.
+  below <- which(!duplicated(x[i])) - 1L
+  pos <- c(0, cumsum(i <= n))[below + 1L]
+  score <- (n - pos) / n + (below - pos) / m - 1
+  unname(x[i[below[which.max(score)] + 1L]])
 }
 
 #' 在留出点上评估拟合的 SDM

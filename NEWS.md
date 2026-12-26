@@ -1,6 +1,14 @@
 # spatioSDM 0.1.0
 
 * Initial development release.
+* `run_sdm_batch()` fits once per species, reuses environmental projections
+  across scenarios, and writes maps, range statistics and failure records.
+* `sample_background()` samples distinct eligible cells with optional effort
+  weights, environmental strata and inside/outside buffer quotas.
+* `select_dispersal_kernel()` compares five shapes by forward or grouped
+  validation on training distances, with explicit small-sample fallback.
+* Faster maxTSS search, range statistics and directional distances. Optional
+  FNN acceleration for dense Euclidean searches on metre-based grids.
 * `fit_pivot_kernel()` corrects the shape of a mean-matched exponential
   using a finite-sample reference for normalized positive distances.
   `pivot_crps()` returns paired predictions' CRPS and bounds on their gain.

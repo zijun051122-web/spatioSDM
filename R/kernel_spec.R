@@ -299,9 +299,12 @@ multi_year_kernel <- function(spec, elapsed_years, method = "auto",
   }
   if (spec$kernel == "adaptive") {
     if (method == "fft") stop("IID FFT cannot preserve a persistent speed. Use method = 'exact'.")
-    if (!is.finite(n*r)) stop("Window mean outside numerical range.")
-    return(.exact_kernel(n, survival_fn = function(d) .adaptive_survival(d, spec$parameters, n*r),
-                         quantile = function(p) .adaptive_q(p, spec$parameters, n*r)))
+    # The selector's one-component lognormal can have a fitted time exponent.
+    power <- spec$parameters$power
+    scale <- if (is.null(power)) n*r else r*n^power
+    if (!is.finite(scale)) stop("Window mean outside numerical range.")
+    return(.exact_kernel(n, survival_fn = function(d) .adaptive_survival(d, spec$parameters, scale),
+                         quantile = function(p) .adaptive_q(p, spec$parameters, scale)))
   }
   if (spec$kernel == "speed-mixture") {
     if (method == "fft") stop("IID FFT cannot preserve a persistent speed. Use method = 'exact'.")

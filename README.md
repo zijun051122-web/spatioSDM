@@ -5,6 +5,16 @@
 
 扩散约束、多时间步的物种分布建模（Species Distribution Modelling）R 包。
 
+**多物种、多情景与官方 megaSDM 跨期验证**　[实测报告](docs/atlas-study.md) ·
+[交互图表](docs/atlas-report.html) · [数学保证与边界](docs/atlas-proof.md) ·
+[论文和功能差距](docs/atlas-literature.md) · [复算](docs/atlas-run.R)
+
+`run_sdm_batch()` 每个物种拟合一次，在多条情景路径间复用相同环境层的预测，
+逐期更新各自的扩散源。可按物种并行、写入 GeoTIFF 并汇总物种丰富度。
+`sample_background()` 支持可达域、调查努力、缓冲区配额和环境分层。
+`select_dispersal_kernel()` 只用训练距离按年向前或留组比较五种候选核。
+用 `example(run_sdm_batch)` 运行离线示例。真实数据入口见[模型脚本](docs/atlas-model.R)。
+
 **同均值单指数与有限样本形状校准**　[四个新研究站](docs/pivot-study.md) ·
 [交互图表](docs/pivot-report.html) · [风险推导和反例](docs/pivot-proof.md) ·
 [冻结方案](docs/pivot-design.md) · [复算](docs/pivot-run.R)
@@ -106,29 +116,32 @@ speed$fit  # 训练分数和优化误差界
 
 `spatioSDM` 是对论文 *megaSDM: integrating dispersal and time-step analyses into
 species distribution models*（Shipley et al. 2022, Ecography 2022: e05450）的
-**升级与重构**。它保留 megaSDM 的"时间步 + 扩散 + 批量并行"思想，同时补齐其最
-关键的短板：
+独立 R 实现和扩展。两包均支持时间推进、扩散约束与批量并行。
+下面列出本包的选择，官方已有功能和仍存在的差距见[逐项比较](docs/atlas-literature.md)。
 
-| megaSDM 的局限 | spatioSDM 的改进 |
+| 任务 | spatioSDM 的实现 |
 |----------------|------------------|
-| 扩散只用一个指数分布 | **8 种可插拔扩散核**：指数 / 对数正态 / Weibull / gamma / 正态 / cauchy / 复合 / 任意混合 |
-| 扩散约束假设直线距离 | 支持**景观阻力**（cost-distance）做有效距离，另有各向异性与风场漂移 |
-| 仅随机留出 / 用户自定义验证集 | 内置**空间分块交叉验证**（k-means / 棋盘格 / 环境分块） |
-| 环境子采样过程不透明 | `env_subsample()` 返回选中点并暴露分箱 id |
-| 仅 MaxEnt 单一算法 | 统一接口 `fit_sdm()` 接入 5 种 R 原生算法（maxnet/glm/gam/gbm/randomForest） |
-| 无自动化模型调优 | `tune_sdm()` 基于空间分块 CV 的网格搜索 |
-| 无逐像元不确定性 | `ensemble_project()` 输出 median/mean/sd/cv/ci95 不确定性层 |
-| 无变量重要性 / 响应曲线 | `variable_importance()` 置换重要性 + `response_curve()` 部分依赖 |
-| 无物种入侵分析 | 7 个入侵函数：风险 / 传播速度 / 传播路径 / 生态位转移 / 建立概率 / 前沿 |
-| 扩散率是单点值，没有不确定性 | `dispersal_uncertainty()` 把年均距离当随机变量传播，输出可达概率与范围指标区间 |
-| 不同核的参数不在同一生态尺度 | `dispersal_kernel_spec()` 统一用年均扩散距离参数化，多年累计有解析/数值卷积 |
-| 无法判断扩散率是否真的限制了景观 | `dispersal_diagnostics()` 报告候选距离、到达概率分位数与饱和指数 |
-| 只有单步扩散，没有逐代推进 | `dispersal_series()` 按时间步接力扩散，支持新种群成熟期 |
+| 扩散形状 | 指数、对数正态、Weibull、Gamma、正态、Cauchy、复合和任意混合 |
+| 有效距离 | 景观阻力、各向异性和风场漂移 |
+| 空间验证 | k-means、棋盘格和环境分块 |
+| 环境抽样 | `env_subsample()` 返回选中点及分箱编号 |
+| 拟合 | `fit_sdm()` 支持 maxnet、glm、gam、gbm 和 randomForest |
+| 调参 | `tune_sdm()` 按空间分块网格搜索 |
+| 不确定性 | `ensemble_project()` 输出 median、mean、sd、cv 和 ci95 图层 |
+| 模型解释 | `variable_importance()` 置换重要性和 `response_curve()` 部分依赖 |
+| 入侵分析 | 风险、传播速度、传播路径、生态位转移、建立概率和前沿 |
+| 速率不确定性 | `dispersal_uncertainty()` 输出可达概率与范围指标区间 |
+| 参数比较 | `dispersal_kernel_spec()` 以年均扩散距离参数化，支持多年卷积 |
+| 诊断 | `dispersal_diagnostics()` 报告距离、到达概率分位数与饱和指数 |
+| 时间推进 | `dispersal_series()` 按时间步接力扩散，支持新种群成熟期 |
 
 ## 已实现的核心函数
 
 | 函数 | 作用 | 对应 megaSDM |
 |------|------|-------------|
+| `run_sdm_batch()` | 多物种多情景批处理，跨情景复用适宜度 | `MaxEntModel()`、`MaxEntProj()`、`dispersalRate()` 与丰富度叠加 |
+| `sample_background()` | 随机、环境分层或混合抽样 | `BackgroundPoints()`，配额定义不同 |
+| `select_dispersal_kernel()` | 训练期按年或组验证后重拟合 | 扩展 |
 | `dispersal_kernel()` | 构造 8 种扩散核（指数/对数正态/Weibull/gamma/正态/cauchy/复合/任意混合） | 取代 `dispersalRate()` 的固定指数 |
 | `p_dispersal()` | 评估扩散核在若干距离处的值 | — |
 | `constrain_dispersal()` | 扩散约束投影 → "可侵入适宜度"（支持景观阻力/各向异性/风场漂移）；`elapsed_years>1` 时指数核按 Gamma 累计 | `dispersalRate()` |
