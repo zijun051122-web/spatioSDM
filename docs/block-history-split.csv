@@ -1,0 +1,1082 @@
+"dataset","series","group","rank"
+"teleius_butterfly","Maculinea teleius","patch_1",1
+"teleius_butterfly","Maculinea teleius","patch_10",2
+"teleius_butterfly","Maculinea teleius","patch_11",3
+"teleius_butterfly","Maculinea teleius","patch_12",4
+"teleius_butterfly","Maculinea teleius","patch_13",5
+"teleius_butterfly","Maculinea teleius","patch_14",6
+"teleius_butterfly","Maculinea teleius","patch_15",7
+"teleius_butterfly","Maculinea teleius","patch_16",8
+"teleius_butterfly","Maculinea teleius","patch_17",9
+"teleius_butterfly","Maculinea teleius","patch_18",10
+"teleius_butterfly","Maculinea teleius","patch_19",11
+"teleius_butterfly","Maculinea teleius","patch_20",12
+"teleius_butterfly","Maculinea teleius","patch_4",13
+"teleius_butterfly","Maculinea teleius","patch_5",14
+"teleius_butterfly","Maculinea teleius","patch_7",15
+"teleius_butterfly","Maculinea teleius","patch_8",16
+"teleius_butterfly","Maculinea teleius","patch_9",17
+"backswimmer","Notonecta undulata","pond_11",1
+"backswimmer","Notonecta undulata","pond_12",2
+"backswimmer","Notonecta undulata","pond_13",3
+"backswimmer","Notonecta undulata","pond_14",4
+"backswimmer","Notonecta undulata","pond_31",5
+"backswimmer","Notonecta undulata","pond_32",6
+"backswimmer","Notonecta undulata","pond_33",7
+"backswimmer","Notonecta undulata","pond_34",8
+"backswimmer","Notonecta undulata","pond_41",9
+"backswimmer","Notonecta undulata","pond_42",10
+"backswimmer","Notonecta undulata","pond_43",11
+"backswimmer","Notonecta undulata","pond_44",12
+"backswimmer","Notonecta undulata","pond_61",13
+"backswimmer","Notonecta undulata","pond_62",14
+"backswimmer","Notonecta undulata","pond_63",15
+"backswimmer","Notonecta undulata","pond_64",16
+"backswimmer","Notonecta undulata","pond_71",17
+"backswimmer","Notonecta undulata","pond_72",18
+"backswimmer","Notonecta undulata","pond_73",19
+"backswimmer","Notonecta undulata","pond_74",20
+"backswimmer","Notonecta undulata","pond_91",21
+"backswimmer","Notonecta undulata","pond_92",22
+"backswimmer","Notonecta undulata","pond_93",23
+"backswimmer","Notonecta undulata","pond_94",24
+"mount_graham_squirrel","Tamiasciurus hudsonicus grahamensis","2010",1
+"mount_graham_squirrel","Tamiasciurus hudsonicus grahamensis","2011",2
+"mount_graham_squirrel","Tamiasciurus hudsonicus grahamensis","2012",3
+"mount_graham_squirrel","Tamiasciurus hudsonicus grahamensis","2013",4
+"common_buzzard","Buteo buteo","2002",1
+"common_buzzard","Buteo buteo","2004",2
+"common_buzzard","Buteo buteo","2005",3
+"common_buzzard","Buteo buteo","2007",4
+"common_buzzard","Buteo buteo","2008",5
+"common_buzzard","Buteo buteo","2009",6
+"common_buzzard","Buteo buteo","2010",7
+"common_buzzard","Buteo buteo","2011",8
+"common_buzzard","Buteo buteo","2012",9
+"cane_toad","Rhinella marina","Gosselin",1
+"cane_toad","Rhinella marina","Kaw_Fourgassier",2
+"cane_toad","Rhinella marina","Montjoly",3
+"cane_toad","Rhinella marina","ReginaWash",4
+"Sidhu2015","murid","1",1
+"Sidhu2015","murid","2",23
+"Sidhu2015","murid","3",132
+"Sidhu2015","cricket","4",46
+"Sidhu2015","cricket","5",47
+"Sidhu2015","murid","6",172
+"Sidhu2015","murid","7",174
+"Sidhu2015","murid","8",175
+"Sidhu2015","murid","9",176
+"Sidhu2015","murid","10",2
+"Sidhu2015","murid","11",3
+"Sidhu2015","murid","12",4
+"Sidhu2015","murid","13",5
+"Sidhu2015","murid","14",6
+"Sidhu2015","murid","15",7
+"Sidhu2015","murid","16",9
+"Sidhu2015","murid","17",18
+"Sidhu2015","murid","18",19
+"Sidhu2015","murid","19",21
+"Sidhu2015","murid","20",24
+"Sidhu2015","murid","21",33
+"Sidhu2015","murid","22",44
+"Sidhu2015","murid","23",55
+"Sidhu2015","murid","24",66
+"Sidhu2015","murid","25",77
+"Sidhu2015","murid","26",88
+"Sidhu2015","murid","27",99
+"Sidhu2015","murid","28",110
+"Sidhu2015","murid","29",121
+"Sidhu2015","murid","30",133
+"Sidhu2015","murid","31",144
+"Sidhu2015","cricket","32",45
+"Sidhu2015","murid","33",145
+"Sidhu2015","murid","34",146
+"Sidhu2015","murid","35",147
+"Sidhu2015","murid","36",148
+"Sidhu2015","murid","37",149
+"Sidhu2015","murid","38",150
+"Sidhu2015","murid","39",151
+"Sidhu2015","murid","40",152
+"Sidhu2015","murid","41",153
+"Sidhu2015","murid","42",154
+"Sidhu2015","murid","43",155
+"Sidhu2015","murid","44",156
+"Sidhu2015","murid","45",157
+"Sidhu2015","murid","46",158
+"Sidhu2015","murid","47",159
+"Sidhu2015","murid","48",160
+"Sidhu2015","murid","49",161
+"Sidhu2015","murid","50",162
+"Sidhu2015","murid","51",163
+"Sidhu2015","murid","52",164
+"Sidhu2015","murid","53",165
+"Sidhu2015","murid","54",166
+"Sidhu2015","murid","55",167
+"Sidhu2015","murid","56",168
+"Sidhu2015","murid","57",169
+"Sidhu2015","murid","58",170
+"Sidhu2015","murid","59",171
+"Sidhu2015","murid","60",173
+"Sidhu2015","cricket","61",48
+"Sidhu2015","cricket","62",49
+"Sidhu2015","cricket","63",50
+"Sidhu2015","cricket","64",51
+"Sidhu2015","cricket","65",52
+"Sidhu2015","cricket","66",53
+"Sidhu2015","cricket","67",54
+"Sidhu2015","cricket","68",55
+"Sidhu2015","cricket","69",56
+"Sidhu2015","cricket","70",57
+"Sidhu2015","cricket","71",58
+"Sidhu2015","cricket","72",59
+"Sidhu2015","cricket","73",60
+"Sidhu2015","cricket","74",61
+"Sidhu2015","cricket","75",62
+"Sidhu2015","cricket","76",63
+"Sidhu2015","cricket","77",64
+"Sidhu2015","cricket","78",65
+"Sidhu2015","cricket","79",66
+"Sidhu2015","cricket","80",67
+"Sidhu2015","cricket","81",68
+"Sidhu2015","cricket","82",69
+"Sidhu2015","cricket","83",70
+"Sidhu2015","cricket","84",71
+"Sidhu2015","squirrel","85",48
+"Sidhu2015","squirrel","86",49
+"Sidhu2015","squirrel","87",50
+"Sidhu2015","squirrel","88",51
+"Sidhu2015","squirrel","89",52
+"Sidhu2015","squirrel","90",53
+"Sidhu2015","squirrel","91",54
+"Sidhu2015","squirrel","92",55
+"Sidhu2015","squirrel","93",56
+"Sidhu2015","squirrel","94",57
+"Sidhu2015","squirrel","95",58
+"Sidhu2015","squirrel","96",59
+"Sidhu2015","squirrel","97",60
+"Sidhu2015","squirrel","98",61
+"Sidhu2015","squirrel","99",62
+"Sidhu2015","squirrel","100",1
+"Sidhu2015","squirrel","101",2
+"Sidhu2015","squirrel","102",3
+"Sidhu2015","squirrel","103",4
+"Sidhu2015","squirrel","104",5
+"Sidhu2015","squirrel","105",6
+"Sidhu2015","squirrel","106",7
+"Sidhu2015","squirrel","107",8
+"Sidhu2015","squirrel","108",9
+"Sidhu2015","squirrel","109",10
+"Sidhu2015","squirrel","110",11
+"Sidhu2015","squirrel","111",12
+"Sidhu2015","squirrel","112",13
+"Sidhu2015","squirrel","113",14
+"Sidhu2015","squirrel","114",15
+"Sidhu2015","squirrel","115",16
+"Sidhu2015","squirrel","116",17
+"Sidhu2015","squirrel","117",18
+"Sidhu2015","squirrel","118",19
+"Sidhu2015","squirrel","119",20
+"Sidhu2015","squirrel","120",21
+"Sidhu2015","squirrel","121",22
+"Sidhu2015","squirrel","122",23
+"Sidhu2015","squirrel","123",24
+"Sidhu2015","squirrel","124",25
+"Sidhu2015","squirrel","125",26
+"Sidhu2015","squirrel","126",27
+"Sidhu2015","squirrel","127",28
+"Sidhu2015","squirrel","128",29
+"Sidhu2015","squirrel","129",30
+"Sidhu2015","squirrel","130",31
+"Sidhu2015","squirrel","131",32
+"Sidhu2015","squirrel","132",33
+"Sidhu2015","cricket","133",1
+"Sidhu2015","squirrel","134",34
+"Sidhu2015","squirrel","135",35
+"Sidhu2015","squirrel","136",36
+"Sidhu2015","squirrel","137",37
+"Sidhu2015","squirrel","138",38
+"Sidhu2015","cricket","139",2
+"Sidhu2015","cricket","140",3
+"Sidhu2015","cricket","141",4
+"Sidhu2015","cricket","142",5
+"Sidhu2015","squirrel","143",39
+"Sidhu2015","squirrel","144",40
+"Sidhu2015","squirrel","145",41
+"Sidhu2015","squirrel","146",42
+"Sidhu2015","cricket","147",6
+"Sidhu2015","cricket","148",7
+"Sidhu2015","cricket","149",8
+"Sidhu2015","squirrel","150",43
+"Sidhu2015","cricket","151",9
+"Sidhu2015","squirrel","152",44
+"Sidhu2015","cricket","153",10
+"Sidhu2015","murid","154",8
+"Sidhu2015","cricket","155",11
+"Sidhu2015","cricket","156",12
+"Sidhu2015","cricket","157",13
+"Sidhu2015","cricket","158",14
+"Sidhu2015","squirrel","159",45
+"Sidhu2015","squirrel","160",46
+"Sidhu2015","squirrel","161",47
+"Sidhu2015","murid","162",10
+"Sidhu2015","murid","163",11
+"Sidhu2015","murid","164",12
+"Sidhu2015","murid","165",13
+"Sidhu2015","murid","166",14
+"Sidhu2015","murid","167",15
+"Sidhu2015","murid","168",16
+"Sidhu2015","murid","169",17
+"Sidhu2015","cricket","170",15
+"Sidhu2015","cricket","171",16
+"Sidhu2015","cricket","172",17
+"Sidhu2015","cricket","173",18
+"Sidhu2015","cricket","174",19
+"Sidhu2015","cricket","175",20
+"Sidhu2015","cricket","176",21
+"Sidhu2015","cricket","177",22
+"Sidhu2015","cricket","178",23
+"Sidhu2015","cricket","179",24
+"Sidhu2015","cricket","180",25
+"Sidhu2015","cricket","181",26
+"Sidhu2015","cricket","182",27
+"Sidhu2015","cricket","183",28
+"Sidhu2015","cricket","184",29
+"Sidhu2015","cricket","185",30
+"Sidhu2015","cricket","186",31
+"Sidhu2015","cricket","187",32
+"Sidhu2015","cricket","188",33
+"Sidhu2015","murid","189",20
+"Sidhu2015","cricket","190",34
+"Sidhu2015","cricket","191",35
+"Sidhu2015","cricket","192",36
+"Sidhu2015","cricket","193",37
+"Sidhu2015","cricket","194",38
+"Sidhu2015","cricket","195",39
+"Sidhu2015","murid","196",22
+"Sidhu2015","cricket","197",40
+"Sidhu2015","cricket","198",41
+"Sidhu2015","cricket","199",42
+"Sidhu2015","cricket","200",43
+"Sidhu2015","cricket","201",44
+"Sidhu2015","murid","202",25
+"Sidhu2015","murid","203",26
+"Sidhu2015","murid","204",27
+"Sidhu2015","murid","205",28
+"Sidhu2015","murid","206",29
+"Sidhu2015","murid","207",30
+"Sidhu2015","murid","208",31
+"Sidhu2015","murid","209",32
+"Sidhu2015","murid","210",34
+"Sidhu2015","murid","211",35
+"Sidhu2015","murid","212",36
+"Sidhu2015","murid","213",37
+"Sidhu2015","murid","214",38
+"Sidhu2015","murid","215",39
+"Sidhu2015","murid","216",40
+"Sidhu2015","murid","217",41
+"Sidhu2015","murid","218",42
+"Sidhu2015","murid","219",43
+"Sidhu2015","murid","220",45
+"Sidhu2015","murid","221",46
+"Sidhu2015","murid","222",47
+"Sidhu2015","murid","223",48
+"Sidhu2015","murid","224",49
+"Sidhu2015","murid","225",50
+"Sidhu2015","murid","226",51
+"Sidhu2015","murid","227",52
+"Sidhu2015","murid","228",53
+"Sidhu2015","murid","229",54
+"Sidhu2015","murid","230",56
+"Sidhu2015","murid","231",57
+"Sidhu2015","murid","232",58
+"Sidhu2015","murid","233",59
+"Sidhu2015","murid","234",60
+"Sidhu2015","murid","235",61
+"Sidhu2015","murid","236",62
+"Sidhu2015","murid","237",63
+"Sidhu2015","murid","238",64
+"Sidhu2015","murid","239",65
+"Sidhu2015","murid","240",67
+"Sidhu2015","murid","241",68
+"Sidhu2015","murid","242",69
+"Sidhu2015","murid","243",70
+"Sidhu2015","murid","244",71
+"Sidhu2015","murid","245",72
+"Sidhu2015","murid","246",73
+"Sidhu2015","murid","247",74
+"Sidhu2015","murid","248",75
+"Sidhu2015","murid","249",76
+"Sidhu2015","murid","250",78
+"Sidhu2015","murid","251",79
+"Sidhu2015","murid","252",80
+"Sidhu2015","murid","253",81
+"Sidhu2015","murid","254",82
+"Sidhu2015","murid","255",83
+"Sidhu2015","murid","256",84
+"Sidhu2015","murid","257",85
+"Sidhu2015","murid","258",86
+"Sidhu2015","murid","259",87
+"Sidhu2015","murid","260",89
+"Sidhu2015","murid","261",90
+"Sidhu2015","murid","262",91
+"Sidhu2015","murid","263",92
+"Sidhu2015","murid","264",93
+"Sidhu2015","murid","265",94
+"Sidhu2015","murid","266",95
+"Sidhu2015","murid","267",96
+"Sidhu2015","murid","268",97
+"Sidhu2015","murid","269",98
+"Sidhu2015","murid","270",100
+"Sidhu2015","murid","271",101
+"Sidhu2015","murid","272",102
+"Sidhu2015","murid","273",103
+"Sidhu2015","murid","274",104
+"Sidhu2015","murid","275",105
+"Sidhu2015","murid","276",106
+"Sidhu2015","murid","277",107
+"Sidhu2015","murid","278",108
+"Sidhu2015","murid","279",109
+"Sidhu2015","murid","280",111
+"Sidhu2015","murid","281",112
+"Sidhu2015","murid","282",113
+"Sidhu2015","murid","283",114
+"Sidhu2015","murid","284",115
+"Sidhu2015","murid","285",116
+"Sidhu2015","murid","286",117
+"Sidhu2015","murid","287",118
+"Sidhu2015","murid","288",119
+"Sidhu2015","murid","289",120
+"Sidhu2015","murid","290",122
+"Sidhu2015","murid","291",123
+"Sidhu2015","murid","292",124
+"Sidhu2015","murid","293",125
+"Sidhu2015","murid","294",126
+"Sidhu2015","murid","295",127
+"Sidhu2015","murid","296",128
+"Sidhu2015","murid","297",129
+"Sidhu2015","murid","298",130
+"Sidhu2015","murid","299",131
+"Sidhu2015","murid","300",134
+"Sidhu2015","murid","301",135
+"Sidhu2015","murid","302",136
+"Sidhu2015","murid","303",137
+"Sidhu2015","murid","304",138
+"Sidhu2015","murid","305",139
+"Sidhu2015","murid","306",140
+"Sidhu2015","murid","307",141
+"Sidhu2015","murid","308",142
+"Sidhu2015","murid","309",143
+"Burt2022","connected","52",1
+"Burt2022","connected","53N",2
+"Burt2022","isolated_high_edge","54S",4
+"Burt2022","isolated_high_edge","52",1
+"Burt2022","isolated_high_edge","53N",2
+"Burt2022","isolated_high_edge","53S",3
+"Burt2022","connected","53S",3
+"Burt2022","connected","54S",4
+"Burt2022","isolated_low_edge","53N",2
+"Burt2022","isolated_low_edge","53S",3
+"Burt2022","isolated_low_edge","52",1
+"Burt2022","isolated_low_edge","54S",4
+"BenZvi2021","Cataglyphis_savignyi","1",1
+"BenZvi2021","Cataglyphis_savignyi","2",3
+"BenZvi2021","Cataglyphis_savignyi","3",4
+"BenZvi2021","Cataglyphis_savignyi","4",5
+"BenZvi2021","Cataglyphis_savignyi","5",6
+"BenZvi2021","Cataglyphis_savignyi","6",7
+"BenZvi2021","Cataglyphis_savignyi","7",8
+"BenZvi2021","Cataglyphis_savignyi","8",9
+"BenZvi2021","Cataglyphis_savignyi","9",10
+"BenZvi2021","Cataglyphis_savignyi","10",2
+"BenZvi2021","Messor_ebeninus","11",1
+"BenZvi2021","Messor_ebeninus","12",2
+"BenZvi2021","Messor_ebeninus","13",3
+"BenZvi2021","Messor_ebeninus","14",4
+"BenZvi2021","Messor_ebeninus","15",5
+"BenZvi2021","Messor_ebeninus","16",6
+"BenZvi2021","Messor_ebeninus","17",7
+"BenZvi2021","Messor_ebeninus","18",8
+"BenZvi2021","Messor_ebeninus","19",9
+"BenZvi2021","Messor_ebeninus","20",10
+"BenZvi2021","Messor_arenarius","21",1
+"BenZvi2021","Messor_arenarius","22",2
+"BenZvi2021","Messor_arenarius","23",3
+"BenZvi2021","Messor_arenarius","24",4
+"BenZvi2021","Messor_arenarius","25",5
+"BenZvi2021","Messor_arenarius","26",6
+"BenZvi2021","Messor_arenarius","27",7
+"BenZvi2021","Messor_arenarius","28",8
+"BenZvi2021","Messor_arenarius","29",9
+"BenZvi2021","Messor_arenarius","30",10
+"MolinaMorales2023","walnut","1",1
+"MolinaMorales2023","walnut","2",2
+"Butler2023","Cato_Ridge","31",1
+"Butler2023","Cato_Ridge","32",2
+"Butler2023","Cato_Ridge","33",3
+"Butler2023","Cato_Ridge","34",4
+"Butler2023","Cato_Ridge","36",5
+"Butler2023","Cato_Ridge","39",6
+"Butler2023","Cato_Ridge","40",7
+"Butler2023","Cato_Ridge","41",8
+"Butler2023","Cato_Ridge","42",9
+"Butler2023","Cato_Ridge","43",10
+"Butler2023","Cato_Ridge","45",11
+"Butler2023","Cato_Ridge","46",12
+"Butler2023","Cato_Ridge","47",13
+"Butler2023","Cato_Ridge","48",14
+"Butler2023","Cato_Ridge","49",15
+"Butler2023","Cato_Ridge","50",16
+"Butler2023","Cumberland","2019",1
+"Butler2023","Cumberland","2021",2
+"tree_swallow","Tachycineta bicolor","2004",1
+"tree_swallow","Tachycineta bicolor","2005",2
+"tree_swallow","Tachycineta bicolor","2006",3
+"tree_swallow","Tachycineta bicolor","2007",4
+"tree_swallow","Tachycineta bicolor","2008",5
+"tree_swallow","Tachycineta bicolor","2009",6
+"tree_swallow","Tachycineta bicolor","2010",7
+"tree_swallow","Tachycineta bicolor","2011",8
+"tree_swallow","Tachycineta bicolor","2012",9
+"tree_swallow","Tachycineta bicolor","2013",10
+"tree_swallow","Tachycineta bicolor","2014",11
+"tree_swallow","Tachycineta bicolor","2015",12
+"tree_swallow","Tachycineta bicolor","2016",13
+"tree_swallow","Tachycineta bicolor","2017",14
+"tree_swallow","Tachycineta bicolor","2018",15
+"tawny_owl","Strix aluco","1979",1
+"tawny_owl","Strix aluco","1980",2
+"tawny_owl","Strix aluco","1982",3
+"tawny_owl","Strix aluco","1983",4
+"tawny_owl","Strix aluco","1985",5
+"tawny_owl","Strix aluco","1986",6
+"tawny_owl","Strix aluco","1987",7
+"tawny_owl","Strix aluco","1988",8
+"tawny_owl","Strix aluco","1989",9
+"tawny_owl","Strix aluco","1990",10
+"tawny_owl","Strix aluco","1991",11
+"tawny_owl","Strix aluco","1992",12
+"tawny_owl","Strix aluco","1993",13
+"tawny_owl","Strix aluco","1994",14
+"tawny_owl","Strix aluco","1995",15
+"tawny_owl","Strix aluco","1996",16
+"tawny_owl","Strix aluco","1997",17
+"tawny_owl","Strix aluco","1998",18
+"tawny_owl","Strix aluco","1999",19
+"tawny_owl","Strix aluco","2000",20
+"tawny_owl","Strix aluco","2001",21
+"tawny_owl","Strix aluco","2002",22
+"tawny_owl","Strix aluco","2003",23
+"tawny_owl","Strix aluco","2004",24
+"tawny_owl","Strix aluco","2005",25
+"tawny_owl","Strix aluco","2006",26
+"tawny_owl","Strix aluco","2007",27
+"tawny_owl","Strix aluco","2008",28
+"tawny_owl","Strix aluco","2009",29
+"tawny_owl","Strix aluco","2011",30
+"tawny_owl","Strix aluco","2012",31
+"tawny_owl","Strix aluco","2013",32
+"tawny_owl","Strix aluco","2014",33
+"tawny_owl","Strix aluco","2015",34
+"tawny_owl","Strix aluco","2016",35
+"florida_scrub_jay","Aphelocoma coerulescens","1980",1
+"florida_scrub_jay","Aphelocoma coerulescens","1981",2
+"florida_scrub_jay","Aphelocoma coerulescens","1982",3
+"florida_scrub_jay","Aphelocoma coerulescens","1983",4
+"florida_scrub_jay","Aphelocoma coerulescens","1984",5
+"florida_scrub_jay","Aphelocoma coerulescens","1985",6
+"florida_scrub_jay","Aphelocoma coerulescens","1986",7
+"florida_scrub_jay","Aphelocoma coerulescens","1987",8
+"florida_scrub_jay","Aphelocoma coerulescens","1988",9
+"florida_scrub_jay","Aphelocoma coerulescens","1989",10
+"florida_scrub_jay","Aphelocoma coerulescens","1990",11
+"florida_scrub_jay","Aphelocoma coerulescens","1991",12
+"florida_scrub_jay","Aphelocoma coerulescens","1992",13
+"florida_scrub_jay","Aphelocoma coerulescens","1993",14
+"florida_scrub_jay","Aphelocoma coerulescens","1994",15
+"florida_scrub_jay","Aphelocoma coerulescens","1995",16
+"florida_scrub_jay","Aphelocoma coerulescens","1996",17
+"florida_scrub_jay","Aphelocoma coerulescens","1997",18
+"florida_scrub_jay","Aphelocoma coerulescens","1998",19
+"florida_scrub_jay","Aphelocoma coerulescens","1999",20
+"florida_scrub_jay","Aphelocoma coerulescens","2000",21
+"florida_scrub_jay","Aphelocoma coerulescens","2001",22
+"florida_scrub_jay","Aphelocoma coerulescens","2002",23
+"florida_scrub_jay","Aphelocoma coerulescens","2003",24
+"florida_scrub_jay","Aphelocoma coerulescens","2004",25
+"florida_scrub_jay","Aphelocoma coerulescens","2005",26
+"florida_scrub_jay","Aphelocoma coerulescens","2006",27
+"florida_scrub_jay","Aphelocoma coerulescens","2007",28
+"florida_scrub_jay","Aphelocoma coerulescens","2008",29
+"florida_scrub_jay","Aphelocoma coerulescens","2009",30
+"florida_scrub_jay","Aphelocoma coerulescens","2010",31
+"florida_scrub_jay","Aphelocoma coerulescens","2011",32
+"florida_scrub_jay","Aphelocoma coerulescens","2012",33
+"florida_scrub_jay","Aphelocoma coerulescens","2013",34
+"florida_scrub_jay","Aphelocoma coerulescens","2014",35
+"roe_deer","Capreolus capreolus","2005",1
+"roe_deer","Capreolus capreolus","2006",2
+"roe_deer","Capreolus capreolus","2007",3
+"roe_deer","Capreolus capreolus","2008",4
+"roe_deer","Capreolus capreolus","2009",5
+"roe_deer","Capreolus capreolus","2010",6
+"roe_deer","Capreolus capreolus","2011",7
+"roe_deer","Capreolus capreolus","2012",8
+"roe_deer","Capreolus capreolus","2013",9
+"roe_deer","Capreolus capreolus","2014",10
+"roe_deer","Capreolus capreolus","2015",11
+"roe_deer","Capreolus capreolus","2016",12
+"roe_deer","Capreolus capreolus","2017",13
+"Yu2025","Lfly_Lseed_present1","1",1
+"Yu2025","Lfly_Lseed_present1","2",2
+"Yu2025","Lfly_Lseed_present1","3",3
+"Yu2025","Lfly_Lseed_present0","1",1
+"Yu2025","Lfly_Lseed_present0","2",2
+"Yu2025","Lfly_Lseed_present0","3",3
+"Yu2025","Lfly_Sseed_present1","1",1
+"Yu2025","Lfly_Sseed_present1","2",2
+"Yu2025","Lfly_Sseed_present1","3",3
+"Yu2025","Lfly_Sseed_present0","1",1
+"Yu2025","Lfly_Sseed_present0","2",2
+"Yu2025","Lfly_Sseed_present0","3",3
+"Yu2025","Sfly_Lseed_present1","1",1
+"Yu2025","Sfly_Lseed_present1","2",2
+"Yu2025","Sfly_Lseed_present1","3",3
+"Yu2025","Sfly_Lseed_present0","1",1
+"Yu2025","Sfly_Lseed_present0","2",2
+"Yu2025","Sfly_Lseed_present0","3",3
+"Yu2025","Sfly_Sseed_present1","1",1
+"Yu2025","Sfly_Sseed_present1","2",2
+"Yu2025","Sfly_Sseed_present1","3",3
+"Yu2025","Sfly_Sseed_present0","1",1
+"Yu2025","Sfly_Sseed_present0","2",2
+"Yu2025","Sfly_Sseed_present0","3",3
+"GonzalezVaro2017","olive_woodland","B01",1
+"GonzalezVaro2017","olive_woodland","B04",2
+"GonzalezVaro2017","olive_woodland","B10",3
+"GonzalezVaro2017","olive_woodland","B11",4
+"GonzalezVaro2017","olive_woodland","B18",5
+"GonzalezVaro2017","olive_woodland","B35",6
+"GonzalezVaro2017","olive_woodland","B41",7
+"GonzalezVaro2017","olive_woodland","B42",8
+"GonzalezVaro2017","olive_woodland","B43",9
+"GonzalezVaro2017","olive_woodland","B44",10
+"GonzalezVaro2017","olive_woodland","B51",11
+"GonzalezVaro2017","olive_woodland","B60",12
+"GonzalezVaro2017","olive_woodland","B81",13
+"GonzalezVaro2017","olive_woodland","B82",14
+"GonzalezVaro2017","olive_matrix","O015",1
+"GonzalezVaro2017","olive_matrix","O016",2
+"GonzalezVaro2017","olive_matrix","O017",3
+"GonzalezVaro2017","olive_matrix","O018",4
+"GonzalezVaro2017","olive_matrix","O019",5
+"GonzalezVaro2017","olive_matrix","O024",6
+"GonzalezVaro2017","olive_matrix","O027",7
+"GonzalezVaro2017","olive_matrix","O031",8
+"GonzalezVaro2017","olive_matrix","O034",9
+"GonzalezVaro2017","olive_matrix","O035",10
+"GonzalezVaro2017","olive_matrix","O038",11
+"GonzalezVaro2017","olive_matrix","O042",12
+"GonzalezVaro2017","olive_matrix","O046",13
+"GonzalezVaro2017","olive_matrix","O050",14
+"GonzalezVaro2017","olive_matrix","O051",15
+"GonzalezVaro2017","olive_matrix","O052",16
+"GonzalezVaro2017","olive_matrix","O053",17
+"GonzalezVaro2017","olive_matrix","O054",18
+"GonzalezVaro2017","olive_matrix","O057",19
+"GonzalezVaro2017","olive_matrix","O061",20
+"GonzalezVaro2017","olive_matrix","O062",21
+"GonzalezVaro2017","olive_matrix","O064",22
+"GonzalezVaro2017","olive_matrix","O067",23
+"GonzalezVaro2017","olive_matrix","O068",24
+"GonzalezVaro2017","olive_matrix","O081",25
+"GonzalezVaro2017","olive_matrix","O083",26
+"GonzalezVaro2017","olive_matrix","O084",27
+"GonzalezVaro2017","olive_matrix","O085",28
+"GonzalezVaro2017","olive_matrix","O087",29
+"GonzalezVaro2017","olive_matrix","O093",30
+"GonzalezVaro2017","olive_matrix","O094",31
+"GonzalezVaro2017","olive_matrix","O142ab",32
+"GonzalezVaro2017","olive_matrix","O145",33
+"GonzalezVaro2017","olive_matrix","O190",34
+"red_squirrel","area1","2013",2
+"red_squirrel","area1","2014",3
+"red_squirrel","area2","2013",2
+"red_squirrel","area1","2012",1
+"red_squirrel","area2","2012",1
+"red_squirrel","area2","2015",4
+"whooping_crane","Grus americana","pair001",1
+"whooping_crane","Grus americana","pair002",2
+"whooping_crane","Grus americana","pair003",3
+"whooping_crane","Grus americana","pair004",4
+"whooping_crane","Grus americana","pair005",5
+"whooping_crane","Grus americana","pair046",28
+"whooping_crane","Grus americana","pair007",6
+"whooping_crane","Grus americana","pair009",7
+"whooping_crane","Grus americana","pair010",8
+"whooping_crane","Grus americana","pair035",21
+"whooping_crane","Grus americana","pair012",9
+"whooping_crane","Grus americana","pair037",22
+"whooping_crane","Grus americana","pair052",33
+"whooping_crane","Grus americana","pair017",10
+"whooping_crane","Grus americana","pair018",11
+"whooping_crane","Grus americana","pair019",12
+"whooping_crane","Grus americana","pair040",24
+"whooping_crane","Grus americana","pair022",13
+"whooping_crane","Grus americana","pair043",26
+"whooping_crane","Grus americana","pair024",14
+"whooping_crane","Grus americana","pair025",15
+"whooping_crane","Grus americana","pair027",16
+"whooping_crane","Grus americana","pair028",17
+"whooping_crane","Grus americana","pair029",18
+"whooping_crane","Grus americana","pair030",19
+"whooping_crane","Grus americana","pair032",20
+"whooping_crane","Grus americana","pair038",23
+"whooping_crane","Grus americana","pair049",31
+"whooping_crane","Grus americana","pair041",25
+"whooping_crane","Grus americana","pair044",27
+"whooping_crane","Grus americana","pair047",29
+"whooping_crane","Grus americana","pair048",30
+"whooping_crane","Grus americana","pair050",32
+"whooping_crane","Grus americana","pair057",34
+"whooping_crane","Grus americana","pair060",35
+"whooping_crane","Grus americana","pair066",36
+"whooping_crane","Grus americana","pair067",37
+"whooping_crane","Grus americana","pair069",38
+"whooping_crane","Grus americana","pair072",39
+"whooping_crane","Grus americana","pair081",40
+"whooping_crane","Grus americana","pair085",41
+"whooping_crane","Grus americana","pair087",42
+"whooping_crane","Grus americana","pair089",43
+"whooping_crane","Grus americana","pair090",44
+"whooping_crane","Grus americana","pair091",45
+"whooping_crane","Grus americana","pair104",46
+"whooping_crane","Grus americana","pair108",47
+"whooping_crane","Grus americana","pair109",48
+"great_tit","Parus major","1996",1
+"great_tit","Parus major","1997",2
+"great_tit","Parus major","1998",3
+"great_tit","Parus major","1999",4
+"great_tit","Parus major","2000",5
+"great_tit","Parus major","2001",6
+"great_tit","Parus major","2002",7
+"great_tit","Parus major","2003",8
+"great_tit","Parus major","2004",9
+"great_tit","Parus major","2005",10
+"great_tit","Parus major","2006",11
+"great_tit","Parus major","2007",12
+"great_tit","Parus major","2008",13
+"great_tit","Parus major","2009",14
+"great_tit","Parus major","2010",15
+"great_tit","Parus major","2011",16
+"monk_parakeet","Myiopsitta monachus","L04",1
+"monk_parakeet","Myiopsitta monachus","L06",2
+"monk_parakeet","Myiopsitta monachus","L07",3
+"monk_parakeet","Myiopsitta monachus","L08",4
+"monk_parakeet","Myiopsitta monachus","L09",5
+"monk_parakeet","Myiopsitta monachus","L11",6
+"monk_parakeet","Myiopsitta monachus","L13",7
+"monk_parakeet","Myiopsitta monachus","L14",8
+"monk_parakeet","Myiopsitta monachus","L15",9
+"monk_parakeet","Myiopsitta monachus","L16",10
+"monk_parakeet","Myiopsitta monachus","L17",11
+"monk_parakeet","Myiopsitta monachus","L22",12
+"monk_parakeet","Myiopsitta monachus","L23",13
+"monk_parakeet","Myiopsitta monachus","L24",14
+"monk_parakeet","Myiopsitta monachus","L35",15
+"monk_parakeet","Myiopsitta monachus","L39",16
+"monk_parakeet","Myiopsitta monachus","L51",17
+"monk_parakeet","Myiopsitta monachus","L52",18
+"monk_parakeet","Myiopsitta monachus","L53",19
+"monk_parakeet","Myiopsitta monachus","L61",20
+"monk_parakeet","Myiopsitta monachus","L62",21
+"monk_parakeet","Myiopsitta monachus","L65",22
+"monk_parakeet","Myiopsitta monachus","L68",23
+"monk_parakeet","Myiopsitta monachus","L80",24
+"monk_parakeet","Myiopsitta monachus","L83",25
+"monk_parakeet","Myiopsitta monachus","L86",26
+"monk_parakeet","Myiopsitta monachus","L87",27
+"monk_parakeet","Myiopsitta monachus","L95",28
+"monk_parakeet","Myiopsitta monachus","M04",29
+"monk_parakeet","Myiopsitta monachus","M20",30
+"monk_parakeet","Myiopsitta monachus","M29",31
+"monk_parakeet","Myiopsitta monachus","M32",32
+"monk_parakeet","Myiopsitta monachus","M34",33
+"monk_parakeet","Myiopsitta monachus","M38",34
+"monk_parakeet","Myiopsitta monachus","M39",35
+"monk_parakeet","Myiopsitta monachus","M76",36
+"monk_parakeet","Myiopsitta monachus","M77",37
+"monk_parakeet","Myiopsitta monachus","M80",38
+"monk_parakeet","Myiopsitta monachus","N23",39
+"monk_parakeet","Myiopsitta monachus","N35",40
+"monk_parakeet","Myiopsitta monachus","N38",41
+"monk_parakeet","Myiopsitta monachus","N39",42
+"monk_parakeet","Myiopsitta monachus","N42",43
+"monk_parakeet","Myiopsitta monachus","N51",44
+"monk_parakeet","Myiopsitta monachus","N74",45
+"monk_parakeet","Myiopsitta monachus","N77",46
+"monk_parakeet","Myiopsitta monachus","N87",47
+"monk_parakeet","Myiopsitta monachus","N96",48
+"monk_parakeet","Myiopsitta monachus","P15",49
+"monk_parakeet","Myiopsitta monachus","P30",50
+"monk_parakeet","Myiopsitta monachus","P33",51
+"monk_parakeet","Myiopsitta monachus","P34",52
+"monk_parakeet","Myiopsitta monachus","P50",53
+"monk_parakeet","Myiopsitta monachus","P51",54
+"monk_parakeet","Myiopsitta monachus","P53",55
+"monk_parakeet","Myiopsitta monachus","P54",56
+"monk_parakeet","Myiopsitta monachus","P58",57
+"monk_parakeet","Myiopsitta monachus","P64",58
+"monk_parakeet","Myiopsitta monachus","P65",59
+"monk_parakeet","Myiopsitta monachus","P69",60
+"monk_parakeet","Myiopsitta monachus","P75",61
+"monk_parakeet","Myiopsitta monachus","P76",62
+"monk_parakeet","Myiopsitta monachus","P82",63
+"monk_parakeet","Myiopsitta monachus","P88",64
+"monk_parakeet","Myiopsitta monachus","R09",65
+"monk_parakeet","Myiopsitta monachus","R17",66
+"monk_parakeet","Myiopsitta monachus","R18",67
+"monk_parakeet","Myiopsitta monachus","R19",68
+"monk_parakeet","Myiopsitta monachus","R20",69
+"monk_parakeet","Myiopsitta monachus","R21",70
+"monk_parakeet","Myiopsitta monachus","R32",71
+"monk_parakeet","Myiopsitta monachus","R36",72
+"monk_parakeet","Myiopsitta monachus","R46",73
+"monk_parakeet","Myiopsitta monachus","R52",74
+"monk_parakeet","Myiopsitta monachus","R55",75
+"monk_parakeet","Myiopsitta monachus","R59",76
+"barred_owl","Strix varia","2020",1
+"barred_owl","Strix varia","2021",2
+"black_backed_woodpecker","Picoides arcticus","burn_160.8",1
+"black_backed_woodpecker","Picoides arcticus","burn_26.1",2
+"black_backed_woodpecker","Picoides arcticus","burn_263.0",3
+"black_backed_woodpecker","Picoides arcticus","burn_304.4",4
+"black_backed_woodpecker","Picoides arcticus","burn_4.5",5
+"black_backed_woodpecker","Picoides arcticus","burn_5.5",6
+"black_backed_woodpecker","Picoides arcticus","burn_5.7",7
+"Augspurger2016","Platypodium_elegans","1",1
+"Augspurger2016","Platypodium_elegans","2",12
+"Augspurger2016","Platypodium_elegans","3",14
+"Augspurger2016","Platypodium_elegans","4",15
+"Augspurger2016","Platypodium_elegans","5",16
+"Augspurger2016","Platypodium_elegans","6",17
+"Augspurger2016","Platypodium_elegans","7",18
+"Augspurger2016","Platypodium_elegans","8",19
+"Augspurger2016","Platypodium_elegans","9",20
+"Augspurger2016","Platypodium_elegans","10",2
+"Augspurger2016","Platypodium_elegans","11",3
+"Augspurger2016","Platypodium_elegans","12",4
+"Augspurger2016","Platypodium_elegans","13",5
+"Augspurger2016","Platypodium_elegans","14",6
+"Augspurger2016","Platypodium_elegans","15",7
+"Augspurger2016","Platypodium_elegans","16",8
+"Augspurger2016","Platypodium_elegans","17",9
+"Augspurger2016","Platypodium_elegans","18",10
+"Augspurger2016","Platypodium_elegans","19",11
+"Augspurger2016","Platypodium_elegans","20",13
+"OConnell2018","Miconia_Alfagia","AG001",1
+"OConnell2018","Miconia_Alfagia","AG003",2
+"OConnell2018","Miconia_Alfagia","AG005",3
+"OConnell2018","Miconia_Alfagia","AG006",4
+"OConnell2018","Miconia_Alfagia","AG007",5
+"OConnell2018","Miconia_Alfagia","AG009",6
+"OConnell2018","Miconia_Alfagia","AG012",7
+"OConnell2018","Miconia_Alfagia","AG016",8
+"OConnell2018","Miconia_Alfagia","AG017",9
+"OConnell2018","Miconia_Alfagia","AG026",10
+"OConnell2018","Miconia_Alfagia","AG029",11
+"OConnell2018","Miconia_Alfagia","AG036",12
+"OConnell2018","Miconia_Camino_de_Plantaciones","CP01",1
+"OConnell2018","Miconia_Camino_de_Plantaciones","CP048",2
+"OConnell2018","Miconia_Camino_de_Plantaciones","CP049",3
+"OConnell2018","Miconia_Camino_de_Plantaciones","CP095",4
+"OConnell2018","Miconia_Camino_de_Plantaciones","CP098",5
+"OConnell2018","Miconia_Camino_de_Plantaciones","CP122",6
+"OConnell2018","Miconia_Camino_de_Plantaciones","CP132",7
+"OConnell2018","Miconia_Camino_de_Plantaciones","CP140",8
+"OConnell2018","Miconia_Camino_de_Plantaciones","CP141",9
+"OConnell2018","Miconia_Camino_de_Plantaciones","CP155",10
+"OConnell2018","Miconia_Gamboa","GB073",1
+"OConnell2018","Miconia_Gamboa","GB076",2
+"OConnell2018","Miconia_Gamboa","GB085",3
+"OConnell2018","Miconia_Gamboa","GB096",4
+"OConnell2018","Miconia_Gamboa","GB127",5
+"OConnell2018","Miconia_Gamboa","GB131",6
+"OConnell2018","Miconia_Gamboa","GB133",7
+"OConnell2018","Miconia_Gamboa","GB139",8
+"OConnell2018","Miconia_Gamboa","GB140",9
+"OConnell2018","Miconia_Gamboa","GB159",10
+"OConnell2018","Miconia_Gamboa","GB171",11
+"OConnell2018","Miconia_Gamboa","GB317",12
+"DiazMartin2022","Oenocarpus_bataua","08-0170",16
+"DiazMartin2022","Oenocarpus_bataua","08-0163",12
+"DiazMartin2022","Oenocarpus_bataua","08-0164",13
+"DiazMartin2022","Oenocarpus_bataua","08-0123",10
+"DiazMartin2022","Oenocarpus_bataua","09-10260",20
+"DiazMartin2022","Oenocarpus_bataua","10-10174",24
+"DiazMartin2022","Oenocarpus_bataua","10-10895",27
+"DiazMartin2022","Oenocarpus_bataua","10-10176",25
+"DiazMartin2022","Oenocarpus_bataua","10-11713",31
+"DiazMartin2022","Oenocarpus_bataua","08-0180",17
+"DiazMartin2022","Oenocarpus_bataua","10-11653",29
+"DiazMartin2022","Oenocarpus_bataua","08-0067",6
+"DiazMartin2022","Oenocarpus_bataua","08-0186",18
+"DiazMartin2022","Oenocarpus_bataua","08-0062",5
+"DiazMartin2022","Oenocarpus_bataua","08-0109",9
+"DiazMartin2022","Oenocarpus_bataua","08-0169",15
+"DiazMartin2022","Oenocarpus_bataua","09-10319",23
+"DiazMartin2022","Oenocarpus_bataua","08-0060",4
+"DiazMartin2022","Oenocarpus_bataua","08-0012",3
+"DiazMartin2022","Oenocarpus_bataua","09-10265",21
+"DiazMartin2022","Oenocarpus_bataua","08-0004",1
+"DiazMartin2022","Oenocarpus_bataua","10-11716",32
+"DiazMartin2022","Oenocarpus_bataua","08-0008",2
+"DiazMartin2022","Oenocarpus_bataua","08-0168",14
+"DiazMartin2022","Oenocarpus_bataua","10-11717",33
+"DiazMartin2022","Oenocarpus_bataua","10-11652",28
+"DiazMartin2022","Oenocarpus_bataua","08-0223",19
+"DiazMartin2022","Oenocarpus_bataua","10-10763",26
+"DiazMartin2022","Oenocarpus_bataua","08-0125",11
+"DiazMartin2022","Oenocarpus_bataua","10-11656",30
+"DiazMartin2022","Oenocarpus_bataua","08-0075",7
+"DiazMartin2022","Oenocarpus_bataua","10-12109",34
+"DiazMartin2022","Oenocarpus_bataua","09-10314",22
+"DiazMartin2022","Oenocarpus_bataua","08-0104",8
+"Mittelman2020","Joannesia_princeps","AFV08",7
+"Mittelman2020","Joannesia_princeps","AFV12",11
+"Mittelman2020","Joannesia_princeps","AFV20",17
+"Mittelman2020","Joannesia_princeps","AFV03",2
+"Mittelman2020","Joannesia_princeps","AFV07",6
+"Mittelman2020","Joannesia_princeps","AFV10a",9
+"Mittelman2020","Joannesia_princeps","AFV11",10
+"Mittelman2020","Joannesia_princeps","AFV13",12
+"Mittelman2020","Joannesia_princeps","AFV17a",16
+"Mittelman2020","Joannesia_princeps","AFV06",5
+"Mittelman2020","Joannesia_princeps","AFV09",8
+"Mittelman2020","Joannesia_princeps","AFV14",13
+"Mittelman2020","Joannesia_princeps","AFV04",3
+"Mittelman2020","Joannesia_princeps","AFV15",14
+"Mittelman2020","Joannesia_princeps","AFV01",1
+"Mittelman2020","Joannesia_princeps","AFV16a",15
+"Mittelman2020","Joannesia_princeps","AFV05b",4
+"clarkii","Amphiprion clarkii","2012",1
+"clarkii","Amphiprion clarkii","2013",2
+"clarkii","Amphiprion clarkii","2014",3
+"clarkii","Amphiprion clarkii","2015",4
+"clarkii","Amphiprion clarkii","2016",5
+"clarkii","Amphiprion clarkii","2017",6
+"clarkii","Amphiprion clarkii","2018",7
+"northern_spotted_owl","Strix occidentalis caurina","1990",1
+"northern_spotted_owl","Strix occidentalis caurina","1991",2
+"northern_spotted_owl","Strix occidentalis caurina","1992",3
+"northern_spotted_owl","Strix occidentalis caurina","1993",4
+"northern_spotted_owl","Strix occidentalis caurina","1994",5
+"northern_spotted_owl","Strix occidentalis caurina","1995",6
+"northern_spotted_owl","Strix occidentalis caurina","1996",7
+"northern_spotted_owl","Strix occidentalis caurina","1997",8
+"northern_spotted_owl","Strix occidentalis caurina","1998",9
+"northern_spotted_owl","Strix occidentalis caurina","1999",10
+"northern_spotted_owl","Strix occidentalis caurina","2000",11
+"northern_spotted_owl","Strix occidentalis caurina","2001",12
+"northern_spotted_owl","Strix occidentalis caurina","2002",13
+"northern_spotted_owl","Strix occidentalis caurina","2003",14
+"northern_spotted_owl","Strix occidentalis caurina","2004",15
+"northern_spotted_owl","Strix occidentalis caurina","2005",16
+"northern_spotted_owl","Strix occidentalis caurina","2006",17
+"northern_spotted_owl","Strix occidentalis caurina","2007",18
+"northern_spotted_owl","Strix occidentalis caurina","2008",19
+"northern_spotted_owl","Strix occidentalis caurina","2009",20
+"northern_spotted_owl","Strix occidentalis caurina","2010",21
+"northern_spotted_owl","Strix occidentalis caurina","2011",22
+"northern_spotted_owl","Strix occidentalis caurina","2012",23
+"northern_spotted_owl","Strix occidentalis caurina","2013",24
+"northern_spotted_owl","Strix occidentalis caurina","2014",25
+"northern_spotted_owl","Strix occidentalis caurina","2015",26
+"northern_spotted_owl","Strix occidentalis caurina","2016",27
+"northern_spotted_owl","Strix occidentalis caurina","2017",28
+"piping_plover","Charadrius melodus","2012",1
+"piping_plover","Charadrius melodus","2013",2
+"piping_plover","Charadrius melodus","2014",3
+"piping_plover","Charadrius melodus","2015",4
+"piping_plover","Charadrius melodus","2016",5
+"piping_plover","Charadrius melodus","2017",6
+"piping_plover","Charadrius melodus","2018",7
+"snowy_plover","Charadrius nivosus","2006",1
+"snowy_plover","Charadrius nivosus","2007",2
+"snowy_plover","Charadrius nivosus","2008",3
+"snowy_plover","Charadrius nivosus","2009",4
+"snowy_plover","Charadrius nivosus","2010",5
+"snowy_plover","Charadrius nivosus","2011",6
+"spring_salamander","Gyrinophilus porphyriticus","bear",1
+"spring_salamander","Gyrinophilus porphyriticus","canyon",2
+"spring_salamander","Gyrinophilus porphyriticus","cascade",3
+"spring_salamander","Gyrinophilus porphyriticus","paradise",4
+"spring_salamander","Gyrinophilus porphyriticus","zigzag",5
+"Pesendorfer2016","acorn_cache","CPC",1
+"Pesendorfer2016","acorn_cache","FS",2
+"Pesendorfer2016","acorn_cache","PZ",3
+"Ruzi2022","Zanthoxylum_ekmanii","Drayton",3
+"Ruzi2022","Zanthoxylum_ekmanii","AVA",2
+"Ruzi2022","Zanthoxylum_ekmanii","Zetek",4
+"Ruzi2022","Zanthoxylum_ekmanii","25Ha",1
+"Konecna2023","ant_myrmecochore_control","16",8
+"Konecna2023","ant_myrmecochore_control","14",6
+"Konecna2023","ant_myrmecochore_control","12",4
+"Konecna2023","ant_myrmecochore_control","10",2
+"Konecna2023","ant_myrmecochore_control","8",15
+"Konecna2023","ant_myrmecochore_control","6",13
+"Konecna2023","ant_myrmecochore_control","4",11
+"Konecna2023","ant_myrmecochore_control","2",9
+"Konecna2023","ant_myrmecochore_enclosure","15",7
+"Konecna2023","ant_myrmecochore_enclosure","13",5
+"Konecna2023","ant_myrmecochore_enclosure","11",3
+"Konecna2023","ant_myrmecochore_enclosure","9",16
+"Konecna2023","ant_myrmecochore_enclosure","7",14
+"Konecna2023","ant_myrmecochore_enclosure","5",12
+"Konecna2023","ant_myrmecochore_enclosure","3",10
+"Konecna2023","ant_myrmecochore_enclosure","1",1
+"Konecna2023","ant_Plantago_control","16",8
+"Konecna2023","ant_Plantago_enclosure","13",5
+"Konecna2023","ant_Plantago_control","12",4
+"Konecna2023","ant_Plantago_enclosure","11",3
+"Konecna2023","ant_Plantago_control","10",2
+"Konecna2023","ant_Plantago_enclosure","7",14
+"Konecna2023","ant_Plantago_control","6",13
+"Konecna2023","ant_Plantago_enclosure","3",10
+"Konecna2023","ant_Plantago_control","2",9
+"Konecna2023","ant_Plantago_enclosure","1",1
+"Konecna2023","sticky_Knautia","1",1
+"Konecna2023","sticky_Knautia","2",9
+"Konecna2023","sticky_Knautia","3",10
+"Konecna2023","sticky_Knautia","4",11
+"Konecna2023","sticky_Knautia","5",12
+"MoranLopez2016","oak_North_forest_interior","5.1",11
+"MoranLopez2016","oak_North_forest_interior","M62",54
+"MoranLopez2016","oak_North_forest_interior","M65",55
+"MoranLopez2016","oak_North_forest_interior","M61",53
+"MoranLopez2016","oak_North_forest_interior","M58",52
+"MoranLopez2016","oak_North_forest_interior","4.1",8
+"MoranLopez2016","oak_North_forest_interior","M83",58
+"MoranLopez2016","oak_North_forest_interior","R1",62
+"MoranLopez2016","oak_North_forest_interior","M91",60
+"MoranLopez2016","oak_North_forest_interior","M84",59
+"MoranLopez2016","oak_North_forest_interior","4.5",10
+"MoranLopez2016","oak_North_forest_interior","3.4",7
+"MoranLopez2016","oak_North_forest_interior","6.4",14
+"MoranLopez2016","oak_North_forest_interior","6.3",13
+"MoranLopez2016","oak_North_forest_edge","M41",51
+"MoranLopez2016","oak_North_forest_edge","M38",49
+"MoranLopez2016","oak_North_forest_edge","3.2",5
+"MoranLopez2016","oak_North_forest_edge","M36",48
+"MoranLopez2016","oak_North_forest_edge","4.4",9
+"MoranLopez2016","oak_North_forest_edge","M77",56
+"MoranLopez2016","oak_North_forest_edge","M79.5.1",57
+"MoranLopez2016","oak_North_forest_edge","5.3",12
+"MoranLopez2016","oak_North_forest_edge","R3",69
+"MoranLopez2016","oak_North_forest_edge","R2",67
+"MoranLopez2016","oak_North_forest_edge","4.1",8
+"MoranLopez2016","oak_North_forest_edge","M13",45
+"MoranLopez2016","oak_North_forest_edge","M15",46
+"MoranLopez2016","oak_North_forest_edge","M?",61
+"MoranLopez2016","oak_North_forest_edge","2.2",3
+"MoranLopez2016","oak_South_forest_edge","D1",15
+"MoranLopez2016","oak_South_forest_edge","R2",67
+"MoranLopez2016","oak_South_forest_edge","D2",16
+"MoranLopez2016","oak_South_forest_edge","R40",73
+"MoranLopez2016","oak_South_forest_edge","2.6",4
+"MoranLopez2016","oak_South_forest_edge","3.3",6
+"MoranLopez2016","oak_South_forest_edge","R44",74
+"MoranLopez2016","oak_South_forest_edge","R45",75
+"MoranLopez2016","oak_South_forest_edge","R46",76
+"MoranLopez2016","oak_South_forest_edge","D6",19
+"MoranLopez2016","oak_South_forest_edge","D7",20
+"MoranLopez2016","oak_South_forest_edge","2.1_1.1",2
+"MoranLopez2016","oak_South_forest_edge","R36",72
+"MoranLopez2016","oak_South_forest_edge","D5",18
+"MoranLopez2016","oak_South_interior","M11",44
+"MoranLopez2016","oak_South_interior","M10",43
+"MoranLopez2016","oak_South_interior","M3",47
+"MoranLopez2016","oak_South_interior","M4",50
+"MoranLopez2016","oak_South_interior","1.5",1
+"MoranLopez2016","oak_South_interior","R28",68
+"MoranLopez2016","oak_South_interior","R34",70
+"MoranLopez2016","oak_South_interior","R35",71
+"MoranLopez2016","oak_South_interior","M41",51
+"MoranLopez2016","oak_South_interior","D3",17
+"MoranLopez2016","oak_South_interior","R15",64
+"MoranLopez2016","oak_South_interior","R13",63
+"MoranLopez2016","oak_South_interior","R16",65
+"MoranLopez2016","oak_South_interior","R17",66
+"MoranLopez2016","oak_Small_forest_fragment","FP14.1",29
+"MoranLopez2016","oak_Small_forest_fragment","FP14.2",30
+"MoranLopez2016","oak_Small_forest_fragment","FP15.1",31
+"MoranLopez2016","oak_Small_forest_fragment","FP15.2",32
+"MoranLopez2016","oak_Small_forest_fragment","FP19.1",36
+"MoranLopez2016","oak_Small_forest_fragment","FP19.2",37
+"MoranLopez2016","oak_Small_forest_fragment","FP18.1",35
+"MoranLopez2016","oak_Small_forest_fragment","FP16.1",33
+"MoranLopez2016","oak_Small_forest_fragment","FP16.2",34
+"MoranLopez2016","oak_Small_forest_fragment","FP20.1",38
+"MoranLopez2016","oak_Small_forest_fragment","FP23.1",40
+"MoranLopez2016","oak_Small_forest_fragment","FP24.1",41
+"MoranLopez2016","oak_Small_forest_fragment","FP12.1",28
+"MoranLopez2016","oak_Small_forest_fragment","FP21.1",39
+"MoranLopez2016","oak_Small_forest_fragment","F3.2",23
+"MoranLopez2016","oak_Small_forest_fragment","FP11.1",26
+"MoranLopez2016","oak_Small_forest_fragment","FP11.2",27
+"MoranLopez2016","oak_Small_forest_fragment","F2.1",21
+"MoranLopez2016","oak_Small_forest_fragment","F3.1",22
+"MoranLopez2016","oak_Small_forest_fragment","FP10.1",24
+"MoranLopez2016","oak_Small_forest_fragment","FP10.2",25
+"MoranLopez2016","oak_Small_forest_fragment","FP8.2",42
+"Portal","PP","3",12
+"Portal","PP","4",13
+"Portal","PP","6",15
+"Portal","PP","13",3
+"Portal","PP","14",4
+"Portal","PP","15",5
+"Portal","PP","19",7
+"Portal","PP","20",9
+"Portal","PP","21",10
+"Portal","PP","2",8
+"Portal","PP","8",17
+"Portal","PP","22",11
+"Portal","PP","11",1
+"Portal","PP","12",2
+"Portal","PP","7",16
+"Portal","PP","17",6
+"Portal","PP","9",18
+"Portal","PP","5",14
+"Portal","DM","9",18
+"Portal","DM","14",4
+"Portal","DM","4",13
+"Portal","DM","11",1
+"Portal","DM","12",2
+"Portal","DM","17",6
+"Portal","DM","2",8
+"Portal","DM","8",17
+"Portal","DM","13",3
+"Portal","DM","22",11
+"Portal","DM","3",12
+"Portal","DM","15",5
+"Portal","DM","5",14
+"Portal","DM","6",15
+"Portal","DM","7",16
+"Portal","DM","20",9
+"Portal","PB","2",8
+"Portal","PB","3",12
+"Portal","PB","19",7
+"Portal","PB","22",11
+"Portal","PB","6",15
+"Portal","PB","4",13
+"Portal","PB","8",17
+"Portal","PB","11",1
+"Portal","PB","13",3
+"Portal","PB","20",9
+"Portal","PB","21",10
+"Portal","PB","15",5
+"Portal","PB","17",6
+"Portal","PB","9",18
+"Portal","PB","12",2
+"Portal","PB","14",4
+"Portal","PB","7",16
+"Portal","PB","5",14

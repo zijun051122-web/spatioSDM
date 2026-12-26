@@ -1,0 +1,430 @@
+"dataset","series","physical","rank","set","records"
+"BenZvi2021","Cataglyphis_savignyi","1",1,"train",10
+"BenZvi2021","Cataglyphis_savignyi","10",2,"test",10
+"BenZvi2021","Cataglyphis_savignyi","2",3,"train",10
+"BenZvi2021","Cataglyphis_savignyi","3",4,"test",6
+"BenZvi2021","Cataglyphis_savignyi","4",5,"train",9
+"BenZvi2021","Cataglyphis_savignyi","5",6,"test",9
+"BenZvi2021","Cataglyphis_savignyi","6",7,"train",10
+"BenZvi2021","Cataglyphis_savignyi","7",8,"test",10
+"BenZvi2021","Cataglyphis_savignyi","8",9,"train",10
+"BenZvi2021","Cataglyphis_savignyi","9",10,"test",10
+"BenZvi2021","Messor_arenarius","21",1,"train",10
+"BenZvi2021","Messor_arenarius","22",2,"test",6
+"BenZvi2021","Messor_arenarius","23",3,"train",10
+"BenZvi2021","Messor_arenarius","24",4,"test",9
+"BenZvi2021","Messor_arenarius","25",5,"train",9
+"BenZvi2021","Messor_arenarius","26",6,"test",8
+"BenZvi2021","Messor_arenarius","27",7,"train",10
+"BenZvi2021","Messor_arenarius","28",8,"test",8
+"BenZvi2021","Messor_arenarius","29",9,"train",1
+"BenZvi2021","Messor_arenarius","30",10,"test",8
+"BenZvi2021","Messor_ebeninus","11",1,"train",9
+"BenZvi2021","Messor_ebeninus","12",2,"test",10
+"BenZvi2021","Messor_ebeninus","13",3,"train",9
+"BenZvi2021","Messor_ebeninus","14",4,"test",6
+"BenZvi2021","Messor_ebeninus","15",5,"train",8
+"BenZvi2021","Messor_ebeninus","16",6,"test",2
+"BenZvi2021","Messor_ebeninus","17",7,"train",8
+"BenZvi2021","Messor_ebeninus","18",8,"test",9
+"BenZvi2021","Messor_ebeninus","19",9,"train",9
+"BenZvi2021","Messor_ebeninus","20",10,"test",8
+"Burt2022","connected","52",1,"train",9
+"Burt2022","connected","53N",2,"test",10
+"Burt2022","connected","53S",3,"train",4
+"Burt2022","connected","54S",4,"test",9
+"Burt2022","isolated_high_edge","52",1,"train",11
+"Burt2022","isolated_high_edge","53N",2,"test",11
+"Burt2022","isolated_high_edge","53S",3,"train",12
+"Burt2022","isolated_high_edge","54S",4,"test",13
+"Burt2022","isolated_low_edge","52",1,"train",5
+"Burt2022","isolated_low_edge","53N",2,"test",22
+"Burt2022","isolated_low_edge","53S",3,"train",11
+"Burt2022","isolated_low_edge","54S",4,"test",14
+"Butler2023","Cato_Ridge","Cato_Ridge/31",1,"train",8
+"Butler2023","Cato_Ridge","Cato_Ridge/32",2,"test",1
+"Butler2023","Cato_Ridge","Cato_Ridge/33",3,"train",1
+"Butler2023","Cato_Ridge","Cato_Ridge/34",4,"test",1
+"Butler2023","Cato_Ridge","Cato_Ridge/36",5,"train",2
+"Butler2023","Cato_Ridge","Cato_Ridge/39",6,"test",3
+"Butler2023","Cato_Ridge","Cato_Ridge/40",7,"train",8
+"Butler2023","Cato_Ridge","Cato_Ridge/41",8,"test",8
+"Butler2023","Cato_Ridge","Cato_Ridge/42",9,"train",8
+"Butler2023","Cato_Ridge","Cato_Ridge/43",10,"test",5
+"Butler2023","Cato_Ridge","Cato_Ridge/45",11,"train",5
+"Butler2023","Cato_Ridge","Cato_Ridge/46",12,"test",5
+"Butler2023","Cato_Ridge","Cato_Ridge/47",13,"train",2
+"Butler2023","Cato_Ridge","Cato_Ridge/48",14,"test",5
+"Butler2023","Cato_Ridge","Cato_Ridge/49",15,"train",7
+"Butler2023","Cato_Ridge","Cato_Ridge/50",16,"test",5
+"Butler2023","Cumberland","Cumberland/2019",1,"train",72
+"Butler2023","Cumberland","Cumberland/2021",2,"test",126
+"MolinaMorales2023","walnut","1",1,"train",118
+"MolinaMorales2023","walnut","2",2,"test",30
+"Sidhu2015","cricket","133",1,"train",3
+"Sidhu2015","cricket","139",2,"test",1
+"Sidhu2015","cricket","140",3,"train",1
+"Sidhu2015","cricket","141",4,"test",1
+"Sidhu2015","cricket","142",5,"train",2
+"Sidhu2015","cricket","147",6,"test",2
+"Sidhu2015","cricket","148",7,"train",2
+"Sidhu2015","cricket","149",8,"test",1
+"Sidhu2015","cricket","151",9,"train",1
+"Sidhu2015","cricket","153",10,"test",3
+"Sidhu2015","cricket","155",11,"train",1
+"Sidhu2015","cricket","156",12,"test",1
+"Sidhu2015","cricket","157",13,"train",1
+"Sidhu2015","cricket","158",14,"test",2
+"Sidhu2015","cricket","170",15,"train",2
+"Sidhu2015","cricket","171",16,"test",3
+"Sidhu2015","cricket","172",17,"train",5
+"Sidhu2015","cricket","173",18,"test",1
+"Sidhu2015","cricket","174",19,"train",1
+"Sidhu2015","cricket","175",20,"test",1
+"Sidhu2015","cricket","176",21,"train",3
+"Sidhu2015","cricket","177",22,"test",1
+"Sidhu2015","cricket","178",23,"train",2
+"Sidhu2015","cricket","179",24,"test",3
+"Sidhu2015","cricket","180",25,"train",5
+"Sidhu2015","cricket","181",26,"test",2
+"Sidhu2015","cricket","182",27,"train",1
+"Sidhu2015","cricket","183",28,"test",2
+"Sidhu2015","cricket","184",29,"train",2
+"Sidhu2015","cricket","185",30,"test",3
+"Sidhu2015","cricket","186",31,"train",1
+"Sidhu2015","cricket","187",32,"test",1
+"Sidhu2015","cricket","188",33,"train",1
+"Sidhu2015","cricket","190",34,"test",4
+"Sidhu2015","cricket","191",35,"train",1
+"Sidhu2015","cricket","192",36,"test",3
+"Sidhu2015","cricket","193",37,"train",3
+"Sidhu2015","cricket","194",38,"test",4
+"Sidhu2015","cricket","195",39,"train",2
+"Sidhu2015","cricket","197",40,"test",4
+"Sidhu2015","cricket","198",41,"train",4
+"Sidhu2015","cricket","199",42,"test",2
+"Sidhu2015","cricket","200",43,"train",5
+"Sidhu2015","cricket","201",44,"test",7
+"Sidhu2015","cricket","32",45,"train",3
+"Sidhu2015","cricket","4",46,"test",1
+"Sidhu2015","cricket","5",47,"train",7
+"Sidhu2015","cricket","61",48,"test",3
+"Sidhu2015","cricket","62",49,"train",2
+"Sidhu2015","cricket","63",50,"test",1
+"Sidhu2015","cricket","64",51,"train",1
+"Sidhu2015","cricket","65",52,"test",1
+"Sidhu2015","cricket","66",53,"train",1
+"Sidhu2015","cricket","67",54,"test",1
+"Sidhu2015","cricket","68",55,"train",1
+"Sidhu2015","cricket","69",56,"test",2
+"Sidhu2015","cricket","70",57,"train",2
+"Sidhu2015","cricket","71",58,"test",1
+"Sidhu2015","cricket","72",59,"train",1
+"Sidhu2015","cricket","73",60,"test",1
+"Sidhu2015","cricket","74",61,"train",1
+"Sidhu2015","cricket","75",62,"test",1
+"Sidhu2015","cricket","76",63,"train",1
+"Sidhu2015","cricket","77",64,"test",1
+"Sidhu2015","cricket","78",65,"train",3
+"Sidhu2015","cricket","79",66,"test",3
+"Sidhu2015","cricket","80",67,"train",1
+"Sidhu2015","cricket","81",68,"test",2
+"Sidhu2015","cricket","82",69,"train",1
+"Sidhu2015","cricket","83",70,"test",2
+"Sidhu2015","cricket","84",71,"train",1
+"Sidhu2015","murid","1",1,"train",1
+"Sidhu2015","murid","10",2,"test",1
+"Sidhu2015","murid","11",3,"train",5
+"Sidhu2015","murid","12",4,"test",2
+"Sidhu2015","murid","13",5,"train",1
+"Sidhu2015","murid","14",6,"test",1
+"Sidhu2015","murid","15",7,"train",1
+"Sidhu2015","murid","154",8,"test",1
+"Sidhu2015","murid","16",9,"train",2
+"Sidhu2015","murid","162",10,"test",1
+"Sidhu2015","murid","163",11,"train",1
+"Sidhu2015","murid","164",12,"test",1
+"Sidhu2015","murid","165",13,"train",1
+"Sidhu2015","murid","166",14,"test",2
+"Sidhu2015","murid","167",15,"train",1
+"Sidhu2015","murid","168",16,"test",1
+"Sidhu2015","murid","169",17,"train",1
+"Sidhu2015","murid","17",18,"test",1
+"Sidhu2015","murid","18",19,"train",1
+"Sidhu2015","murid","189",20,"test",1
+"Sidhu2015","murid","19",21,"train",1
+"Sidhu2015","murid","196",22,"test",1
+"Sidhu2015","murid","2",23,"train",1
+"Sidhu2015","murid","20",24,"test",1
+"Sidhu2015","murid","202",25,"train",5
+"Sidhu2015","murid","203",26,"test",13
+"Sidhu2015","murid","204",27,"train",1
+"Sidhu2015","murid","205",28,"test",1
+"Sidhu2015","murid","206",29,"train",1
+"Sidhu2015","murid","207",30,"test",2
+"Sidhu2015","murid","208",31,"train",1
+"Sidhu2015","murid","209",32,"test",1
+"Sidhu2015","murid","21",33,"train",1
+"Sidhu2015","murid","210",34,"test",4
+"Sidhu2015","murid","211",35,"train",1
+"Sidhu2015","murid","212",36,"test",1
+"Sidhu2015","murid","213",37,"train",2
+"Sidhu2015","murid","214",38,"test",2
+"Sidhu2015","murid","215",39,"train",2
+"Sidhu2015","murid","216",40,"test",1
+"Sidhu2015","murid","217",41,"train",2
+"Sidhu2015","murid","218",42,"test",3
+"Sidhu2015","murid","219",43,"train",10
+"Sidhu2015","murid","22",44,"test",3
+"Sidhu2015","murid","220",45,"train",1
+"Sidhu2015","murid","221",46,"test",5
+"Sidhu2015","murid","222",47,"train",1
+"Sidhu2015","murid","223",48,"test",4
+"Sidhu2015","murid","224",49,"train",1
+"Sidhu2015","murid","225",50,"test",1
+"Sidhu2015","murid","226",51,"train",1
+"Sidhu2015","murid","227",52,"test",1
+"Sidhu2015","murid","228",53,"train",1
+"Sidhu2015","murid","229",54,"test",1
+"Sidhu2015","murid","23",55,"train",1
+"Sidhu2015","murid","230",56,"test",1
+"Sidhu2015","murid","231",57,"train",1
+"Sidhu2015","murid","232",58,"test",1
+"Sidhu2015","murid","233",59,"train",1
+"Sidhu2015","murid","234",60,"test",1
+"Sidhu2015","murid","235",61,"train",1
+"Sidhu2015","murid","236",62,"test",1
+"Sidhu2015","murid","237",63,"train",1
+"Sidhu2015","murid","238",64,"test",1
+"Sidhu2015","murid","239",65,"train",1
+"Sidhu2015","murid","24",66,"test",1
+"Sidhu2015","murid","240",67,"train",1
+"Sidhu2015","murid","241",68,"test",1
+"Sidhu2015","murid","242",69,"train",1
+"Sidhu2015","murid","243",70,"test",1
+"Sidhu2015","murid","244",71,"train",1
+"Sidhu2015","murid","245",72,"test",1
+"Sidhu2015","murid","246",73,"train",1
+"Sidhu2015","murid","247",74,"test",1
+"Sidhu2015","murid","248",75,"train",1
+"Sidhu2015","murid","249",76,"test",1
+"Sidhu2015","murid","25",77,"train",2
+"Sidhu2015","murid","250",78,"test",1
+"Sidhu2015","murid","251",79,"train",1
+"Sidhu2015","murid","252",80,"test",1
+"Sidhu2015","murid","253",81,"train",1
+"Sidhu2015","murid","254",82,"test",1
+"Sidhu2015","murid","255",83,"train",1
+"Sidhu2015","murid","256",84,"test",1
+"Sidhu2015","murid","257",85,"train",1
+"Sidhu2015","murid","258",86,"test",1
+"Sidhu2015","murid","259",87,"train",1
+"Sidhu2015","murid","26",88,"test",1
+"Sidhu2015","murid","260",89,"train",1
+"Sidhu2015","murid","261",90,"test",1
+"Sidhu2015","murid","262",91,"train",1
+"Sidhu2015","murid","263",92,"test",1
+"Sidhu2015","murid","264",93,"train",1
+"Sidhu2015","murid","265",94,"test",1
+"Sidhu2015","murid","266",95,"train",1
+"Sidhu2015","murid","267",96,"test",1
+"Sidhu2015","murid","268",97,"train",1
+"Sidhu2015","murid","269",98,"test",1
+"Sidhu2015","murid","27",99,"train",1
+"Sidhu2015","murid","270",100,"test",1
+"Sidhu2015","murid","271",101,"train",1
+"Sidhu2015","murid","272",102,"test",1
+"Sidhu2015","murid","273",103,"train",1
+"Sidhu2015","murid","274",104,"test",1
+"Sidhu2015","murid","275",105,"train",1
+"Sidhu2015","murid","276",106,"test",4
+"Sidhu2015","murid","277",107,"train",1
+"Sidhu2015","murid","278",108,"test",1
+"Sidhu2015","murid","279",109,"train",1
+"Sidhu2015","murid","28",110,"test",1
+"Sidhu2015","murid","280",111,"train",1
+"Sidhu2015","murid","281",112,"test",1
+"Sidhu2015","murid","282",113,"train",1
+"Sidhu2015","murid","283",114,"test",1
+"Sidhu2015","murid","284",115,"train",1
+"Sidhu2015","murid","285",116,"test",1
+"Sidhu2015","murid","286",117,"train",1
+"Sidhu2015","murid","287",118,"test",1
+"Sidhu2015","murid","288",119,"train",9
+"Sidhu2015","murid","289",120,"test",10
+"Sidhu2015","murid","29",121,"train",1
+"Sidhu2015","murid","290",122,"test",1
+"Sidhu2015","murid","291",123,"train",2
+"Sidhu2015","murid","292",124,"test",1
+"Sidhu2015","murid","293",125,"train",1
+"Sidhu2015","murid","294",126,"test",1
+"Sidhu2015","murid","295",127,"train",1
+"Sidhu2015","murid","296",128,"test",1
+"Sidhu2015","murid","297",129,"train",1
+"Sidhu2015","murid","298",130,"test",1
+"Sidhu2015","murid","299",131,"train",1
+"Sidhu2015","murid","3",132,"test",1
+"Sidhu2015","murid","30",133,"train",1
+"Sidhu2015","murid","300",134,"test",1
+"Sidhu2015","murid","301",135,"train",1
+"Sidhu2015","murid","302",136,"test",1
+"Sidhu2015","murid","303",137,"train",11
+"Sidhu2015","murid","304",138,"test",10
+"Sidhu2015","murid","305",139,"train",1
+"Sidhu2015","murid","306",140,"test",2
+"Sidhu2015","murid","307",141,"train",1
+"Sidhu2015","murid","308",142,"test",1
+"Sidhu2015","murid","309",143,"train",1
+"Sidhu2015","murid","31",144,"test",1
+"Sidhu2015","murid","33",145,"train",1
+"Sidhu2015","murid","34",146,"test",2
+"Sidhu2015","murid","35",147,"train",9
+"Sidhu2015","murid","36",148,"test",1
+"Sidhu2015","murid","37",149,"train",1
+"Sidhu2015","murid","38",150,"test",1
+"Sidhu2015","murid","39",151,"train",1
+"Sidhu2015","murid","40",152,"test",1
+"Sidhu2015","murid","41",153,"train",1
+"Sidhu2015","murid","42",154,"test",1
+"Sidhu2015","murid","43",155,"train",1
+"Sidhu2015","murid","44",156,"test",1
+"Sidhu2015","murid","45",157,"train",1
+"Sidhu2015","murid","46",158,"test",1
+"Sidhu2015","murid","47",159,"train",1
+"Sidhu2015","murid","48",160,"test",1
+"Sidhu2015","murid","49",161,"train",1
+"Sidhu2015","murid","50",162,"test",1
+"Sidhu2015","murid","51",163,"train",1
+"Sidhu2015","murid","52",164,"test",1
+"Sidhu2015","murid","53",165,"train",1
+"Sidhu2015","murid","54",166,"test",1
+"Sidhu2015","murid","55",167,"train",1
+"Sidhu2015","murid","56",168,"test",1
+"Sidhu2015","murid","57",169,"train",1
+"Sidhu2015","murid","58",170,"test",1
+"Sidhu2015","murid","59",171,"train",1
+"Sidhu2015","murid","6",172,"test",1
+"Sidhu2015","murid","60",173,"train",1
+"Sidhu2015","murid","7",174,"test",2
+"Sidhu2015","murid","8",175,"train",1
+"Sidhu2015","murid","9",176,"test",2
+"Sidhu2015","squirrel","100",1,"train",1
+"Sidhu2015","squirrel","101",2,"test",1
+"Sidhu2015","squirrel","102",3,"train",1
+"Sidhu2015","squirrel","103",4,"test",1
+"Sidhu2015","squirrel","104",5,"train",1
+"Sidhu2015","squirrel","105",6,"test",1
+"Sidhu2015","squirrel","106",7,"train",1
+"Sidhu2015","squirrel","107",8,"test",1
+"Sidhu2015","squirrel","108",9,"train",1
+"Sidhu2015","squirrel","109",10,"test",1
+"Sidhu2015","squirrel","110",11,"train",1
+"Sidhu2015","squirrel","111",12,"test",1
+"Sidhu2015","squirrel","112",13,"train",1
+"Sidhu2015","squirrel","113",14,"test",1
+"Sidhu2015","squirrel","114",15,"train",1
+"Sidhu2015","squirrel","115",16,"test",1
+"Sidhu2015","squirrel","116",17,"train",1
+"Sidhu2015","squirrel","117",18,"test",1
+"Sidhu2015","squirrel","118",19,"train",1
+"Sidhu2015","squirrel","119",20,"test",1
+"Sidhu2015","squirrel","120",21,"train",1
+"Sidhu2015","squirrel","121",22,"test",1
+"Sidhu2015","squirrel","122",23,"train",1
+"Sidhu2015","squirrel","123",24,"test",1
+"Sidhu2015","squirrel","124",25,"train",1
+"Sidhu2015","squirrel","125",26,"test",1
+"Sidhu2015","squirrel","126",27,"train",1
+"Sidhu2015","squirrel","127",28,"test",1
+"Sidhu2015","squirrel","128",29,"train",1
+"Sidhu2015","squirrel","129",30,"test",1
+"Sidhu2015","squirrel","130",31,"train",1
+"Sidhu2015","squirrel","131",32,"test",1
+"Sidhu2015","squirrel","132",33,"train",1
+"Sidhu2015","squirrel","134",34,"test",1
+"Sidhu2015","squirrel","135",35,"train",1
+"Sidhu2015","squirrel","136",36,"test",1
+"Sidhu2015","squirrel","137",37,"train",1
+"Sidhu2015","squirrel","138",38,"test",1
+"Sidhu2015","squirrel","143",39,"train",1
+"Sidhu2015","squirrel","144",40,"test",1
+"Sidhu2015","squirrel","145",41,"train",1
+"Sidhu2015","squirrel","146",42,"test",1
+"Sidhu2015","squirrel","150",43,"train",1
+"Sidhu2015","squirrel","152",44,"test",1
+"Sidhu2015","squirrel","159",45,"train",1
+"Sidhu2015","squirrel","160",46,"test",1
+"Sidhu2015","squirrel","161",47,"train",1
+"Sidhu2015","squirrel","85",48,"test",1
+"Sidhu2015","squirrel","86",49,"train",1
+"Sidhu2015","squirrel","87",50,"test",1
+"Sidhu2015","squirrel","88",51,"train",1
+"Sidhu2015","squirrel","89",52,"test",1
+"Sidhu2015","squirrel","90",53,"train",1
+"Sidhu2015","squirrel","91",54,"test",1
+"Sidhu2015","squirrel","92",55,"train",1
+"Sidhu2015","squirrel","93",56,"test",1
+"Sidhu2015","squirrel","94",57,"train",1
+"Sidhu2015","squirrel","95",58,"test",1
+"Sidhu2015","squirrel","96",59,"train",1
+"Sidhu2015","squirrel","97",60,"test",1
+"Sidhu2015","squirrel","98",61,"train",1
+"Sidhu2015","squirrel","99",62,"test",1
+"backswimmer","Notonecta undulata","pond_11",1,"train",38
+"backswimmer","Notonecta undulata","pond_12",2,"test",55
+"backswimmer","Notonecta undulata","pond_13",3,"train",104
+"backswimmer","Notonecta undulata","pond_14",4,"test",8
+"backswimmer","Notonecta undulata","pond_31",5,"train",14
+"backswimmer","Notonecta undulata","pond_32",6,"test",55
+"backswimmer","Notonecta undulata","pond_33",7,"train",5
+"backswimmer","Notonecta undulata","pond_34",8,"test",127
+"backswimmer","Notonecta undulata","pond_41",9,"train",21
+"backswimmer","Notonecta undulata","pond_42",10,"test",6
+"backswimmer","Notonecta undulata","pond_43",11,"train",6
+"backswimmer","Notonecta undulata","pond_44",12,"test",21
+"backswimmer","Notonecta undulata","pond_61",13,"train",7
+"backswimmer","Notonecta undulata","pond_62",14,"test",4
+"backswimmer","Notonecta undulata","pond_63",15,"train",3
+"backswimmer","Notonecta undulata","pond_64",16,"test",8
+"backswimmer","Notonecta undulata","pond_71",17,"train",27
+"backswimmer","Notonecta undulata","pond_72",18,"test",18
+"backswimmer","Notonecta undulata","pond_73",19,"train",54
+"backswimmer","Notonecta undulata","pond_74",20,"test",59
+"backswimmer","Notonecta undulata","pond_91",21,"train",46
+"backswimmer","Notonecta undulata","pond_92",22,"test",37
+"backswimmer","Notonecta undulata","pond_93",23,"train",51
+"backswimmer","Notonecta undulata","pond_94",24,"test",21
+"cane_toad","Rhinella marina","Gosselin",1,"train",10
+"cane_toad","Rhinella marina","Kaw_Fourgassier",2,"test",4
+"cane_toad","Rhinella marina","Montjoly",3,"train",9
+"cane_toad","Rhinella marina","ReginaWash",4,"test",10
+"common_buzzard","Buteo buteo","2002",1,"train",2
+"common_buzzard","Buteo buteo","2004",2,"test",2
+"common_buzzard","Buteo buteo","2005",3,"train",5
+"common_buzzard","Buteo buteo","2007",4,"test",15
+"common_buzzard","Buteo buteo","2008",5,"train",14
+"common_buzzard","Buteo buteo","2009",6,"test",15
+"common_buzzard","Buteo buteo","2010",7,"train",56
+"common_buzzard","Buteo buteo","2011",8,"test",19
+"common_buzzard","Buteo buteo","2012",9,"train",32
+"mount_graham_squirrel","Tamiasciurus hudsonicus grahamensis","2010",1,"train",15
+"mount_graham_squirrel","Tamiasciurus hudsonicus grahamensis","2011",2,"test",13
+"mount_graham_squirrel","Tamiasciurus hudsonicus grahamensis","2012",3,"train",18
+"mount_graham_squirrel","Tamiasciurus hudsonicus grahamensis","2013",4,"test",17
+"teleius_butterfly","Maculinea teleius","patch_1",1,"train",3
+"teleius_butterfly","Maculinea teleius","patch_10",2,"test",29
+"teleius_butterfly","Maculinea teleius","patch_11",3,"train",4
+"teleius_butterfly","Maculinea teleius","patch_12",4,"test",4
+"teleius_butterfly","Maculinea teleius","patch_13",5,"train",4
+"teleius_butterfly","Maculinea teleius","patch_14",6,"test",15
+"teleius_butterfly","Maculinea teleius","patch_15",7,"train",6
+"teleius_butterfly","Maculinea teleius","patch_16",8,"test",14
+"teleius_butterfly","Maculinea teleius","patch_17",9,"train",4
+"teleius_butterfly","Maculinea teleius","patch_18",10,"test",4
+"teleius_butterfly","Maculinea teleius","patch_19",11,"train",10
+"teleius_butterfly","Maculinea teleius","patch_20",12,"test",2
+"teleius_butterfly","Maculinea teleius","patch_4",13,"train",17
+"teleius_butterfly","Maculinea teleius","patch_5",14,"test",39
+"teleius_butterfly","Maculinea teleius","patch_7",15,"train",167
+"teleius_butterfly","Maculinea teleius","patch_8",16,"test",9
+"teleius_butterfly","Maculinea teleius","patch_9",17,"train",258

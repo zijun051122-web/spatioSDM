@@ -1,6 +1,49 @@
 # spatioSDM 0.1.0
 
 * Initial development release.
+* `fit_envelope_kernel()` jointly adjusts multiple distance ranges using
+  a convex, mean-preserving fit with a common bound on excess CRPS.
+  Its scale, zero mass and Gamma comparator follow the existing estimators.
+* `fit_block_kernel()` learns regularized shape corrections from complete
+  groups or cohorts. The peak variant bounds excess CRPS for all outcomes.
+  Both variants work with `transport_crps()` and existing window forecasts.
+* `fit_transport_kernel()` recalibrates the Gamma probability axis with
+  fixed mean and zero mass. `transport_crps()` reports paired scores and
+  outcome-independent bounds on their difference.
+* `fit_local_kernel()` fits a mean-preserving local mixture with variable
+  widths. `observed_kernel()` and `guarded_kernel()` use known observation
+  gaps or a hard recording limit to improve fixed-window distance scores.
+* `fit_transfer_kernel()` shrinks a mixture of local uniform kernels toward
+  a Gamma fit with the same zero probability and mean. It supports grouped
+  or forward validation, recent-cohort weights and window power scaling.
+  Reported gain bounds apply to internal validation scores only.
+* `fit_adaptive_kernel()` preserves observed zero distances and the sample
+  mean. It selects a log-scale bandwidth by leave-group-out CRPS subject
+  to an integrated squared deviation limit. Projections and diagnostics
+  handle thresholds where only the origin is reachable.
+* `fit_speed_kernel()` fits a mean-preserving Erlang mixture to observed
+  distances using penalized CRPS. It reports a numerical optimality bound.
+  Persistent speeds scale linearly within each projection window. The
+  resulting specification works with projections, diagnostics and frontiers.
+* `dispersal_kernel_spec("shared-rate", ...)` and `mixed_reach()` add
+  an exact beta-prime reach distribution with within-window dependence.
+  `fit_arrival()` and its prediction method fit annual first detections
+  with right censoring, regularized species offsets and monotone distance
+  effects. The spatial reanalysis is reproducible with
+  `inst/benchmarks/arrival_validation.R`. Existing defaults are unchanged.
+* `dispersal_frontier()` computes per-cell critical annual rates for the
+  isotropic binary model, including local loss, recolonisation and maturation.
+  It integrates a common uncertain rate without resampling, including the
+  covariance between cells in range-size uncertainty. The new vignette
+  derives the recurrence and the precise scope of its error advantage.
+* Binary `dispersal_series()` accepts a separate `suitability_threshold`.
+  By default it still follows `binary_threshold`. Annual specifications
+  use the inverse reach threshold to retain ties at the gate.
+* Single-year kernels and shape-one Weibull sums now use exact distributions.
+  FFT queries expose numerical bounds and diagnostics count cells whose
+  decisions are unresolved. Fixed and empirical rate laws include atoms at
+  the threshold, and singleton samples are drawn correctly. Legacy
+  multi-step uncertainty output still counts new cells under cumulative sources.
 * Raster projections and recursive range projections accept annual kernel
   specifications in km/year, using the same multi-year distribution as
   dispersal diagnostics. Optional `maturity_years` delays onward spread from

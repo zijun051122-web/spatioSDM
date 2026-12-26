@@ -5,6 +5,81 @@
 
 扩散约束、多时间步的物种分布建模（Species Distribution Modelling）R 包。
 
+**多区间联合校准与研究等权检验**　[图文报告](docs/cohort-report.html) · [新增直接扩散资料](docs/cohort-study.md) ·
+[允许簇内相关的证明](docs/cohort-proof.md) · [谱核与峰值核失分](docs/cohort-gap.md) · [分析方案](docs/cohort-design.md)
+
+**按组估计扩散核与跨年份、跨研究风险**　[图文报告](docs/block-report.html) · [实测与限制](docs/block-study.md) ·
+[有限样本证明](docs/block-proof.md) · [失分复核](docs/block-gap.md) · [方案](docs/block-design.md)
+
+**概率校准扩散核与有限样本平均风险**　[图文报告](docs/risk-report.html) · [跨期与独立实测](docs/risk-study.md) ·
+[数学证明](docs/risk-proof.md) · [旧核失分来源](docs/risk-gap.md) · [独立复核](docs/risk-review.md)
+
+**局部变带宽核、观测设计与未知总体检验**　[图文报告](docs/population-report.html) · [独立实测](docs/population-study.md) ·
+[数学证明](docs/population-proof.md) · [固定留出与反例](docs/population-test.md) · [0.51% 的来源](docs/population-gap.md)
+
+**向 Gamma 收缩的扩散核与跨期检验**　[图文报告](docs/transfer-report.html) · [实测对比](docs/transfer-study.md) ·
+[有限样本推导](docs/transfer-proof.md) · [上一版退步原因](docs/transfer-gap.md) · [英国跨期诊断](docs/transfer-uk.md)
+
+`fit_transfer_kernel()` 保留零值概率与均值，用留出数据决定对 Gamma 的局部形状修正量。
+新增 8 项、5,602 条记录，整组留出时相对同条件 Gamma 平均降低 CRPS 0.51%。
+有年份的 5 项冻结预测平均降低 0.27%，但相对上一版自适应核增加 0.40%。
+按实际预测目标另行验证。默认模型不变。
+
+```r
+library(spatioSDM)
+# 同一时长的事件距离，按观察队列前推。year 与累计时长是两个不同的变量。
+x <- c(0, 0.3, 1, 1.2, 3, 2.2, 0.3, 4)
+s <- fit_transfer_kernel(x, year = rep(2017:2020, each = 2))
+s$fit$cv
+kernel_survival(c(0, 1, 2), s, elapsed_years = 1)
+```
+
+**保留零位移的自适应核**　[图文报告](docs/adaptive-report.html) · [新增研究与复现](docs/adaptive-study.md) ·
+[一般分布下的风险界与严格优势条件](docs/adaptive-proof.md) · [原核差距与两处失利的诊断](docs/shape-gap.md)
+
+`fit_adaptive_kernel()` 用实测正距离作平滑中心，保留样本均值和零值比例，按训练组选择带宽。
+新增 9 项研究中，研究等权 CRPS 相对 Gamma 和对数正态平均降低 0.73% 和 2.68%。
+相同零点处理后降幅为 0.43% 和 1.66%。在原 8 项研究上分别增加 0.26% 和 0.30%。
+建议用目标地区的分组或跨期留出结果选核。保留原默认模型。
+
+```r
+library(spatioSDM)
+# 一个传播事件为一个时间单位。按亲本、批次等实际独立单位分组。
+s <- fit_adaptive_kernel(c(0, 0.4, 0.8, 1, 2.5, 3), group = rep(1:3, each = 2))
+s$fit$cv
+kernel_survival(c(0, 1, 2), s, elapsed_years = 1)
+```
+
+**扩散核的直接验证**　[综合报告与分研究图](docs/kernel-report.html) · [方法和实测对照](docs/kernel-study.md) ·
+[证明](docs/kernel-proof.md) · [英国 0.44% 的来源](docs/arrival-gap.md)
+
+`fit_speed_kernel()` 从实测距离学习若干快慢分量的权重，保持训练平均速度不变。8 项新研究共 4,028 条记录，
+按研究等权，分组留出 CRPS 比同均值单指数低 3.36%，6 项改善、2 项变差。个体事件距离、跨年推进和监测站首次检出是不同目标。
+已有可靠距离样本、且窗口内持续速度的假设适用时，可试用新核。首次检出仍应独立评估。现有默认核不变。
+
+```r
+library(spatioSDM)
+# 仅演示接口。每条记录为观察窗口内的累计推进距离（km）。
+speed <- fit_speed_kernel(c(0, 0.6, 1.2, 1.4, 2.2, 5.7), elapsed_years = 2)
+kernel_survival(c(1, 2, 5), speed, elapsed_years = 3)
+speed$fit  # 训练分数和优化误差界
+```
+
+**扩散方法与证据**　[数学证明与可执行示例](vignettes/dispersal-frontier.Rmd) ·
+[近期研究与瑞典案例核验](docs/validation.md) · [英国蛾类空间留出检验](docs/moth-hindcast.md)
+
+给定初始源、适宜度序列和成熟期，`dispersal_frontier()` 计算各格每期获得占据所需的最低年均扩散率。
+整条轨迹共用一个未知年率时，可对其分布直接积分，消除重复抽样估计模型占据概率的误差。
+
+**新的实测比较**　[英国蛾类误差分解](docs/moth-error-audit.md) · [模型与留出对照](docs/arrival-validation.md) ·
+[核函数和风险证明](docs/arrival-theory.md) · [瑞典鸣螽跨期检验](docs/independent-check.md)
+
+旧年度指数累计模型对中距离检出估计偏低。新选项 `shared-rate` 允许同一窗口各年共享潜在速率，
+`fit_arrival()` 使用右删失记录估计首次检出概率。在英国 100 km 空间五折中，新模型的
+20 年 Brier 为 0.077314，旧年度累计为 0.081657，旧单指数为 0.079030。
+与同样使用物种、地形和监测史的指数模型比较，20 年改善 0.44%，10 年略差，差值区间均跨零。
+现有数据支持修正过度集中的累计分布，尚未证实多年混合项能稳定改善检出预测。默认核保持不变。
+
 `spatioSDM` 是对论文 *megaSDM: integrating dispersal and time-step analyses into
 species distribution models*（Shipley et al. 2022, Ecography 2022: e05450）的
 **升级与重构**。它保留 megaSDM 的"时间步 + 扩散 + 批量并行"思想，同时补齐其最
@@ -34,9 +109,13 @@ species distribution models*（Shipley et al. 2022, Ecography 2022: e05450）的
 | `p_dispersal()` | 评估扩散核在若干距离处的值 | — |
 | `constrain_dispersal()` | 扩散约束投影 → "可侵入适宜度"（支持景观阻力/各向异性/风场漂移）；`elapsed_years>1` 时指数核按 Gamma 累计 | `dispersalRate()` |
 | `dispersal_series()` | 多时间步逐代扩散推进（源逐步更新、核按间隔累计为 Gamma、`suitability_mode="binary"` 默认复刻官方二值门、输出动态统计表） | `dispersalRate()` 的时间步循环 |
-| `dispersal_diagnostics()` | 尺度感知的扩散饱和诊断（新增定殖候选距离分布、到达概率、d10/d50/d90、F10/F50/F90、饱和指数、binary vs probability saturation）；支持 4 个核 | 新增方法 |
-| `dispersal_kernel_spec()` | 以**年均扩散距离**统一参数化 exponential/gamma/weibull/log-normal（同一生态尺度可比） | 新增方法 |
-| `multi_year_kernel()` | 年度核 → n 年累计位移（exponential/gamma 精确 Gamma 卷积；weibull/log-normal FFT 数值卷积） | 新增方法 |
+| `dispersal_diagnostics()` | 尺度感知的扩散饱和诊断（候选距离、到达概率、概率和二值饱和度），支持 5 个年度核 | 新增方法 |
+| `dispersal_kernel_spec()` | 以**年均扩散距离**统一参数化 exponential/gamma/weibull/log-normal/shared-rate | 新增方法 |
+| `mixed_reach()` | 共享逆速率的累计推进距离超越概率 | 新增方法 |
+| `fit_speed_kernel()` | 用实测距离拟合均值受约束的 Erlang 混合，可直接传给 `dispersal_series()` 和 `dispersal_frontier()` | 新增方法 |
+| `fit_arrival()` | 拟合带物种收缩项和右删失的首次检出模型，`predict()` 返回各期限累计检出概率 | 新增方法 |
+| `multi_year_kernel()` | 年度核 → n 年累计推进预算。优先用解析解，FFT 数值卷积附生存概率上下界 | 新增方法 |
+| `dispersal_frontier()` | 临界年率、总占据与新增及消失概率、适生缺口、总占据数标准差 | 新增方法 |
 | `kernel_survival()` | 统一的 `P(S_n >= d)` 查询接口（上层不再判分布公式） | 新增方法 |
 | `dispersal_uncertainty_spec()` | 把年均扩散距离描述为正随机变量（fixed/samples/lognormal/truncated-normal/gamma） | 新增方法 |
 | `dispersal_uncertainty()` | 扩散率不确定性传播 → 逐像元 accessibility probability、saturation probability（含 MCSE）、范围指标区间 | 新增方法 |
@@ -109,9 +188,10 @@ k <- dispersal_kernel("composite", rate = 1.23, mix_frac = 0.9, long_scale = 5)
 k(c(0, 5, 50))   # 距离 0/5/50 km 处的扩散概率
 
 # 2) 扩散约束投影：20x20 栅格，源在左上角，年均扩散 5 km
-s <- rast(nrows = 20, ncols = 20, xmin = 0, xmax = 20, ymin = 0, ymax = 20, vals = 0.5)
+s <- rast(nrows = 20, ncols = 20, xmin = 0, xmax = 20000, ymin = 0, ymax = 20000,
+          crs = "EPSG:3857", vals = 0.5)
 src <- rast(s); values(src) <- 0; src[1, 1] <- 1
-inv <- constrain_dispersal(s, src, rate = 5, kernel = "exponential")
+inv <- constrain_dispersal(s, src, kernel = dispersal_kernel_spec("exponential", 5))
 plot(inv)   # "可侵入适宜度"：近源高、远源低
 
 # 3) 时间步分布图（101 = 先弃后返 / wane-wax）
@@ -166,19 +246,62 @@ out$stats[, c("year", "NumberCells")]
 - Engler、Hordijk 和 Guisan（2012，*Ecography*）在 MigClim 中令繁殖体产出随定殖年龄变化。本包采用简化的成熟年龄阈值。[论文](https://doi.org/10.1111/j.1600-0587.2012.07608.x)
 - Bullock 等（2017，*Journal of Ecology*）比较了 168 组植物种子扩散数据，不同数据集的核拟合表现不同。对具体物种，应以相应尺度的数据约束核形状；单粒种子的移动距离与种群年扩张距离需要分别估计。[论文](https://doi.org/10.1111/1365-2745.12666)
 
+## 不确定性下的多期扩散
+
+沿用上面的三格示例。年率样本为演示值，所有年份共用一个年率。
+
+```r
+u <- dispersal_uncertainty_spec("samples", values = c(1, 1.6, 3),
+                                evidence = "illustrative")
+f <- dispersal_frontier(habitat, 2000:2004, src, k, u, maturity_years = 2)
+f$stats[, c("year", "occupied_at_rate", "expected_occupied", "sd_occupied")]
+terra::values(f$critical_rate)[3, ]  # C 的临界年率依次约为 2.885、2.885、2.885、1.443
+vignette("dispersal-frontier", package = "spatioSDM")
+```
+
+### 何时使用共享速率和首次检出模型
+
+如果同一条路径连续数年都偏快或偏慢，可在上例替换年度核。每个时间步用该窗口的边际分布，
+跨步不跟踪潜在速率的后验。`shape` 大于 1 才有有限均值，大于 2 才有有限方差。
+
+```r
+k_mix <- dispersal_kernel_spec("shared-rate", annual_mean = 1.6, shape = 4)
+kernel_survival(c(1, 5, 10), k_mix, elapsed_years = 3)
+dispersal_frontier(habitat, 2000:2004, src, k_mix, maturity_years = 2)$stats
+```
+
+对于连续监测站，准备每个物种与站点组合到首次检出或停测的时长。以下仅示范输入，
+距离单位为 km，时间为整年。`event = 0` 表示截至停测仍未检出。拟合的检出概率不能当作定殖概率。
+
+```r
+tr <- data.frame(distance = c(20, 30, 45, 80, 120, 140),
+                 time = c(2, 3, 4, 7, 8, 10), event = c(1, 1, 0, 1, 0, 0),
+                 species = rep(c("a", "b"), 3))
+fit <- fit_arrival(tr, model = "mixed", annual_mean = 10, shape = 3)
+predict(fit, data.frame(distance = c(50, 90), species = c("a", "a")), horizon = c(5, 10))
+```
+
+### 其他接口的适用范围
+
+可将 `suitability_threshold` 设为训练数据选定的适生阈值。`dispersal_frontier()` 的
+`reach_threshold` 对应 `dispersal_series()` 二值模式中的 `binary_threshold`。
+二者默认均为 0.5。临界年率法适用于各向同性最近源及二值适生门。
+含阻力、方向或连续适宜度时用 `dispersal_series()`。
+旧接口 `dispersal_uncertainty()` 的多层路径保留历史源，其 `occupancy_probability`
+只计当步新增。研究局地消失、重新定殖和成熟期时应选用新接口。
+
 ## 测试与覆盖率
 
 ```r
-testthat::test_dir("tests/testthat")   # 184 个 test_that 块 / 482 条断言，全部通过
-covr::package_coverage()               # 86.6%
+testthat::test_local(".")
+covr::package_coverage()  # 可选，需另装 covr
 ```
 
-`R CMD build` 后的源码 tarball 经 `R CMD check --no-manual` 本地通过
-（**Status: OK**，0 error 0 warning，含测试与 vignette 重建）。
+构建与检查步骤见 [DEVELOPMENT.md](DEVELOPMENT.md)。
 
 ## 文档与教程
 
-- **函数帮助**：`man/` 目录（roxygen2 生成），安装后 `?fit_sdm`、`?tune_sdm` 等。
+- **函数帮助**：`man/` 目录，安装后 `?dispersal_frontier`、`?fit_sdm` 等。
 - **完整教程**：`vignettes/spatioSDM.Rmd` —— 用合成数据走一遍完整流程（可离线
   复现）。
 - **真实数据教程**：`vignettes/real-data.Rmd` —— 同一流程改用 GBIF 分布记录与
@@ -195,10 +318,13 @@ covr::package_coverage()               # 86.6%
 ```
 spatioSDM/
 ├── DESCRIPTION           # 包元数据（Imports: terra, stats, methods）
-├── NAMESPACE             # 40 个导出函数与 importFrom
+├── NAMESPACE             # 导出函数与 importFrom
 ├── LICENSE / .Rbuildignore / .gitignore / .gitattributes
 ├── .github/workflows/    # GitHub Actions CI
-├── R/                    # 20 个源文件
+├── R/
+│   ├── speed_kernel.R    # 从实测推进距离拟合持续速度分布
+│   ├── arrival.R         # 共享逆速率核与首次检出模型
+│   ├── frontier.R        # 临界年率递推与共享速率分布积分
 │   ├── dispersal.R       # 8 种扩散核 + 约束投影 + dispersal_series
 │   ├── kernel_spec.R     # 年度核规格 / 多年累计 / 生存函数
 │   ├── uncertainty.R     # 扩散率不确定性采样与传播
@@ -219,9 +345,10 @@ spatioSDM/
 │   ├── richness.R        # 丰富度堆叠 + 差异
 │   ├── invasion.R        # 入侵风险 / 速度 / 路径 / 生态位转移
 │   └── util.R            # 内部工具（阈值 / 二值化 / 校准 / 对比）
-├── man/                  # 帮助页（44 个，与 NAMESPACE 手工同步维护）
-├── tests/testthat/       # 单元测试（20 个文件，184 块 / 482 断言）
-├── vignettes/            # 教程（合成数据 + 真实数据各一篇）
+├── man/                  # 帮助页，与 NAMESPACE 手工同步维护
+├── tests/testthat/       # 单元测试
+├── docs/                 # 文献依据、数值核验与历史检验
+├── vignettes/            # 合成数据、真实数据及临界年率证明
 ├── DEVELOPMENT.md        # 开发约定（手工维护 NAMESPACE/Rd、构建与检查流程）
 └── DESIGN.md             # 架构设计与后续路线图
 ```

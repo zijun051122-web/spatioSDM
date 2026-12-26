@@ -19,7 +19,7 @@ kernel_survival(distance, spec, elapsed_years, ...)
 \verb{[0, 1]} 内与 \code{distance} 等长的到达概率向量。
 }
 \description{
-四个核的统一查询接口。上层（\code{\link[=dispersal_diagnostics]{dispersal_diagnostics()}} 等）无需关心各分布的数学形式。
+年度核的统一查询接口。上层（\code{\link[=dispersal_diagnostics]{dispersal_diagnostics()}} 等）无需关心各分布的数学形式。
 }
 \examples{
 s <- dispersal_kernel_spec("exponential", annual_mean = 10)

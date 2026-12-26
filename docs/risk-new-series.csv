@@ -1,0 +1,329 @@
+"panel","dataset","series","mode","test","model","crps","gain","vs_gamma"
+"fresh","saltmarsh_sparrow","Ammodramus caudacutus","group",100,"exponential",0.0228478474185421,-0.0068177147131494,0.0134775918060308
+"fresh","saltmarsh_sparrow","Ammodramus caudacutus","group",100,"fixed",0.0229576431596934,-0.00200257334945531,0.00873684065403835
+"fresh","saltmarsh_sparrow","Ammodramus caudacutus","group",100,"gamma",0.0231599882869055,0.00675176346883521,0
+"fresh","saltmarsh_sparrow","Ammodramus caudacutus","group",100,"local",0.0230454990346614,0.00181734014729329,0.00494340717386332
+"fresh","saltmarsh_sparrow","Ammodramus caudacutus","group",100,"lognormal",0.0230846554281075,0.00351046626225882,0.00325271575549668
+"fresh","saltmarsh_sparrow","Ammodramus caudacutus","group",100,"stabilized",0.0230218383374153,0.000791457793117956,0.00596502674261878
+"fresh","saltmarsh_sparrow","Ammodramus caudacutus","group",100,"static",0.0230036175240513,0,0.00675176346883521
+"fresh","saltmarsh_sparrow","Ammodramus caudacutus","group",100,"transport",0.0230036175240513,0,0.00675176346883521
+"fresh","fowlers_toad","Anaxyrus fowleri","group",713,"exponential",0.0734032219374507,0.045997148235787,-0.0349340634156572
+"fresh","fowlers_toad","Anaxyrus fowleri","group",713,"fixed",0.0700500630137846,0.000330905580636531,0.0123431309438136
+"fresh","fowlers_toad","Anaxyrus fowleri","group",713,"gamma",0.0709255058193693,0.0126699521135383,0
+"fresh","fowlers_toad","Anaxyrus fowleri","group",713,"local",0.0701293312459196,0.00146084651158229,0.011225504340813
+"fresh","fowlers_toad","Anaxyrus fowleri","group",713,"lognormal",0.0699386382332845,-0.00126174638160048,0.0139141423763423
+"fresh","fowlers_toad","Anaxyrus fowleri","group",713,"stabilized",0.0700400610052383,0.000188148725739579,0.0124841522651392
+"fresh","fowlers_toad","Anaxyrus fowleri","group",713,"static",0.0700268830570094,0,0.0126699521135383
+"fresh","fowlers_toad","Anaxyrus fowleri","group",713,"transport",0.0700268830570094,0,0.0126699521135383
+"fresh","gunnison_sage_grouse","Centrocercus minimus","group",36,"exponential",0.272621697895614,0.000510895495202557,-0.00280772390136219
+"fresh","gunnison_sage_grouse","Centrocercus minimus","group",36,"fixed",0.272206782475915,-0.00101259130960085,-0.00128150500223745
+"fresh","gunnison_sage_grouse","Centrocercus minimus","group",36,"gamma",0.271858394583356,-0.00229539395266665,0
+"fresh","gunnison_sage_grouse","Centrocercus minimus","group",36,"local",0.271540656795452,-0.00346820956362981,0.00116876209907357
+"fresh","gunnison_sage_grouse","Centrocercus minimus","group",36,"lognormal",0.271943493471581,-0.00198174708945387,-0.000313026523810267
+"fresh","gunnison_sage_grouse","Centrocercus minimus","group",36,"stabilized",0.271781695823191,-0.00257824896173231,0.000282127613838279
+"fresh","gunnison_sage_grouse","Centrocercus minimus","group",36,"static",0.272482416698265,0,-0.00229539395266665
+"fresh","gunnison_sage_grouse","Centrocercus minimus","group",36,"transport",0.272482416698265,0,-0.00229539395266665
+"fresh","lance_tailed_manakin","Chiroxiphia lanceolata","group",138,"exponential",0.07032801597914,0.0117941407190367,-0.00725441206893862
+"fresh","lance_tailed_manakin","Chiroxiphia lanceolata","group",138,"fixed",0.0695082157902293,0.000138952322804142,0.00448695935749388
+"fresh","lance_tailed_manakin","Chiroxiphia lanceolata","group",138,"gamma",0.0698215020321267,0.00462528820687302,0
+"fresh","lance_tailed_manakin","Chiroxiphia lanceolata","group",138,"local",0.0695237706673117,0.000362655892773733,0.00426417874364848
+"fresh","lance_tailed_manakin","Chiroxiphia lanceolata","group",138,"lognormal",0.0694225853905366,-0.00109434229836558,0.00571337811390193
+"fresh","lance_tailed_manakin","Chiroxiphia lanceolata","group",138,"stabilized",0.0694780195240855,-0.00029560339005763,0.00491943739455947
+"fresh","lance_tailed_manakin","Chiroxiphia lanceolata","group",138,"static",0.0694985574621913,0,0.00462528820687302
+"fresh","lance_tailed_manakin","Chiroxiphia lanceolata","group",138,"transport",0.0694985574621913,0,0.00462528820687302
+"fresh","houbara_bustard","Chlamydotis undulata","group",15,"exponential",3.70748912778219,-0.110909677417761,0.0726574236098453
+"fresh","houbara_bustard","Chlamydotis undulata","group",15,"fixed",4.03423178636689,-0.0209342866448279,-0.00906968829398891
+"fresh","houbara_bustard","Chlamydotis undulata","group",15,"gamma",3.99797143167334,-0.0301938423933423,0
+"fresh","houbara_bustard","Chlamydotis undulata","group",15,"local",3.96330932622232,-0.0392036583478446,0.00866992324567661
+"fresh","houbara_bustard","Chlamydotis undulata","group",15,"lognormal",4.12538321899364,0.00162352626743612,-0.0318691089963539
+"fresh","houbara_bustard","Chlamydotis undulata","group",15,"stabilized",3.99797143167334,-0.0301938423933423,0
+"fresh","houbara_bustard","Chlamydotis undulata","group",15,"static",4.11868555097437,0,-0.0301938423933423
+"fresh","houbara_bustard","Chlamydotis undulata","group",15,"transport",4.11868555097437,0,-0.0301938423933423
+"fresh","blue_tit","Dmuro","group",584,"exponential",0.198703992516519,0.00559815021122201,-0.00134464865214512
+"fresh","blue_tit","Dmuro","group",584,"fixed",0.197632015343146,0.000204408300111147,0.00405745018059611
+"fresh","blue_tit","Dmuro","group",584,"gamma",0.198437164251074,0.004261029104213,0
+"fresh","blue_tit","Dmuro","group",584,"local",0.19768557982825,0.000475310892626535,0.00378751846036662
+"fresh","blue_tit","Dmuro","group",584,"lognormal",0.197777497680676,0.000939843834681042,0.00332430960141539
+"fresh","blue_tit","Dmuro","group",584,"stabilized",0.197605526797384,7.03881048650379e-05,0.00419093599138998
+"fresh","blue_tit","Dmuro","group",584,"static",0.197591617718842,0,0.004261029104213
+"fresh","blue_tit","Dmuro","group",584,"transport",0.197591617718842,0,0.004261029104213
+"fresh","blue_tit","Emuro","group",308,"exponential",0.18280613865196,0.0121961226254285,0.000223644363304243
+"fresh","blue_tit","Emuro","group",308,"fixed",0.180485314511247,-0.000505847565933859,0.0129163532547327
+"fresh","blue_tit","Emuro","group",308,"gamma",0.18284703135987,0.0124170393946533,0
+"fresh","blue_tit","Emuro","group",308,"local",0.180483872736211,-0.000513839993913523,0.0129242383979871
+"fresh","blue_tit","Emuro","group",308,"lognormal",0.185889311631134,0.0285799060539657,-0.0166383902907099
+"fresh","blue_tit","Emuro","group",308,"stabilized",0.180593603371287,9.40830831761552e-05,0.0123241158022892
+"fresh","blue_tit","Emuro","group",308,"static",0.180576612568279,0,0.0124170393946533
+"fresh","blue_tit","Emuro","group",308,"transport",0.180576612568279,0,0.0124170393946533
+"fresh","blue_tit","Epirio","group",587,"exponential",0.17944607306191,0.0231521849150264,-0.0194578680383661
+"fresh","blue_tit","Epirio","group",587,"fixed",0.175308879083288,9.91089970688863e-05,0.00404610104348424
+"fresh","blue_tit","Epirio","group",587,"gamma",0.176021078151271,0.00414480903553671,0
+"fresh","blue_tit","Epirio","group",587,"local",0.175395807638299,0.000594673519275335,0.00355224794404763
+"fresh","blue_tit","Epirio","group",587,"lognormal",0.175329884845179,0.000218904205110504,0.0039267644156693
+"fresh","blue_tit","Epirio","group",587,"stabilized",0.175285033020978,-3.69191539908442e-05,0.00418157380936024
+"fresh","blue_tit","Epirio","group",587,"static",0.175291504396105,0,0.00414480903553671
+"fresh","blue_tit","Epirio","group",587,"transport",0.175291504396105,0,0.00414480903553671
+"fresh","Lenda2018","flat","group",258,"exponential",0.0140299760583174,0.00495803483150714,-0.00497496666691255
+"fresh","Lenda2018","flat","group",258,"fixed",0.0139596250358339,-5.65855099365908e-05,6.43160931924625e-05
+"fresh","Lenda2018","flat","group",258,"gamma",0.0139605229221271,7.73422261479695e-06,0
+"fresh","Lenda2018","flat","group",258,"local",0.0139576583595026,-0.000197496511337825,0.00020519020960208
+"fresh","Lenda2018","flat","group",258,"lognormal",0.0140572730854755,0.00689025080123762,-0.00693026786231399
+"fresh","Lenda2018","flat","group",258,"stabilized",0.0139613825845113,6.93080481418695e-05,-6.15780933845844e-05
+"fresh","Lenda2018","flat","group",258,"static",0.013960414948335,0,7.73422261479695e-06
+"fresh","Lenda2018","flat","group",258,"transport",0.013960414948335,0,7.73422261479695e-06
+"fresh","borneo_butterflies","fruit_feeding_butterflies","group",527,"exponential",0.0317848101369472,0.0388475582425056,-0.0343958873602348
+"fresh","borneo_butterflies","fruit_feeding_butterflies","group",527,"fixed",0.0304774065213895,-0.00238344927691458,0.00815188678804424
+"fresh","borneo_butterflies","fruit_feeding_butterflies","group",527,"gamma",0.0307278968578091,0.00578786711980017,0
+"fresh","borneo_butterflies","fruit_feeding_butterflies","group",527,"local",0.0304747276577903,-0.00247156322381725,0.00823906696869892
+"fresh","borneo_butterflies","fruit_feeding_butterflies","group",527,"lognormal",0.0306755273707319,0.00409054081744864,0.00170429780207593
+"fresh","borneo_butterflies","fruit_feeding_butterflies","group",527,"stabilized",0.030644972790215,0.00309756895330293,0.00269865744401132
+"fresh","borneo_butterflies","fruit_feeding_butterflies","group",527,"static",0.0305500478739252,0,0.00578786711980017
+"fresh","borneo_butterflies","fruit_feeding_butterflies","group",527,"transport",0.0305500478739252,0,0.00578786711980017
+"fresh","Sunyer2013","ilex_Control","group",38,"exponential",0.00108245339427558,0.0237084414579782,-0.00622697376505865
+"fresh","Sunyer2013","ilex_Control","group",38,"fixed",0.00105169468926236,-0.00484496321610273,0.0223657017497119
+"fresh","Sunyer2013","ilex_Control","group",38,"gamma",0.00107575469799354,0.017629099535889,0
+"fresh","Sunyer2013","ilex_Control","group",38,"local",0.00105194973892196,-0.00460133430843257,0.0221286126995093
+"fresh","Sunyer2013","ilex_Control","group",38,"lognormal",0.00105319115520812,-0.00341719176095534,0.0209746170084139
+"fresh","Sunyer2013","ilex_Control","group",38,"stabilized",0.00105738074296839,0.000558579892723898,0.0170800602213712
+"fresh","Sunyer2013","ilex_Control","group",38,"static",0.00105679011134641,0,0.017629099535889
+"fresh","Sunyer2013","ilex_Control","group",38,"transport",0.00105679011134641,0,0.017629099535889
+"fresh","Sunyer2013","ilex_Genet","group",35,"exponential",0.000745019032023706,0.00670893304616216,-0.00973178101821714
+"fresh","Sunyer2013","ilex_Genet","group",35,"fixed",0.000740557748923853,0.000725128735592384,-0.00368535920023327
+"fresh","Sunyer2013","ilex_Genet","group",35,"gamma",0.0007378385488396,-0.00295755810478382,0
+"fresh","Sunyer2013","ilex_Genet","group",35,"local",0.000741002941352825,0.00132549019480188,-0.00428873297308963
+"fresh","Sunyer2013","ilex_Genet","group",35,"lognormal",0.000732467843532238,-0.0103115867190584,0.00727897087487295
+"fresh","Sunyer2013","ilex_Genet","group",35,"stabilized",0.000738856054883834,-0.00157634809677809,-0.00137903616696855
+"fresh","Sunyer2013","ilex_Genet","group",35,"static",0.000740020749219743,0,-0.00295755810478382
+"fresh","Sunyer2013","ilex_Genet","group",35,"transport",0.000740020749219743,0,-0.00295755810478382
+"fresh","Sunyer2013","ilex_Rodent","group",42,"exponential",0.000551586806601151,-0.0122785972497794,0.0407105181762493
+"fresh","Sunyer2013","ilex_Rodent","group",42,"fixed",0.000560286350352535,0.00343901204022679,0.0255807494481092
+"fresh","Sunyer2013","ilex_Rodent","group",42,"gamma",0.000574995157408067,0.0289317889829859,0
+"fresh","Sunyer2013","ilex_Rodent","group",42,"local",0.000559960639457885,0.00285934492063,0.0261472079485924
+"fresh","Sunyer2013","ilex_Rodent","group",42,"lognormal",0.000563763417354391,0.00958540114584261,0.0195336254731359
+"fresh","Sunyer2013","ilex_Rodent","group",42,"stabilized",0.000559719002516569,0.00242886816913268,0.026567449646635
+"fresh","Sunyer2013","ilex_Rodent","group",42,"static",0.000558359518847698,0,0.0289317889829859
+"fresh","Sunyer2013","ilex_Rodent","group",42,"transport",0.000558359518847698,0,0.0289317889829859
+"fresh","whimbrel","Numenius phaeopus","group",20,"exponential",0.728235795261108,0.0323712951130191,-0.0334819293251321
+"fresh","whimbrel","Numenius phaeopus","group",20,"fixed",0.699035056231482,-0.00804938627784835,0.00795854408532048
+"fresh","whimbrel","Numenius phaeopus","group",20,"gamma",0.70464298852003,-2.67807969758227e-05,0
+"fresh","whimbrel","Numenius phaeopus","group",20,"local",0.699233082354126,-0.00776390191442755,0.00767751365449165
+"fresh","whimbrel","Numenius phaeopus","group",20,"lognormal",0.690720638581575,-0.0201835880681083,0.0197580195436223
+"fresh","whimbrel","Numenius phaeopus","group",20,"stabilized",0.704358454914366,-0.000430752984312832,0.000403798250035781
+"fresh","whimbrel","Numenius phaeopus","group",20,"static",0.704661859420846,0,-2.67807969758227e-05
+"fresh","whimbrel","Numenius phaeopus","group",20,"transport",0.704661859420846,0,-2.67807969758227e-05
+"fresh","Galvez2022","ocelote.high","group",50,"exponential",0.00308179304846865,0.00086440462252324,0.032813103112071
+"fresh","Galvez2022","ocelote.high","group",50,"fixed",0.00315430280810617,0.023832105022095,0.0100567115196019
+"fresh","Galvez2022","ocelote.high","group",50,"gamma",0.00318634698049032,0.0336491439365849,0
+"fresh","Galvez2022","ocelote.high","group",50,"local",0.00315233665149188,0.0232232554049517,0.0106737681761204
+"fresh","Galvez2022","ocelote.high","group",50,"lognormal",0.00317549966777199,0.0303481484939681,0.00340430994638929
+"fresh","Galvez2022","ocelote.high","group",50,"stabilized",0.00311597128974942,0.0118236511224354,0.0220866375105419
+"fresh","Galvez2022","ocelote.high","group",50,"static",0.0030791291323119,0,0.0336491439365849
+"fresh","Galvez2022","ocelote.high","group",50,"transport",0.0030791291323119,0,0.0336491439365849
+"fresh","Galvez2022","ocelote.low","group",101,"exponential",0.00322128173029769,0.00384488603299493,-0.000464779494699918
+"fresh","Galvez2022","ocelote.low","group",101,"fixed",0.00322529150157364,0.00508333352229318,-0.00171013313691293
+"fresh","Galvez2022","ocelote.low","group",101,"gamma",0.00321978524014074,0.00338189356248264,0
+"fresh","Galvez2022","ocelote.low","group",101,"local",0.00322908391853971,0.00625181936563279,-0.002887980938308
+"fresh","Galvez2022","ocelote.low","group",101,"lognormal",0.00319405361978459,-0.00464696312172186,0.00799171945860122
+"fresh","Galvez2022","ocelote.low","group",101,"stabilized",0.003208351652629,-0.000169749639220784,0.00355104041387433
+"fresh","Galvez2022","ocelote.low","group",101,"static",0.00320889626916453,0,0.00338189356248264
+"fresh","Galvez2022","ocelote.low","group",101,"transport",0.00320889626916453,0,0.00338189356248264
+"fresh","Sunyer2013","pubescens_Control","group",33,"exponential",0.00127412993568418,0.0189111531493757,-0.0196634503027104
+"fresh","Sunyer2013","pubescens_Control","group",33,"fixed",0.00124208084119099,-0.0064036316183953,0.00598486809461762
+"fresh","Sunyer2013","pubescens_Control","group",33,"gamma",0.00124955928871033,-0.000380438633214908,0
+"fresh","Sunyer2013","pubescens_Control","group",33,"local",0.00125065718358451,0.000497749706663497,-0.000878625675550859
+"fresh","Sunyer2013","pubescens_Control","group",33,"lognormal",0.00123621465055529,-0.0111793035107188,0.0106794757764634
+"fresh","Sunyer2013","pubescens_Control","group",33,"stabilized",0.00125005578101829,1.68885903800708e-05,-0.000397333934005095
+"fresh","Sunyer2013","pubescens_Control","group",33,"static",0.00125003466933825,0,-0.000380438633214908
+"fresh","Sunyer2013","pubescens_Control","group",33,"transport",0.00125003466933825,0,-0.000380438633214908
+"fresh","Sunyer2013","pubescens_Genet","group",27,"exponential",0.000709158072411879,0.0398657925896572,0.00497985985952909
+"fresh","Sunyer2013","pubescens_Genet","group",27,"fixed",0.000677692996868044,-0.0047129407128943,0.049128527265481
+"fresh","Sunyer2013","pubescens_Genet","group",27,"gamma",0.000712707254660961,0.0446471263889008,0
+"fresh","Sunyer2013","pubescens_Genet","group",27,"local",0.000679965673746144,-0.00135484785960815,0.0459397328997189
+"fresh","Sunyer2013","pubescens_Genet","group",27,"lognormal",0.000683793662965414,0.00425090102324488,0.0405686788038951
+"fresh","Sunyer2013","pubescens_Genet","group",27,"stabilized",0.000684789672691892,0.00569919358264281,0.0391711769264216
+"fresh","Sunyer2013","pubescens_Genet","group",27,"static",0.000680886923783826,0,0.0446471263889008
+"fresh","Sunyer2013","pubescens_Genet","group",27,"transport",0.000680886923783826,0,0.0446471263889008
+"fresh","Sunyer2013","pubescens_Rodent","group",35,"exponential",0.000428142531728828,0.0110589673323974,-0.000397245102737198
+"fresh","Sunyer2013","pubescens_Rodent","group",35,"fixed",0.000424311862175122,0.00213084949748443,0.00855349205704148
+"fresh","Sunyer2013","pubescens_Rodent","group",35,"gamma",0.000427972521740461,0.0106661153502744,0
+"fresh","Sunyer2013","pubescens_Rodent","group",35,"local",0.000426100388728246,0.00631933540228369,0.00437442339662564
+"fresh","Sunyer2013","pubescens_Rodent","group",35,"lognormal",0.0004236831839805,0.000650171010053824,0.010022460653587
+"fresh","Sunyer2013","pubescens_Rodent","group",35,"stabilized",0.000423571047526618,0.000385602535261098,0.0102844785360107
+"fresh","Sunyer2013","pubescens_Rodent","group",35,"static",0.000423407717456829,0,0.0106661153502744
+"fresh","Sunyer2013","pubescens_Rodent","group",35,"transport",0.000423407717456829,0,0.0106661153502744
+"fresh","blue_tit","Rouviere","group",1239,"exponential",0.257072677865366,0.107481742613838,-0.111939045426269
+"fresh","blue_tit","Rouviere","group",1239,"fixed",0.229469966593303,0.000121619938882378,0.00745338739815204
+"fresh","blue_tit","Rouviere","group",1239,"gamma",0.231193138619227,0.00757410085651455,0
+"fresh","blue_tit","Rouviere","group",1239,"local",0.229480673394293,0.000168270921169444,0.00740707633090243
+"fresh","blue_tit","Rouviere","group",1239,"lognormal",0.233965251543558,0.0193327557991019,-0.0119904636482164
+"fresh","blue_tit","Rouviere","group",1239,"stabilized",0.229444420080801,1.02927358602845e-05,0.00756388597373459
+"fresh","blue_tit","Rouviere","group",1239,"static",0.229442058469991,0,0.00757410085651455
+"fresh","blue_tit","Rouviere","group",1239,"transport",0.229442058469991,0,0.00757410085651455
+"fresh","Lenda2018","sloping","group",272,"exponential",0.0204741779107919,0.162588760386986,-0.160489087749316
+"fresh","Lenda2018","sloping","group",272,"fixed",0.01715195282047,0.000387484515956715,0.0278166884905878
+"fresh","Lenda2018","sloping","group",272,"gamma",0.0176427147199635,0.0281933944704693,0
+"fresh","Lenda2018","sloping","group",272,"local",0.0171491776877351,0.000225724140941352,0.0279739847332006
+"fresh","Lenda2018","sloping","group",272,"lognormal",0.0179266660398513,0.0435864278266038,-0.0160945367192507
+"fresh","Lenda2018","sloping","group",272,"stabilized",0.0173536683828458,0.012006780002674,0.0163833254522123
+"fresh","Lenda2018","sloping","group",272,"static",0.0171453067043336,0,0.0281933944704693
+"fresh","Lenda2018","sloping","group",272,"transport",0.0171453067043336,0,0.0281933944704693
+"fresh","saltmarsh_sparrow","Ammodramus caudacutus","later",32,"exponential",0.0203895361564157,-0.0596787854356231,0.0500953378895367
+"fresh","saltmarsh_sparrow","Ammodramus caudacutus","later",32,"fixed",0.0216124600823064,0.000282298843203077,-0.00687805913619233
+"fresh","saltmarsh_sparrow","Ammodramus caudacutus","later",32,"gamma",0.0214648237551703,-0.00659381862485175,0
+"fresh","saltmarsh_sparrow","Ammodramus caudacutus","later",32,"local",0.0215136152224976,-0.00431092990971482,-0.00227308958525652
+"fresh","saltmarsh_sparrow","Ammodramus caudacutus","later",32,"lognormal",0.0217740631255175,0.00770201752077282,-0.0144067975527944
+"fresh","saltmarsh_sparrow","Ammodramus caudacutus","later",32,"stabilized",0.0215417571965386,-0.00299890638903455,-0.0035841636645042
+"fresh","saltmarsh_sparrow","Ammodramus caudacutus","later",32,"static",0.0209051702450459,-0.033541399403173,0.0260730540584851
+"fresh","saltmarsh_sparrow","Ammodramus caudacutus","later",32,"transport",0.0216063589098263,0,-0.00659381862485175
+"fresh","fowlers_toad","Anaxyrus fowleri","later",377,"exponential",0.0627015829882771,0.0370491602363668,-0.0187227792557896
+"fresh","fowlers_toad","Anaxyrus fowleri","later",377,"fixed",0.0605041874245841,0.00207664026015031,0.0169786625433459
+"fresh","fowlers_toad","Anaxyrus fowleri","later",377,"gamma",0.0615492107029183,0.0190200442292952,0
+"fresh","fowlers_toad","Anaxyrus fowleri","later",377,"local",0.0604045343368656,0.000430304514063673,0.018597742407741
+"fresh","fowlers_toad","Anaxyrus fowleri","later",377,"lognormal",0.0602487857418738,-0.00215367412967749,0.0211282150687728
+"fresh","fowlers_toad","Anaxyrus fowleri","later",377,"stabilized",0.0605458558561192,0.00276342386580941,0.0163016687840561
+"fresh","fowlers_toad","Anaxyrus fowleri","later",377,"static",0.0602064695855162,-0.00285803849219124,0.021815732518214
+"fresh","fowlers_toad","Anaxyrus fowleri","later",377,"transport",0.0603785419930706,0,0.0190200442292952
+"fresh","gunnison_sage_grouse","Centrocercus minimus","later",18,"exponential",0.202963280780443,-0.00875535092613799,0.0836487668268773
+"fresh","gunnison_sage_grouse","Centrocercus minimus","later",18,"fixed",0.215270444955307,0.0489159086780241,0.028083617184362
+"fresh","gunnison_sage_grouse","Centrocercus minimus","later",18,"gamma",0.221490705128017,0.0756257902088473,0
+"fresh","gunnison_sage_grouse","Centrocercus minimus","later",18,"local",0.215645113929357,0.0505683537264534,0.026392038416607
+"fresh","gunnison_sage_grouse","Centrocercus minimus","later",18,"lognormal",0.215486523931719,0.0498696076527201,0.0271080503934803
+"fresh","gunnison_sage_grouse","Centrocercus minimus","later",18,"stabilized",0.215845047364351,0.0514477954030175,0.0254893665194764
+"fresh","gunnison_sage_grouse","Centrocercus minimus","later",18,"static",0.202594650228375,-0.0105908290174608,0.0853130829518131
+"fresh","gunnison_sage_grouse","Centrocercus minimus","later",18,"transport",0.204740295528796,0,0.0756257902088473
+"fresh","houbara_bustard","Chlamydotis undulata","later",3,"exponential",3.33953544648941,-0.221340289911213,0.15615056818714
+"fresh","houbara_bustard","Chlamydotis undulata","later",3,"fixed",4.02448513841845,-0.0134735376329416,-0.0169257226970654
+"fresh","houbara_bustard","Chlamydotis undulata","later",3,"gamma",3.95750156436678,-0.0306273096917307,0
+"fresh","houbara_bustard","Chlamydotis undulata","later",3,"local",4.04083556752504,-0.00937272062330075,-0.0210572255760042
+"fresh","houbara_bustard","Chlamydotis undulata","later",3,"lognormal",4.14921564135538,0.0169927179172105,-0.0484432094013019
+"fresh","houbara_bustard","Chlamydotis undulata","later",3,"stabilized",3.95750156436678,-0.0306273096917304,-2.22044604925031e-16
+"fresh","houbara_bustard","Chlamydotis undulata","later",3,"static",4.07870919038415,0,-0.0306273096917307
+"fresh","houbara_bustard","Chlamydotis undulata","later",3,"transport",4.07870919038415,0,-0.0306273096917307
+"fresh","blue_tit","Dmuro","later",247,"exponential",0.173042999328375,0.013118076938191,0.00178193367579449
+"fresh","blue_tit","Dmuro","later",247,"fixed",0.171071258912464,0.00174343115722642,0.0131561407393752
+"fresh","blue_tit","Dmuro","later",247,"gamma",0.173351900918384,0.0148766350709277,0
+"fresh","blue_tit","Dmuro","later",247,"local",0.170612777123664,-0.000939149040343645,0.0158009446692486
+"fresh","blue_tit","Dmuro","later",247,"lognormal",0.171896003431165,0.00653299354947035,0.00839850892609673
+"fresh","blue_tit","Dmuro","later",247,"stabilized",0.170752262167845,-0.000121496379966946,0.0149963094535832
+"fresh","blue_tit","Dmuro","later",247,"static",0.171189161371962,0.00243095660412773,0.0124760070986496
+"fresh","blue_tit","Dmuro","later",247,"transport",0.17077300794957,0,0.0148766350709277
+"fresh","blue_tit","Emuro","later",135,"exponential",0.18441565664455,0.00902087468338375,2.39154323659063e-05
+"fresh","blue_tit","Emuro","later",135,"fixed",0.182475718751531,-0.00151443362801951,0.0105430412694109
+"fresh","blue_tit","Emuro","later",135,"gamma",0.184420067130192,0.00904457437763129,0
+"fresh","blue_tit","Emuro","later",135,"local",0.182461238999538,-0.00159391177196033,0.0106215563259272
+"fresh","blue_tit","Emuro","later",135,"lognormal",0.187990673237039,0.0278663139533943,-0.0193612667125092
+"fresh","blue_tit","Emuro","later",135,"stabilized",0.182605407358268,-0.000803145756518076,0.00983981732661854
+"fresh","blue_tit","Emuro","later",135,"static",0.182518653016563,-0.00127884518039756,0.010310234364503
+"fresh","blue_tit","Emuro","later",135,"transport",0.182752066116306,0,0.00904457437763129
+"fresh","blue_tit","Epirio","later",243,"exponential",0.191304002974862,0.0203477690561927,-0.0195945325566016
+"fresh","blue_tit","Epirio","later",243,"fixed",0.187277348524138,-0.000715755427568077,0.00186636109230343
+"fresh","blue_tit","Epirio","later",243,"gamma",0.187627529244565,0.00115194152281695,0
+"fresh","blue_tit","Epirio","later",243,"local",0.187259480299051,-0.000811243326696687,0.00196159351986103
+"fresh","blue_tit","Epirio","later",243,"lognormal",0.187453285608384,0.00022348130865435,0.000928667754047541
+"fresh","blue_tit","Epirio","later",243,"stabilized",0.187425588763393,7.57391809874663e-05,0.00107628385868752
+"fresh","blue_tit","Epirio","later",243,"static",0.187065546447971,-0.00184880038788693,0.00299520437569234
+"fresh","blue_tit","Epirio","later",243,"transport",0.187411393302804,0,0.00115194152281695
+"fresh","borneo_butterflies","fruit_feeding_butterflies","later",356,"exponential",0.0315332952200875,0.0245410632376161,-0.0198706699472788
+"fresh","borneo_butterflies","fruit_feeding_butterflies","later",356,"fixed",0.0308309870279856,0.00232079498199989,0.00284384565882201
+"fresh","borneo_butterflies","fruit_feeding_butterflies","later",356,"gamma",0.0309189156520381,0.00515804065808734,0
+"fresh","borneo_butterflies","fruit_feeding_butterflies","later",356,"local",0.0306995222482828,-0.0019515736835769,0.00709576643063348
+"fresh","borneo_butterflies","fruit_feeding_butterflies","later",356,"lognormal",0.030863819260637,0.00338210354831714,0.00178196389618646
+"fresh","borneo_butterflies","fruit_feeding_butterflies","later",356,"stabilized",0.0309189156520381,0.00515804065808734,0
+"fresh","borneo_butterflies","fruit_feeding_butterflies","later",356,"static",0.0307594346280009,0,0.00515804065808734
+"fresh","borneo_butterflies","fruit_feeding_butterflies","later",356,"transport",0.0307594346280009,0,0.00515804065808734
+"fresh","whimbrel","Numenius phaeopus","later",16,"exponential",0.912913290414245,-0.0279478978307652,0.0270426296372009
+"fresh","whimbrel","Numenius phaeopus","later",16,"fixed",0.938485176592259,6.16725874981183e-05,-0.000211169154235025
+"fresh","whimbrel","Numenius phaeopus","later",16,"gamma",0.938287039311738,-0.000149483543388618,0
+"fresh","whimbrel","Numenius phaeopus","later",16,"local",0.938171301409353,-0.000272867410624045,0.000123350208983131
+"fresh","whimbrel","Numenius phaeopus","later",16,"lognormal",0.937970359343253,-0.00048715658792986,0.000337508624990934
+"fresh","whimbrel","Numenius phaeopus","later",16,"stabilized",0.938287039311738,-0.000149483543388618,-2.22044604925031e-16
+"fresh","whimbrel","Numenius phaeopus","later",16,"static",0.937509967815698,-0.000978474895076742,0.000828180997373584
+"fresh","whimbrel","Numenius phaeopus","later",16,"transport",0.93842729778309,0,-0.000149483543388618
+"fresh","blue_tit","Rouviere","later",401,"exponential",0.2881543430862,0.13477885750865,-0.127145693161061
+"fresh","blue_tit","Rouviere","later",401,"fixed",0.251018318918383,0.00677675233754527,0.0181157290808313
+"fresh","blue_tit","Rouviere","later",401,"gamma",0.25564959777123,0.0247697156089817,0
+"fresh","blue_tit","Rouviere","later",401,"local",0.250954560212573,0.00652440932852361,0.0183651278921975
+"fresh","blue_tit","Rouviere","later",401,"lognormal",0.260632219428705,0.0434136252019051,-0.0194900430155704
+"fresh","blue_tit","Rouviere","later",401,"stabilized",0.249491689844395,0.000699261388694805,0.0240872975374128
+"fresh","blue_tit","Rouviere","later",401,"static",0.250721416328058,0.00560058414529196,0.0192770944532519
+"fresh","blue_tit","Rouviere","later",401,"transport",0.249317229938886,0,0.0247697156089817
+"fresh","saltmarsh_sparrow","Ammodramus caudacutus","rolling",32,"exponential",0.0203639602214966,-0.0360772894205523,0.0348290793007886
+"fresh","saltmarsh_sparrow","Ammodramus caudacutus","rolling",32,"fixed",0.0213298813324311,0.0108413460286499,-0.0109517490755751
+"fresh","saltmarsh_sparrow","Ammodramus caudacutus","rolling",32,"gamma",0.0210988124328736,8.32865442212949e-06,0
+"fresh","saltmarsh_sparrow","Ammodramus caudacutus","rolling",32,"local",0.0212205096287386,0.00574316652684725,-0.00576796425164305
+"fresh","saltmarsh_sparrow","Ammodramus caudacutus","rolling",32,"lognormal",0.0213361399363118,0.0111314993651435,-0.0112483820685765
+"fresh","saltmarsh_sparrow","Ammodramus caudacutus","rolling",32,"stabilized",0.0210989461618838,1.46667859750593e-05,-6.33822451434618e-06
+"fresh","saltmarsh_sparrow","Ammodramus caudacutus","rolling",32,"static",0.0206777572308724,-0.0203542131085355,0.019956346042736
+"fresh","saltmarsh_sparrow","Ammodramus caudacutus","rolling",32,"transport",0.0210986367081562,0,8.32865442212949e-06
+"fresh","fowlers_toad","Anaxyrus fowleri","rolling",377,"exponential",0.0634494026131812,0.0319646743643899,-0.0226378560342722
+"fresh","fowlers_toad","Anaxyrus fowleri","rolling",377,"fixed",0.0612259632522468,-0.0031898210728738,0.01319815135811
+"fresh","fowlers_toad","Anaxyrus fowleri","rolling",377,"gamma",0.0620448404474622,0.0100504300265611,0
+"fresh","fowlers_toad","Anaxyrus fowleri","rolling",377,"local",0.0611269172751882,-0.00481532290467879,0.0147945125759694
+"fresh","fowlers_toad","Anaxyrus fowleri","rolling",377,"lognormal",0.0609067974764308,-0.00844676891449025,0.018342266058289
+"fresh","fowlers_toad","Anaxyrus fowleri","rolling",377,"stabilized",0.0613877224883656,-0.000546373612029916,0.0105910169863851
+"fresh","fowlers_toad","Anaxyrus fowleri","rolling",377,"static",0.0608819962825299,-0.00885757482398231,0.0187419962167031
+"fresh","fowlers_toad","Anaxyrus fowleri","rolling",377,"transport",0.0614212631200358,0,0.0100504300265611
+"fresh","gunnison_sage_grouse","Centrocercus minimus","rolling",18,"exponential",0.198179344623412,-0.0173249043689161,0.0745061104262781
+"fresh","gunnison_sage_grouse","Centrocercus minimus","rolling",18,"fixed",0.209751405337414,0.0388012776716118,0.0204648000115265
+"fresh","gunnison_sage_grouse","Centrocercus minimus","rolling",18,"gamma",0.214133606775829,0.0584720172953971,0
+"fresh","gunnison_sage_grouse","Centrocercus minimus","rolling",18,"local",0.209945325799639,0.0396891093002196,0.019559195024322
+"fresh","gunnison_sage_grouse","Centrocercus minimus","rolling",18,"lognormal",0.211774468711881,0.0479835267999134,0.0110171313110035
+"fresh","gunnison_sage_grouse","Centrocercus minimus","rolling",18,"stabilized",0.207882859960042,0.0301615878497157,0.0291908725113421
+"fresh","gunnison_sage_grouse","Centrocercus minimus","rolling",18,"static",0.199275960778561,-0.0117265626481786,0.0693849331778262
+"fresh","gunnison_sage_grouse","Centrocercus minimus","rolling",18,"transport",0.201612782816907,0,0.0584720172953971
+"fresh","houbara_bustard","Chlamydotis undulata","rolling",3,"exponential",3.33953544648941,-0.221340289911213,0.15615056818714
+"fresh","houbara_bustard","Chlamydotis undulata","rolling",3,"fixed",4.02448513841845,-0.0134735376329416,-0.0169257226970654
+"fresh","houbara_bustard","Chlamydotis undulata","rolling",3,"gamma",3.95750156436678,-0.0306273096917307,0
+"fresh","houbara_bustard","Chlamydotis undulata","rolling",3,"local",4.04083556752504,-0.00937272062330075,-0.0210572255760042
+"fresh","houbara_bustard","Chlamydotis undulata","rolling",3,"lognormal",4.14921564135538,0.0169927179172105,-0.0484432094013019
+"fresh","houbara_bustard","Chlamydotis undulata","rolling",3,"stabilized",3.95750156436678,-0.0306273096917304,-2.22044604925031e-16
+"fresh","houbara_bustard","Chlamydotis undulata","rolling",3,"static",4.07870919038415,0,-0.0306273096917307
+"fresh","houbara_bustard","Chlamydotis undulata","rolling",3,"transport",4.07870919038415,0,-0.0306273096917307
+"fresh","blue_tit","Dmuro","rolling",247,"exponential",0.172710000503454,0.0105321293764666,-6.92956310466286e-05
+"fresh","blue_tit","Dmuro","rolling",247,"fixed",0.171093425123899,0.00118314710346001,0.00929140957683938
+"fresh","blue_tit","Dmuro","rolling",247,"gamma",0.172698033284257,0.0104635635759714,0
+"fresh","blue_tit","Dmuro","rolling",247,"local",0.170723854719036,-0.000979017927996262,0.011431389968247
+"fresh","blue_tit","Dmuro","rolling",247,"lognormal",0.171198403600757,0.00179561935595662,0.0086835365463156
+"fresh","blue_tit","Dmuro","rolling",247,"stabilized",0.170881155820279,-5.75874689980882e-05,0.0105205451933993
+"fresh","blue_tit","Dmuro","rolling",247,"static",0.171000231124645,0.000638798499767668,0.00983104513308597
+"fresh","blue_tit","Dmuro","rolling",247,"transport",0.170890996433542,0,0.0104635635759714
+"fresh","blue_tit","Emuro","rolling",135,"exponential",0.18477069665272,0.00844754911764001,0.000694227147170712
+"fresh","blue_tit","Emuro","rolling",135,"fixed",0.182999077313996,-0.0011516987207989,0.0102757758697606
+"fresh","blue_tit","Emuro","rolling",135,"gamma",0.184899058598685,0.00913591174688622,0
+"fresh","blue_tit","Emuro","rolling",135,"local",0.182979571932882,-0.00125842017188416,0.0103812679218078
+"fresh","blue_tit","Emuro","rolling",135,"lognormal",0.188445875956624,0.0277853723929928,-0.0191824522245774
+"fresh","blue_tit","Emuro","rolling",135,"stabilized",0.183153117008425,-0.000309686833326328,0.00944267430830792
+"fresh","blue_tit","Emuro","rolling",135,"static",0.182997898973067,-0.00115814523209035,0.0102821487574174
+"fresh","blue_tit","Emuro","rolling",135,"transport",0.183209837117246,0,0.00913591174688622
+"fresh","blue_tit","Epirio","rolling",243,"exponential",0.191705677541233,0.0188929369113021,-0.017518890281548
+"fresh","blue_tit","Epirio","rolling",243,"fixed",0.18814999157224,0.000351832608545766,0.00135367357655913
+"fresh","blue_tit","Epirio","rolling",243,"gamma",0.188405030483697,0.00170502991859933,0
+"fresh","blue_tit","Epirio","rolling",243,"local",0.18816473700305,0.000430169512266487,0.00127540904842116
+"fresh","blue_tit","Epirio","rolling",243,"lognormal",0.187968090161004,-0.000615551867363395,0.00231915422624795
+"fresh","blue_tit","Epirio","rolling",243,"stabilized",0.188083962935882,8.96758933000008e-07,0.00170413468786434
+"fresh","blue_tit","Epirio","rolling",243,"static",0.187514782189399,-0.00303449186173399,0.00472518325021531
+"fresh","blue_tit","Epirio","rolling",243,"transport",0.188083794269908,0,0.00170502991859933
+"fresh","borneo_butterflies","fruit_feeding_butterflies","rolling",356,"exponential",0.0315332952200875,0.0245410632376161,-0.0198706699472788
+"fresh","borneo_butterflies","fruit_feeding_butterflies","rolling",356,"fixed",0.0308309870279856,0.00232079498199989,0.00284384565882201
+"fresh","borneo_butterflies","fruit_feeding_butterflies","rolling",356,"gamma",0.0309189156520381,0.00515804065808734,0
+"fresh","borneo_butterflies","fruit_feeding_butterflies","rolling",356,"local",0.0306995222482828,-0.0019515736835769,0.00709576643063348
+"fresh","borneo_butterflies","fruit_feeding_butterflies","rolling",356,"lognormal",0.030863819260637,0.00338210354831714,0.00178196389618646
+"fresh","borneo_butterflies","fruit_feeding_butterflies","rolling",356,"stabilized",0.0309189156520381,0.00515804065808734,0
+"fresh","borneo_butterflies","fruit_feeding_butterflies","rolling",356,"static",0.0307594346280009,0,0.00515804065808734
+"fresh","borneo_butterflies","fruit_feeding_butterflies","rolling",356,"transport",0.0307594346280009,0,0.00515804065808734
+"fresh","whimbrel","Numenius phaeopus","rolling",16,"exponential",0.887291543187336,-0.0264733702835829,0.0210366929250669
+"fresh","whimbrel","Numenius phaeopus","rolling",16,"fixed",0.906410363381912,-0.00482207348270669,-5.74148558081244e-05
+"fresh","whimbrel","Numenius phaeopus","rolling",16,"gamma",0.906358324949374,-0.0048797651971686,0
+"fresh","whimbrel","Numenius phaeopus","rolling",16,"local",0.906179202980142,-0.00507839703708712,0.00019762820542546
+"fresh","whimbrel","Numenius phaeopus","rolling",16,"lognormal",0.899464971646755,-0.0125810003386271,0.0076055497178823
+"fresh","whimbrel","Numenius phaeopus","rolling",16,"stabilized",0.906857787071001,-0.00432631636907144,-0.00055106474765898
+"fresh","whimbrel","Numenius phaeopus","rolling",16,"static",0.915723616786205,0.00539734471840436,-0.0103328800310345
+"fresh","whimbrel","Numenius phaeopus","rolling",16,"transport",0.910781140759626,0,-0.0048797651971686
+"fresh","blue_tit","Rouviere","rolling",401,"exponential",0.284985860354086,0.136020637176764,-0.133647011822855
+"fresh","blue_tit","Rouviere","rolling",401,"fixed",0.247264640918293,0.00421709659765979,0.016404459652151
+"fresh","blue_tit","Rouviere","rolling",401,"gamma",0.251388533980998,0.0205523770588253,0
+"fresh","blue_tit","Rouviere","rolling",401,"local",0.247199270377317,0.00395376707006401,0.0166644975303359
+"fresh","blue_tit","Rouviere","rolling",401,"lognormal",0.255712534386815,0.0371144588872734,-0.0172004678866697
+"fresh","blue_tit","Rouviere","rolling",401,"stabilized",0.246261795031854,0.000161994228515594,0.0203936864898192
+"fresh","blue_tit","Rouviere","rolling",401,"static",0.247032930193458,0.0032830770799176,0.0173261831737679
+"fresh","blue_tit","Rouviere","rolling",401,"transport",0.246221902042355,0,0.0205523770588253

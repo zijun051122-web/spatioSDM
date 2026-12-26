@@ -1,0 +1,639 @@
+"panel","dataset","series","mode","n","model","crps","improvement","brier_delta_vs_gamma"
+"fresh","Pesendorfer2016","acorn_cache","group",791,"adaptive",0.0221593439645053,-0.000447738855731128,-1.53202455633329e-05
+"fresh","Pesendorfer2016","acorn_cache","group",791,"exponential",0.0222176828790366,0.00217922433605899,-1.53202455633329e-05
+"fresh","Pesendorfer2016","acorn_cache","group",791,"gamma",0.0221698155093358,2.48060485610324e-05,-1.53202455633329e-05
+"fresh","Pesendorfer2016","acorn_cache","group",791,"local",0.0221612155629227,-0.000363247262774147,-1.53202455633329e-05
+"fresh","Pesendorfer2016","acorn_cache","group",791,"lognormal",0.0223687119090663,0.00891630890778838,-1.53202455633329e-05
+"fresh","Pesendorfer2016","acorn_cache","group",791,"no_shrink",0.0221689142852123,-1.58455483623143e-05,-1.53202455633329e-05
+"fresh","Pesendorfer2016","acorn_cache","group",791,"transfer",0.0221692655638157,0,-1.53202455633329e-05
+"second","clarkii","Amphiprion clarkii","group",62,"adaptive",4.96192999945678,-0.00688706447349619,-0.000500370768511857
+"second","clarkii","Amphiprion clarkii","group",62,"exponential",5.34302003316215,0.0649289914192629,-0.000500370768511857
+"second","clarkii","Amphiprion clarkii","group",62,"gamma",5.05691709212488,0.0120258963595764,-0.000500370768511857
+"second","clarkii","Amphiprion clarkii","group",62,"local",4.94467676868293,-0.0104003486979765,-0.000500370768511857
+"second","clarkii","Amphiprion clarkii","group",62,"lognormal",5.26730934439551,0.0514885675754089,-0.000500370768511857
+"second","clarkii","Amphiprion clarkii","group",62,"no_shrink",4.97424199099056,-0.00439486867045291,-0.000500370768511857
+"second","clarkii","Amphiprion clarkii","group",62,"transfer",4.99610313127601,0,-0.000500370768511857
+"fresh","Konecna2023","ant_myrmecochore_control","group",440,"adaptive",0.000294060543147026,0.00146571820804819,-0.000309122503194435
+"fresh","Konecna2023","ant_myrmecochore_control","group",440,"exponential",0.000291525287434444,-0.00721805589745173,-0.000309122503194435
+"fresh","Konecna2023","ant_myrmecochore_control","group",440,"gamma",0.000293011828505941,-0.00210812222795087,-0.000309122503194435
+"fresh","Konecna2023","ant_myrmecochore_control","group",440,"local",0.000292846003687787,-0.00267556858216489,-0.000309122503194435
+"fresh","Konecna2023","ant_myrmecochore_control","group",440,"lognormal",0.000297875597760796,0.014254489250035,-0.000309122503194435
+"fresh","Konecna2023","ant_myrmecochore_control","group",440,"no_shrink",0.000293927049121747,0.00101220989347484,-0.000309122503194435
+"fresh","Konecna2023","ant_myrmecochore_control","group",440,"transfer",0.000293629533254667,0,-0.000309122503194435
+"fresh","Konecna2023","ant_myrmecochore_enclosure","group",144,"adaptive",0.000260426121327282,-0.0249977719438028,0.000218489468631556
+"fresh","Konecna2023","ant_myrmecochore_enclosure","group",144,"exponential",0.000269529287580324,0.00962082260956754,0.000218489468631556
+"fresh","Konecna2023","ant_myrmecochore_enclosure","group",144,"gamma",0.000264428020250183,-0.00948528020546036,0.000218489468631556
+"fresh","Konecna2023","ant_myrmecochore_enclosure","group",144,"local",0.000262144510717871,-0.018278785946872,0.000218489468631556
+"fresh","Konecna2023","ant_myrmecochore_enclosure","group",144,"lognormal",0.000261472858178088,-0.020894466738959,0.000218489468631556
+"fresh","Konecna2023","ant_myrmecochore_enclosure","group",144,"no_shrink",0.000268298574340355,0.00507785114875947,0.000218489468631556
+"fresh","Konecna2023","ant_myrmecochore_enclosure","group",144,"transfer",0.000266936194116431,0,0.000218489468631556
+"fresh","Konecna2023","ant_Plantago_control","group",25,"adaptive",0.000205364767358368,0.0239460272152744,3.42764571448528e-05
+"fresh","Konecna2023","ant_Plantago_control","group",25,"exponential",0.000181097161125942,-0.106848366942358,3.42764571448528e-05
+"fresh","Konecna2023","ant_Plantago_control","group",25,"gamma",0.000197342700029583,-0.015730994965093,3.42764571448528e-05
+"fresh","Konecna2023","ant_Plantago_control","group",25,"local",0.000208605894209729,0.0391110576740497,3.42764571448528e-05
+"fresh","Konecna2023","ant_Plantago_control","group",25,"lognormal",0.00020019619990323,-0.00125325629076678,3.42764571448528e-05
+"fresh","Konecna2023","ant_Plantago_control","group",25,"no_shrink",0.000202610630441566,0.0106782817204826,3.42764571448528e-05
+"fresh","Konecna2023","ant_Plantago_control","group",25,"transfer",0.000200447097050146,0,3.42764571448528e-05
+"fresh","Konecna2023","ant_Plantago_enclosure","group",17,"adaptive",0.000280258016084779,0.0106625894248586,-0.00196287974025334
+"fresh","Konecna2023","ant_Plantago_enclosure","group",17,"exponential",0.000281904163763287,0.0164397140332326,-0.00196287974025334
+"fresh","Konecna2023","ant_Plantago_enclosure","group",17,"gamma",0.000277618189296085,0.00125513883195916,-0.00196287974025334
+"fresh","Konecna2023","ant_Plantago_enclosure","group",17,"local",0.000293385076025788,0.0549289565708193,-0.00196287974025334
+"fresh","Konecna2023","ant_Plantago_enclosure","group",17,"lognormal",0.000276311895548283,-0.00346653326689794,-0.00196287974025334
+"fresh","Konecna2023","ant_Plantago_enclosure","group",17,"no_shrink",0.000277195571101628,-0.000267568577371424,-0.00196287974025334
+"fresh","Konecna2023","ant_Plantago_enclosure","group",17,"transfer",0.000277269739926241,0,-0.00196287974025334
+"first","florida_scrub_jay","Aphelocoma coerulescens","group",585,"adaptive",1.00326697495069,-0.000700156299938248,-7.99751287644213e-05
+"first","florida_scrub_jay","Aphelocoma coerulescens","group",585,"exponential",1.03170472363418,0.0268829873074145,-7.99751287644213e-05
+"first","florida_scrub_jay","Aphelocoma coerulescens","group",585,"gamma",1.01903948141891,0.0147884974527239,-7.99751287644213e-05
+"first","florida_scrub_jay","Aphelocoma coerulescens","group",585,"local",1.00324884801634,-0.000718237183931603,-7.99751287644213e-05
+"first","florida_scrub_jay","Aphelocoma coerulescens","group",585,"lognormal",1.00481413018574,0.000840664473799269,-7.99751287644213e-05
+"first","florida_scrub_jay","Aphelocoma coerulescens","group",585,"no_shrink",1.00336035112854,-0.00060702768900156,-7.99751287644213e-05
+"first","florida_scrub_jay","Aphelocoma coerulescens","group",585,"transfer",1.00396941864372,0,-7.99751287644213e-05
+"first","red_squirrel","area1","group",19,"adaptive",0.227918949814844,0.0485114472371732,8.01876644318232e-05
+"first","red_squirrel","area1","group",19,"exponential",0.197132300512123,-0.100084923389879,8.01876644318232e-05
+"first","red_squirrel","area1","group",19,"gamma",0.216936210672578,0.000340832753552234,8.01876644318232e-05
+"first","red_squirrel","area1","group",19,"local",0.223523681554009,0.0298018080283364,8.01876644318232e-05
+"first","red_squirrel","area1","group",19,"lognormal",0.222100177193968,0.0235835268282742,8.01876644318232e-05
+"first","red_squirrel","area1","group",19,"no_shrink",0.216805986807408,-0.000259609524486226,8.01876644318232e-05
+"first","red_squirrel","area1","group",19,"transfer",0.216862271706549,0,8.01876644318232e-05
+"first","red_squirrel","area2","group",22,"adaptive",1.99114035902092,-0.00297142171263287,0
+"first","red_squirrel","area2","group",22,"exponential",1.91755780796398,-0.0414584991505653,0
+"first","red_squirrel","area2","group",22,"gamma",1.99705687671661,0,0
+"first","red_squirrel","area2","group",22,"local",2.10148390329055,0.0496920420900786,0
+"first","red_squirrel","area2","group",22,"lognormal",1.95458209670368,-0.0217308754053189,0
+"first","red_squirrel","area2","group",22,"no_shrink",1.99705687671661,0,0
+"first","red_squirrel","area2","group",22,"transfer",1.99705687671661,0,0
+"first","roe_deer","Capreolus capreolus","group",72,"adaptive",6.22018680391532,0.00856013582144322,1.9239764615861e-07
+"first","roe_deer","Capreolus capreolus","group",72,"exponential",6.35101436119823,0.0289832758501976,1.9239764615861e-07
+"first","roe_deer","Capreolus capreolus","group",72,"gamma",6.16642565172097,-8.35992108232375e-05,1.9239764615861e-07
+"first","roe_deer","Capreolus capreolus","group",72,"local",6.24026798351249,0.0117505888636787,1.9239764615861e-07
+"first","roe_deer","Capreolus capreolus","group",72,"lognormal",6.18826338484835,0.00344559102986719,1.9239764615861e-07
+"first","roe_deer","Capreolus capreolus","group",72,"no_shrink",6.16710897898194,2.72119308183383e-05,1.9239764615861e-07
+"first","roe_deer","Capreolus capreolus","group",72,"transfer",6.16694116003906,0,1.9239764615861e-07
+"fresh","piping_plover","Charadrius melodus","group",123,"adaptive",9.67888783968041,-0.00230824786043549,2.3199062241934e-06
+"fresh","piping_plover","Charadrius melodus","group",123,"exponential",12.2337295809469,0.207009681909543,2.3199062241934e-06
+"fresh","piping_plover","Charadrius melodus","group",123,"gamma",9.70948098075496,0.000849877449018321,2.3199062241934e-06
+"fresh","piping_plover","Charadrius melodus","group",123,"local",9.67065736698606,-0.00316128921556569,2.3199062241934e-06
+"fresh","piping_plover","Charadrius melodus","group",123,"lognormal",9.77760835246088,0.00781164860360872,2.3199062241934e-06
+"fresh","piping_plover","Charadrius melodus","group",123,"no_shrink",9.6982261615489,-0.000309639126663486,2.3199062241934e-06
+"fresh","piping_plover","Charadrius melodus","group",123,"transfer",9.70122911182775,0,2.3199062241934e-06
+"fresh","snowy_plover","Charadrius nivosus","group",89,"adaptive",0.350346081719398,-0.005874002775762,-6.81904590123403e-05
+"fresh","snowy_plover","Charadrius nivosus","group",89,"exponential",0.34934513244675,-0.00875604909025607,-6.81904590123403e-05
+"fresh","snowy_plover","Charadrius nivosus","group",89,"gamma",0.352626606133003,0.000631235854687606,-6.81904590123403e-05
+"fresh","snowy_plover","Charadrius nivosus","group",89,"local",0.350876298132233,-0.00435400581855849,-6.81904590123403e-05
+"fresh","snowy_plover","Charadrius nivosus","group",89,"lognormal",0.361322068644016,0.0246817281368638,-6.81904590123403e-05
+"fresh","snowy_plover","Charadrius nivosus","group",89,"no_shrink",0.352324825512388,-0.000224764358833562,-6.81904590123403e-05
+"fresh","snowy_plover","Charadrius nivosus","group",89,"transfer",0.352404015575896,0,-6.81904590123403e-05
+"first","whooping_crane","Grus americana","group",117,"adaptive",19.4314526792837,-0.00345980476100127,0.00086761629201464
+"first","whooping_crane","Grus americana","group",117,"exponential",20.3232460092428,0.0405724704159521,0.00086761629201464
+"first","whooping_crane","Grus americana","group",117,"gamma",19.5840107760374,0.00435707808970098,0.00086761629201464
+"first","whooping_crane","Grus americana","group",117,"local",19.4323260789879,-0.00341470354702156,0.00086761629201464
+"first","whooping_crane","Grus americana","group",117,"lognormal",19.3609772960395,-0.00711247235258883,0.00086761629201464
+"first","whooping_crane","Grus americana","group",117,"no_shrink",19.5038670720571,0.000265863188116056,0.00086761629201464
+"first","whooping_crane","Grus americana","group",117,"transfer",19.4986817117767,0,0.00086761629201464
+"fresh","spring_salamander","Gyrinophilus porphyriticus","group",663,"adaptive",0.0113146015516566,-0.0029159995041359,-0.00178978956665158
+"fresh","spring_salamander","Gyrinophilus porphyriticus","group",663,"exponential",0.0126382343347503,0.102121813569385,-0.00178978956665158
+"fresh","spring_salamander","Gyrinophilus porphyriticus","group",663,"gamma",0.0115011802278092,0.0133538733065933,-0.00178978956665158
+"fresh","spring_salamander","Gyrinophilus porphyriticus","group",663,"local",0.011311136551502,-0.0032232280551836,-0.00178978956665158
+"fresh","spring_salamander","Gyrinophilus porphyriticus","group",663,"lognormal",0.0113447290655555,-0.000252615871095374,-0.00178978956665158
+"fresh","spring_salamander","Gyrinophilus porphyriticus","group",663,"no_shrink",0.0113111567815946,-0.00322143378256889,-0.00178978956665158
+"fresh","spring_salamander","Gyrinophilus porphyriticus","group",663,"transfer",0.0113475949241708,0,-0.00178978956665158
+"second","Mittelman2020","Joannesia_princeps","group",120,"adaptive",0.00731771533850608,-0.00344679058860686,0
+"second","Mittelman2020","Joannesia_princeps","group",120,"exponential",0.00737164445729678,0.00389417674687453,0
+"second","Mittelman2020","Joannesia_princeps","group",120,"gamma",0.00734293797086495,0,0
+"second","Mittelman2020","Joannesia_princeps","group",120,"local",0.00734827452134235,0.000726231778890418,0
+"second","Mittelman2020","Joannesia_princeps","group",120,"lognormal",0.00738395569233503,0.00555497936054283,0
+"second","Mittelman2020","Joannesia_princeps","group",120,"no_shrink",0.00734293797086495,0,0
+"second","Mittelman2020","Joannesia_princeps","group",120,"transfer",0.00734293797086495,0,0
+"first","Yu2025","Lfly_Lseed_present0","group",315,"adaptive",0.000815363327773178,0.0423440172411742,-0.000171563571436697
+"first","Yu2025","Lfly_Lseed_present0","group",315,"exponential",0.000769403754025711,-0.0148606175607984,-0.000171563571436697
+"first","Yu2025","Lfly_Lseed_present0","group",315,"gamma",0.000789981773005053,0.0115752088888578,-0.000171563571436697
+"first","Yu2025","Lfly_Lseed_present0","group",315,"local",0.000770651855082867,-0.0132170107864948,-0.000171563571436697
+"first","Yu2025","Lfly_Lseed_present0","group",315,"lognormal",0.000787155967538655,0.00802686994075907,-0.000171563571436697
+"first","Yu2025","Lfly_Lseed_present0","group",315,"no_shrink",0.0007757275258025,-0.00658742018512659,-0.000171563571436697
+"first","Yu2025","Lfly_Lseed_present0","group",315,"transfer",0.00078083756896413,0,-0.000171563571436697
+"first","Yu2025","Lfly_Lseed_present1","group",330,"adaptive",0.000445278243819514,-0.0195928946808124,-6.52427976567349e-05
+"first","Yu2025","Lfly_Lseed_present1","group",330,"exponential",0.000557357414326555,0.185437347948641,-6.52427976567349e-05
+"first","Yu2025","Lfly_Lseed_present1","group",330,"gamma",0.000465674977419162,0.0250656454197424,-6.52427976567349e-05
+"first","Yu2025","Lfly_Lseed_present1","group",330,"local",0.000447202482505055,-0.0152057542506936,-6.52427976567349e-05
+"first","Yu2025","Lfly_Lseed_present1","group",330,"lognormal",0.000459349128306644,0.0116395012482697,-6.52427976567349e-05
+"first","Yu2025","Lfly_Lseed_present1","group",330,"no_shrink",0.000450432052799464,-0.00792679102801896,-6.52427976567349e-05
+"first","Yu2025","Lfly_Lseed_present1","group",330,"transfer",0.000454002533554327,0,-6.52427976567349e-05
+"first","Yu2025","Lfly_Sseed_present0","group",315,"adaptive",0.000228935517862762,0.0128617540266777,-0.000115269936070521
+"first","Yu2025","Lfly_Sseed_present0","group",315,"exponential",0.00036823569832533,0.386287080335209,-0.000115269936070521
+"first","Yu2025","Lfly_Sseed_present0","group",315,"gamma",0.000225237840539172,-0.00334386532505726,-0.000115269936070521
+"first","Yu2025","Lfly_Sseed_present0","group",315,"local",0.000230806786680001,0.0208649893065604,-0.000115269936070521
+"first","Yu2025","Lfly_Sseed_present0","group",315,"lognormal",0.00022546761200908,-0.00232136904408198,-0.000115269936070521
+"first","Yu2025","Lfly_Sseed_present0","group",315,"no_shrink",0.000226627929857246,0.0028104405031022,-0.000115269936070521
+"first","Yu2025","Lfly_Sseed_present0","group",315,"transfer",0.000225991005544041,0,-0.000115269936070521
+"first","Yu2025","Lfly_Sseed_present1","group",315,"adaptive",0.000476442933258884,0.000940731405266515,7.48304984291357e-05
+"first","Yu2025","Lfly_Sseed_present1","group",315,"exponential",0.000584457140898674,0.185578043076263,7.48304984291357e-05
+"first","Yu2025","Lfly_Sseed_present1","group",315,"gamma",0.000476538087525789,0.00114022176036321,7.48304984291357e-05
+"first","Yu2025","Lfly_Sseed_present1","group",315,"local",0.000476186474518353,0.000402670172009567,7.48304984291357e-05
+"first","Yu2025","Lfly_Sseed_present1","group",315,"lognormal",0.000474917440503385,-0.00226836884369508,7.48304984291357e-05
+"first","Yu2025","Lfly_Sseed_present1","group",315,"no_shrink",0.000475717215119094,-0.000583357719327049,7.48304984291357e-05
+"first","Yu2025","Lfly_Sseed_present1","group",315,"transfer",0.00047599472842875,0,7.48304984291357e-05
+"second","OConnell2018","Miconia_Alfagia","group",93,"adaptive",0.430999920986638,-0.000678930391447397,0
+"second","OConnell2018","Miconia_Alfagia","group",93,"exponential",0.431890768252778,0.00138513801415685,0
+"second","OConnell2018","Miconia_Alfagia","group",93,"gamma",0.431292539931707,0,0
+"second","OConnell2018","Miconia_Alfagia","group",93,"local",0.433358731950133,0.00476785597264417,0
+"second","OConnell2018","Miconia_Alfagia","group",93,"lognormal",0.440497486287917,0.0208967057537136,0
+"second","OConnell2018","Miconia_Alfagia","group",93,"no_shrink",0.431292539931707,0,0
+"second","OConnell2018","Miconia_Alfagia","group",93,"transfer",0.431292539931707,0,0
+"second","OConnell2018","Miconia_Camino_de_Plantaciones","group",89,"adaptive",0.622999324668649,-0.00958814774737249,-0.000286316811238
+"second","OConnell2018","Miconia_Camino_de_Plantaciones","group",89,"exponential",0.669287160754787,0.0602348720827657,-0.000286316811238
+"second","OConnell2018","Miconia_Camino_de_Plantaciones","group",89,"gamma",0.636327765674268,0.0115585580748462,-0.000286316811238
+"second","OConnell2018","Miconia_Camino_de_Plantaciones","group",89,"local",0.623896286334335,-0.0081366855628795,-0.000286316811238
+"second","OConnell2018","Miconia_Camino_de_Plantaciones","group",89,"lognormal",0.662324236421031,0.0503552495091615,-0.000286316811238
+"second","OConnell2018","Miconia_Camino_de_Plantaciones","group",89,"no_shrink",0.627196019139377,-0.00283279078069776,-0.000286316811238
+"second","OConnell2018","Miconia_Camino_de_Plantaciones","group",89,"transfer",0.628972734240085,0,-0.000286316811238
+"second","OConnell2018","Miconia_Gamboa","group",98,"adaptive",0.534120167759834,0.00884550589843047,-0.000928008363763622
+"second","OConnell2018","Miconia_Gamboa","group",98,"exponential",0.540769035922442,0.0210319572709958,-0.000928008363763622
+"second","OConnell2018","Miconia_Gamboa","group",98,"gamma",0.530995512819273,0.00301303516734908,-0.000928008363763622
+"second","OConnell2018","Miconia_Gamboa","group",98,"local",0.535790969973484,0.0119363066315892,-0.000928008363763622
+"second","OConnell2018","Miconia_Gamboa","group",98,"lognormal",0.535737443719541,0.0118375878491278,-0.000928008363763622
+"second","OConnell2018","Miconia_Gamboa","group",98,"no_shrink",0.529503373430087,0.000203528003882902,-0.000928008363763622
+"second","OConnell2018","Miconia_Gamboa","group",98,"transfer",0.529395604665444,0,-0.000928008363763622
+"second","monk_parakeet","Myiopsitta monachus","group",76,"adaptive",0.118921019674704,0.000973669789084641,-0.00262267344742789
+"second","monk_parakeet","Myiopsitta monachus","group",76,"exponential",0.118622844520378,-0.00153752298656884,-0.00262267344742789
+"second","monk_parakeet","Myiopsitta monachus","group",76,"gamma",0.119244827823916,0.00368651589656421,-0.00262267344742789
+"second","monk_parakeet","Myiopsitta monachus","group",76,"local",0.118732390797064,-0.000613472642192692,-0.00262267344742789
+"second","monk_parakeet","Myiopsitta monachus","group",76,"lognormal",0.119014680159572,0.00175986936007844,-0.00262267344742789
+"second","monk_parakeet","Myiopsitta monachus","group",76,"no_shrink",0.118783177889488,-0.000185649024242895,-0.00262267344742789
+"second","monk_parakeet","Myiopsitta monachus","group",76,"transfer",0.11880522987056,0,-0.00262267344742789
+"fresh","MoranLopez2016","oak_North_forest_edge","group",307,"adaptive",0.00226468703964174,-0.00138111252095707,-0.000206011438230695
+"fresh","MoranLopez2016","oak_North_forest_edge","group",307,"exponential",0.0025080054376039,0.0957695731972348,-0.000206011438230695
+"fresh","MoranLopez2016","oak_North_forest_edge","group",307,"gamma",0.00230837297795298,0.0175700162287942,-0.000206011438230695
+"fresh","MoranLopez2016","oak_North_forest_edge","group",307,"local",0.0022646545946246,-0.00139545900338889,-0.000206011438230695
+"fresh","MoranLopez2016","oak_North_forest_edge","group",307,"lognormal",0.00226722753497897,-0.000259035443158195,-0.000206011438230695
+"fresh","MoranLopez2016","oak_North_forest_edge","group",307,"no_shrink",0.00226592067337812,-0.000835931245242838,-0.000206011438230695
+"fresh","MoranLopez2016","oak_North_forest_edge","group",307,"transfer",0.00226781482726823,0,-0.000206011438230695
+"fresh","MoranLopez2016","oak_North_forest_interior","group",326,"adaptive",0.00508972418807173,0.000528324118755363,-6.37444531183796e-08
+"fresh","MoranLopez2016","oak_North_forest_interior","group",326,"exponential",0.005313734553983,0.0426629120545197,-6.37444531183796e-08
+"fresh","MoranLopez2016","oak_North_forest_interior","group",326,"gamma",0.00508678594641802,-4.89931382920972e-05,-6.37444531183796e-08
+"fresh","MoranLopez2016","oak_North_forest_interior","group",326,"local",0.00509833144827395,0.00221568259404115,-6.37444531183796e-08
+"fresh","MoranLopez2016","oak_North_forest_interior","group",326,"lognormal",0.0051919719990357,0.0202113638189561,-6.37444531183796e-08
+"fresh","MoranLopez2016","oak_North_forest_interior","group",326,"no_shrink",0.00508711265898584,1.52335844870732e-05,-6.37444531183796e-08
+"fresh","MoranLopez2016","oak_North_forest_interior","group",326,"transfer",0.00508703516402536,0,-6.37444531183796e-08
+"fresh","MoranLopez2016","oak_Small_forest_fragment","group",367,"adaptive",0.00121811787605243,0.001229509163301,-0.000229349161363314
+"fresh","MoranLopez2016","oak_Small_forest_fragment","group",367,"exponential",0.00122816978060431,0.009403904757191,-0.000229349161363314
+"fresh","MoranLopez2016","oak_Small_forest_fragment","group",367,"gamma",0.00121725245607395,0.000519421512731433,-0.000229349161363314
+"fresh","MoranLopez2016","oak_Small_forest_fragment","group",367,"local",0.00121736034938257,0.000608004376933424,-0.000229349161363314
+"fresh","MoranLopez2016","oak_Small_forest_fragment","group",367,"lognormal",0.0012223703653374,0.00470411958487371,-0.000229349161363314
+"fresh","MoranLopez2016","oak_Small_forest_fragment","group",367,"no_shrink",0.00121686474241276,0.00020097011803899,-0.000229349161363314
+"fresh","MoranLopez2016","oak_Small_forest_fragment","group",367,"transfer",0.00121662018896184,0,-0.000229349161363314
+"fresh","MoranLopez2016","oak_South_forest_edge","group",249,"adaptive",0.00170151015266812,0.000370295924382869,-0.000378545841464446
+"fresh","MoranLopez2016","oak_South_forest_edge","group",249,"exponential",0.00179544133592181,0.0526674103111071,-0.000378545841464446
+"fresh","MoranLopez2016","oak_South_forest_edge","group",249,"gamma",0.00171870855203214,0.0103731732862848,-0.000378545841464446
+"fresh","MoranLopez2016","oak_South_forest_edge","group",249,"local",0.00169837465063499,-0.00147519851250966,-0.000378545841464446
+"fresh","MoranLopez2016","oak_South_forest_edge","group",249,"lognormal",0.00169128678613837,-0.00567219251847129,-0.000378545841464446
+"fresh","MoranLopez2016","oak_South_forest_edge","group",249,"no_shrink",0.00169955036670176,-0.000782397343198626,-0.000378545841464446
+"fresh","MoranLopez2016","oak_South_forest_edge","group",249,"transfer",0.00170088009039329,0,-0.000378545841464446
+"fresh","MoranLopez2016","oak_South_interior","group",216,"adaptive",0.00230406422732497,-0.000963009442108476,0.00121133518798229
+"fresh","MoranLopez2016","oak_South_interior","group",216,"exponential",0.00257219371209206,0.10337893600738,0.00121133518798229
+"fresh","MoranLopez2016","oak_South_interior","group",216,"gamma",0.00232532450298249,0.00818872377896696,0.00121133518798229
+"fresh","MoranLopez2016","oak_South_interior","group",216,"local",0.00230363382717222,-0.00115002468171799,0.00121133518798229
+"fresh","MoranLopez2016","oak_South_interior","group",216,"lognormal",0.00231200407034884,0.00247447982081905,0.00121133518798229
+"fresh","MoranLopez2016","oak_South_interior","group",216,"no_shrink",0.0023068886449806,0.00026251030833635,0.00121133518798229
+"fresh","MoranLopez2016","oak_South_interior","group",216,"transfer",0.00230628306293111,0,0.00121133518798229
+"second","DiazMartin2022","Oenocarpus_bataua","group",800,"adaptive",0.159483418434326,0.00108383664252643,0
+"second","DiazMartin2022","Oenocarpus_bataua","group",800,"exponential",0.161833107391505,0.0155873107216021,0
+"second","DiazMartin2022","Oenocarpus_bataua","group",800,"gamma",0.159310564461552,0,0
+"second","DiazMartin2022","Oenocarpus_bataua","group",800,"local",0.159534785654769,0.00140546898469207,0
+"second","DiazMartin2022","Oenocarpus_bataua","group",800,"lognormal",0.160942807751669,0.0101417597525462,0
+"second","DiazMartin2022","Oenocarpus_bataua","group",800,"no_shrink",0.159310564461552,0,0
+"second","DiazMartin2022","Oenocarpus_bataua","group",800,"transfer",0.159310564461552,0,0
+"first","GonzalezVaro2017","olive_matrix","group",207,"adaptive",0.0829869393346369,0.00294732885750859,-0.000341370223524874
+"first","GonzalezVaro2017","olive_matrix","group",207,"exponential",0.0809189915078936,-0.0225331284000017,-0.000341370223524874
+"first","GonzalezVaro2017","olive_matrix","group",207,"gamma",0.082821333158793,0.000953662809338396,-0.000341370223524874
+"first","GonzalezVaro2017","olive_matrix","group",207,"local",0.0825973275623354,-0.00175577074324518,-0.000341370223524874
+"first","GonzalezVaro2017","olive_matrix","group",207,"lognormal",0.0833947771700233,0.00782336326834432,-0.000341370223524874
+"first","GonzalezVaro2017","olive_matrix","group",207,"no_shrink",0.0827217011883415,-0.00024961219246622,-0.000341370223524874
+"first","GonzalezVaro2017","olive_matrix","group",207,"transfer",0.0827423495335396,0,-0.000341370223524874
+"first","GonzalezVaro2017","olive_woodland","group",41,"adaptive",0.0475517463035236,0.00300058807908199,0
+"first","GonzalezVaro2017","olive_woodland","group",41,"exponential",0.0488004802777159,0.0285123664638522,0
+"first","GonzalezVaro2017","olive_woodland","group",41,"gamma",0.0474090631004257,0,0
+"first","GonzalezVaro2017","olive_woodland","group",41,"local",0.0480512090195983,0.0133637827699756,0
+"first","GonzalezVaro2017","olive_woodland","group",41,"lognormal",0.0479246509180659,0.0107583009529211,0
+"first","GonzalezVaro2017","olive_woodland","group",41,"no_shrink",0.0474090631004257,0,0
+"first","GonzalezVaro2017","olive_woodland","group",41,"transfer",0.0474090631004257,0,0
+"second","great_tit","Parus major","group",1022,"adaptive",0.220482550524782,-1.35648125851873e-05,4.06263883138424e-05
+"second","great_tit","Parus major","group",1022,"exponential",0.224032693874954,0.015833191505862,4.06263883138424e-05
+"second","great_tit","Parus major","group",1022,"gamma",0.220587015955237,0.000460020847280584,4.06263883138424e-05
+"second","great_tit","Parus major","group",1022,"local",0.22047948494094,-2.74691693880058e-05,4.06263883138424e-05
+"second","great_tit","Parus major","group",1022,"lognormal",0.220492263151311,3.0485523422219e-05,4.06263883138424e-05
+"second","great_tit","Parus major","group",1022,"no_shrink",0.220482956282571,-1.17244739923361e-05,4.06263883138424e-05
+"second","great_tit","Parus major","group",1022,"transfer",0.220485541329258,0,4.06263883138424e-05
+"second","black_backed_woodpecker","Picoides arcticus","group",19,"adaptive",6.11454010427897,0.0160278859623521,-0.00550725337725941
+"second","black_backed_woodpecker","Picoides arcticus","group",19,"exponential",5.91515056694284,-0.0171401192049316,-0.00550725337725941
+"second","black_backed_woodpecker","Picoides arcticus","group",19,"gamma",6.00906567613098,-0.00124333416325428,-0.00550725337725941
+"second","black_backed_woodpecker","Picoides arcticus","group",19,"local",6.01056392960246,-0.000993754203907127,-0.00550725337725941
+"second","black_backed_woodpecker","Picoides arcticus","group",19,"lognormal",6.04606382617898,0.00488365228229637,-0.00550725337725941
+"second","black_backed_woodpecker","Picoides arcticus","group",19,"no_shrink",6.02621385609301,0.00160580151132084,-0.00550725337725941
+"second","black_backed_woodpecker","Picoides arcticus","group",19,"transfer",6.01653695277536,0,-0.00550725337725941
+"second","Augspurger2016","Platypodium_elegans","group",1309,"adaptive",0.00404842865980201,-0.00228192785516335,-0.000277401793939937
+"second","Augspurger2016","Platypodium_elegans","group",1309,"exponential",0.00623421373398278,0.349129328079969,-0.000277401793939937
+"second","Augspurger2016","Platypodium_elegans","group",1309,"gamma",0.00410695472886104,0.0120010689633909,-0.000277401793939937
+"second","Augspurger2016","Platypodium_elegans","group",1309,"local",0.00405418241510635,-0.000859474603590593,-0.000277401793939937
+"second","Augspurger2016","Platypodium_elegans","group",1309,"lognormal",0.00413638127901776,0.0190297730740128,-0.000277401793939937
+"second","Augspurger2016","Platypodium_elegans","group",1309,"no_shrink",0.00405418241510635,-0.000859474603590593,-0.000277401793939937
+"second","Augspurger2016","Platypodium_elegans","group",1309,"transfer",0.00405766688193046,0,-0.000277401793939937
+"first","Yu2025","Sfly_Lseed_present0","group",390,"adaptive",0.000487261519888284,-0.0167074483477005,0.0015336924878101
+"first","Yu2025","Sfly_Lseed_present0","group",390,"exponential",0.000525904912866998,0.058000021595297,0.0015336924878101
+"first","Yu2025","Sfly_Lseed_present0","group",390,"gamma",0.00049179042805164,-0.00734456855191246,0.0015336924878101
+"first","Yu2025","Sfly_Lseed_present0","group",390,"local",0.000490510007406011,-0.00997412709987588,0.0015336924878101
+"first","Yu2025","Sfly_Lseed_present0","group",390,"lognormal",0.000477914238374639,-0.0365927122164778,0.0015336924878101
+"first","Yu2025","Sfly_Lseed_present0","group",390,"no_shrink",0.000499006564293205,0.00722264592785482,0.0015336924878101
+"first","Yu2025","Sfly_Lseed_present0","group",390,"transfer",0.00049540241656364,0,0.0015336924878101
+"first","Yu2025","Sfly_Lseed_present1","group",300,"adaptive",0.000383890147114669,0.0254260610852537,-0.000491595286767473
+"first","Yu2025","Sfly_Lseed_present1","group",300,"exponential",0.000467617689075468,0.199924764343712,-0.000491595286767473
+"first","Yu2025","Sfly_Lseed_present1","group",300,"gamma",0.000373403529996339,-0.0019437491332015,-0.000491595286767473
+"first","Yu2025","Sfly_Lseed_present1","group",300,"local",0.000371417368958322,-0.00730166129114584,-0.000491595286767473
+"first","Yu2025","Sfly_Lseed_present1","group",300,"lognormal",0.000368794012460417,-0.014466938571188,-0.000491595286767473
+"first","Yu2025","Sfly_Lseed_present1","group",300,"no_shrink",0.000374858402999916,0.00194492162901239,-0.000491595286767473
+"first","Yu2025","Sfly_Lseed_present1","group",300,"transfer",0.000374129332784104,0,-0.000491595286767473
+"first","Yu2025","Sfly_Sseed_present0","group",330,"adaptive",0.000396500812704173,0.00120298322967938,-0.00035882936834641
+"first","Yu2025","Sfly_Sseed_present0","group",330,"exponential",0.000480890398389646,0.176477987079596,-0.00035882936834641
+"first","Yu2025","Sfly_Sseed_present0","group",330,"gamma",0.000395392130195551,-0.00159765112186805,-0.00035882936834641
+"first","Yu2025","Sfly_Sseed_present0","group",330,"local",0.000388689304101871,-0.018869890930012,-0.00035882936834641
+"first","Yu2025","Sfly_Sseed_present0","group",330,"lognormal",0.000390654201182583,-0.0137452193707313,-0.00035882936834641
+"first","Yu2025","Sfly_Sseed_present0","group",330,"no_shrink",0.000396710158575504,0.00173005325105047,-0.00035882936834641
+"first","Yu2025","Sfly_Sseed_present0","group",330,"transfer",0.000396023828875936,0,-0.00035882936834641
+"first","Yu2025","Sfly_Sseed_present1","group",285,"adaptive",0.000357893710962952,-0.0106656288107179,-0.00492141684510695
+"first","Yu2025","Sfly_Sseed_present1","group",285,"exponential",0.000462895881675334,0.218591292865572,-0.00492141684510695
+"first","Yu2025","Sfly_Sseed_present1","group",285,"gamma",0.000380025823515878,0.0481939645802495,-0.00492141684510695
+"first","Yu2025","Sfly_Sseed_present1","group",285,"local",0.000338415893081958,-0.0688353585987593,-0.00492141684510695
+"first","Yu2025","Sfly_Sseed_present1","group",285,"lognormal",0.000371067794466317,0.0252162062245289,-0.00492141684510695
+"first","Yu2025","Sfly_Sseed_present1","group",285,"no_shrink",0.000351209853958347,-0.0298995553828396,-0.00492141684510695
+"first","Yu2025","Sfly_Sseed_present1","group",285,"transfer",0.000361710872437774,0,-0.00492141684510695
+"fresh","Konecna2023","sticky_Knautia","group",506,"adaptive",0.000156319202994684,0.0336739230505378,0
+"fresh","Konecna2023","sticky_Knautia","group",506,"exponential",0.000168494746633624,0.103501294849415,0
+"fresh","Konecna2023","sticky_Knautia","group",506,"gamma",0.00015105532218172,0,0
+"fresh","Konecna2023","sticky_Knautia","group",506,"local",0.000157303266385657,0.039719100229103,0
+"fresh","Konecna2023","sticky_Knautia","group",506,"lognormal",0.000154645198091123,0.0232136267644566,0
+"fresh","Konecna2023","sticky_Knautia","group",506,"no_shrink",0.00015105532218172,0,0
+"fresh","Konecna2023","sticky_Knautia","group",506,"transfer",0.00015105532218172,0,0
+"first","tawny_owl","Strix aluco","group",192,"adaptive",3.59446029124959,-0.000940947697668948,1.35362189780091e-05
+"first","tawny_owl","Strix aluco","group",192,"exponential",3.82617804667233,0.0596771905285263,1.35362189780091e-05
+"first","tawny_owl","Strix aluco","group",192,"gamma",3.59674980905266,-0.000303796869492778,1.35362189780091e-05
+"first","tawny_owl","Strix aluco","group",192,"local",3.62025451916932,0.00619073290721428,1.35362189780091e-05
+"first","tawny_owl","Strix aluco","group",192,"lognormal",3.58984026316651,-0.00222913183647711,1.35362189780091e-05
+"first","tawny_owl","Strix aluco","group",192,"no_shrink",3.59824388483338,0.000111552874463627,1.35362189780091e-05
+"first","tawny_owl","Strix aluco","group",192,"transfer",3.597842490385,0,1.35362189780091e-05
+"fresh","northern_spotted_owl","Strix occidentalis caurina","group",1302,"adaptive",3.20658916799449,-0.000757366143821603,-5.3757234298977e-05
+"fresh","northern_spotted_owl","Strix occidentalis caurina","group",1302,"exponential",3.27950984249524,0.0214947098235054,-5.3757234298977e-05
+"fresh","northern_spotted_owl","Strix occidentalis caurina","group",1302,"gamma",3.2788238428931,0.0212899857297711,-5.3757234298977e-05
+"fresh","northern_spotted_owl","Strix occidentalis caurina","group",1302,"local",3.20674036037865,-0.000710182126673509,-5.3757234298977e-05
+"fresh","northern_spotted_owl","Strix occidentalis caurina","group",1302,"lognormal",3.21866329933815,0.00299676243634017,-5.3757234298977e-05
+"fresh","northern_spotted_owl","Strix occidentalis caurina","group",1302,"no_shrink",3.20679692369744,-0.000692531027960186,-5.3757234298977e-05
+"fresh","northern_spotted_owl","Strix occidentalis caurina","group",1302,"transfer",3.20901773006747,0,-5.3757234298977e-05
+"second","barred_owl","Strix varia","group",31,"adaptive",17.9373781547622,-0.00163090115837972,0
+"second","barred_owl","Strix varia","group",31,"exponential",17.3659151478594,-0.0345917328628529,0
+"second","barred_owl","Strix varia","group",31,"gamma",17.9666322455731,0,0
+"second","barred_owl","Strix varia","group",31,"local",17.8691005945684,-0.00545811751904024,0
+"second","barred_owl","Strix varia","group",31,"lognormal",18.2599906064689,0.0160656359150546,0
+"second","barred_owl","Strix varia","group",31,"no_shrink",17.9666322455731,0,0
+"second","barred_owl","Strix varia","group",31,"transfer",17.9666322455731,0,0
+"first","tree_swallow","Tachycineta bicolor","group",193,"adaptive",7.3768869486335,0.00260567681981649,3.95741718062671e-05
+"first","tree_swallow","Tachycineta bicolor","group",193,"exponential",7.38533234210448,0.0037462331434569,3.95741718062671e-05
+"first","tree_swallow","Tachycineta bicolor","group",193,"gamma",7.34965059362652,-0.00109046975504845,3.95741718062671e-05
+"first","tree_swallow","Tachycineta bicolor","group",193,"local",7.39480758635313,0.00502277045215338,3.95741718062671e-05
+"first","tree_swallow","Tachycineta bicolor","group",193,"lognormal",7.35678926161545,-0.000119060593206877,3.95741718062671e-05
+"first","tree_swallow","Tachycineta bicolor","group",193,"no_shrink",7.36062176264386,0.000401677661230559,3.95741718062671e-05
+"first","tree_swallow","Tachycineta bicolor","group",193,"transfer",7.35766516530904,0,3.95741718062671e-05
+"fresh","Ruzi2022","Zanthoxylum_ekmanii","group",37,"adaptive",0.000590236240275046,0.0570259877910453,0.000385551648036755
+"fresh","Ruzi2022","Zanthoxylum_ekmanii","group",37,"exponential",0.000526405128108546,-0.0573176550220114,0.000385551648036755
+"fresh","Ruzi2022","Zanthoxylum_ekmanii","group",37,"gamma",0.000558016636339417,0.00257913582213132,0.000385551648036755
+"fresh","Ruzi2022","Zanthoxylum_ekmanii","group",37,"local",0.000554595992980286,-0.00357276772296022,0.000385551648036755
+"fresh","Ruzi2022","Zanthoxylum_ekmanii","group",37,"lognormal",0.000567018962833479,0.0184147760032793,0.000385551648036755
+"fresh","Ruzi2022","Zanthoxylum_ekmanii","group",37,"no_shrink",0.000555886593032584,-0.00124277616939183,0.000385551648036755
+"fresh","Ruzi2022","Zanthoxylum_ekmanii","group",37,"transfer",0.000556577435643289,0,0.000385551648036755
+"fresh","Pesendorfer2016","acorn_cache","later",264,"adaptive",0.0203982592020847,0.00503481426974217,-0.00125696505044811
+"fresh","Pesendorfer2016","acorn_cache","later",264,"exponential",0.0206447856703605,0.016916034894258,-0.00125696505044811
+"fresh","Pesendorfer2016","acorn_cache","later",264,"flat_gamma",0.0203332914615319,0.00185575985212016,-0.00125696505044811
+"fresh","Pesendorfer2016","acorn_cache","later",264,"flat_transfer",0.0203462793309429,0.00249291649552963,-0.00125696505044811
+"fresh","Pesendorfer2016","acorn_cache","later",264,"gamma",0.0202672140005258,-0.00139850277643916,-0.00125696505044811
+"fresh","Pesendorfer2016","acorn_cache","later",264,"local",0.0203406040422676,0.00221459926154843,-0.00125696505044811
+"fresh","Pesendorfer2016","acorn_cache","later",264,"lognormal",0.0199098404017063,-0.019373201697632,-0.00125696505044811
+"fresh","Pesendorfer2016","acorn_cache","later",264,"no_shrink",0.0203406040422676,0.00221459926154843,-0.00125696505044811
+"fresh","Pesendorfer2016","acorn_cache","later",264,"static_gamma",0.020598869076176,0.0147246588867646,-0.00125696505044811
+"fresh","Pesendorfer2016","acorn_cache","later",264,"static_transfer",0.0205027160961916,0.0101039462110029,-0.00125696505044811
+"fresh","Pesendorfer2016","acorn_cache","later",264,"transfer",0.0202955577555762,0,-0.00125696505044811
+"second","clarkii","Amphiprion clarkii","later",18,"adaptive",5.19966531361195,-0.030324809209928,-2.65928450435888e-06
+"second","clarkii","Amphiprion clarkii","later",18,"exponential",5.34935075820334,-0.00149427741060348,-2.65928450435888e-06
+"second","clarkii","Amphiprion clarkii","later",18,"flat_gamma",5.3752990138804,0.00334024984123127,-2.65928450435888e-06
+"second","clarkii","Amphiprion clarkii","later",18,"flat_transfer",5.36151189796051,0.000777341510586504,-2.65928450435888e-06
+"second","clarkii","Amphiprion clarkii","later",18,"gamma",5.37102760598024,0.00254763795335766,-2.65928450435888e-06
+"second","clarkii","Amphiprion clarkii","later",18,"local",5.14042181674791,-0.0421993297803025,-2.65928450435888e-06
+"second","clarkii","Amphiprion clarkii","later",18,"lognormal",5.67261388412395,0.0555775024285686,-2.65928450435888e-06
+"second","clarkii","Amphiprion clarkii","later",18,"no_shrink",5.34877553919637,-0.00160198029316372,-2.65928450435888e-06
+"second","clarkii","Amphiprion clarkii","later",18,"static_gamma",5.32750922455453,-0.00560016818191089,-2.65928450435888e-06
+"second","clarkii","Amphiprion clarkii","later",18,"static_transfer",5.24114971699892,-0.0221696500725657,-2.65928450435888e-06
+"second","clarkii","Amphiprion clarkii","later",18,"transfer",5.35734417220272,0,-2.65928450435888e-06
+"first","florida_scrub_jay","Aphelocoma coerulescens","later",249,"adaptive",0.745895160928908,-0.0952346553018253,-0.000868294900410651
+"first","florida_scrub_jay","Aphelocoma coerulescens","later",249,"exponential",0.860734085688944,0.0508912763488514,-0.000868294900410651
+"first","florida_scrub_jay","Aphelocoma coerulescens","later",249,"flat_gamma",0.805947014223682,-0.0136277137997334,-0.000868294900410651
+"first","florida_scrub_jay","Aphelocoma coerulescens","later",249,"flat_transfer",0.804966712153293,-0.0148621267654372,-0.000868294900410651
+"first","florida_scrub_jay","Aphelocoma coerulescens","later",249,"gamma",0.833379025444653,0.0197374729518838,-0.000868294900410651
+"first","florida_scrub_jay","Aphelocoma coerulescens","later",249,"local",0.761802598007187,-0.0723647196902379,-0.000868294900410651
+"first","florida_scrub_jay","Aphelocoma coerulescens","later",249,"lognormal",0.80513805869182,-0.0146461475173738,-0.000868294900410651
+"first","florida_scrub_jay","Aphelocoma coerulescens","later",249,"no_shrink",0.812412861793322,-0.00556043348203383,-0.000868294900410651
+"first","florida_scrub_jay","Aphelocoma coerulescens","later",249,"static_gamma",0.787458533232841,-0.0374263469054525,-0.000868294900410651
+"first","florida_scrub_jay","Aphelocoma coerulescens","later",249,"static_transfer",0.752563824654975,-0.0855294962467894,-0.000868294900410651
+"first","florida_scrub_jay","Aphelocoma coerulescens","later",249,"transfer",0.816930229471272,0,-0.000868294900410651
+"first","red_squirrel","area1","later",2,"adaptive",0.269861908400471,0.020967637140625,0
+"first","red_squirrel","area1","later",2,"exponential",0.258524909608959,-0.0219655128269214,0
+"first","red_squirrel","area1","later",2,"flat_gamma",0.26531910913942,0.0042046248232338,0
+"first","red_squirrel","area1","later",2,"flat_transfer",0.26531910913942,0.0042046248232338,0
+"first","red_squirrel","area1","later",2,"gamma",0.264203541827054,0,0
+"first","red_squirrel","area1","later",2,"local",0.252677805963667,-0.045614357855567,0
+"first","red_squirrel","area1","later",2,"lognormal",0.271040592124999,0.0252251894977866,0
+"first","red_squirrel","area1","later",2,"no_shrink",0.264203541827054,0,0
+"first","red_squirrel","area1","later",2,"static_gamma",0.259828611296051,-0.0168377551231949,0
+"first","red_squirrel","area1","later",2,"static_transfer",0.259828611296051,-0.0168377551231949,0
+"first","red_squirrel","area1","later",2,"transfer",0.264203541827054,0,0
+"first","red_squirrel","area2","later",4,"adaptive",4.30397798737538,0.0155452650823753,0
+"first","red_squirrel","area2","later",4,"exponential",4.23927562202454,0.000519926885661159,0
+"first","red_squirrel","area2","later",4,"flat_gamma",4.23922837056868,0.000508786441120512,0
+"first","red_squirrel","area2","later",4,"flat_transfer",4.23922837056868,0.000508786441120512,0
+"first","red_squirrel","area2","later",4,"gamma",4.23707150865293,0,0
+"first","red_squirrel","area2","later",4,"local",4.26462955697554,0.00646200284325715,0
+"first","red_squirrel","area2","later",4,"lognormal",4.37637309628558,0.0318303729064785,0
+"first","red_squirrel","area2","later",4,"no_shrink",4.23707150865293,0,0
+"first","red_squirrel","area2","later",4,"static_gamma",4.26694353925775,0.00700080287681115,0
+"first","red_squirrel","area2","later",4,"static_transfer",4.26694353925775,0.00700080287681115,0
+"first","red_squirrel","area2","later",4,"transfer",4.23707150865293,0,0
+"first","roe_deer","Capreolus capreolus","later",29,"adaptive",5.3540382538931,-0.0202936537122458,0
+"first","roe_deer","Capreolus capreolus","later",29,"exponential",5.85523137038002,0.0670409234699152,0
+"first","roe_deer","Capreolus capreolus","later",29,"flat_gamma",5.43055091295299,-0.00591843069734854,0
+"first","roe_deer","Capreolus capreolus","later",29,"flat_transfer",5.42108397889631,-0.00767508370012204,0
+"first","roe_deer","Capreolus capreolus","later",29,"gamma",5.46269125217973,0,0
+"first","roe_deer","Capreolus capreolus","later",29,"local",5.46454618916811,0.000339449411565274,0
+"first","roe_deer","Capreolus capreolus","later",29,"lognormal",5.43603605078845,-0.00490342616241746,0
+"first","roe_deer","Capreolus capreolus","later",29,"no_shrink",5.46269125217973,0,0
+"first","roe_deer","Capreolus capreolus","later",29,"static_gamma",5.4389774091645,-0.00435998189205078,0
+"first","roe_deer","Capreolus capreolus","later",29,"static_transfer",5.4389774091645,-0.00435998189205078,0
+"first","roe_deer","Capreolus capreolus","later",29,"transfer",5.46269125217973,0,0
+"fresh","piping_plover","Charadrius melodus","later",74,"adaptive",5.2199174929133,0.0058965969148117,0
+"fresh","piping_plover","Charadrius melodus","later",74,"exponential",10.0576361833113,0.484059907422443,0
+"fresh","piping_plover","Charadrius melodus","later",74,"flat_gamma",5.28456193222928,0.018057161581984,0
+"fresh","piping_plover","Charadrius melodus","later",74,"flat_transfer",5.28456193222928,0.018057161581984,0
+"fresh","piping_plover","Charadrius melodus","later",74,"gamma",5.18913774352902,0,0
+"fresh","piping_plover","Charadrius melodus","later",74,"local",5.81375503476856,0.107437841378608,0
+"fresh","piping_plover","Charadrius melodus","later",74,"lognormal",4.85305823441864,-0.0692510769244123,0
+"fresh","piping_plover","Charadrius melodus","later",74,"no_shrink",5.18913774352902,0,0
+"fresh","piping_plover","Charadrius melodus","later",74,"static_gamma",5.28537563072048,0.0182083344525394,0
+"fresh","piping_plover","Charadrius melodus","later",74,"static_transfer",5.28537563072048,0.0182083344525394,0
+"fresh","piping_plover","Charadrius melodus","later",74,"transfer",5.18913774352902,0,0
+"fresh","snowy_plover","Charadrius nivosus","later",14,"adaptive",0.312437387460807,0.000526136058845883,-0.000325937559688691
+"fresh","snowy_plover","Charadrius nivosus","later",14,"exponential",0.315900095375616,0.011481770798993,-0.000325937559688691
+"fresh","snowy_plover","Charadrius nivosus","later",14,"flat_gamma",0.314459236295389,0.00695235870954736,-0.000325937559688691
+"fresh","snowy_plover","Charadrius nivosus","later",14,"flat_transfer",0.312518779856782,0.000786439047797183,-0.000325937559688691
+"fresh","snowy_plover","Charadrius nivosus","later",14,"gamma",0.313943887383697,0.00532223930998765,-0.000325937559688691
+"fresh","snowy_plover","Charadrius nivosus","later",14,"local",0.309606102068498,-0.00861385095066458,-0.000325937559688691
+"fresh","snowy_plover","Charadrius nivosus","later",14,"lognormal",0.324265844926353,0.0369845983746568,-0.000325937559688691
+"fresh","snowy_plover","Charadrius nivosus","later",14,"no_shrink",0.311529074859663,-0.00238798906909521,-0.000325937559688691
+"fresh","snowy_plover","Charadrius nivosus","later",14,"static_gamma",0.316056509625668,0.0119709818507351,-0.000325937559688691
+"fresh","snowy_plover","Charadrius nivosus","later",14,"static_transfer",0.316056509625668,0.0119709818507351,-0.000325937559688691
+"fresh","snowy_plover","Charadrius nivosus","later",14,"transfer",0.312273002885133,0,-0.000325937559688691
+"first","whooping_crane","Grus americana","later",36,"adaptive",46.2495676049114,0.0254571788497314,0.00386419230249501
+"first","whooping_crane","Grus americana","later",36,"exponential",45.3748527921335,0.00667040624571658,0.00386419230249501
+"first","whooping_crane","Grus americana","later",36,"flat_gamma",46.0805984550284,0.0218837080716768,0.00386419230249501
+"first","whooping_crane","Grus americana","later",36,"flat_transfer",46.0326032728148,0.0208638902399764,0.00386419230249501
+"first","whooping_crane","Grus americana","later",36,"gamma",45.1533614121897,0.00179781347346886,0.00386419230249501
+"first","whooping_crane","Grus americana","later",36,"local",45.0936766939341,0.000476621221408013,0.00386419230249501
+"first","whooping_crane","Grus americana","later",36,"lognormal",45.5718459215474,0.0109642657823693,0.00386419230249501
+"first","whooping_crane","Grus americana","later",36,"no_shrink",45.0732072194496,2.26992673091342e-05,0.00386419230249501
+"first","whooping_crane","Grus americana","later",36,"static_gamma",45.8909645602538,0.0178418666382206,0.00386419230249501
+"first","whooping_crane","Grus americana","later",36,"static_transfer",45.9190203938882,0.0184419505458465,0.00386419230249501
+"first","whooping_crane","Grus americana","later",36,"transfer",45.0721840906704,0,0.00386419230249501
+"second","great_tit","Parus major","later",324,"adaptive",0.221845528791532,0.000189054868524718,8.14371559392707e-06
+"second","great_tit","Parus major","later",324,"exponential",0.226617084052339,0.0212406591418935,8.14371559392707e-06
+"second","great_tit","Parus major","later",324,"flat_gamma",0.222069691061644,0.00119828710581349,8.14371559392707e-06
+"second","great_tit","Parus major","later",324,"flat_transfer",0.221864623541738,0.000275103468551197,8.14371559392707e-06
+"second","great_tit","Parus major","later",324,"gamma",0.222010340905529,0.000931276851484975,8.14371559392707e-06
+"second","great_tit","Parus major","later",324,"local",0.221756974672782,-0.000210199212629769,8.14371559392707e-06
+"second","great_tit","Parus major","later",324,"lognormal",0.221867656309136,0.000288768971323461,8.14371559392707e-06
+"second","great_tit","Parus major","later",324,"no_shrink",0.221769650283659,-0.000153030545660737,8.14371559392707e-06
+"second","great_tit","Parus major","later",324,"static_gamma",0.22211915930545,0.00142073062127079,8.14371559392707e-06
+"second","great_tit","Parus major","later",324,"static_transfer",0.221899754611682,0.000433379467215333,8.14371559392707e-06
+"second","great_tit","Parus major","later",324,"transfer",0.221803587814253,0,8.14371559392707e-06
+"first","tawny_owl","Strix aluco","later",59,"adaptive",3.04268932147857,-0.0154320454418437,-7.93732109657776e-06
+"first","tawny_owl","Strix aluco","later",59,"exponential",3.2776603936457,0.0573629143083776,-7.93732109657776e-06
+"first","tawny_owl","Strix aluco","later",59,"flat_gamma",3.09007167218306,0.000138323921049954,-7.93732109657776e-06
+"first","tawny_owl","Strix aluco","later",59,"flat_transfer",3.08565120006014,-0.00129406761620454,-7.93732109657776e-06
+"first","tawny_owl","Strix aluco","later",59,"gamma",3.09640873322355,0.00218462498116712,-7.93732109657776e-06
+"first","tawny_owl","Strix aluco","later",59,"local",3.05747595912312,-0.0105211889349246,-7.93732109657776e-06
+"first","tawny_owl","Strix aluco","later",59,"lognormal",3.04763500739368,-0.0137842077077621,-7.93732109657776e-06
+"first","tawny_owl","Strix aluco","later",59,"no_shrink",3.08785963169937,-0.000577943905011757,-7.93732109657776e-06
+"first","tawny_owl","Strix aluco","later",59,"static_gamma",3.08469990620842,-0.0016028577479037,-7.93732109657776e-06
+"first","tawny_owl","Strix aluco","later",59,"static_transfer",3.07611694071,-0.00439752483529277,-7.93732109657776e-06
+"first","tawny_owl","Strix aluco","later",59,"transfer",3.08964424135304,0,-7.93732109657776e-06
+"fresh","northern_spotted_owl","Strix occidentalis caurina","later",394,"adaptive",4.08275903788235,0.000785340462111761,0.000439732708601717
+"fresh","northern_spotted_owl","Strix occidentalis caurina","later",394,"exponential",4.11971227775591,0.00974815546219066,0.000439732708601717
+"fresh","northern_spotted_owl","Strix occidentalis caurina","later",394,"flat_gamma",4.12012095789744,0.00984637982698755,0.000439732708601717
+"fresh","northern_spotted_owl","Strix occidentalis caurina","later",394,"flat_transfer",4.08269553136483,0.000769797631939406,0.000439732708601717
+"fresh","northern_spotted_owl","Strix occidentalis caurina","later",394,"gamma",4.1195422610633,0.00970728700331969,0.000439732708601717
+"fresh","northern_spotted_owl","Strix occidentalis caurina","later",394,"local",4.07842296575569,-0.000276998307102039,0.000439732708601717
+"fresh","northern_spotted_owl","Strix occidentalis caurina","later",394,"lognormal",4.08211835949839,0.000628516191739092,0.000439732708601717
+"fresh","northern_spotted_owl","Strix occidentalis caurina","later",394,"no_shrink",4.07801302925168,-0.000377549740554928,0.000439732708601717
+"fresh","northern_spotted_owl","Strix occidentalis caurina","later",394,"static_gamma",4.12015700766779,0.00985504328581976,0.000439732708601717
+"fresh","northern_spotted_owl","Strix occidentalis caurina","later",394,"static_transfer",4.0818372512135,0.000559691398760442,0.000439732708601717
+"fresh","northern_spotted_owl","Strix occidentalis caurina","later",394,"transfer",4.07955268201285,0,0.000439732708601717
+"second","barred_owl","Strix varia","later",23,"adaptive",18.9104503916613,0.00181805139129143,0
+"second","barred_owl","Strix varia","later",23,"exponential",17.8708179230249,-0.0562510514248342,0
+"second","barred_owl","Strix varia","later",23,"flat_gamma",18.8760702210168,0,0
+"second","barred_owl","Strix varia","later",23,"flat_transfer",18.8760702210168,0,0
+"second","barred_owl","Strix varia","later",23,"gamma",18.8760702210168,0,0
+"second","barred_owl","Strix varia","later",23,"local",18.8332136997465,-0.00227558195609112,0
+"second","barred_owl","Strix varia","later",23,"lognormal",19.1528143784,0.0144492684947267,0
+"second","barred_owl","Strix varia","later",23,"no_shrink",18.8760702210168,0,0
+"second","barred_owl","Strix varia","later",23,"static_gamma",18.8760702210168,0,0
+"second","barred_owl","Strix varia","later",23,"static_transfer",18.8760702210168,0,0
+"second","barred_owl","Strix varia","later",23,"transfer",18.8760702210168,0,0
+"first","tree_swallow","Tachycineta bicolor","later",66,"adaptive",9.31859730267131,0.00903001366883238,-0.000435107885912867
+"first","tree_swallow","Tachycineta bicolor","later",66,"exponential",9.26479271394007,0.00327502980617989,-0.000435107885912867
+"first","tree_swallow","Tachycineta bicolor","later",66,"flat_gamma",9.2860804477086,0.00555995679183496,-0.000435107885912867
+"first","tree_swallow","Tachycineta bicolor","later",66,"flat_transfer",9.28557947036147,0.005506304573757,-0.000435107885912867
+"first","tree_swallow","Tachycineta bicolor","later",66,"gamma",9.23607366187259,0.000175769518323876,-0.000435107885912867
+"first","tree_swallow","Tachycineta bicolor","later",66,"local",9.24457240587494,0.00109493049290943,-0.000435107885912867
+"first","tree_swallow","Tachycineta bicolor","later",66,"lognormal",9.33405905454079,0.0106715430344849,-0.000435107885912867
+"first","tree_swallow","Tachycineta bicolor","later",66,"no_shrink",9.234117718347,-3.60102954046759e-05,-0.000435107885912867
+"first","tree_swallow","Tachycineta bicolor","later",66,"static_gamma",9.27671121238011,0.00455559839675435,-0.000435107885912867
+"first","tree_swallow","Tachycineta bicolor","later",66,"static_transfer",9.28549436003968,0.00549718910018482,-0.000435107885912867
+"first","tree_swallow","Tachycineta bicolor","later",66,"transfer",9.23445024165384,0,-0.000435107885912867
+"fresh","Ruzi2022","Zanthoxylum_ekmanii","later",18,"adaptive",0.000374661997515243,-0.0324454005584234,0
+"fresh","Ruzi2022","Zanthoxylum_ekmanii","later",18,"exponential",0.000385159049834173,-0.00430732775248432,0
+"fresh","Ruzi2022","Zanthoxylum_ekmanii","later",18,"flat_gamma",0.000386818056098644,0,0
+"fresh","Ruzi2022","Zanthoxylum_ekmanii","later",18,"flat_transfer",0.000386818056098644,0,0
+"fresh","Ruzi2022","Zanthoxylum_ekmanii","later",18,"gamma",0.000386818056098644,0,0
+"fresh","Ruzi2022","Zanthoxylum_ekmanii","later",18,"local",0.000389601059673643,0.00714321356653946,0
+"fresh","Ruzi2022","Zanthoxylum_ekmanii","later",18,"lognormal",0.000373435414628161,-0.0358365622173469,0
+"fresh","Ruzi2022","Zanthoxylum_ekmanii","later",18,"no_shrink",0.000386818056098644,0,0
+"fresh","Ruzi2022","Zanthoxylum_ekmanii","later",18,"static_gamma",0.000390935342437666,0.0105318856907362,0
+"fresh","Ruzi2022","Zanthoxylum_ekmanii","later",18,"static_transfer",0.000390935342437666,0.0105318856907362,0
+"fresh","Ruzi2022","Zanthoxylum_ekmanii","later",18,"transfer",0.000386818056098644,0,0
+"fresh","Pesendorfer2016","acorn_cache","rolling",264,"adaptive",0.0203982592020847,0.00503481426974217,-0.00125696505044811
+"fresh","Pesendorfer2016","acorn_cache","rolling",264,"exponential",0.0206447856703605,0.016916034894258,-0.00125696505044811
+"fresh","Pesendorfer2016","acorn_cache","rolling",264,"flat_gamma",0.0203332914615319,0.00185575985212016,-0.00125696505044811
+"fresh","Pesendorfer2016","acorn_cache","rolling",264,"flat_transfer",0.0203462793309429,0.00249291649552963,-0.00125696505044811
+"fresh","Pesendorfer2016","acorn_cache","rolling",264,"gamma",0.0202672140005258,-0.00139850277643916,-0.00125696505044811
+"fresh","Pesendorfer2016","acorn_cache","rolling",264,"local",0.0203406040422676,0.00221459926154843,-0.00125696505044811
+"fresh","Pesendorfer2016","acorn_cache","rolling",264,"lognormal",0.0199098404017063,-0.019373201697632,-0.00125696505044811
+"fresh","Pesendorfer2016","acorn_cache","rolling",264,"no_shrink",0.0203406040422676,0.00221459926154843,-0.00125696505044811
+"fresh","Pesendorfer2016","acorn_cache","rolling",264,"static_gamma",0.020598869076176,0.0147246588867646,-0.00125696505044811
+"fresh","Pesendorfer2016","acorn_cache","rolling",264,"static_transfer",0.0205027160961916,0.0101039462110029,-0.00125696505044811
+"fresh","Pesendorfer2016","acorn_cache","rolling",264,"transfer",0.0202955577555762,0,-0.00125696505044811
+"second","clarkii","Amphiprion clarkii","rolling",18,"adaptive",5.19671112378774,-0.0158284526240526,9.97119293472085e-05
+"second","clarkii","Amphiprion clarkii","rolling",18,"exponential",5.33100116464483,0.00976067035558326,9.97119293472085e-05
+"second","clarkii","Amphiprion clarkii","rolling",18,"flat_gamma",5.29327406962044,0.00270287346182274,9.97119293472085e-05
+"second","clarkii","Amphiprion clarkii","rolling",18,"flat_transfer",5.28304375294056,0.000771663745314899,9.97119293472085e-05
+"second","clarkii","Amphiprion clarkii","rolling",18,"gamma",5.28579146452121,0.001291092347384,9.97119293472085e-05
+"second","clarkii","Amphiprion clarkii","rolling",18,"local",5.17283803087127,-0.0205165884001903,9.97119293472085e-05
+"second","clarkii","Amphiprion clarkii","rolling",18,"lognormal",5.54684274712294,0.0482933697102526,9.97119293472085e-05
+"second","clarkii","Amphiprion clarkii","rolling",18,"no_shrink",5.28373521592338,0.000902429080379075,9.97119293472085e-05
+"second","clarkii","Amphiprion clarkii","rolling",18,"static_gamma",5.3135444136461,0.00650740660900462,9.97119293472085e-05
+"second","clarkii","Amphiprion clarkii","rolling",18,"static_transfer",5.24319274624552,-0.00682299413684584,9.97119293472085e-05
+"second","clarkii","Amphiprion clarkii","rolling",18,"transfer",5.2789670196115,0,9.97119293472085e-05
+"first","florida_scrub_jay","Aphelocoma coerulescens","rolling",249,"adaptive",0.741167466591942,-0.0348710880875023,-0.000539701847790671
+"first","florida_scrub_jay","Aphelocoma coerulescens","rolling",249,"exponential",0.807123238214727,0.0496955777117587,-0.000539701847790671
+"first","florida_scrub_jay","Aphelocoma coerulescens","rolling",249,"flat_gamma",0.781459888255651,0.0184873284805938,-0.000539701847790671
+"first","florida_scrub_jay","Aphelocoma coerulescens","rolling",249,"flat_transfer",0.77124548715467,0.00548814173710843,-0.000539701847790671
+"first","florida_scrub_jay","Aphelocoma coerulescens","rolling",249,"gamma",0.78352067845275,0.02106887067523,-0.000539701847790671
+"first","florida_scrub_jay","Aphelocoma coerulescens","rolling",249,"local",0.745301431168603,-0.029130967056396,-0.000539701847790671
+"first","florida_scrub_jay","Aphelocoma coerulescens","rolling",249,"lognormal",0.760064250653746,-0.00914203233126343,-0.000539701847790671
+"first","florida_scrub_jay","Aphelocoma coerulescens","rolling",249,"no_shrink",0.76380513758436,-0.0041995593703974,-0.000539701847790671
+"first","florida_scrub_jay","Aphelocoma coerulescens","rolling",249,"static_gamma",0.772739440098256,0.00741085182667467,-0.000539701847790671
+"first","florida_scrub_jay","Aphelocoma coerulescens","rolling",249,"static_transfer",0.745171864631653,-0.0293099068980598,-0.000539701847790671
+"first","florida_scrub_jay","Aphelocoma coerulescens","rolling",249,"transfer",0.76701278260706,0,-0.000539701847790671
+"first","red_squirrel","area1","rolling",2,"adaptive",0.269861908400471,0.020967637140625,0
+"first","red_squirrel","area1","rolling",2,"exponential",0.258524909608959,-0.0219655128269214,0
+"first","red_squirrel","area1","rolling",2,"flat_gamma",0.26531910913942,0.0042046248232338,0
+"first","red_squirrel","area1","rolling",2,"flat_transfer",0.26531910913942,0.0042046248232338,0
+"first","red_squirrel","area1","rolling",2,"gamma",0.264203541827054,0,0
+"first","red_squirrel","area1","rolling",2,"local",0.252677805963667,-0.045614357855567,0
+"first","red_squirrel","area1","rolling",2,"lognormal",0.271040592124999,0.0252251894977866,0
+"first","red_squirrel","area1","rolling",2,"no_shrink",0.264203541827054,0,0
+"first","red_squirrel","area1","rolling",2,"static_gamma",0.259828611296051,-0.0168377551231949,0
+"first","red_squirrel","area1","rolling",2,"static_transfer",0.259828611296051,-0.0168377551231949,0
+"first","red_squirrel","area1","rolling",2,"transfer",0.264203541827054,0,0
+"first","red_squirrel","area2","rolling",4,"adaptive",4.30397798737538,0.0155452650823753,0
+"first","red_squirrel","area2","rolling",4,"exponential",4.23927562202454,0.000519926885661159,0
+"first","red_squirrel","area2","rolling",4,"flat_gamma",4.23922837056868,0.000508786441120512,0
+"first","red_squirrel","area2","rolling",4,"flat_transfer",4.23922837056868,0.000508786441120512,0
+"first","red_squirrel","area2","rolling",4,"gamma",4.23707150865293,0,0
+"first","red_squirrel","area2","rolling",4,"local",4.26462955697554,0.00646200284325715,0
+"first","red_squirrel","area2","rolling",4,"lognormal",4.37637309628558,0.0318303729064785,0
+"first","red_squirrel","area2","rolling",4,"no_shrink",4.23707150865293,0,0
+"first","red_squirrel","area2","rolling",4,"static_gamma",4.26694353925775,0.00700080287681115,0
+"first","red_squirrel","area2","rolling",4,"static_transfer",4.26694353925775,0.00700080287681115,0
+"first","red_squirrel","area2","rolling",4,"transfer",4.23707150865293,0,0
+"first","roe_deer","Capreolus capreolus","rolling",29,"adaptive",5.38726252750223,-0.00473677354200985,-9.97491582364044e-05
+"first","roe_deer","Capreolus capreolus","rolling",29,"exponential",5.75399522976398,0.0593004418725617,-9.97491582364044e-05
+"first","roe_deer","Capreolus capreolus","rolling",29,"flat_gamma",5.43162249967032,0.00346889526381877,-9.97491582364044e-05
+"first","roe_deer","Capreolus capreolus","rolling",29,"flat_transfer",5.41928001349083,0.00119928170684824,-9.97491582364044e-05
+"first","roe_deer","Capreolus capreolus","rolling",29,"gamma",5.42749122390909,0.00271035975846934,-9.97491582364044e-05
+"first","roe_deer","Capreolus capreolus","rolling",29,"local",5.41767619392765,0.000903602143437321,-9.97491582364044e-05
+"first","roe_deer","Capreolus capreolus","rolling",29,"lognormal",5.37618924976661,-0.00680621879918841,-9.97491582364044e-05
+"first","roe_deer","Capreolus capreolus","rolling",29,"no_shrink",5.40854817923586,-0.000782574312041096,-9.97491582364044e-05
+"first","roe_deer","Capreolus capreolus","rolling",29,"static_gamma",5.45123919509262,0.00705498761105161,-9.97491582364044e-05
+"first","roe_deer","Capreolus capreolus","rolling",29,"static_transfer",5.45123919509262,0.00705498761105161,-9.97491582364044e-05
+"first","roe_deer","Capreolus capreolus","rolling",29,"transfer",5.41278077010637,0,-9.97491582364044e-05
+"fresh","piping_plover","Charadrius melodus","rolling",74,"adaptive",5.17406496539997,0.0318960142601812,8.36335971283998e-05
+"fresh","piping_plover","Charadrius melodus","rolling",74,"exponential",9.02001291093637,0.444675637946456,8.36335971283998e-05
+"fresh","piping_plover","Charadrius melodus","rolling",74,"flat_gamma",5.05393235958059,0.00888406114399465,8.36335971283998e-05
+"fresh","piping_plover","Charadrius melodus","rolling",74,"flat_transfer",5.0605313733678,0.010176492168067,8.36335971283998e-05
+"fresh","piping_plover","Charadrius melodus","rolling",74,"gamma",5.00551852718872,-0.000702102743733279,8.36335971283998e-05
+"fresh","piping_plover","Charadrius melodus","rolling",74,"local",5.31378216409717,0.057350722932483,8.36335971283998e-05
+"fresh","piping_plover","Charadrius melodus","rolling",74,"lognormal",4.7706001504638,-0.0499796162949204,8.36335971283998e-05
+"fresh","piping_plover","Charadrius melodus","rolling",74,"no_shrink",5.01095426767974,0.000383430400007989,8.36335971283998e-05
+"fresh","piping_plover","Charadrius melodus","rolling",74,"static_gamma",5.23674524302686,0.0434835602991392,8.36335971283998e-05
+"fresh","piping_plover","Charadrius melodus","rolling",74,"static_transfer",5.23943495220015,0.0439745962726249,8.36335971283998e-05
+"fresh","piping_plover","Charadrius melodus","rolling",74,"transfer",5.00903291548047,0,8.36335971283998e-05
+"fresh","snowy_plover","Charadrius nivosus","rolling",14,"adaptive",0.313290944566353,-0.00356478266709148,-0.000485871529225669
+"fresh","snowy_plover","Charadrius nivosus","rolling",14,"exponential",0.317731128222736,0.0104596913309245,-0.000485871529225669
+"fresh","snowy_plover","Charadrius nivosus","rolling",14,"flat_gamma",0.316201163341683,0.00567172058265086,-0.000485871529225669
+"fresh","snowy_plover","Charadrius nivosus","rolling",14,"flat_transfer",0.313758024933692,-0.00207081161269085,-0.000485871529225669
+"fresh","snowy_plover","Charadrius nivosus","rolling",14,"gamma",0.316552972320579,0.00677679192064862,-0.000485871529225669
+"fresh","snowy_plover","Charadrius nivosus","rolling",14,"local",0.311216253890132,-0.0102549425528868,-0.000485871529225669
+"fresh","snowy_plover","Charadrius nivosus","rolling",14,"lognormal",0.327569491137693,0.0401799703527967,-0.000485871529225669
+"fresh","snowy_plover","Charadrius nivosus","rolling",14,"no_shrink",0.313518660022527,-0.002835871627894,-0.000485871529225669
+"fresh","snowy_plover","Charadrius nivosus","rolling",14,"static_gamma",0.316939708192405,0.0079887418069059,-0.000485871529225669
+"fresh","snowy_plover","Charadrius nivosus","rolling",14,"static_transfer",0.316758890729989,0.00742246580441963,-0.000485871529225669
+"fresh","snowy_plover","Charadrius nivosus","rolling",14,"transfer",0.3144077586953,0,-0.000485871529225669
+"first","whooping_crane","Grus americana","rolling",36,"adaptive",44.647451666049,0.0306758839553921,0.0026272881404607
+"first","whooping_crane","Grus americana","rolling",36,"exponential",43.8993869246674,0.0141581773316494,0.0026272881404607
+"first","whooping_crane","Grus americana","rolling",36,"flat_gamma",44.2473773225631,0.0219114840560605,0.0026272881404607
+"first","whooping_crane","Grus americana","rolling",36,"flat_transfer",44.2086897183179,0.021055545966452,0.0026272881404607
+"first","whooping_crane","Grus americana","rolling",36,"gamma",43.3785058602393,0.00232037130846052,0.0026272881404607
+"first","whooping_crane","Grus americana","rolling",36,"local",43.3064702043817,0.000660838540047171,0.0026272881404607
+"first","whooping_crane","Grus americana","rolling",36,"lognormal",43.9541370787331,0.0153861616640188,0.0026272881404607
+"first","whooping_crane","Grus americana","rolling",36,"no_shrink",43.2578935306484,-0.000461374504395762,0.0026272881404607
+"first","whooping_crane","Grus americana","rolling",36,"static_gamma",44.0669036698904,0.0179057747275363,0.0026272881404607
+"first","whooping_crane","Grus americana","rolling",36,"static_transfer",44.25348877117,0.0220465590041429,0.0026272881404607
+"first","whooping_crane","Grus americana","rolling",36,"transfer",43.2778516198373,0,0.0026272881404607
+"second","great_tit","Parus major","rolling",324,"adaptive",0.222121444218143,-0.000866856878672273,9.15911098278303e-05
+"second","great_tit","Parus major","rolling",324,"exponential",0.226588707252566,0.0188655276974453,9.15911098278303e-05
+"second","great_tit","Parus major","rolling",324,"flat_gamma",0.222380054451562,0.000297071298773655,9.15911098278303e-05
+"second","great_tit","Parus major","rolling",324,"flat_transfer",0.222214405609516,-0.000448153260698803,9.15911098278303e-05
+"second","great_tit","Parus major","rolling",324,"gamma",0.222459234496198,0.000652896143253479,9.15911098278303e-05
+"second","great_tit","Parus major","rolling",324,"local",0.222235630883874,-0.000352602486731302,9.15911098278303e-05
+"second","great_tit","Parus major","rolling",324,"lognormal",0.222305399652288,-3.86498379669753e-05,9.15911098278303e-05
+"second","great_tit","Parus major","rolling",324,"no_shrink",0.222300870681084,-5.90237853761444e-05,9.15911098278303e-05
+"second","great_tit","Parus major","rolling",324,"static_gamma",0.222353463574641,0.000177518506086494,9.15911098278303e-05
+"second","great_tit","Parus major","rolling",324,"static_transfer",0.222151300353999,-0.000732344873542123,9.15911098278303e-05
+"second","great_tit","Parus major","rolling",324,"transfer",0.222313991719964,0,9.15911098278303e-05
+"first","tawny_owl","Strix aluco","rolling",59,"adaptive",3.02642735889836,-0.00701983258327044,0.000199906494571835
+"first","tawny_owl","Strix aluco","rolling",59,"exponential",3.24599209452604,0.0610967976715714,0.000199906494571835
+"first","tawny_owl","Strix aluco","rolling",59,"flat_gamma",3.07444882582053,0.00870935086392921,0.000199906494571835
+"first","tawny_owl","Strix aluco","rolling",59,"flat_transfer",3.06610271325893,0.00601099920624482,0.000199906494571835
+"first","tawny_owl","Strix aluco","rolling",59,"gamma",3.05457635476229,0.00226020949460637,0.000199906494571835
+"first","tawny_owl","Strix aluco","rolling",59,"local",3.01433703154878,-0.0110589295044272,0.000199906494571835
+"first","tawny_owl","Strix aluco","rolling",59,"lognormal",3.0153149715794,-0.0107310184869047,0.000199906494571835
+"first","tawny_owl","Strix aluco","rolling",59,"no_shrink",3.04580036884778,-0.00061461790294226,0.000199906494571835
+"first","tawny_owl","Strix aluco","rolling",59,"static_gamma",3.06481838372439,0.00559446247522666,0.000199906494571835
+"first","tawny_owl","Strix aluco","rolling",59,"static_transfer",3.05969785633092,0.00393028482298419,0.000199906494571835
+"first","tawny_owl","Strix aluco","rolling",59,"transfer",3.04767237228326,0,0.000199906494571835
+"fresh","northern_spotted_owl","Strix occidentalis caurina","rolling",394,"adaptive",4.07450641781826,0.00100560979015019,0.000517424924620024
+"fresh","northern_spotted_owl","Strix occidentalis caurina","rolling",394,"exponential",4.12325975502731,0.0128176985911218,0.000517424924620024
+"fresh","northern_spotted_owl","Strix occidentalis caurina","rolling",394,"flat_gamma",4.12069567220391,0.0122034292094535,0.000517424924620024
+"fresh","northern_spotted_owl","Strix occidentalis caurina","rolling",394,"flat_transfer",4.07522656312295,0.00118214503509395,0.000517424924620024
+"fresh","northern_spotted_owl","Strix occidentalis caurina","rolling",394,"gamma",4.12408776395039,0.0130158989692564,0.000517424924620024
+"fresh","northern_spotted_owl","Strix occidentalis caurina","rolling",394,"local",4.06860035569606,-0.000444550562917811,0.000517424924620024
+"fresh","northern_spotted_owl","Strix occidentalis caurina","rolling",394,"lognormal",4.07603718870151,0.00138078583842249,0.000517424924620024
+"fresh","northern_spotted_owl","Strix occidentalis caurina","rolling",394,"no_shrink",4.06928065000214,-0.000277298217888244,0.000517424924620024
+"fresh","northern_spotted_owl","Strix occidentalis caurina","rolling",394,"static_gamma",4.1204763843199,0.0121508596035047,0.000517424924620024
+"fresh","northern_spotted_owl","Strix occidentalis caurina","rolling",394,"static_transfer",4.0734355803515,0.000742991024978767,0.000517424924620024
+"fresh","northern_spotted_owl","Strix occidentalis caurina","rolling",394,"transfer",4.07040905427447,0,0.000517424924620024
+"second","barred_owl","Strix varia","rolling",23,"adaptive",18.9104503916613,0.00181805139129143,0
+"second","barred_owl","Strix varia","rolling",23,"exponential",17.8708179230249,-0.0562510514248342,0
+"second","barred_owl","Strix varia","rolling",23,"flat_gamma",18.8760702210168,0,0
+"second","barred_owl","Strix varia","rolling",23,"flat_transfer",18.8760702210168,0,0
+"second","barred_owl","Strix varia","rolling",23,"gamma",18.8760702210168,0,0
+"second","barred_owl","Strix varia","rolling",23,"local",18.8332136997465,-0.00227558195609112,0
+"second","barred_owl","Strix varia","rolling",23,"lognormal",19.1528143784,0.0144492684947267,0
+"second","barred_owl","Strix varia","rolling",23,"no_shrink",18.8760702210168,0,0
+"second","barred_owl","Strix varia","rolling",23,"static_gamma",18.8760702210168,0,0
+"second","barred_owl","Strix varia","rolling",23,"static_transfer",18.8760702210168,0,0
+"second","barred_owl","Strix varia","rolling",23,"transfer",18.8760702210168,0,0
+"first","tree_swallow","Tachycineta bicolor","rolling",66,"adaptive",9.288005287679,0.00872562489411077,-0.00072871057864793
+"first","tree_swallow","Tachycineta bicolor","rolling",66,"exponential",9.22051613079416,0.00147003628405351,-0.00072871057864793
+"first","tree_swallow","Tachycineta bicolor","rolling",66,"flat_gamma",9.24335577071946,0.00393732904997091,-0.00072871057864793
+"first","tree_swallow","Tachycineta bicolor","rolling",66,"flat_transfer",9.24193459878036,0.00378416021909345,-0.00072871057864793
+"first","tree_swallow","Tachycineta bicolor","rolling",66,"gamma",9.20900883107104,0.000222303353639597,-0.00072871057864793
+"first","tree_swallow","Tachycineta bicolor","rolling",66,"local",9.21852128768441,0.00125395926303862,-0.00072871057864793
+"first","tree_swallow","Tachycineta bicolor","rolling",66,"lognormal",9.30823523204412,0.0108799994838213,-0.00072871057864793
+"first","tree_swallow","Tachycineta bicolor","rolling",66,"no_shrink",9.20692054759402,-4.4629395856699e-06,-0.00072871057864793
+"first","tree_swallow","Tachycineta bicolor","rolling",66,"static_gamma",9.23474393074962,0.00300845301545571,-0.00072871057864793
+"first","tree_swallow","Tachycineta bicolor","rolling",66,"static_transfer",9.24130993980759,0.00371682180417243,-0.00072871057864793
+"first","tree_swallow","Tachycineta bicolor","rolling",66,"transfer",9.20696163752419,0,-0.00072871057864793
+"fresh","Ruzi2022","Zanthoxylum_ekmanii","rolling",18,"adaptive",0.000374661997515243,-0.0324454005584234,0
+"fresh","Ruzi2022","Zanthoxylum_ekmanii","rolling",18,"exponential",0.000385159049834173,-0.00430732775248432,0
+"fresh","Ruzi2022","Zanthoxylum_ekmanii","rolling",18,"flat_gamma",0.000386818056098644,0,0
+"fresh","Ruzi2022","Zanthoxylum_ekmanii","rolling",18,"flat_transfer",0.000386818056098644,0,0
+"fresh","Ruzi2022","Zanthoxylum_ekmanii","rolling",18,"gamma",0.000386818056098644,0,0
+"fresh","Ruzi2022","Zanthoxylum_ekmanii","rolling",18,"local",0.000389601059673643,0.00714321356653946,0
+"fresh","Ruzi2022","Zanthoxylum_ekmanii","rolling",18,"lognormal",0.000373435414628161,-0.0358365622173469,0
+"fresh","Ruzi2022","Zanthoxylum_ekmanii","rolling",18,"no_shrink",0.000386818056098644,0,0
+"fresh","Ruzi2022","Zanthoxylum_ekmanii","rolling",18,"static_gamma",0.000390935342437666,0.0105318856907362,0
+"fresh","Ruzi2022","Zanthoxylum_ekmanii","rolling",18,"static_transfer",0.000390935342437666,0.0105318856907362,0
+"fresh","Ruzi2022","Zanthoxylum_ekmanii","rolling",18,"transfer",0.000386818056098644,0,0

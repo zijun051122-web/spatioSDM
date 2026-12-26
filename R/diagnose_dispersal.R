@@ -7,11 +7,11 @@
 #
 # 统一用公里比较栅格上的距离与年度核。
 .distance_km_raster <- function(template, occupied_bin) {
-  s <- occupied_bin
-  v <- terra::values(s, mat = FALSE)
-  v[is.na(v) | v <= 0] <- NA       # 只有占据像元是有值的源
-  terra::values(s) <- v
-  terra::distance(s, unit = "km")
+  v <- terra::values(occupied_bin, mat = FALSE)
+  cells <- which(v > 0)
+  if (!length(cells)) return(terra::setValues(terra::rast(template), Inf))
+  pts <- terra::vect(terra::xyFromCell(occupied_bin, cells), crs = terra::crs(template))
+  terra::distance(template, pts, unit = "km", method = "haversine")
 }
 
 # 基于 F50 的透明分类（阈值是【临时】的，需经合成实验校准，见本文件末尾说明）。
@@ -36,7 +36,7 @@
 #' 并区分 **binary saturation**（二值结果不再变化）与 **probability saturation**
 #' （二值相同但概率面仍有差异）。
 #'
-#' 支持 exponential / gamma / weibull / log-normal 四个核（通过
+#' 支持 exponential / gamma / weibull / log-normal / shared-rate（通过
 #' [dispersal_kernel_spec()] 与 [kernel_survival()] 统一查询）。`kernel = "exponential"`
 #' 时与 megaSDM 官方多年 Gamma 累计严格一致。
 #'
@@ -46,8 +46,8 @@
 #' @param rate 数值。**年均**扩散距离 `E[D_annual]`（km/年）。与地图尺度一致。
 #'   传入 `spec` 时可省略。
 #' @param elapsed_years 数值。从 `current` 到 `future` 的间隔年数（>= 1）。
-#' @param kernel 字符串。`"exponential"` / `"gamma"` / `"weibull"` / `"log-normal"`。
-#'   非 exponential 核需相应给出 `shape`（gamma/weibull）或 `sigma`（log-normal）。
+#' @param kernel 字符串。`"exponential"` / `"gamma"` / `"weibull"` / `"log-normal"` / `"shared-rate"`。
+#'   非 exponential 核需相应给出 `shape`（gamma/weibull/shared-rate）或 `sigma`（log-normal）。
 #' @param suitability_threshold 数值。把 `future` 二值化的阈值：`future >= 该值`
 #'   视为适生。默认 0.5。
 #' @param reach_probabilities 数值向量。需要报告的到达概率档位，默认
@@ -57,7 +57,7 @@
 #'   [dispersal_diagnostics()] 说明）。默认 `TRUE`。
 #' @param spec 可选的 [dispersal_kernel_spec()] 对象。给定后忽略 `rate`/`kernel`/`shape`/`sigma`。
 #' @param shape,sigma 传给 [dispersal_kernel_spec()] 的尾部形状参数
-#'   （gamma/weibull 用 `shape`，log-normal 用 `sigma`）。
+#'   （gamma/weibull/shared-rate 用 `shape`，log-normal 用 `sigma`）。
 #'
 #' @return 一个列表，含：
 #'   \itemize{
@@ -69,7 +69,8 @@
 #'       `min/q25/median/q75/q90/q95/max`。
 #'     \item `fraction_reachable`：默认 `p10/p50/p90`，即 `P_i >= p` 的候选占比。
 #'     \item `saturation_index_q95` = `d50 / Q95(d)`；`saturation_index_max` = `d50 / max(d)`。
-#'     \item `binary_saturation`：`F50 == 1` 时为 `TRUE`（二值结果不再随 rate 变化）。
+#'     \item `binary_saturation`：`F50 == 1` 时为 `TRUE`（固定其他条件，年率继续升高不改变二值结果）。
+#'     \item `fraction_reachable_bounds`：各判定阈值下候选可达比例的数值上下界。
 #'     \item `classification`：基于 `F50` 的标签（`classify = TRUE` 时）。
 #'     \item `candidate_distances_km`：候选距离向量。
 #'     \item `candidate_reach_probabilities`：逐候选到达概率向量。
@@ -107,12 +108,11 @@ dispersal_diagnostics <- function(current, future, rate = NULL, elapsed_years,
     }
   }
   rate <- spec$annual_mean
-  if (!is.numeric(elapsed_years) || length(elapsed_years) != 1 || elapsed_years <= 0) {
+  if (!is.numeric(elapsed_years) || length(elapsed_years) != 1 ||
+      !is.finite(elapsed_years) || elapsed_years <= 0) {
     stop("`elapsed_years` must be a single positive number.")
   }
-  if (!is.numeric(suitability_threshold) || length(suitability_threshold) != 1) {
-    stop("`suitability_threshold` must be a single number.")
-  }
+  .check_habitat_threshold(suitability_threshold)
   if (!is.numeric(reach_probabilities) || !length(reach_probabilities) ||
       any(!is.finite(reach_probabilities)) || any(reach_probabilities <= 0) ||
       any(reach_probabilities >= 1)) {
@@ -121,7 +121,7 @@ dispersal_diagnostics <- function(current, future, rate = NULL, elapsed_years,
 
   future <- future[[1]]
   occ_bin <- .as_binary_raster(current, future)         # 0/1，对齐到 future 网格
-  is_occ  <- terra::values(occ_bin, mat = FALSE) > 0
+  is_occ  <- terra::values(occ_bin, mat = FALSE) %in% TRUE
   is_suit <- terra::values(future, mat = FALSE) >= suitability_threshold
   is_cand <- is_suit & !is_occ
   is_cand[is.na(is_cand)] <- FALSE
@@ -140,29 +140,43 @@ dispersal_diagnostics <- function(current, future, rate = NULL, elapsed_years,
   terra::values(cand_rast) <- vv
   names(cand_rast) <- "candidate_distance_km"
 
-  myk <- multi_year_kernel(spec, elapsed_years)
+  myk <- multi_year_kernel(.unit_kernel(spec), elapsed_years)
   empty <- n_cand == 0
   if (empty) {
     warning("No colonization candidates (future-suitable cells outside the current range).",
             call. = FALSE)
     dv <- numeric(0); Pi <- numeric(0)
   } else {
-    Pi <- kernel_survival(dv, spec, elapsed_years)
+    Pi <- myk$survival_fn(dv / rate)
   }
 
   q <- function(x, p) if (length(x)) stats::quantile(x, p, names = FALSE) else NA_real_
   # d_p：满足 P(S_n >= d_p) = p 的距离，取自多年累计分布（exact 或 fft）。
-  dq <- function(p) myk$quantile(p)
+  dq <- function(p) rate * myk$quantile(p)
+  fraction <- function(p) {
+    if (empty) return(NA_real_)
+    cutoff <- myk$quantile(p)
+    if (cutoff == 0) mean(dv == 0) else mean(dv / cutoff <= rate)
+  }
 
   rp <- reach_probabilities
   reach_distance <- stats::setNames(lapply(rp, dq), paste0("d", rp * 100))
-  Fp <- stats::setNames(lapply(rp, function(p) if (empty) NA_real_ else mean(Pi >= p)),
-                        paste0("p", rp * 100))
+  Fp <- stats::setNames(lapply(rp, fraction), paste0("p", rp * 100))
+  # A cell whose interval straddles the gate cannot be certified at this grid size.
+  limits <- if (empty || myk$method == "exact") NULL else myk$survival_bounds(dv / rate)
+  fraction_bounds <- do.call(rbind, lapply(rp, function(p) {
+    if (is.null(limits)) {
+      f <- fraction(p)
+      return(data.frame(threshold = p, lower = f, upper = f, unresolved = 0L))
+    }
+    data.frame(threshold = p, lower = mean(limits[, 1] >= p), upper = mean(limits[, 2] >= p),
+               unresolved = sum(limits[, 1] < p & limits[, 2] >= p))
+  }))
 
   d50 <- dq(0.5)
   si95 <- if (empty) NA_real_ else d50 / q(dv, 0.95)
   simax <- if (empty) NA_real_ else d50 / max(dv)
-  F50 <- if (empty) NA_real_ else mean(Pi >= 0.5)
+  F50 <- fraction(0.5)
 
   out <- list(
     rate = rate,
@@ -185,6 +199,7 @@ dispersal_diagnostics <- function(current, future, rate = NULL, elapsed_years,
       q90 = q(Pi, 0.90), q95 = q(Pi, 0.95), max = if (empty) NA_real_ else max(Pi)
     ),
     fraction_reachable = Fp,
+    fraction_reachable_bounds = fraction_bounds,
 
     saturation_index_q95 = si95,
     saturation_index_max = simax,

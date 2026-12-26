@@ -22,18 +22,19 @@ dispersal_uncertainty_spec(
 \arguments{
 \item{type}{字符串。见上。}
 
-\item{annual_mean}{数值。\code{type = "fixed"} 时的常数。}
+\item{annual_mean}{有限正数。\code{type = "fixed"} 时的常数。}
 
-\item{values}{数值向量。\code{type = "samples"} 的经验样本（正值）。}
+\item{values}{非空、有限正数向量。经验样本可包含重复值，单值样本每次抽取均返回该值。}
 
-\item{meanlog, sdlog}{数值。\code{type = "lognormal"} 的对数均值/标准差（与 \code{median} 二选一）。}
+\item{meanlog, sdlog}{对数正态的有限对数均值与正标准差。与分位数输入二选一。}
 
-\item{median, q05, q95}{数值。\code{type = "lognormal"} 的分位数输入；
-由 \code{median}（必需）与 \code{q05}、\code{q95}（至少其一）反解 \code{sdlog}。}
+\item{median, q05, q95}{有限正分位数。提供中位数及至少一个尾部分位数，
+并满足 \code{q05 < median < q95}（按已提供项）。若两端均给出，以中位数定位、
+以两端对数差估计标准差，只有对数对称时才能精确匹配全部三个分位数。}
 
-\item{mean, sd}{数值。\code{type = "normal_truncated_positive"} 的均值/标准差。}
+\item{mean, sd}{正截断正态的截断前均值与正标准差。Gamma 分布使用正均值 \code{mean}。}
 
-\item{shape}{数值。\code{type = "gamma"} 的形状（与 \code{mean} 配合）。}
+\item{shape}{有限正数。\code{type = "gamma"} 的形状（与 \code{mean} 配合）。}
 
 \item{evidence}{字符串。该分布的证据等级，默认 \code{"unspecified"}。取值
 \code{"A"}（原始经验样本）/ \code{"B"}（多个已发表估计）/ \code{"C"}（仅已发表区间）/

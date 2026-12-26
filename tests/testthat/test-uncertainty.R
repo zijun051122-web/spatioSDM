@@ -21,6 +21,116 @@ test_that("invalid rate inputs are rejected", {
                "positive")
 })
 
+test_that("rate survival includes atoms, duplicate samples and threshold equality", {
+  fixed <- dispersal_uncertainty_spec("fixed", annual_mean = 2)
+  samp <- dispersal_uncertainty_spec("samples", values = c(2, 4, 1, 2))
+  x <- c(-Inf, 0, 1, 2, 3, 4, Inf, NA_real_)
+  expect_equal(.rate_survival(fixed, x), c(1, 1, 1, 1, 0, 0, 0, NA))
+  expect_equal(.rate_survival(samp, x), c(1, 1, 1, .75, .25, .25, 0, NA))
+  d <- 2 * stats::qgamma(.5, shape = 4)
+  expect_equal(.accessibility_prob_analytic(fixed, d, 4), 1)
+  expect_equal(.accessibility_prob_analytic(samp, d, 4), .75)
+  for (value in c(4, 4.5)) {
+    one <- dispersal_uncertainty_spec("samples", values = value)
+    expect_identical(sample_dispersal_rates(one, 25, seed = 0), rep(value, 25))
+  }
+})
+
+test_that("the Monte Carlo gate includes a rate equal to the critical value", {
+  d <- make_u(1, nx = 3)
+  critical <- 5 / stats::qgamma(.5, shape = 2)
+  exact <- dispersal_uncertainty_spec("fixed", annual_mean = critical)
+  lower <- dispersal_uncertainty_spec("fixed", annual_mean = critical * (1 - 1e-12))
+  one <- dispersal_uncertainty(d$cur, d$fut, exact, 2, n_sim = 3)
+  expect_equal(one$saturation_probability, 1)
+  expect_true(all(terra::values(one$reach_probability_sd) == 0))
+  expect_equal(dispersal_uncertainty(d$cur, d$fut, lower, 2, n_sim = 3)$saturation_probability, 0)
+  two <- dispersal_uncertainty(d$cur, c(d$cur, d$fut), exact, 2, n_sim = 3)
+  expect_equal(two$saturation_probability, 1)
+})
+
+test_that("continuous rate tails preserve small probabilities and missing values", {
+  ln <- dispersal_uncertainty_spec("lognormal", meanlog = 0, sdlog = 1)
+  gm <- dispersal_uncertainty_spec("gamma", mean = 1, shape = 1)
+  tn <- dispersal_uncertainty_spec("normal_truncated_positive", mean = 0, sd = 1)
+  for (spec in list(ln, gm, tn)) {
+    expect_equal(.rate_survival(spec, c(-1, 0, Inf, NA_real_)), c(1, 1, 0, NA))
+    expect_equal(.rate_survival(spec, numeric()), numeric())
+    expect_equal(.rate_survival(spec, spec$summary$median), .5)
+  }
+  expect_equal(log(.rate_survival(ln, exp(10))), stats::pnorm(10, lower.tail = FALSE, log.p = TRUE))
+  expect_equal(log(.rate_survival(gm, 100)), -100)
+  expect_equal(log(.rate_survival(tn, 10)), log(2) + stats::pnorm(10, lower.tail = FALSE, log.p = TRUE))
+})
+
+test_that("truncation far in the normal tail yields valid quantiles and draws", {
+  tn <- dispersal_uncertainty_spec("normal_truncated_positive", mean = -40, sd = 1)
+  # For the residual x > 0 the unnormalised density is exp(-40*x - x^2/2).
+  f <- function(x) exp(-40 * x - x^2 / 2)
+  z <- stats::integrate(f, 0, Inf, rel.tol = 1e-11)$value
+  m <- stats::integrate(function(x) x * f(x), 0, Inf, rel.tol = 1e-11)$value / z
+  expect_equal(tn$summary$mean, m, tolerance = 1e-8)
+  expect_equal(.rate_survival(tn, .02), stats::integrate(f, .02, Inf, rel.tol = 1e-11)$value / z)
+  q <- unname(unlist(tn$summary[c("q05", "median", "q95")]))
+  expect_equal(.rate_survival(tn, q), c(.95, .5, .05))
+  expect_equal(.uncertainty_cdf(tn)(q), c(.05, .5, .95))
+  drew <- sample_dispersal_rates(tn, 10000, seed = 51)
+  expect_length(drew, 10000)
+  expect_true(all(is.finite(drew) & drew > 0))
+  expect_lt(abs(mean(drew) - m), .002)
+})
+
+test_that("rate and simulation parameters must be valid before propagation", {
+  for (x in list(NA_real_, NaN, Inf, numeric(), c(1, 2), "2")) {
+    expect_error(dispersal_uncertainty_spec("fixed", annual_mean = x), "annual_mean")
+    expect_error(dispersal_uncertainty_spec("lognormal", meanlog = 1, sdlog = x), "sdlog")
+    expect_error(dispersal_uncertainty_spec("gamma", mean = 2, shape = x), "shape")
+    expect_error(dispersal_uncertainty_spec("normal_truncated_positive", mean = x, sd = 1), "mean")
+  }
+  for (x in list(numeric(), c(1, NA_real_), c(1, Inf), matrix(1), "2")) {
+    expect_error(dispersal_uncertainty_spec("samples", values = x), "values")
+  }
+  expect_error(dispersal_uncertainty_spec("lognormal", meanlog = 1, sdlog = 0), "sdlog")
+  expect_error(dispersal_uncertainty_spec("lognormal", median = 1, q05 = 2, q95 = 4), "q05")
+  expect_error(dispersal_uncertainty_spec("lognormal", median = 1, q95 = Inf), "q95")
+  expect_error(dispersal_uncertainty_spec("lognormal", median = 1, meanlog = 0, sdlog = 1), "either")
+  d <- make_u(1, nx = 3)
+  s <- dispersal_uncertainty_spec("fixed", annual_mean = 1)
+  for (x in list(numeric(), 1.5, Inf, NA_real_, c(1, 2), 2^31)) {
+    expect_error(sample_dispersal_rates(s, x), "integer")
+    expect_error(sample_dispersal_rates(s, 1, seed = x), "seed")
+    expect_error(dispersal_uncertainty(d$cur, d$fut, s, 1, n_sim = x), "n_sim")
+  }
+  for (x in list(numeric(), 1.5, Inf, NA_real_, 0)) {
+    expect_error(dispersal_uncertainty(d$cur, d$fut, s, x), "elapsed_years")
+  }
+  expect_error(dispersal_uncertainty(d$cur, d$fut, s, 1, seed = 1.5), "seed")
+  expect_error(dispersal_uncertainty(d$cur, d$fut, s, 1, suitability_threshold = -1), "threshold")
+  expect_error(dispersal_uncertainty(d$cur, d$fut, s, 1, store_probability_draws = NA), "draws")
+})
+
+test_that("zero sources give no access and zero candidates have undefined saturation", {
+  d <- make_u(1, nx = 3)
+  s <- dispersal_uncertainty_spec("fixed", annual_mean = 10)
+  empty <- d$cur * 0
+  none <- dispersal_uncertainty(empty, d$fut, s, 1, n_sim = 3, store_probability_draws = TRUE)
+  expect_equal(none$n_candidates, 1)
+  expect_true(all(terra::values(none$accessibility_probability) == 0))
+  expect_equal(none$probability_draws, matrix(0, 3, 1))
+  expect_equal(none$saturation_probability, 0)
+  expect_equal(none$classification_probability[["strongly limited"]], 1)
+  expect_true(all(is.na(none$range_metrics$mean[-1])))
+
+  expect_warning(full <- dispersal_uncertainty(d$cur, d$cur, s, 1, n_sim = 3,
+                                              store_probability_draws = TRUE), "No colonization")
+  expect_equal(full$n_candidates, 0)
+  expect_true(all(terra::values(full$accessibility_probability) == 0))
+  expect_equal(dim(full$probability_draws), c(3L, 0L))
+  expect_identical(full$saturation_probability, NA_real_)
+  expect_identical(full$saturation_mcse, NA_real_)
+  expect_true(all(is.na(full$classification_probability)))
+})
+
 # ---- lognormal parameter round-trip (oracle) ---------------------------
 test_that("lognormal median/q05/q95 solve round-trips to < 1e-8", {
   s <- dispersal_uncertainty_spec("lognormal", median = 6, q05 = 3, q95 = 12)
@@ -194,7 +304,7 @@ test_that("multi-timepoint trajectory matches an independent recursive reference
   s2 <- r; terra::values(s2) <- 0; s2[terra::cellFromRowCol(r, cc, cc + 30)] <- 1   # 150 km
   fut3 <- c(s1, s1, s2)   # 层 1 = 占位（trajectory 只用 future[[k+1]]），层 2 = t1, 层 3 = t2
 
-  rate <- 6; dt <- 50
+  rate <- 6; dt <- 20   # d50 ~ 118 km. Only the new source can reach 150 km.
   unc <- dispersal_uncertainty_spec("fixed", annual_mean = rate)
   res <- dispersal_uncertainty(cur, fut3, unc, elapsed_years = c(dt, dt),
                                n_sim = 4, seed = 1)
@@ -223,29 +333,31 @@ test_that("multi-timepoint trajectory matches an independent recursive reference
 
   # 显式验证递推：第 2 步的源必须包含第 1 步新增的像元（即 occ1 ⊃ occ0）
   expect_true(any(reach1))                 # 第 1 步确实新增了像元
-  expect_true(all(which(occ1) %in% which(occ1)))   # 占位断言（occ1 自洽）
+  expect_true(any(reach2))
+  expect_false(any(manual_reach(occ0, s2, rate, dt)))
   expect_gt(sum(occ1), sum(occ0))
 })
 
 # ---- PART 4.1: one latent rate per trajectory --------------------------
 test_that("a trajectory uses ONE rate draw, not a fresh draw per step", {
-  # 用两点 rate 分布；若每步重抽，占用概率会出现 0/0.5/1 的混叠。
-  # 每个轨迹一个 rate -> 每步占用概率 ∈ {0,1}（给定 draw），且跨步单调一致。
+  # 10 年内只有高速率能跨越 50 km。逐步重抽将使两步的新增数不再逐轨迹相同。
   r <- terra::rast(nrows = 81, ncols = 81, xmin = 0, xmax = 405000,
                    ymin = 0, ymax = 405000, crs = "EPSG:3857")
   cc <- 41
   cur <- r; terra::values(cur) <- 0; cur[terra::cellFromRowCol(r, cc, cc)] <- 1
   s1 <- r; terra::values(s1) <- 0; s1[terra::cellFromRowCol(r, cc, cc + 10)] <- 1
-  fut3 <- c(s1, s1, s1)
+  s2 <- r; terra::values(s2) <- 0; s2[terra::cellFromRowCol(r, cc, cc + 20)] <- 1
+  fut3 <- c(s1, s1, s2)
 
-  # samples 类型只有两个值 -> 每轨迹一个 rate 的语义可用 occupancy ∈{0,1} 验证
   unc <- dispersal_uncertainty_spec("samples", values = c(3, 8))
-  res <- dispersal_uncertainty(cur, fut3, unc, elapsed_years = c(50, 50),
+  res <- dispersal_uncertainty(cur, fut3, unc, elapsed_years = c(10, 10),
                                n_sim = 40, seed = 7)
-  v <- terra::values(res$occupancy_probability, mat = FALSE)
-  expect_true(all(v %in% c(0, 0.5, 1)))          # 每个 step 的均值只能是两个 rate 的平均
-  # 关键是：不能出现 0.25/0.75 这类「每步独立重抽」才会产生的值
-  expect_false(any(abs(v - 0.25) < 1e-9 | abs(v - 0.75) < 1e-9))
+  fast <- as.numeric(sample_dispersal_rates(unc, 40, seed = 7) == 8)
+  expect_true(any(fast == 0) && any(fast == 1))
+  expect_equal(res$accessible_cells_by_step, matrix(fast, 40, 2))
+  v <- terra::values(res$occupancy_probability)
+  expect_equal(unname(colSums(v)), rep(mean(fast), 2))
+  expect_equal(unname(v[which(terra::values(s1) > 0), ]), c(mean(fast), 0))
 })
 
 # ---- kernel restriction (rate uncertainty isolation) -------------------

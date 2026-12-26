@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>多时间步扩散的临界年率与不确定性传播</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; }
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; }
+code span.at { color: #7d9029; }
+code span.bn { color: #40a070; }
+code span.bu { color: #008000; }
+code span.cf { color: #007020; font-weight: bold; }
+code span.ch { color: #4070a0; }
+code span.cn { color: #880000; }
+code span.co { color: #60a0b0; font-style: italic; }
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; }
+code span.do { color: #ba2121; font-style: italic; }
+code span.dt { color: #902000; }
+code span.dv { color: #40a070; }
+code span.er { color: #ff0000; font-weight: bold; }
+code span.ex { }
+code span.fl { color: #40a070; }
+code span.fu { color: #06287e; }
+code span.im { color: #008000; font-weight: bold; }
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; }
+code span.kw { color: #007020; font-weight: bold; }
+code span.op { color: #666666; }
+code span.ot { color: #007020; }
+code span.pp { color: #bc7a00; }
+code span.sc { color: #4070a0; }
+code span.ss { color: #bb6688; }
+code span.st { color: #4070a0; }
+code span.va { color: #19177c; }
+code span.vs { color: #4070a0; }
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; }
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap;
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; }
+code > span.dt { color: #902000; }
+code > span.dv { color: #40a070; }
+code > span.bn { color: #d14; }
+code > span.fl { color: #d14; }
+code > span.ch { color: #d14; }
+code > span.st { color: #d14; }
+code > span.co { color: #888888; font-style: italic; }
+code > span.ot { color: #007020; }
+code > span.al { color: #ff0000; font-weight: bold; }
+code > span.fu { color: #900; font-weight: bold; }
+code > span.er { color: #a61717; background-color: #e3d2d2; }
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">多时间步扩散的临界年率与不确定性传播</h1>
+
+
+
+<p>如果每个时间步都用同一个未知扩散率，是否需要为每次抽样重新推进整张图？
+<code>dispersal_frontier()</code>
+给出的答案是，只要采用二值适生门、最近成熟源及下述留存规则，
+每格每期只需保存一个临界年率。下面证明三个结论。</p>
+<ol style="list-style-type: decimal">
+<li>临界年率递推对每个固定年率复现模型的占据序列，允许生境消失、间隔不等和成熟延迟。</li>
+<li>给定年率分布，可以直接计算占据、定殖、消失和饱和概率，以及占据数方差。
+对于非退化的占据概率，这种积分比独立随机模拟的样本均值有严格更低的均方误差。</li>
+<li>对真实野外预测，能否改进取决于真实过程。本文给出可检验的判据与反例。</li>
+</ol>
+<div id="模型与单步门槛" class="section level2">
+<h2>1 模型与单步门槛</h2>
+<p>在有限网格
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>
+上，观测时点为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mn>0</mn></msub><mo>&lt;</mo><mi>⋯</mi><mo>&lt;</mo><msub><mi>t</mi><mi>T</mi></msub></mrow><annotation encoding="application/x-tex">t_0&lt;\cdots&lt;t_T</annotation></semantics></math>，相邻间隔
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mi>k</mi></msub><mo>=</mo><msub><mi>t</mi><mi>k</mi></msub><mo>−</mo><msub><mi>t</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">n_k=t_k-t_{k-1}</annotation></semantics></math>
+为正整数年。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mi>k</mi></msub><annotation encoding="application/x-tex">H_k</annotation></semantics></math>
+表示第
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+期适宜度不低于固定阈值
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+的像元集合，
+缺测按中断留存处理。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>O</mi><mn>0</mn></msub><annotation encoding="application/x-tex">O_0</annotation></semantics></math>
+是用户给定的成熟源集合。距离
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>d</mi><mrow><mi>j</mi><mi>i</mi></mrow></msub><annotation encoding="application/x-tex">d_{ji}</annotation></semantics></math>
+为像元中心
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>
+到
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+的距离（km），与年率无关，自身距离为零。投影网格换算线性单位，
+经纬网格采用大圆距离。设
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">m\ge0</annotation></semantics></math>
+为成熟所需年数，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>∈</mo><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\tau\in(0,1)</annotation></semantics></math>
+为可达概率阈值。</p>
+<p>给定年率
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">r&gt;0</annotation></semantics></math>（km/年），一个窗口内第
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ℓ</mi><annotation encoding="application/x-tex">\ell</annotation></semantics></math>
+年向外推进的<strong>标量距离预算</strong> 为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>ℓ</mi></msub><mo>=</mo><mi>r</mi><msub><mi>X</mi><mi>ℓ</mi></msub></mrow><annotation encoding="application/x-tex">D_\ell=rX_\ell</annotation></semantics></math>。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>ℓ</mi></msub><annotation encoding="application/x-tex">X_\ell</annotation></semantics></math>
+独立同分布、非负、均值为 1，核形状固定。 这里按一年为时间单位。令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mi>n</mi></msub><mo>=</mo><msubsup><mo>∑</mo><mrow><mi>ℓ</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></msubsup><msub><mi>X</mi><mi>ℓ</mi></msub></mrow><annotation encoding="application/x-tex">Z_n=\sum_{\ell=1}^n X_\ell</annotation></semantics></math>，
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>G</mi><mo accent="true">‾</mo></mover><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">Pr</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>Z</mi><mi>n</mi></msub><mo>≥</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\bar G_n(x)=\Pr(Z_n\ge x)</annotation></semantics></math>。四种标准年度核的真实和分布在正半轴上连续且严格递增。
+令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mi>k</mi></msub><mo>=</mo><mrow><mi mathvariant="normal">sup</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">{</mo><mi>x</mi><mo>:</mo><msub><mover><mi>G</mi><mo accent="true">‾</mo></mover><msub><mi>n</mi><mi>k</mi></msub></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mi>τ</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">q_k=\sup\{x:\bar G_{n_k}(x)\ge\tau\}</annotation></semantics></math>。则</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mrow><mi mathvariant="normal">Pr</mi><mo>⁡</mo></mrow><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><munderover><mo>∑</mo><mrow><mi>ℓ</mi><mo>=</mo><mn>1</mn></mrow><msub><mi>n</mi><mi>k</mi></msub></munderover><msub><mi>D</mi><mi>ℓ</mi></msub><mo>≥</mo><msub><mi>d</mi><mrow><mi>j</mi><mi>i</mi></mrow></msub><mo>∣</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><mi>τ</mi></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>⇔</mo><msub><mover><mi>G</mi><mo accent="true">‾</mo></mover><msub><mi>n</mi><mi>k</mi></msub></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>d</mi><mrow><mi>j</mi><mi>i</mi></mrow></msub><mi>/</mi><mi>r</mi><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mi>τ</mi></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>⇔</mo><msub><mi>d</mi><mrow><mi>j</mi><mi>i</mi></mrow></msub><mi>/</mi><mi>r</mi><mo>≤</mo><msub><mi>q</mi><mi>k</mi></msub></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>⇔</mo><mi>r</mi><mo>≥</mo><msub><mi>c</mi><mrow><mi>k</mi><mo>,</mo><mi>j</mi><mi>i</mi></mrow></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>c</mi><mrow><mi>k</mi><mo>,</mo><mi>j</mi><mi>i</mi></mrow></msub><mo>=</mo><msub><mi>d</mi><mrow><mi>j</mi><mi>i</mi></mrow></msub><mi>/</mi><msub><mi>q</mi><mi>k</mi></msub><mi>.</mi></mtd></mtr></mtable><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\begin{aligned}
+\Pr\!\left(\sum_{\ell=1}^{n_k}D_\ell\ge d_{ji}\mid r\right)\ge\tau
+&amp;\iff \bar G_{n_k}(d_{ji}/r)\ge\tau\\
+&amp;\iff d_{ji}/r\le q_k\\
+&amp;\iff r\ge c_{k,ji},\qquad c_{k,ji}=d_{ji}/q_k .
+\end{aligned}
+\qquad (1)
+</annotation></semantics></math></p>
+<p>最后一步用到了
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mi>k</mi></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">q_k&gt;0</annotation></semantics></math>。若数值生存函数有平台，取最右端可保留等号。
+这一概率只描述能否跨越距离。它没有给出方向、繁殖体落点、建立成功率或观测检出率。</p>
+<p><strong>为什么要累加年度分布？</strong> 设
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>ℓ</mi></msub><annotation encoding="application/x-tex">X_\ell</annotation></semantics></math>
+为形状和率参数均为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a&gt;0</annotation></semantics></math>
+的 Gamma 变量。 由 Gamma 积分，对
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">u\ge0</annotation></semantics></math>，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>E</mi><mo stretchy="false" form="prefix">[</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>u</mi><msub><mi>D</mi><mi>ℓ</mi></msub></mrow></msup><mo stretchy="false" form="postfix">]</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mi>/</mi><mi>r</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>a</mi></msup></mrow><mrow><mi mathvariant="normal">Γ</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><msup><mi>x</mi><mrow><mi>a</mi><mo>−</mo><mn>1</mn></mrow></msup><msup><mi>e</mi><mrow><mi>−</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mi>/</mi><mi>r</mi><mo>+</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mi>x</mi></mrow></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mi>a</mi><mi>/</mi><mi>r</mi></mrow><mrow><mi>a</mi><mi>/</mi><mi>r</mi><mo>+</mo><mi>u</mi></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>a</mi></msup><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>E</mi><mo stretchy="false" form="prefix">[</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>u</mi><mi>r</mi><msub><mi>Z</mi><mi>n</mi></msub></mrow></msup><mo stretchy="false" form="postfix">]</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><munderover><mo>∏</mo><mrow><mi>ℓ</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mi>E</mi><mo stretchy="false" form="prefix">[</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>u</mi><msub><mi>D</mi><mi>ℓ</mi></msub></mrow></msup><mo stretchy="false" form="postfix">]</mo><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mi>a</mi><mi>/</mi><mi>r</mi></mrow><mrow><mi>a</mi><mi>/</mi><mi>r</mi><mo>+</mo><mi>u</mi></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>n</mi><mi>a</mi></mrow></msup><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+E[e^{-uD_\ell}] &amp;=
+\frac{(a/r)^a}{\Gamma(a)}
+\int_0^\infty x^{a-1}e^{-(a/r+u)x}\,dx
+=\left(\frac{a/r}{a/r+u}\right)^a,\\
+E[e^{-u r Z_n}] &amp;=\prod_{\ell=1}^n E[e^{-uD_\ell}]
+=\left(\frac{a/r}{a/r+u}\right)^{na}.
+\end{aligned}
+</annotation></semantics></math></p>
+<p>由非负分布的拉普拉斯变换唯一性，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><msub><mi>Z</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">rZ_n</annotation></semantics></math>
+服从形状
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>a</mi></mrow><annotation encoding="application/x-tex">na</annotation></semantics></math>、率
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>/</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">a/r</annotation></semantics></math>
+的 Gamma 分布。 令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a=1</annotation></semantics></math>
+即年度指数增量，和的方差为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><msup><mi>r</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">nr^2</annotation></semantics></math>。只把单个指数变量的均值放大到
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">nr</annotation></semantics></math>
+会给出
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>n</mi><mn>2</mn></msup><msup><mi>r</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">n^2r^2</annotation></semantics></math>，两者在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n&gt;1</annotation></semantics></math>
+时不同。年度指数的 Gamma 累计与本项目的 <a href="https://doi.org/10.1111/ecog.05450">megaSDM
+基线</a>一致。下文的比较将单个放大指数另列为简化对照。</p>
+</div>
+<div id="定理一逐年率等价的递推" class="section level2">
+<h2>2 定理一：逐年率等价的递推</h2>
+<p>定义
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>O</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O_k(r)</annotation></semantics></math>
+为二值递推在年率
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+下的当期占据集。上期居民若本期适生即可留存。 区间开始时，只有连续占据满
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+年的居民才可向外传播。初始居民已成熟，
+局地消失后再次定殖需重新等待。判定仅在输入年份发生。</p>
+<p>令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mn>0</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">b_0(i)=0</annotation></semantics></math>
+当
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>∈</mo><msub><mi>O</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">i\in O_0</annotation></semantics></math>，其余取
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mi>∞</mi></mrow><annotation encoding="application/x-tex">+\infty</annotation></semantics></math>。对第
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+个区间， 令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>k</mi></msub><annotation encoding="application/x-tex">a_k</annotation></semantics></math>
+为不晚于
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>−</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">t_{k-1}-m</annotation></semantics></math>
+的最后一个观测时点的下标，若不存在则取 0。 定义成熟临界年率
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">u_{k-1}(j)</annotation></semantics></math>
+与占据临界年率
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">b_k(i)</annotation></semantics></math>
+为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mi mathvariant="normal">max</mi><mrow><msub><mi>a</mi><mi>k</mi></msub><mo>≤</mo><mi>h</mi><mo>≤</mo><mi>k</mi><mo>−</mo><mn>1</mn></mrow></munder><msub><mi>b</mi><mi>h</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+u_{k-1}(j)=\max_{a_k\le h\le k-1} b_h(j), \qquad (2)
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><menclose notation="box"><mrow><msub><mi>b</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="left" style="text-align: left"><mrow><mi mathvariant="normal">min</mi><mo>⁡</mo></mrow><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">{</mo><msub><mi>b</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="0.222em"></mspace><munder><mi mathvariant="normal">min</mi><mrow><mi>j</mi><mo>∈</mo><mi>V</mi></mrow></munder><mi mathvariant="normal">max</mi><mo stretchy="false" form="prefix">{</mo><msub><mi>u</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><msub><mi>c</mi><mrow><mi>k</mi><mo>,</mo><mi>j</mi><mi>i</mi></mrow></msub><mo stretchy="false" form="postfix">}</mo><mo stretchy="true" form="postfix">}</mo></mrow><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mi>i</mi><mo>∈</mo><msub><mi>H</mi><mi>k</mi></msub><mo>,</mo></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mi>+</mi><mi>∞</mi><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mi>i</mi><mo>∉</mo><msub><mi>H</mi><mi>k</mi></msub><mi>.</mi></mtd></mtr></mtable></mrow></mrow></menclose><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\boxed{
+b_k(i)=
+\begin{cases}
+\min\!\left\{ b_{k-1}(i),\ \min_{j\in V}\max\{u_{k-1}(j),c_{k,ji}\}\right\},
+ &amp;i\in H_k,\\
++\infty, &amp;i\notin H_k .
+\end{cases}}
+\qquad (3)
+</annotation></semantics></math></p>
+<p><strong>定理。</strong> 对任意正且有限的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+和任意
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>，都有
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>O</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>i</mi><mo>:</mo><msub><mi>b</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mi>r</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">O_k(r)=\{i:b_k(i)\le r\}</annotation></semantics></math>。</p>
+<p><strong>证明。</strong>
+基准年由定义成立。假设结论对所有先前时点成立。若
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>−</mo><mi>m</mi><mo>≥</mo><msub><mi>t</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">t_{k-1}-m\ge t_0</annotation></semantics></math>，
+在区间起点已成熟，等价于从
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>k</mi></msub><annotation encoding="application/x-tex">a_k</annotation></semantics></math>
+至
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k-1</annotation></semantics></math>
+各期均占据。若该日期早于基准年，
+只有从基准年一直留存的初始居民才成熟，同样等价于从
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>k</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a_k=0</annotation></semantics></math>
+起连续占据。 由归纳假设，各期均占据等价于
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+不小于这些临界年率的最大值，得到式 (2)。</p>
+<p>若
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+不适生，则不能占据。若适生，留存的条件是
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≥</mo><msub><mi>b</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">r\ge b_{k-1}(i)</annotation></semantics></math>。
+经
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>
+扩散要同时满足源成熟和式 (1)，即
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≥</mo><mrow><mi mathvariant="normal">max</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">{</mo><msub><mi>u</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><msub><mi>c</mi><mrow><mi>k</mi><mo>,</mo><mi>j</mi><mi>i</mi></mrow></msub><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">r\ge\max\{u_{k-1}(j),c_{k,ji}\}</annotation></semantics></math>。
+因为核随距离单调递减，至少一个成熟源满足条件等价于最近成熟源满足条件。
+在有限集合上，存在一个可行源等价于通过所有源中最小的门槛。
+最后，留存与迁入二者满足其一即可，得到式 (3)。归纳完成。</p>
+<p><strong>推论。</strong>
+固定其他输入，提高年率或增加初始成熟源不会减少任何一期的占据。
+延长成熟期不会增加占据，因为式 (2) 的取最大值区间只会扩大， 式 (3)
+中的最小、最大运算均保序。沿时间方向并无这种保证，栖息地消失可以导致收缩。
+临界值之间的所有年率产生相同二值图，单张饱和图一般无法唯一反推年率。</p>
+<p><strong>实现代价。</strong> 第
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+步有
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>J</mi><mi>k</mi></msub><annotation encoding="application/x-tex">J_k</annotation></semantics></math>
+个可能成熟源、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>I</mi><mi>k</mi></msub><annotation encoding="application/x-tex">I_k</annotation></semantics></math>
+个适生格，最坏需要
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>J</mi><mi>k</mi></msub><msub><mi>I</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(J_k I_k)</annotation></semantics></math>
+次距离比较，另有成熟历史和排序开销。源门槛相同时只计算最近源距离面。
+其他情形按成熟门槛从小到大分块，一旦某格已有的门槛不大于所有剩余源的门槛，
+式 (3) 保证后续源不能降低它。保存各期输出需
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="prefix">|</mo><mi>V</mi><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(T|V|)</annotation></semantics></math>
+空间。 对单个固定年率，大网格直接跑 <code>dispersal_series()</code>
+可能更快。</p>
+</div>
+<div id="定理二共享年率的概率与方差" class="section level2">
+<h2>3 定理二：共享年率的概率与方差</h2>
+<p>令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>
+是整条轨迹共用的随机年率，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">Pr</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>R</mi><mo>≤</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">F(x)=\Pr(R\le x)</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>x</mi><mo>−</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">Pr</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>R</mi><mo>&lt;</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">F(x^-)=\Pr(R&lt;x)</annotation></semantics></math>。
+年度推进变异已经在核内积分。这里的随机性仅代表对年均参数的不确定性。 令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">Pr</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>∈</mo><msub><mi>O</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>R</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">A_k(i)=\Pr(i\in O_k(R))</annotation></semantics></math>。由定理一，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><menclose notation="box"><mrow><msub><mi>A</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">Pr</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>R</mi><mo>≥</mo><msub><mi>b</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mi>F</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>b</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>i</mi><msup><mo stretchy="false" form="postfix">)</mo><mo>−</mo></msup><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow></menclose><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\boxed{A_k(i)=\Pr(R\ge b_k(i))=1-F(b_k(i)^-).} \qquad (4)
+</annotation></semantics></math></p>
+<p>取左极限使恰好等于门槛的样本计入可达。固定值和经验分布尤其需要这一点。
+在同一格，相邻期占据事件都是年率轴上的上半直线，故必有一个包含另一个。
+因此新定殖与局地消失的无条件概率分别为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">max</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>A</mi><mi>k</mi></msub><mo>−</mo><msub><mi>A</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\max(A_k-A_{k-1},0)</annotation></semantics></math>
+与
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">max</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>A</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>−</mo><msub><mi>A</mi><mi>k</mi></msub><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\max(A_{k-1}-A_k,0)</annotation></semantics></math>，均逐格计算。
+若
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mi>k</mi></msub><annotation encoding="application/x-tex">H_k</annotation></semantics></math>
+非空，所有当期适生格同时达到占据的临界值为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">max</mi><mo>⁡</mo></mrow><mrow><mi>i</mi><mo>∈</mo><msub><mi>H</mi><mi>k</mi></msub></mrow></msub><msub><mi>b</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\max_{i\in H_k} b_k(i)</annotation></semantics></math>，
+其概率直接代入式 (4)。空适生集的饱和指标报告 NA。</p>
+<p>固定一期，将
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+个格按临界值从小到大排列，记指示变量
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>I</mi><mi>i</mi></msub><annotation encoding="application/x-tex">I_i</annotation></semantics></math>、概率
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>i</mi></msub><mo>=</mo><mi>E</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>I</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">p_i=E[I_i]</annotation></semantics></math>，
+总占据数
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>I</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">K=\sum_i I_i</annotation></semantics></math>。当
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>&lt;</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">i&lt;j</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>i</mi></msub><msub><mi>I</mi><mi>j</mi></msub><mo>=</mo><msub><mi>I</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">I_i I_j=I_j</annotation></semantics></math>，故
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">v</mi></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>I</mi><mi>i</mi></msub><mo>,</mo><msub><mi>I</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>p</mi><mi>j</mi></msub><mo>−</mo><msub><mi>p</mi><mi>i</mi></msub><msub><mi>p</mi><mi>j</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>p</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><msub><mi>p</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">\mathrm{Cov}(I_i,I_j)=p_j-p_i p_j=(1-p_i)p_j</annotation></semantics></math>。由期望线性性与方差展开，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false" form="prefix">[</mo><mi>K</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>p</mi><mi>i</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><menclose notation="box"><mrow><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>K</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>p</mi><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">[</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>p</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>2</mn><munder><mo>∑</mo><mrow><mi>i</mi><mo>&lt;</mo><mi>j</mi></mrow></munder><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>p</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow></menclose><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>5</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+E[K]=\sum_i p_i,\qquad
+\boxed{\mathrm{Var}(K)=\sum_j p_j\left[(1-p_j)+2\sum_{i&lt;j}(1-p_i)\right].} \qquad (5)
+</annotation></semantics></math></p>
+<p>这解释了为什么不能把各格视作独立伯努利样本。式 (5)
+在排序后用前缀和线性计算。
+例如两个同门槛像元均有一半机会通过，则总数只取 0 和 2，方差为
+1，忽略协方差会得到 0.5。</p>
+</div>
+<div id="定理三可证明的优势和失效条件" class="section level2">
+<h2>4 定理三：可证明的优势和失效条件</h2>
+<p><strong>积分误差。</strong> 对单格真实的模型积分
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>，令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>A</mi><mo accent="true">̂</mo></mover><mi>M</mi></msub><annotation encoding="application/x-tex">\widehat A_M</annotation></semantics></math>
+为从同一年率分布 独立抽取
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>
+条轨迹后取指示变量均值。由于每条指示变量均为均值
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+的伯努利变量，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false" form="prefix">[</mo><mo stretchy="false" form="prefix">(</mo><msub><mover><mi>A</mi><mo accent="true">̂</mo></mover><mi>M</mi></msub><mo>−</mo><mi>A</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi></mrow><mo stretchy="false" form="prefix">(</mo><msub><mover><mi>A</mi><mo accent="true">̂</mo></mover><mi>M</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>1</mn><msup><mi>M</mi><mn>2</mn></msup></mfrac><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>M</mi></munderover><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><menclose notation="box"><mfrac><mrow><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo></mrow><mi>M</mi></mfrac></menclose><mi>.</mi><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>6</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+E[(\widehat A_M-A)^2]
+=\mathrm{Var}(\widehat A_M)
+=\frac{1}{M^2}\sum_{j=1}^M A(1-A)
+=\boxed{\frac{A(1-A)}{M}}. \qquad (6)
+</annotation></semantics></math></p>
+<p>式 (4) 在给定年率分布与临界值下直接求值，抽样误差为零。 对有限
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>
+且
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>A</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0&lt;A&lt;1</annotation></semantics></math>
+时严格改进，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">A=0</annotation></semantics></math>
+或
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>
+时打平。 同理，估算期望占据数时可消除的均方误差为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>K</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>M</mi></mrow><annotation encoding="application/x-tex">\mathrm{Var}(K)/M</annotation></semantics></math>。
+这没有消除有限原始样本、错误初始源、核形状误设、FFT
+或浮点计算带来的误差。</p>
+<p><strong>预测误差。</strong> 对某个二元结局
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math>，给定输入后的真实概率为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>η</mi><annotation encoding="application/x-tex">\eta</annotation></semantics></math>。
+任取预测
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>，条件
+Brier 风险满足</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>η</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>z</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>η</mi><mo stretchy="false" form="postfix">)</mo><msup><mi>z</mi><mn>2</mn></msup></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>η</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>η</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo>−</mo><mi>η</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>q</mi><mo>−</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>q</mi><mo>+</mo><mi>p</mi><mo>−</mo><mn>2</mn><mi>η</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mtd></mtr></mtable><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>7</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\begin{aligned}
+L(z)&amp;=\eta(1-z)^2+(1-\eta)z^2\\
+&amp;=\eta(1-\eta)+(z-\eta)^2,\\
+L(q)-L(p)&amp;=(q-p)(q+p-2\eta).
+\end{aligned}
+\qquad (7)
+</annotation></semantics></math></p>
+<p>若目标是模型内占据，年率分布正确且
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">\eta=A</annotation></semantics></math>，则相对任一固定年率的二值预测
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">z\in\{0,1\}</annotation></semantics></math>，式
+(4) 严格减少
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo>−</mo><mi>A</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(z-A)^2</annotation></semantics></math>
+的风险，只要
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>≠</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">z\ne A</annotation></semantics></math>。
+若目标是跨越给定距离且年度增量确实独立指数，取
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+为 Gamma 尾概率，
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+为单个放大指数尾概率，优势同样等于
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>q</mi><mo>−</mo><mi>p</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(q-p)^2</annotation></semantics></math>。
+若实际过程不明，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>η</mi><mo>−</mo><mi>p</mi><mo stretchy="false" form="prefix">|</mo><mo>&lt;</mo><mo stretchy="false" form="prefix">|</mo><mi>q</mi><mo>−</mo><mi>p</mi><mo stretchy="false" form="prefix">|</mo><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">|\eta-p|&lt;|q-p|/2</annotation></semantics></math>
+是严格改进的充分条件，直接由三角不等式得到。 当
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mi>q</mi><mo>≠</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">\eta=q\ne p</annotation></semantics></math>
+时结论反转。野外首次检出需要另行估计和验证。</p>
+<p><strong>成熟期的可检验条件。</strong>
+对同一固定年率，记即时成熟与延迟成熟预测的差集为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><msub><mi>O</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>r</mi><mo>;</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>\</mo><msub><mi>O</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>r</mi><mo>;</mo><mi>m</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">D=O_k(r;0)\setminus O_k(r;m)</annotation></semantics></math>。由定理一的推论，反向差集为空。
+在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>
+内即时模型预测 1 而延迟模型预测 0。若第
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+格真实占据概率为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>η</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\eta_i</annotation></semantics></math>，
+即时模型减去延迟模型的期望误分类总数为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>D</mi></mrow></msub><mo stretchy="false" form="prefix">[</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>η</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>η</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">]</mo><mo>=</mo><msub><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>D</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mn>2</mn><msub><mi>η</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sum_{i\in D}[(1-\eta_i)-\eta_i]=\sum_{i\in D}(1-2\eta_i)</annotation></semantics></math>。
+因此非空差集内平均真实占据概率低于 0.5 时延迟模型才严格占优，高于 0.5
+时会增加漏报。</p>
+</div>
+<div id="可执行核验" class="section level2">
+<h2>5 可执行核验</h2>
+<p>A、B、C 排成直线，相邻距离 1 km。第一年后 A 不适生。取
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">\tau=0.5</annotation></semantics></math>，
+年度指数核下单年的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mn>2</mn></mrow><annotation encoding="application/x-tex">q=\log 2</annotation></semantics></math>。即时成熟时，从第二年起，C
+可通过 B 接力， 临界年率从
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mn>2</mn></mrow><annotation encoding="application/x-tex">2/\log 2</annotation></semantics></math>
+降为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mn>2</mn></mrow><annotation encoding="application/x-tex">1/\log 2</annotation></semantics></math>。两年成熟期将此变化推迟到第四年。</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a>r <span class="ot">&lt;-</span> terra<span class="sc">::</span><span class="fu">rast</span>(<span class="at">nrows =</span> <span class="dv">1</span>, <span class="at">ncols =</span> <span class="dv">3</span>, <span class="at">xmin =</span> <span class="dv">0</span>, <span class="at">xmax =</span> <span class="dv">3000</span>,</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>                 <span class="at">ymin =</span> <span class="dv">0</span>, <span class="at">ymax =</span> <span class="dv">1000</span>, <span class="at">crs =</span> <span class="st">&quot;EPSG:3857&quot;</span>, <span class="at">vals =</span> <span class="dv">1</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>src <span class="ot">&lt;-</span> terra<span class="sc">::</span><span class="fu">setValues</span>(r, <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>))</span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a>later <span class="ot">&lt;-</span> terra<span class="sc">::</span><span class="fu">setValues</span>(r, <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>))</span>
+<span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a>h <span class="ot">&lt;-</span> <span class="fu">c</span>(r, later, later, later, later)</span>
+<span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a>k <span class="ot">&lt;-</span> <span class="fu">dispersal_kernel_spec</span>(<span class="st">&quot;exponential&quot;</span>, <span class="fl">1.6</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" tabindex="-1"></a>u <span class="ot">&lt;-</span> <span class="fu">dispersal_uncertainty_spec</span>(<span class="st">&quot;samples&quot;</span>, <span class="at">values =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="fl">1.6</span>, <span class="dv">3</span>),</span>
+<span id="cb1-8"><a href="#cb1-8" tabindex="-1"></a>                                 <span class="at">evidence =</span> <span class="st">&quot;illustrative&quot;</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" tabindex="-1"></a>run <span class="ot">&lt;-</span> <span class="cf">function</span>(m) <span class="fu">dispersal_frontier</span>(h, <span class="dv">0</span><span class="sc">:</span><span class="dv">4</span>, src, k, u, <span class="at">maturity_years =</span> m)</span>
+<span id="cb1-10"><a href="#cb1-10" tabindex="-1"></a>now <span class="ot">&lt;-</span> <span class="fu">run</span>(<span class="dv">0</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" tabindex="-1"></a>wait <span class="ot">&lt;-</span> <span class="fu">run</span>(<span class="dv">2</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" tabindex="-1"></a>at_C <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">as.numeric</span>(terra<span class="sc">::</span><span class="fu">values</span>(x<span class="sc">$</span>critical_rate)[<span class="dv">3</span>, ])</span>
+<span id="cb1-13"><a href="#cb1-13" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">isTRUE</span>(<span class="fu">all.equal</span>(<span class="fu">at_C</span>(now), <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>) <span class="sc">/</span> <span class="fu">log</span>(<span class="dv">2</span>))),</span>
+<span id="cb1-14"><a href="#cb1-14" tabindex="-1"></a>          <span class="fu">isTRUE</span>(<span class="fu">all.equal</span>(<span class="fu">at_C</span>(wait), <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">1</span>) <span class="sc">/</span> <span class="fu">log</span>(<span class="dv">2</span>))))</span>
+<span id="cb1-15"><a href="#cb1-15" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">data.frame</span>(<span class="at">year =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, <span class="at">immediate =</span> <span class="fu">at_C</span>(now), <span class="at">delayed =</span> <span class="fu">at_C</span>(wait),</span>
+<span id="cb1-16"><a href="#cb1-16" tabindex="-1"></a>                 <span class="at">p_C =</span> terra<span class="sc">::</span><span class="fu">values</span>(wait<span class="sc">$</span>occupancy_probability)[<span class="dv">3</span>, ],</span>
+<span id="cb1-17"><a href="#cb1-17" tabindex="-1"></a>                 <span class="at">mean_cells =</span> wait<span class="sc">$</span>stats<span class="sc">$</span>expected_occupied), <span class="dv">4</span>)</span>
+<span id="cb1-18"><a href="#cb1-18" tabindex="-1"></a><span class="co">#&gt;             year immediate delayed    p_C mean_cells</span></span>
+<span id="cb1-19"><a href="#cb1-19" tabindex="-1"></a><span class="co">#&gt; occupancy_1    1    2.8854  2.8854 0.3333     1.0000</span></span>
+<span id="cb1-20"><a href="#cb1-20" tabindex="-1"></a><span class="co">#&gt; occupancy_2    2    1.4427  2.8854 0.3333     1.0000</span></span>
+<span id="cb1-21"><a href="#cb1-21" tabindex="-1"></a><span class="co">#&gt; occupancy_3    3    1.4427  2.8854 0.3333     1.0000</span></span>
+<span id="cb1-22"><a href="#cb1-22" tabindex="-1"></a><span class="co">#&gt; occupancy_4    4    1.4427  1.4427 0.6667     1.3333</span></span></code></pre></div>
+<p><img role="img" aria-label="Critical rate for cell C falls in year two or four, depending on the maturation delay." src="data:image/png;base64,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" alt="Critical rate for cell C falls in year two or four, depending on the maturation delay." /></p>
+<p>年率为 1.6 时，若真实成熟期为两年，即时模型会在第 2 和第 3
+年各多报一格。
+若真实成熟期为零，延迟模型会在这两年各漏报一格。下例直接核对原递推。</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a>direct <span class="ot">&lt;-</span> <span class="fu">dispersal_series</span>(h, <span class="dv">0</span><span class="sc">:</span><span class="dv">4</span>, src, <span class="at">kernel =</span> k, <span class="at">maturity_years =</span> <span class="dv">2</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">all</span>(direct<span class="sc">$</span>stats<span class="sc">$</span>NumberCells[<span class="sc">-</span><span class="dv">1</span>] <span class="sc">==</span> wait<span class="sc">$</span>stats<span class="sc">$</span>occupied_at_rate))</span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">4</span>)</span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">kernel_survival</span>(d, <span class="fu">dispersal_kernel_spec</span>(<span class="st">&quot;exponential&quot;</span>, <span class="dv">1</span>), <span class="dv">2</span>)</span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a>q <span class="ot">&lt;-</span> <span class="fu">exp</span>(<span class="sc">-</span>d <span class="sc">/</span> <span class="dv">2</span>)</span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">max</span>(<span class="fu">abs</span>(p <span class="sc">-</span> (<span class="dv">1</span> <span class="sc">+</span> d) <span class="sc">*</span> <span class="fu">exp</span>(<span class="sc">-</span>d))) <span class="sc">&lt;</span> <span class="fl">1e-14</span>)</span>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">data.frame</span>(<span class="at">km =</span> d, <span class="at">annual_sum =</span> p, <span class="at">scaled =</span> q,</span>
+<span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a>                 <span class="at">excess_if_annual =</span> (q <span class="sc">-</span> p)<span class="sc">^</span><span class="dv">2</span>,</span>
+<span id="cb2-9"><a href="#cb2-9" tabindex="-1"></a>                 <span class="at">excess_if_scaled =</span> <span class="sc">-</span>(q <span class="sc">-</span> p)<span class="sc">^</span><span class="dv">2</span>), <span class="dv">6</span>)</span>
+<span id="cb2-10"><a href="#cb2-10" tabindex="-1"></a><span class="co">#&gt;   km annual_sum   scaled excess_if_annual excess_if_scaled</span></span>
+<span id="cb2-11"><a href="#cb2-11" tabindex="-1"></a><span class="co">#&gt; 1  1   0.735759 0.606531         0.016700        -0.016700</span></span>
+<span id="cb2-12"><a href="#cb2-12" tabindex="-1"></a><span class="co">#&gt; 2  4   0.091578 0.135335         0.001915        -0.001915</span></span></code></pre></div>
+</div>
+<div id="数值误差与实际使用" class="section level2">
+<h2>6 数值误差与实际使用</h2>
+<p>设每年以箱宽
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Δ</mi><annotation encoding="application/x-tex">\Delta</annotation></semantics></math>
+就近舍入，保留事件
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math>
+指全部年度距离均未超出截断范围。 单年截断尾概率至多为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϵ</mi><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">\epsilon/n</annotation></semantics></math>，联合界给出
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">Pr</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mn>1</mn><mo>−</mo><mi>ϵ</mi></mrow><annotation encoding="application/x-tex">\Pr(E)\ge1-\epsilon</annotation></semantics></math>。
+在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math>
+上，舍入和
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+与真实和
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+满足
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>T</mi><mo>−</mo><mi>S</mi><mo stretchy="false" form="prefix">|</mo><mo>≤</mo><mi>a</mi><mo>=</mo><mi>n</mi><mi mathvariant="normal">Δ</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">|T-S|\le a=n\Delta/2</annotation></semantics></math>。
+令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">Pr</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo>≥</mo><mi>z</mi><mo>∣</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">G(z)=\Pr(T\ge z\mid E)</annotation></semantics></math>，由事件包含关系和全概率公式，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>ϵ</mi><mo stretchy="false" form="postfix">)</mo><mi>G</mi><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo>+</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mrow><mi mathvariant="normal">Pr</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo>≥</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mi>ϵ</mi><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>ϵ</mi><mo stretchy="false" form="postfix">)</mo><mi>G</mi><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo>−</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>8</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+(1-\epsilon)G(d+a)\le\Pr(S\ge d)
+\le \epsilon+(1-\epsilon)G(d-a). \qquad (8)
+</annotation></semantics></math></p>
+<p>又令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>
+为最大年度距离，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mi>D</mi></msub><annotation encoding="application/x-tex">F_D</annotation></semantics></math>
+为连续年度分布函数。因为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>≤</mo><mi>S</mi><mo>≤</mo><mi>n</mi><mi>M</mi></mrow><annotation encoding="application/x-tex">M\le S\le nM</annotation></semantics></math>，
+还可取交集
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><msub><mi>F</mi><mi>D</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>d</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>n</mi></msup><mo>≤</mo><mrow><mi mathvariant="normal">Pr</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo>≥</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mn>1</mn><mo>−</mo><msub><mi>F</mi><mi>D</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mi>/</mi><mi>n</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">1-F_D(d)^n\le\Pr(S\ge d)\le1-F_D(d/n)^n</annotation></semantics></math>。
+<code>multi_year_kernel()$survival_bounds(d)</code> 返回这两组界的交集。
+<code>dispersal_diagnostics()$fraction_reachable_bounds</code>
+分别统计下界和上界达到阈值的比例。
+若上下界跨过阈值，请在更细网格复核。式 (8) 不包含浮点误差。
+多步输出使用点分位数，未把每步的 FFT 界传播成全轨迹置信带。</p>
+<p>年度距离若强相关、源在窗口内提前成熟或环境中途改变，需重新定义时间过程。
+多源繁殖体叠加、方向漂移和连续适宜度乘积也超出本文证明范围。
+不同年率下的模型结果是情景，不可直接当作独立野外样本。</p>
+</div>
+
+
+
+<!-- code folding -->
+
+
+
+</body>
+</html>

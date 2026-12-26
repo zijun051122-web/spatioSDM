@@ -1,0 +1,274 @@
+---
+title: "多时间步扩散的临界年率与不确定性传播"
+output:
+  rmarkdown::html_vignette:
+    math_method: mathml
+vignette: >
+  %\VignetteIndexEntry{多时间步扩散的临界年率与不确定性传播}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", message = FALSE)
+library(spatioSDM)
+```
+
+如果每个时间步都用同一个未知扩散率，是否需要为每次抽样重新推进整张图？
+`dispersal_frontier()` 给出的答案是，只要采用二值适生门、最近成熟源及下述留存规则，
+每格每期只需保存一个临界年率。下面证明三个结论。
+
+1. 临界年率递推对每个固定年率复现模型的占据序列，允许生境消失、间隔不等和成熟延迟。
+2. 给定年率分布，可以直接计算占据、定殖、消失和饱和概率，以及占据数方差。
+   对于非退化的占据概率，这种积分比独立随机模拟的样本均值有严格更低的均方误差。
+3. 对真实野外预测，能否改进取决于真实过程。本文给出可检验的判据与反例。
+
+## 1  模型与单步门槛
+
+在有限网格 $V$ 上，观测时点为 $t_0<\cdots<t_T$，相邻间隔 $n_k=t_k-t_{k-1}$
+为正整数年。$H_k$ 表示第 $k$ 期适宜度不低于固定阈值 $s$ 的像元集合，
+缺测按中断留存处理。$O_0$ 是用户给定的成熟源集合。距离 $d_{ji}$ 为像元中心
+$j$ 到 $i$ 的距离（km），与年率无关，自身距离为零。投影网格换算线性单位，
+经纬网格采用大圆距离。设 $m\ge0$ 为成熟所需年数，$\tau\in(0,1)$ 为可达概率阈值。
+
+给定年率 $r>0$（km/年），一个窗口内第 $\ell$ 年向外推进的**标量距离预算**
+为 $D_\ell=rX_\ell$。$X_\ell$ 独立同分布、非负、均值为 1，核形状固定。
+这里按一年为时间单位。令 $Z_n=\sum_{\ell=1}^n X_\ell$，
+$\bar G_n(x)=\Pr(Z_n\ge x)$。四种标准年度核的真实和分布在正半轴上连续且严格递增。
+令 $q_k=\sup\{x:\bar G_{n_k}(x)\ge\tau\}$。则
+
+$$
+\begin{aligned}
+\Pr\!\left(\sum_{\ell=1}^{n_k}D_\ell\ge d_{ji}\mid r\right)\ge\tau
+&\iff \bar G_{n_k}(d_{ji}/r)\ge\tau\\
+&\iff d_{ji}/r\le q_k\\
+&\iff r\ge c_{k,ji},\qquad c_{k,ji}=d_{ji}/q_k .
+\end{aligned}
+\qquad (1)
+$$
+
+最后一步用到了 $q_k>0$。若数值生存函数有平台，取最右端可保留等号。
+这一概率只描述能否跨越距离。它没有给出方向、繁殖体落点、建立成功率或观测检出率。
+
+**为什么要累加年度分布？** 设 $X_\ell$ 为形状和率参数均为 $a>0$ 的 Gamma 变量。
+由 Gamma 积分，对 $u\ge0$，
+
+$$
+\begin{aligned}
+E[e^{-uD_\ell}] &=
+\frac{(a/r)^a}{\Gamma(a)}
+\int_0^\infty x^{a-1}e^{-(a/r+u)x}\,dx
+=\left(\frac{a/r}{a/r+u}\right)^a,\\
+E[e^{-u r Z_n}] &=\prod_{\ell=1}^n E[e^{-uD_\ell}]
+=\left(\frac{a/r}{a/r+u}\right)^{na}.
+\end{aligned}
+$$
+
+由非负分布的拉普拉斯变换唯一性，$rZ_n$ 服从形状 $na$、率 $a/r$ 的 Gamma 分布。
+令 $a=1$ 即年度指数增量，和的方差为 $nr^2$。只把单个指数变量的均值放大到 $nr$
+会给出 $n^2r^2$，两者在 $n>1$ 时不同。年度指数的 Gamma 累计与本项目的
+[megaSDM 基线](https://doi.org/10.1111/ecog.05450)一致。下文的比较将单个放大指数另列为简化对照。
+
+## 2  定理一：逐年率等价的递推
+
+定义 $O_k(r)$ 为二值递推在年率 $r$ 下的当期占据集。上期居民若本期适生即可留存。
+区间开始时，只有连续占据满 $m$ 年的居民才可向外传播。初始居民已成熟，
+局地消失后再次定殖需重新等待。判定仅在输入年份发生。
+
+令 $b_0(i)=0$ 当 $i\in O_0$，其余取 $+\infty$。对第 $k$ 个区间，
+令 $a_k$ 为不晚于 $t_{k-1}-m$ 的最后一个观测时点的下标，若不存在则取 0。
+定义成熟临界年率 $u_{k-1}(j)$ 与占据临界年率 $b_k(i)$ 为
+
+$$
+u_{k-1}(j)=\max_{a_k\le h\le k-1} b_h(j), \qquad (2)
+$$
+
+$$
+\boxed{
+b_k(i)=
+\begin{cases}
+\min\!\left\{ b_{k-1}(i),\ \min_{j\in V}\max\{u_{k-1}(j),c_{k,ji}\}\right\},
+ &i\in H_k,\\
++\infty, &i\notin H_k .
+\end{cases}}
+\qquad (3)
+$$
+
+**定理。** 对任意正且有限的 $r$ 和任意 $k$，都有 $O_k(r)=\{i:b_k(i)\le r\}$。
+
+**证明。** 基准年由定义成立。假设结论对所有先前时点成立。若 $t_{k-1}-m\ge t_0$，
+在区间起点已成熟，等价于从 $a_k$ 至 $k-1$ 各期均占据。若该日期早于基准年，
+只有从基准年一直留存的初始居民才成熟，同样等价于从 $a_k=0$ 起连续占据。
+由归纳假设，各期均占据等价于 $r$ 不小于这些临界年率的最大值，得到式 (2)。
+
+若 $i$ 不适生，则不能占据。若适生，留存的条件是 $r\ge b_{k-1}(i)$。
+经 $j$ 扩散要同时满足源成熟和式 (1)，即 $r\ge\max\{u_{k-1}(j),c_{k,ji}\}$。
+因为核随距离单调递减，至少一个成熟源满足条件等价于最近成熟源满足条件。
+在有限集合上，存在一个可行源等价于通过所有源中最小的门槛。
+最后，留存与迁入二者满足其一即可，得到式 (3)。归纳完成。
+
+**推论。** 固定其他输入，提高年率或增加初始成熟源不会减少任何一期的占据。
+延长成熟期不会增加占据，因为式 (2) 的取最大值区间只会扩大，
+式 (3) 中的最小、最大运算均保序。沿时间方向并无这种保证，栖息地消失可以导致收缩。
+临界值之间的所有年率产生相同二值图，单张饱和图一般无法唯一反推年率。
+
+**实现代价。** 第 $k$ 步有 $J_k$ 个可能成熟源、$I_k$ 个适生格，最坏需要
+$O(J_k I_k)$ 次距离比较，另有成熟历史和排序开销。源门槛相同时只计算最近源距离面。
+其他情形按成熟门槛从小到大分块，一旦某格已有的门槛不大于所有剩余源的门槛，
+式 (3) 保证后续源不能降低它。保存各期输出需 $O(T|V|)$ 空间。
+对单个固定年率，大网格直接跑 `dispersal_series()` 可能更快。
+
+## 3  定理二：共享年率的概率与方差
+
+令 $R$ 是整条轨迹共用的随机年率，$F(x)=\Pr(R\le x)$，$F(x^-)=\Pr(R<x)$。
+年度推进变异已经在核内积分。这里的随机性仅代表对年均参数的不确定性。
+令 $A_k(i)=\Pr(i\in O_k(R))$。由定理一，
+
+$$
+\boxed{A_k(i)=\Pr(R\ge b_k(i))=1-F(b_k(i)^-).} \qquad (4)
+$$
+
+取左极限使恰好等于门槛的样本计入可达。固定值和经验分布尤其需要这一点。
+在同一格，相邻期占据事件都是年率轴上的上半直线，故必有一个包含另一个。
+因此新定殖与局地消失的无条件概率分别为
+$\max(A_k-A_{k-1},0)$ 与 $\max(A_{k-1}-A_k,0)$，均逐格计算。
+若 $H_k$ 非空，所有当期适生格同时达到占据的临界值为 $\max_{i\in H_k} b_k(i)$，
+其概率直接代入式 (4)。空适生集的饱和指标报告 NA。
+
+固定一期，将 $N$ 个格按临界值从小到大排列，记指示变量 $I_i$、概率 $p_i=E[I_i]$，
+总占据数 $K=\sum_i I_i$。当 $i<j$，$I_i I_j=I_j$，故
+$\mathrm{Cov}(I_i,I_j)=p_j-p_i p_j=(1-p_i)p_j$。由期望线性性与方差展开，
+
+$$
+E[K]=\sum_i p_i,\qquad
+\boxed{\mathrm{Var}(K)=\sum_j p_j\left[(1-p_j)+2\sum_{i<j}(1-p_i)\right].} \qquad (5)
+$$
+
+这解释了为什么不能把各格视作独立伯努利样本。式 (5) 在排序后用前缀和线性计算。
+例如两个同门槛像元均有一半机会通过，则总数只取 0 和 2，方差为 1，忽略协方差会得到 0.5。
+
+## 4  定理三：可证明的优势和失效条件
+
+**积分误差。** 对单格真实的模型积分 $A$，令 $\widehat A_M$ 为从同一年率分布
+独立抽取 $M$ 条轨迹后取指示变量均值。由于每条指示变量均为均值 $A$ 的伯努利变量，
+
+$$
+E[(\widehat A_M-A)^2]
+=\mathrm{Var}(\widehat A_M)
+=\frac{1}{M^2}\sum_{j=1}^M A(1-A)
+=\boxed{\frac{A(1-A)}{M}}. \qquad (6)
+$$
+
+式 (4) 在给定年率分布与临界值下直接求值，抽样误差为零。
+对有限 $M$ 且 $0<A<1$ 时严格改进，$A=0$ 或 $1$ 时打平。
+同理，估算期望占据数时可消除的均方误差为 $\mathrm{Var}(K)/M$。
+这没有消除有限原始样本、错误初始源、核形状误设、FFT 或浮点计算带来的误差。
+
+**预测误差。** 对某个二元结局 $Y$，给定输入后的真实概率为 $\eta$。
+任取预测 $z$，条件 Brier 风险满足
+
+$$
+\begin{aligned}
+L(z)&=\eta(1-z)^2+(1-\eta)z^2\\
+&=\eta(1-\eta)+(z-\eta)^2,\\
+L(q)-L(p)&=(q-p)(q+p-2\eta).
+\end{aligned}
+\qquad (7)
+$$
+
+若目标是模型内占据，年率分布正确且 $\eta=A$，则相对任一固定年率的二值预测
+$z\in\{0,1\}$，式 (4) 严格减少 $(z-A)^2$ 的风险，只要 $z\ne A$。
+若目标是跨越给定距离且年度增量确实独立指数，取 $p$ 为 Gamma 尾概率，
+$q$ 为单个放大指数尾概率，优势同样等于 $(q-p)^2$。
+若实际过程不明，$|\eta-p|<|q-p|/2$ 是严格改进的充分条件，直接由三角不等式得到。
+当 $\eta=q\ne p$ 时结论反转。野外首次检出需要另行估计和验证。
+
+**成熟期的可检验条件。** 对同一固定年率，记即时成熟与延迟成熟预测的差集为
+$D=O_k(r;0)\setminus O_k(r;m)$。由定理一的推论，反向差集为空。
+在 $D$ 内即时模型预测 1 而延迟模型预测 0。若第 $i$ 格真实占据概率为 $\eta_i$，
+即时模型减去延迟模型的期望误分类总数为
+$\sum_{i\in D}[(1-\eta_i)-\eta_i]=\sum_{i\in D}(1-2\eta_i)$。
+因此非空差集内平均真实占据概率低于 0.5 时延迟模型才严格占优，高于 0.5 时会增加漏报。
+
+## 5  可执行核验
+
+A、B、C 排成直线，相邻距离 1 km。第一年后 A 不适生。取 $\tau=0.5$，
+年度指数核下单年的 $q=\log 2$。即时成熟时，从第二年起，C 可通过 B 接力，
+临界年率从 $2/\log 2$ 降为 $1/\log 2$。两年成熟期将此变化推迟到第四年。
+
+```{r relay}
+r <- terra::rast(nrows = 1, ncols = 3, xmin = 0, xmax = 3000,
+                 ymin = 0, ymax = 1000, crs = "EPSG:3857", vals = 1)
+src <- terra::setValues(r, c(1, 0, 0))
+later <- terra::setValues(r, c(0, 1, 1))
+h <- c(r, later, later, later, later)
+k <- dispersal_kernel_spec("exponential", 1.6)
+u <- dispersal_uncertainty_spec("samples", values = c(1, 1.6, 3),
+                                 evidence = "illustrative")
+run <- function(m) dispersal_frontier(h, 0:4, src, k, u, maturity_years = m)
+now <- run(0)
+wait <- run(2)
+at_C <- function(x) as.numeric(terra::values(x$critical_rate)[3, ])
+stopifnot(isTRUE(all.equal(at_C(now), c(2, 1, 1, 1) / log(2))),
+          isTRUE(all.equal(at_C(wait), c(2, 2, 2, 1) / log(2))))
+round(data.frame(year = 1:4, immediate = at_C(now), delayed = at_C(wait),
+                 p_C = terra::values(wait$occupancy_probability)[3, ],
+                 mean_cells = wait$stats$expected_occupied), 4)
+```
+
+```{r relay-figure, echo=FALSE, fig.width=6.7, fig.height=3.25, fig.alt="Critical rate for cell C falls in year two or four, depending on the maturation delay."}
+local({
+  old <- par(mar = c(4, 4.4, 1, 1), las = 1)
+  on.exit(par(old))
+  x <- 1:4
+  plot(x, at_C(wait), type = "n", ylim = c(1, 3.6), xaxt = "n",
+       xlab = "Year", ylab = "Critical rate at C (km/year)", bty = "l")
+  axis(1, at = x)
+  abline(h = 1.6, lty = 3, col = "#6B7184")
+  lines(x, at_C(wait), type = "s", col = "#BD531F", lwd = 2.5)
+  lines(x, at_C(now), type = "s", col = "#006D72", lwd = 2.5, lty = 2)
+  points(x, at_C(wait), pch = 1, col = "#BD531F", cex = 1.45)
+  points(x, at_C(now), pch = 16, col = "#006D72")
+  legend("top", legend = c("Immediate", "2-year delay", "Rate = 1.6"),
+         col = c("#006D72", "#BD531F", "#6B7184"), lty = c(2, 1, 3),
+         lwd = c(2.5, 2.5, 1), horiz = TRUE, bty = "n", cex = .9)
+})
+```
+
+年率为 1.6 时，若真实成熟期为两年，即时模型会在第 2 和第 3 年各多报一格。
+若真实成熟期为零，延迟模型会在这两年各漏报一格。下例直接核对原递推。
+
+```{r direct}
+direct <- dispersal_series(h, 0:4, src, kernel = k, maturity_years = 2)
+stopifnot(all(direct$stats$NumberCells[-1] == wait$stats$occupied_at_rate))
+d <- c(1, 4)
+p <- kernel_survival(d, dispersal_kernel_spec("exponential", 1), 2)
+q <- exp(-d / 2)
+stopifnot(max(abs(p - (1 + d) * exp(-d))) < 1e-14)
+round(data.frame(km = d, annual_sum = p, scaled = q,
+                 excess_if_annual = (q - p)^2,
+                 excess_if_scaled = -(q - p)^2), 6)
+```
+
+## 6  数值误差与实际使用
+
+设每年以箱宽 $\Delta$ 就近舍入，保留事件 $E$ 指全部年度距离均未超出截断范围。
+单年截断尾概率至多为 $\epsilon/n$，联合界给出 $\Pr(E)\ge1-\epsilon$。
+在 $E$ 上，舍入和 $T$ 与真实和 $S$ 满足 $|T-S|\le a=n\Delta/2$。
+令 $G(z)=\Pr(T\ge z\mid E)$，由事件包含关系和全概率公式，
+
+$$
+(1-\epsilon)G(d+a)\le\Pr(S\ge d)
+\le \epsilon+(1-\epsilon)G(d-a). \qquad (8)
+$$
+
+又令 $M$ 为最大年度距离，$F_D$ 为连续年度分布函数。因为 $M\le S\le nM$，
+还可取交集 $1-F_D(d)^n\le\Pr(S\ge d)\le1-F_D(d/n)^n$。
+`multi_year_kernel()$survival_bounds(d)` 返回这两组界的交集。
+`dispersal_diagnostics()$fraction_reachable_bounds` 分别统计下界和上界达到阈值的比例。
+若上下界跨过阈值，请在更细网格复核。式 (8) 不包含浮点误差。
+多步输出使用点分位数，未把每步的 FFT 界传播成全轨迹置信带。
+
+年度距离若强相关、源在窗口内提前成熟或环境中途改变，需重新定义时间过程。
+多源繁殖体叠加、方向漂移和连续适宜度乘积也超出本文证明范围。
+不同年率下的模型结果是情景，不可直接当作独立野外样本。

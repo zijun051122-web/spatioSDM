@@ -1,0 +1,1926 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.11" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>spatioSDM·跨期扩散核与平均风险检验</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+  :root{color-scheme:light;--ink:#172f3a;--teal:#006e68;--grey:#526b76;--line:#cfdddf}
+  *{box-sizing:border-box}html{background:#f6f8f7;color:var(--ink)}
+  body{margin:auto;padding:30px 5vw 120px;max-width:1160px;font:16px/1.85 "Segoe UI","Microsoft YaHei",sans-serif;background:white}
+  header{border-bottom:3px solid var(--teal);margin-bottom:1em}
+  .title{font-size:1rem;letter-spacing:.12em;margin:0;padding:0 0 .6em;border:0;color:var(--teal)}
+  nav>ul{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:0;font-size:.95em}
+  nav>ul>li{list-style:none;background:#f0f6f5;padding:10px 16px;border-radius:5px}nav ul ul{display:none}
+  a{color:var(--teal);text-underline-offset:.2em}a:hover{color:#a04425}nav a{text-decoration:none}
+  h1,h2,h3{line-height:1.45;break-after:avoid}h1{margin:2em 0 .6em;font-size:1.85rem;border-top:2px solid var(--teal);padding-top:1.2em}
+  #results{border:0;margin-top:.75em;padding-top:.3em}h2{margin:2em 0 .75em;font-size:1.4em}h3{font-size:1.05em;color:var(--teal)}li{margin-bottom:.5em}
+  body{overflow-wrap:anywhere}table{display:block;width:100%!important;overflow-x:auto;border-collapse:collapse;font-size:.94em;font-variant-numeric:tabular-nums;margin:1.2rem 0}
+  th,td{padding:7px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+  th{color:white;background:#204354}tr:nth-child(even){background:#f2f7f7}td strong{color:var(--teal)}
+  code{background:#f0f5f5;font-size:.92em;overflow-wrap:anywhere;padding:1px 3px}
+  pre{background:#f0f5f5;overflow:auto;padding:14px;line-height:1.6;font-size:.95rem}
+  math{font-family:"Cambria Math",math}math[display=block]{display:block;max-width:100%;padding:.7em 0;overflow-x:auto;overflow-y:hidden}
+  .forest{border:1px solid var(--line);padding:20px;border-radius:8px;break-inside:avoid}.label{font-weight:700;display:inline-block;margin:0 20px 8px 0}
+  .forest label{font-size:.94rem;cursor:pointer;padding-right:.76em;white-space:nowrap}.forest input:checked+label{font-weight:700;color:var(--teal)}.forest input{accent-color:var(--teal)}
+  .forest p{font-size:.9em;margin:.6em 0 0;color:var(--grey)}.panel{display:none;margin:.65em 0;font-size:.91em}
+  #h1:checked~.p1,#h2:checked~.p2,#h3:checked~.p3,#h4:checked~.p4,#h5:checked~.p5,#h6:checked~.p6{display:block}.row{display:grid;grid-template-columns:9em 1fr 5.7em;align-items:center;gap:12px;font-variant-numeric:tabular-nums}
+  .row>:last-child{text-align:right}.axis{color:var(--grey)}.axis>div{display:flex;justify-content:space-between}
+  .dual{border-left:1px solid var(--grey);background:#f2f6f6}.dual i{display:block;height:13px;margin:6px 0}.track{height:33px;position:relative;background:linear-gradient(90deg,#fbf3ec 50%,#eaf5f3 50%);border-bottom:1px solid white}
+  .track:before{content:"";position:absolute;left:50%;height:100%;border-left:1px dashed #47747c}
+  .track i,.track b{position:absolute;top:50%;background:#126969;height:13px;transform:translateY(-50%)}.track b{transform:translate(-50%,-50%);height:11px;width:11px;border-radius:50%;border:1px solid white}
+  .curves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.curves svg{width:100%}
+  @media(max-width:650px){.curves{grid-template-columns:1fr}body{font-size:15px;padding:16px}nav>ul{grid-template-columns:1fr}h1{font-size:1.45rem}.forest{padding:10px}.row{font-size:.86em;gap:5px;grid-template-columns:7em 1fr 5em}}
+  @media print{body{font-size:10pt;padding:0}h1:not(.title):not(#results){break-before:page}nav{display:none}tr{break-inside:avoid}th{background:white;color:black}math[display=block]{font-size:9pt}}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">spatioSDM·跨期扩散核与平均风险检验</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#results"
+id="toc-results">扩散核的形状能否降低未知总体的平均预测风险</a></li>
+<li><a href="#theory"
+id="toc-theory">扩散核形状与未知平均风险的有限样本证明</a></li>
+<li><a href="#diagnosis"
+id="toc-diagnosis">上一版局部带宽核的失分来源</a></li>
+<li><a href="#review"
+id="toc-review">英爱异色瓢虫冻结检验的独立复核</a></li>
+</ul>
+</nav>
+<h1 id="results">扩散核的形状能否降低未知总体的平均预测风险</h1>
+<p><strong>结论分两层。</strong> 在英爱异色瓢虫的 5,935
+个新报告格上，固定双方相同的训练均值，概率校准核把平均 CRPS 从 1.331
+降到 0.899 km。逐格平均条件风险差的单侧 97.5% 下界为 <strong>+0.406
+km</strong>。在另一项直接测试中，11 个动物与植物研究的固定留出平均归一化
+CRPS 却从 0.53224 增到
+0.53436。<strong>没有证明跨研究的平均总体风险更低。</strong></p>
+<p><a href="risk-design.md">内部方案</a> · <a
+href="#theory">定理及证明</a> · <a href="#diagnosis">旧版原因</a> · <a
+href="#review">独立程序复核</a></p>
+<p>本轮没有使用测站间隔、观测上限、支持集投影或分布扰动假设。比较均为连续距离核。冻结预测使用首次切分时的历史，滚动预测每期只追加已经过去的年份。两项主检验在新模型出分前写入项目方案。旧资料、美国与瑞典是已知案例。正则化变体、按研究分别检验、末年重拟合、全形状证明和四期趋势都是后续分析，没有外部预注册。</p>
+<h2 id="为什么原来只有-0.612变带宽还会失效">1　为什么原来只有
+0.612%，变带宽还会失效</h2>
+<p><strong>形状方向有限。</strong> 旧核只能沿 Gamma
+到局部经验核之间的一条直线移动。上一批十项研究共 74 折，方向收益为 1.108
+个百分点，改动的平方代价为 0.496 个百分点。27
+折的方向相反，另有两折方向正确但权重太大。Ben-Zvi 一项贡献约 65%
+净改善。因此只赢了五项。</p>
+<p><strong>窄区间中受单个样本影响过大。</strong>
+统一半宽与变带宽用同一套比例规则。把两者的形状和权重交叉替换，以共同
+Gamma 为分母，变带宽导致 0.08988 个百分点的损失，比例变化补回 0.00961
+个百分点。净损失中 90.19% 来自核桃与 Cumberland
+种子仅有一个训练组的四折。此时没有独立组用来判断局部间距的可迁移性，程序仍固定各半混合。核桃两处投喂点一项就占净差的
+68.29%。</p>
+<p><strong>美国的失败机制不同。</strong> 16
+个设置各自将年度局部权重统一乘
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>，相对
+Gamma 的收益都是
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mi>L</mi><mo>−</mo><msup><mi>c</mi><mn>2</mn></msup><mi>C</mi></mrow><annotation encoding="application/x-tex">cL-c^2 C</annotation></semantics></math>，实际
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>&lt;</mo><mn>0</mn><mo>,</mo><mspace width="0.222em"></mspace><mi>C</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">L&lt;0,\ C\ge0</annotation></semantics></math>。故沿原方向任取
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>c</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0&lt;c\le1</annotation></semantics></math>
+都不能胜过 Gamma。首次定殖端点的预测均值 0.5 至 1.5
+倍区间内，经验超越率相对 Gamma 需要增加 40.043 km 的积分面积，旧核却减少
+2.642 km。64 个设置与年份组合中有 45
+个完全靠正权重下限才引入修正。仅删下限能消除美国 95.79%
+的额外损失，却使上一批十项的直接距离收益由 0.612% 降为 0.484%。<a
+href="#diagnosis">逐折及分段证据</a></p>
+<h2
+id="新的核如何突破原来的方向限制">2　新的核如何突破原来的方向限制</h2>
+<p>以<strong>正距离概率轴</strong>为坐标，对匹配 Gamma 的 13
+个分位区间分别学习密度比。在总概率和均值两条约束下有 11
+个自由方向。概率变换连续、严格递增，保留完整正半轴，允许中段概率增加、另一些区段概率减少。匹配
+Gamma 本身对应恒等变换。训练使用带卡方惩罚的 CRPS
+二次优化。算法不需要知道近邻格大小、调查半径或测试距离。</p>
+<p>时间资料用历史前推残差校准。比如预测 2022 年，只能用截至 2021
+年的数据。对历史各期，计算实际正距离与当时较早记录预测的条件均值之比，学习这个比值的分布。基准与新核始终共用训练记录、零点质量、预测均值、Gamma
+形状、幂次及近期权重。在保持相同尺度时，分差来自概率曲线。若改变共同尺度，原先的形状优势可能同时改变。</p>
+<p>近期文献给出了需要检验的不同机制。</p>
+<ul>
+<li>2026 年 <em>Ecology</em>
+对山松甲虫的研究比较了分层传播和厚尾核。2025 年 <em>NeoBiota</em>
+直接研究斑衣蜡蝉的跳跃扩散。这里用多个分位区间拆开中段和尾部，同时检验同尺度下的分差，不据此鉴定每个个体的传播机制。<a
+href="https://doi.org/10.1002/ecy.70305">山松甲虫研究</a> · <a
+href="https://doi.org/10.3897/neobiota.98.147310">斑衣蜡蝉研究</a></li>
+<li>2026 年 <em>Functional Ecology</em>
+讨论种子扩散的个体内及个体间差异。同期 <em>Methods in Ecology and
+Evolution</em>
+考察环境与密度如何影响局部种群间的传播。这里把田块、出生队列和处理分开，避免用重复个体扩大独立样本数。新核尚未显式估计环境与密度效应。<a
+href="https://doi.org/10.1111/1365-2435.70288">种内变异研究</a> · <a
+href="https://doi.org/10.1111/2041-210X.70389">空间动态模型</a></li>
+<li>分布位置可变的预测组合、CRPS
+的校准分解和序列预测比较，为概率变换、训练目标和条件风险推断提供了方法背景。本文的
+13 段参数化、惩罚强度与证明由项目实现和推导。<a
+href="https://doi.org/10.1016/j.ejor.2025.11.031">Yu 等，2026</a> · <a
+href="https://publikationen.bibliothek.kit.edu/en/1000177869">CRPS
+分解</a> · <a href="https://arxiv.org/abs/2110.00115">Choe 与
+Ramdas</a></li>
+</ul>
+<h2 id="新增-11-项直接距离研究">3　新增 11 项直接距离研究</h2>
+<div class="forest"><div class="label">新增研究的 CRPS 改善</div><br><input id="h1" name="split" type="radio" checked><label for="h1">对 Gamma</label><input id="h2" name="split" type="radio"><label for="h2">加强正则化后对 Gamma</label><input id="h3" name="split" type="radio"><label for="h3">对上版局部核</label><input id="h4" name="split" type="radio"><label for="h4">对对数正态</label><input id="h5" name="split" type="radio"><label for="h5">冻结 · Gamma</label><input id="h6" name="split" type="radio"><label for="h6">滚动 · Gamma</label><div class="panel p1"><div class="row axis"><span>研究</span><div><span>−3.5%</span><span>0</span><span>+3.5%</span></div><span>改善</span></div><div class="row"><span>法国蓝山雀</span><div class="track"><i style="left:50.0000%;width:10.1418%;background:#057268"></i></div><strong>+0.710%</strong></div><div class="row"><span>沙巴果食蝶</span><div class="track"><i style="left:50.0000%;width:8.2684%;background:#057268"></i></div><strong>+0.579%</strong></div><div class="row"><span>Fowler 氏蟾蜍</span><div class="track"><i style="left:50.0000%;width:18.0999%;background:#057268"></i></div><strong>+1.267%</strong></div><div class="row"><span>Galvez 棕榈</span><div class="track"><i style="left:50.0000%;width:26.4507%;background:#057268"></i></div><strong>+1.852%</strong></div><div class="row"><span>冈尼森艾草松鸡</span><div class="track"><i style="left:46.7209%;width:3.2791%;background:#b45829"></i></div><strong>-0.230%</strong></div><div class="row"><span>加那利波斑鸨</span><div class="track"><i style="left:6.8659%;width:43.1341%;background:#b45829"></i></div><strong>-3.019%</strong></div><div class="row"><span>长尾娇鹟</span><div class="track"><i style="left:50.0000%;width:6.6076%;background:#057268"></i></div><strong>+0.463%</strong></div><div class="row"><span>Lenda 胡桃</span><div class="track"><i style="left:50.0000%;width:20.1437%;background:#057268"></i></div><strong>+1.410%</strong></div><div class="row"><span>盐沼鹀</span><div class="track"><i style="left:50.0000%;width:9.6454%;background:#057268"></i></div><strong>+0.675%</strong></div><div class="row"><span>Sunyer 橡果</span><div class="track"><i style="left:50.0000%;width:23.4610%;background:#057268"></i></div><strong>+1.642%</strong></div><div class="row"><span>中杓鹬</span><div class="track"><i style="left:49.9617%;width:0.0383%;background:#b45829"></i></div><strong>-0.003%</strong></div><div class="row"><strong>按研究等权</strong><span></span><strong>+0.486%</strong></div></div><div class="panel p2"><div class="row axis"><span>研究</span><div><span>−2%</span><span>0</span><span>+2%</span></div><span>改善</span></div><div class="row"><span>法国蓝山雀</span><div class="track"><i style="left:50.0000%;width:17.6628%;background:#057268"></i></div><strong>+0.707%</strong></div><div class="row"><span>沙巴果食蝶</span><div class="track"><i style="left:50.0000%;width:6.7466%;background:#057268"></i></div><strong>+0.270%</strong></div><div class="row"><span>Fowler 氏蟾蜍</span><div class="track"><i style="left:50.0000%;width:31.2104%;background:#057268"></i></div><strong>+1.248%</strong></div><div class="row"><span>Galvez 棕榈</span><div class="track"><i style="left:50.0000%;width:32.0471%;background:#057268"></i></div><strong>+1.282%</strong></div><div class="row"><span>冈尼森艾草松鸡</span><div class="track"><i style="left:50.0000%;width:0.7053%;background:#057268"></i></div><strong>+0.028%</strong></div><div class="row"><span>加那利波斑鸨</span><div class="track"><i style="left:50.0000%;width:0.0000%;background:#b45829"></i></div><strong>+0.000%</strong></div><div class="row"><span>长尾娇鹟</span><div class="track"><i style="left:50.0000%;width:12.2986%;background:#057268"></i></div><strong>+0.492%</strong></div><div class="row"><span>Lenda 胡桃</span><div class="track"><i style="left:50.0000%;width:20.4022%;background:#057268"></i></div><strong>+0.816%</strong></div><div class="row"><span>盐沼鹀</span><div class="track"><i style="left:50.0000%;width:14.9126%;background:#057268"></i></div><strong>+0.597%</strong></div><div class="row"><span>Sunyer 橡果</span><div class="track"><i style="left:50.0000%;width:38.0528%;background:#057268"></i></div><strong>+1.522%</strong></div><div class="row"><span>中杓鹬</span><div class="track"><i style="left:50.0000%;width:1.0095%;background:#057268"></i></div><strong>+0.040%</strong></div><div class="row"><strong>按研究等权</strong><span></span><strong>+0.637%</strong></div></div><div class="panel p3"><div class="row axis"><span>研究</span><div><span>−4%</span><span>0</span><span>+4%</span></div><span>改善</span></div><div class="row"><span>法国蓝山雀</span><div class="track"><i style="left:50.0000%;width:0.2264%;background:#057268"></i></div><strong>+0.018%</strong></div><div class="row"><span>沙巴果食蝶</span><div class="track"><i style="left:46.9105%;width:3.0895%;background:#b45829"></i></div><strong>-0.247%</strong></div><div class="row"><span>Fowler 氏蟾蜍</span><div class="track"><i style="left:50.0000%;width:1.8261%;background:#057268"></i></div><strong>+0.146%</strong></div><div class="row"><span>Galvez 棕榈</span><div class="track"><i style="left:50.0000%;width:18.4219%;background:#057268"></i></div><strong>+1.474%</strong></div><div class="row"><span>冈尼森艾草松鸡</span><div class="track"><i style="left:45.6647%;width:4.3353%;background:#b45829"></i></div><strong>-0.347%</strong></div><div class="row"><span>加那利波斑鸨</span><div class="track"><i style="left:0.9954%;width:49.0046%;background:#b45829"></i></div><strong>-3.920%</strong></div><div class="row"><span>长尾娇鹟</span><div class="track"><i style="left:50.0000%;width:0.4533%;background:#057268"></i></div><strong>+0.036%</strong></div><div class="row"><span>Lenda 胡桃</span><div class="track"><i style="left:50.0000%;width:0.0176%;background:#057268"></i></div><strong>+0.001%</strong></div><div class="row"><span>盐沼鹀</span><div class="track"><i style="left:50.0000%;width:2.2717%;background:#057268"></i></div><strong>+0.182%</strong></div><div class="row"><span>Sunyer 橡果</span><div class="track"><i style="left:50.0000%;width:1.0512%;background:#057268"></i></div><strong>+0.084%</strong></div><div class="row"><span>中杓鹬</span><div class="track"><i style="left:40.2951%;width:9.7049%;background:#b45829"></i></div><strong>-0.776%</strong></div><div class="row"><strong>按研究等权</strong><span></span><strong>-0.304%</strong></div></div><div class="panel p4"><div class="row axis"><span>研究</span><div><span>−3%</span><span>0</span><span>+3%</span></div><span>改善</span></div><div class="row"><span>法国蓝山雀</span><div class="track"><i style="left:50.0000%;width:20.4464%;background:#057268"></i></div><strong>+1.227%</strong></div><div class="row"><span>沙巴果食蝶</span><div class="track"><i style="left:50.0000%;width:6.8176%;background:#057268"></i></div><strong>+0.409%</strong></div><div class="row"><span>Fowler 氏蟾蜍</span><div class="track"><i style="left:47.8971%;width:2.1029%;background:#b45829"></i></div><strong>-0.126%</strong></div><div class="row"><span>Galvez 棕榈</span><div class="track"><i style="left:50.0000%;width:21.4177%;background:#057268"></i></div><strong>+1.285%</strong></div><div class="row"><span>冈尼森艾草松鸡</span><div class="track"><i style="left:46.6971%;width:3.3029%;background:#b45829"></i></div><strong>-0.198%</strong></div><div class="row"><span>加那利波斑鸨</span><div class="track"><i style="left:50.0000%;width:2.7059%;background:#057268"></i></div><strong>+0.162%</strong></div><div class="row"><span>长尾娇鹟</span><div class="track"><i style="left:48.1761%;width:1.8239%;background:#b45829"></i></div><strong>-0.109%</strong></div><div class="row"><span>Lenda 胡桃</span><div class="track"><i style="left:50.0000%;width:42.0639%;background:#057268"></i></div><strong>+2.524%</strong></div><div class="row"><span>盐沼鹀</span><div class="track"><i style="left:50.0000%;width:5.8508%;background:#057268"></i></div><strong>+0.351%</strong></div><div class="row"><span>Sunyer 橡果</span><div class="track"><i style="left:47.1051%;width:2.8949%;background:#b45829"></i></div><strong>-0.174%</strong></div><div class="row"><span>中杓鹬</span><div class="track"><i style="left:16.3607%;width:33.6393%;background:#b45829"></i></div><strong>-2.018%</strong></div><div class="row"><strong>按研究等权</strong><span></span><strong>+0.303%</strong></div></div><div class="panel p5"><div class="row axis"><span>研究</span><div><span>−8%</span><span>0</span><span>+8%</span></div><span>改善</span></div><div class="row"><span>法国蓝山雀</span><div class="track"><i style="left:50.0000%;width:7.7879%;background:#057268"></i></div><strong>+1.246%</strong></div><div class="row"><span>沙巴果食蝶</span><div class="track"><i style="left:50.0000%;width:3.2238%;background:#057268"></i></div><strong>+0.516%</strong></div><div class="row"><span>Fowler 氏蟾蜍</span><div class="track"><i style="left:50.0000%;width:11.8875%;background:#057268"></i></div><strong>+1.902%</strong></div><div class="row"><span>冈尼森艾草松鸡</span><div class="track"><i style="left:50.0000%;width:47.2661%;background:#057268"></i></div><strong>+7.563%</strong></div><div class="row"><span>加那利波斑鸨</span><div class="track"><i style="left:30.8579%;width:19.1421%;background:#b45829"></i></div><strong>-3.063%</strong></div><div class="row"><span>盐沼鹀</span><div class="track"><i style="left:45.8789%;width:4.1211%;background:#b45829"></i></div><strong>-0.659%</strong></div><div class="row"><span>中杓鹬</span><div class="track"><i style="left:49.9066%;width:0.0934%;background:#b45829"></i></div><strong>-0.015%</strong></div><div class="row"><strong>按研究等权</strong><span></span><strong>+1.070%</strong></div></div><div class="panel p6"><div class="row axis"><span>研究</span><div><span>−6%</span><span>0</span><span>+6%</span></div><span>改善</span></div><div class="row"><span>法国蓝山雀</span><div class="track"><i style="left:50.0000%;width:8.7202%;background:#057268"></i></div><strong>+1.046%</strong></div><div class="row"><span>沙巴果食蝶</span><div class="track"><i style="left:50.0000%;width:4.2984%;background:#057268"></i></div><strong>+0.516%</strong></div><div class="row"><span>Fowler 氏蟾蜍</span><div class="track"><i style="left:50.0000%;width:8.3754%;background:#057268"></i></div><strong>+1.005%</strong></div><div class="row"><span>冈尼森艾草松鸡</span><div class="track"><i style="left:50.0000%;width:48.7267%;background:#057268"></i></div><strong>+5.847%</strong></div><div class="row"><span>加那利波斑鸨</span><div class="track"><i style="left:24.4772%;width:25.5228%;background:#b45829"></i></div><strong>-3.063%</strong></div><div class="row"><span>盐沼鹀</span><div class="track"><i style="left:50.0000%;width:0.0069%;background:#057268"></i></div><strong>+0.001%</strong></div><div class="row"><span>中杓鹬</span><div class="track"><i style="left:45.9335%;width:4.0665%;background:#b45829"></i></div><strong>-0.488%</strong></div><div class="row"><strong>按研究等权</strong><span></span><strong>+0.695%</strong></div></div><p>第二幅为补充分析。右侧为本版占优，左侧为对照占优。冻结和滚动仅含有年份的七项研究。同一研究的多条序列等权。各图横轴范围以刻度为准。</p></div>
+<p><a href="risk-animal/README.md">八项动物</a>共 4,267 条，<a
+href="risk-plant/README.md">三项种子</a>共 891 条。合计 <strong>5,158
+条、21 个序列、227 个实地组、320 个零值</strong>。再加之前的 36
+项，直接距离资料合计 47 项、25,998
+条。本轮另有一项独立的英爱瓢虫记录研究，单列 16,098
+个新增格。首次报告格不作为个体传播距离计数。</p>
+<p><strong>描述性分组交叉验证。</strong>
+每序列按组名字节序循环分至最多五折，共 96
+个外折，训练折内重估所有参数。Sunyer
+的六个序列共用样地分折。各序列先按记录数合并外折 CRPS，再算
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>R</mi><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">w</mi></mrow></msub><mi>/</mi><msub><mi>R</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">100(1-R_{\mathrm{new}}/R_{\mathrm{ref}})</annotation></semantics></math>，序列在研究内等权，研究间等权。正值有利于新核。最后一列是事后增加的
+<code>stabilize=TRUE</code> 版本。</p>
+<table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr>
+<th>研究</th>
+<th style="text-align: right;">记录</th>
+<th style="text-align: right;">新核比 Gamma</th>
+<th style="text-align: right;">新核比上一版局部核</th>
+<th style="text-align: right;">加强正则化后比 Gamma</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>法国蓝山雀</td>
+<td style="text-align: right;">2,718</td>
+<td style="text-align: right;">+0.710%</td>
+<td style="text-align: right;">+0.018%</td>
+<td style="text-align: right;">+0.707%</td>
+</tr>
+<tr>
+<td>沙巴果食蝶群落</td>
+<td style="text-align: right;">527</td>
+<td style="text-align: right;">+0.579%</td>
+<td style="text-align: right;">−0.247%</td>
+<td style="text-align: right;">+0.270%</td>
+</tr>
+<tr>
+<td>Fowler 氏蟾蜍</td>
+<td style="text-align: right;">713</td>
+<td style="text-align: right;">+1.267%</td>
+<td style="text-align: right;">+0.146%</td>
+<td style="text-align: right;">+1.248%</td>
+</tr>
+<tr>
+<td>Galvez 棕榈</td>
+<td style="text-align: right;">151</td>
+<td style="text-align: right;">+1.852%</td>
+<td style="text-align: right;">+1.474%</td>
+<td style="text-align: right;">+1.282%</td>
+</tr>
+<tr>
+<td>冈尼森艾草松鸡</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">−0.230%</td>
+<td style="text-align: right;">−0.347%</td>
+<td style="text-align: right;">+0.028%</td>
+</tr>
+<tr>
+<td>加那利波斑鸨</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">−3.019%</td>
+<td style="text-align: right;">−3.920%</td>
+<td style="text-align: right;">0.000%</td>
+</tr>
+<tr>
+<td>长尾娇鹟</td>
+<td style="text-align: right;">138</td>
+<td style="text-align: right;">+0.463%</td>
+<td style="text-align: right;">+0.036%</td>
+<td style="text-align: right;">+0.492%</td>
+</tr>
+<tr>
+<td>Lenda 胡桃</td>
+<td style="text-align: right;">530</td>
+<td style="text-align: right;">+1.410%</td>
+<td style="text-align: right;">+0.001%</td>
+<td style="text-align: right;">+0.816%</td>
+</tr>
+<tr>
+<td>盐沼鹀</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">+0.675%</td>
+<td style="text-align: right;">+0.182%</td>
+<td style="text-align: right;">+0.597%</td>
+</tr>
+<tr>
+<td>Sunyer 橡果</td>
+<td style="text-align: right;">210</td>
+<td style="text-align: right;">+1.642%</td>
+<td style="text-align: right;">+0.084%</td>
+<td style="text-align: right;">+1.522%</td>
+</tr>
+<tr>
+<td>中杓鹬</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">−0.003%</td>
+<td style="text-align: right;">−0.776%</td>
+<td style="text-align: right;">+0.040%</td>
+</tr>
+<tr>
+<td><strong>研究等权</strong></td>
+<td style="text-align: right;"><strong>5,158</strong></td>
+<td style="text-align: right;"><strong>+0.486%</strong></td>
+<td style="text-align: right;"><strong>−0.304%</strong></td>
+<td style="text-align: right;"><strong>+0.637%</strong></td>
+</tr>
+</tbody>
+</table>
+<p>原方案新核相对 Gamma 8 胜 3 负，中位改善
+0.675%。逐一删除某项研究，平均改善范围为 0.349% 至
+0.836%。相对单指数改善 1.361%（9/11），对数正态改善
+0.303%（6/11），相对统一带宽退步 0.190%（4/11）。上一版局部核相对 Gamma
+在这批新研究中 <strong>11 项全胜，平均改善 0.788%</strong>。统一带宽则为
+0.678%。目前新的形状自由度没有带来普遍的直接距离优势。</p>
+<p>初次独立拟合每个 Sunyer 序列时各序列组号分别排序，得到总改善
+0.498%。统一共享样地外折后为上表的
+0.486%。原固定留出从一开始就共用样地划分。<a
+href="risk-sunyer-separate.csv">分开排序的敏感性结果</a></p>
+<p><strong>小样本补充规则。</strong>
+按校准组权重计算有效组数，将惩罚系数乘以
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mn>11</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>g</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi></mrow></msub><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">1+11/(g_{\mathrm{eff}}-1)</annotation></semantics></math>。仅有一组时回到
+Gamma。该规则在 11 项整组验证中 10 胜 1
+平。它在看到主结果后提出，没有用它替代原方案，也没有把回到 Gamma
+算成胜利。</p>
+<p><a href="risk-direct-raw.csv">原始样本统计</a> · <a
+href="risk-direct-raw.svg">分布图</a> · <a
+href="risk-new-folds.csv">逐折参数与绝对 CRPS</a> · <a
+href="risk-new-series.csv">分序列</a> · <a
+href="risk-new-sources.csv">分研究</a> · <a
+href="risk-new-summary.csv">汇总</a></p>
+<p>档案的解释限制包括重捕者选择、蓝山雀首次重捕延迟、沙巴样地与年份混杂、Galvez
+距离表与论文追踪数差异、Lenda 的 20
+条净位移与分段几何不一致。原始距离按来源说明保留，未按模型得分删除记录。</p>
+<h2 id="实际样本量下的主检验">4　实际样本量下的主检验</h2>
+<p><strong>主终点一，直接距离。</strong>
+固定各序列组名按字节序排列，奇数组训练，偶数组留出。共享实地组使用同一分割。2,715
+条训练、2,443 条测试，117 个训练组、110
+个测试组。对每个留出序列以训练均值为单位计分，然后在研究内和研究间等权。相对改善用两个汇总损失之比，和多折的逐序列百分比平均不同。</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th style="text-align: right;">固定留出相对 Gamma</th>
+<th style="text-align: right;">研究块平均分差单侧 97.5% 下界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原方案新核</td>
+<td style="text-align: right;">−0.399%</td>
+<td style="text-align: right;">−0.070267</td>
+</tr>
+<tr>
+<td>上一版变带宽</td>
+<td style="text-align: right;">+0.171%</td>
+<td style="text-align: right;">未设为检验目标</td>
+</tr>
+<tr>
+<td>上一版统一带宽</td>
+<td style="text-align: right;">+0.288%</td>
+<td style="text-align: right;">未设为检验目标</td>
+</tr>
+<tr>
+<td>新核加强正则化，事后</td>
+<td style="text-align: right;">+0.484%</td>
+<td style="text-align: right;">−0.037790</td>
+</tr>
+</tbody>
+</table>
+<p>原方案 7 胜 4 负，Gamma 与新核平均损失分别为
+0.532240、0.534364。波斑鸨和中杓鹬分别只测试 3 条和 6 条，但各占 1/11
+权重，二者合计贡献 −0.005017 的平均分差，超过总退步
+0.002124。若事后删除二者，其余九项改善
+0.725%。主结果保留两者。即使逐研究都达到训练核所允许的最有利分差，本次研究块检验的最大对数证据也只有
+2.694，低于拒绝所需的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>40</mn><mo>=</mo><mn>3.689</mn></mrow><annotation encoding="application/x-tex">\log40=3.689</annotation></semantics></math>。现有研究块数量与效应幅度不足以用该检验确证总体优势。</p>
+<p><strong>直接个体上的正向证据。</strong>
+事后对每项研究按个体和实地组各检验一次，22 项内校正。Fowler
+氏蟾蜍中，391 只训练，322 只测试，每只仅取第一次 24
+小时成功重捕位移。平均 CRPS 改善 2.841%，逐个体平均条件分差为 1.551
+m，校正下界约 <strong>+0.561
+m</strong>。按十个完整调查年为块时未过零。这是个体位移的结果，不能代表所有未重捕者。<a
+href="https://zenodo.org/records/7114614">原始档案</a> · <a
+href="risk-by-study.csv">全部 22 项检验</a></p>
+<p><a href="risk-test-split.csv">固定划分</a> · <a
+href="risk-test-study.csv">逐研究贡献</a> · <a
+href="risk-test-group.csv">逐组贡献</a> · <a
+href="risk-test-ser.csv">序列权重后的分数</a> · <a
+href="risk-test-ans.csv">检验与取值范围</a> · <a
+href="risk-stability-study.csv">正则化敏感性</a></p>
+<p><strong>主终点二，英爱异色瓢虫。</strong> 独立的 EIDC 档案共有 48,510
+条记录，48,027 条具备 1 km
+格号和坐标。只保留每格第一次报告，采用记录终年。2003
+年三个格作起点，2004–2011 年 10,163 个新增格训练，2012–2016 年 5,935
+个新增格测试。主目标是每个新格中心到任何往年已报告格中心的最近大圆距离。同一年内的格互不作为来源。这里的距离来自报告过程，无法直接代表瓢虫个体的飞行轨迹。没有用网格间距设定核函数。<a
+href="https://doi.org/10.5285/70ee24a5-d19c-4ca8-a1ce-ca4b51e54933">EIDC
+数据</a> · <a href="https://doi.org/10.1038/sdata.2018.239">Scientific
+Data 档案说明</a> · <a
+href="risk-ladybird/README.md">清理与穷举核验</a></p>
+<table>
+<thead>
+<tr>
+<th>预测端点及更新方式</th>
+<th style="text-align: right;">Gamma</th>
+<th style="text-align: right;">上一版</th>
+<th style="text-align: right;">新核</th>
+<th style="text-align: right;">相对 Gamma</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>历史最近距离，冻结</td>
+<td style="text-align: right;">1.33055</td>
+<td style="text-align: right;">1.06916</td>
+<td style="text-align: right;">0.89946</td>
+<td style="text-align: right;"><strong>+32.400%</strong></td>
+</tr>
+<tr>
+<td>历史最近距离，滚动</td>
+<td style="text-align: right;">1.25080</td>
+<td style="text-align: right;">0.96238</td>
+<td style="text-align: right;">0.86426</td>
+<td style="text-align: right;">+30.903%</td>
+</tr>
+<tr>
+<td>至初始格重心的半径，冻结</td>
+<td style="text-align: right;">61.2247</td>
+<td style="text-align: right;">60.4927</td>
+<td style="text-align: right;">60.3539</td>
+<td style="text-align: right;">+1.422%</td>
+</tr>
+<tr>
+<td>至初始格重心的半径，滚动</td>
+<td style="text-align: right;">60.7304</td>
+<td style="text-align: right;">60.1155</td>
+<td style="text-align: right;">59.8564</td>
+<td style="text-align: right;">+1.439%</td>
+</tr>
+</tbody>
+</table>
+<p>上表 CRPS 单位均为 km。冻结主终点的逐格平均条件风险下界为
+<strong>+0.40649
+km</strong>。另把每一年所有格视为同一块，只有五块，下界变为 −3.07441
+km。前一结论允许时间与空间依赖，但仅针对逐格揭示过程的平均条件风险。若要求推广到全新的年份、地区，或要求对重复整个调查的无条件期望下结论，当前证据不足。</p>
+<h3 id="共同均值与分布形状">共同均值与分布形状</h3>
+<div class="forest"><div class="label">英爱异色瓢虫 · 冻结预测与实际分布</div><p><b style="color:#057268">━━ 新核</b>　<b style="color:#bc622f">━━ 匹配 Gamma</b>　<b style="color:#223647">┄┄ 后期实测</b></p><div class="curves"><div><strong>2004–2011 年拟合</strong><svg viewBox="0 0 484 278" role="img" aria-label="2004–2011 年拟合下的超越概率曲线" fill="#345766" font-size="13"><text x="52" y="17">超过该距离的概率</text><path d="M52 226 H468" stroke="#dfe7e8"/><text x="42" y="230" text-anchor="end">0%</text><path d="M52 177 H468" stroke="#dfe7e8"/><text x="42" y="181" text-anchor="end">25%</text><path d="M52 128 H468" stroke="#dfe7e8"/><text x="42" y="132" text-anchor="end">50%</text><path d="M52 79 H468" stroke="#dfe7e8"/><text x="42" y="83" text-anchor="end">75%</text><path d="M52 30 H468" stroke="#dfe7e8"/><text x="42" y="34" text-anchor="end">100%</text><text x="52" y="246" text-anchor="middle">0</text><text x="104" y="246" text-anchor="middle">1</text><text x="156" y="246" text-anchor="middle">2</text><text x="208" y="246" text-anchor="middle">3</text><text x="260" y="246" text-anchor="middle">4</text><text x="312" y="246" text-anchor="middle">5</text><text x="364" y="246" text-anchor="middle">6</text><text x="416" y="246" text-anchor="middle">7</text><text x="468" y="246" text-anchor="middle">8</text><polyline fill="none" stroke="#bc622f"  stroke-width="2.5" points="52.00,30.00 53.04,73.39 54.08,80.85 55.12,85.80 56.16,89.60 57.20,92.72 58.24,95.39 59.28,97.73 60.32,99.83 61.36,101.73 62.40,103.47 63.44,105.08 64.48,106.58 65.52,107.99 66.56,109.31 67.60,110.56 68.64,111.75 69.68,112.88 70.72,113.96 71.76,114.99 72.80,115.98 73.84,116.94 74.88,117.85 75.92,118.74 76.96,119.59 78.00,120.42 79.04,121.22 80.08,122.00 81.12,122.76 82.16,123.49 83.20,124.20 84.24,124.90 85.28,125.58 86.32,126.24 87.36,126.88 88.40,127.51 89.44,128.13 90.48,128.73 91.52,129.32 92.56,129.89 93.60,130.46 94.64,131.01 95.68,131.55 96.72,132.09 97.76,132.61 98.80,133.12 99.84,133.62 100.88,134.12 101.40,134.36 101.50,134.41 101.61,134.46 101.71,134.51 101.82,134.56 101.92,134.61 102.02,134.65 102.13,134.70 102.23,134.75 102.34,134.80 102.44,134.85 102.54,134.89 102.65,134.94 102.75,134.99 102.86,135.04 102.96,135.08 103.06,135.13 103.17,135.18 103.27,135.23 103.38,135.27 103.48,135.32 103.58,135.37 103.69,135.41 103.79,135.46 103.90,135.51 104.00,135.55 104.10,135.60 104.21,135.65 104.31,135.69 104.42,135.74 104.52,135.79 104.62,135.83 104.73,135.88 104.83,135.92 104.94,135.97 105.04,136.02 105.14,136.06 105.25,136.11 105.35,136.15 105.46,136.20 105.56,136.24 105.66,136.29 105.77,136.34 105.87,136.38 105.98,136.43 106.08,136.47 106.18,136.52 106.29,136.56 106.39,136.61 106.50,136.65 106.60,136.70 107.12,136.92 108.16,137.36 109.20,137.80 110.24,138.22 111.28,138.65 112.32,139.06 113.36,139.47 114.40,139.88 115.44,140.27 116.48,140.67 117.52,141.06 118.56,141.44 119.60,141.82 120.64,142.19 121.68,142.56 122.72,142.92 123.76,143.28 124.80,143.64 125.84,143.99 126.88,144.34 127.92,144.68 128.96,145.02 130.00,145.35 131.04,145.68 132.08,146.01 133.12,146.34 134.16,146.66 135.20,146.97 136.24,147.29 137.28,147.60 138.32,147.91 139.36,148.21 140.40,148.51 141.44,148.81 142.48,149.11 143.52,149.40 144.56,149.69 145.60,149.98 146.64,150.26 147.68,150.54 148.72,150.82 149.76,151.10 150.80,151.37 151.84,151.64 152.88,151.91 153.92,152.18 154.96,152.44 156.00,152.70 157.04,152.96 158.08,153.22 159.12,153.48 160.16,153.73 161.20,153.98 162.24,154.23 163.28,154.48 164.32,154.72 165.36,154.97 166.40,155.21 167.44,155.45 168.48,155.68 169.52,155.92 170.56,156.15 171.60,156.38 172.64,156.61 173.68,156.84 174.72,157.07 175.76,157.29 176.80,157.52 177.84,157.74 178.88,157.96 179.92,158.18 180.96,158.40 182.00,158.61 183.04,158.82 184.08,159.04 185.12,159.25 186.16,159.46 187.20,159.67 188.24,159.87 189.28,160.08 190.32,160.28 191.36,160.48 192.40,160.68 193.44,160.88 194.48,161.08 195.52,161.28 196.56,161.48 197.60,161.67 198.64,161.86 199.68,162.06 200.72,162.25 201.76,162.44 202.80,162.62 203.84,162.81 204.88,163.00 205.92,163.18 206.96,163.37 208.00,163.55 209.04,163.73 210.08,163.91 211.12,164.09 212.16,164.27 213.20,164.45 214.24,164.62 215.28,164.80 216.32,164.97 217.36,165.15 218.40,165.32 219.44,165.49 220.48,165.66 221.52,165.83 222.56,166.00 223.60,166.17 224.64,166.33 225.68,166.50 226.72,166.66 227.76,166.83 228.80,166.99 229.84,167.15 230.88,167.31 231.92,167.47 232.96,167.63 234.00,167.79 235.04,167.95 236.08,168.10 237.12,168.26 238.16,168.42 239.20,168.57 240.24,168.72 241.28,168.88 242.32,169.03 243.36,169.18 244.40,169.33 245.44,169.48 246.48,169.63 247.52,169.78 248.56,169.92 249.60,170.07 250.64,170.22 251.68,170.36 252.72,170.51 253.76,170.65 254.80,170.79 255.84,170.94 256.88,171.08 257.92,171.22 258.96,171.36 260.00,171.50 261.04,171.64 262.08,171.78 263.12,171.91 264.16,172.05 265.20,172.19 266.24,172.32 267.28,172.46 268.32,172.59 269.36,172.73 270.40,172.86 271.44,172.99 272.48,173.12 273.52,173.26 274.56,173.39 275.60,173.52 276.64,173.65 277.68,173.78 278.72,173.90 279.76,174.03 280.80,174.16 281.84,174.29 282.88,174.41 283.92,174.54 284.96,174.66 286.00,174.79 287.04,174.91 288.08,175.04 289.12,175.16 290.16,175.28 291.20,175.40 292.24,175.52 293.28,175.64 294.32,175.77 295.36,175.89 296.40,176.00 297.44,176.12 298.48,176.24 299.52,176.36 300.56,176.48 301.60,176.59 302.64,176.71 303.68,176.83 304.72,176.94 305.76,177.06 306.80,177.17 307.84,177.29 308.88,177.40 309.92,177.51 310.96,177.62 312.00,177.74 313.04,177.85 314.08,177.96 315.12,178.07 316.16,178.18 317.20,178.29 318.24,178.40 319.28,178.51 320.32,178.62 321.36,178.73 322.40,178.83 323.44,178.94 324.48,179.05 325.52,179.16 326.56,179.26 327.60,179.37 328.64,179.47 329.68,179.58 330.72,179.68 331.76,179.79 332.80,179.89 333.84,179.99 334.88,180.10 335.92,180.20 336.96,180.30 338.00,180.40 339.04,180.51 340.08,180.61 341.12,180.71 342.16,180.81 343.20,180.91 344.24,181.01 345.28,181.11 346.32,181.21 347.36,181.30 348.40,181.40 349.44,181.50 350.48,181.60 351.52,181.69 352.56,181.79 353.60,181.89 354.64,181.98 355.68,182.08 356.72,182.17 357.76,182.27 358.80,182.36 359.84,182.46 360.88,182.55 361.92,182.65 362.96,182.74 364.00,182.83 365.04,182.93 366.08,183.02 367.12,183.11 368.16,183.20 369.20,183.29 370.24,183.38 371.28,183.47 372.32,183.57 373.36,183.66 374.40,183.75 375.44,183.84 376.48,183.92 377.52,184.01 378.56,184.10 379.60,184.19 380.64,184.28 381.68,184.37 382.72,184.45 383.76,184.54 384.80,184.63 385.84,184.71 386.88,184.80 387.92,184.89 388.96,184.97 390.00,185.06 391.04,185.14 392.08,185.23 393.12,185.31 394.16,185.40 395.20,185.48 396.24,185.56 397.28,185.65 398.32,185.73 399.36,185.81 400.40,185.90 401.44,185.98 402.48,186.06 403.52,186.14 404.56,186.23 405.60,186.31 406.64,186.39 407.68,186.47 408.72,186.55 409.76,186.63 410.80,186.71 411.84,186.79 412.88,186.87 413.92,186.95 414.96,187.03 416.00,187.11 417.04,187.19 418.08,187.26 419.12,187.34 420.16,187.42 421.20,187.50 422.24,187.57 423.28,187.65 424.32,187.73 425.36,187.81 426.40,187.88 427.44,187.96 428.48,188.03 429.52,188.11 430.56,188.19 431.60,188.26 432.64,188.34 433.68,188.41 434.72,188.48 435.76,188.56 436.80,188.63 437.84,188.71 438.88,188.78 439.92,188.85 440.96,188.93 442.00,189.00 443.04,189.07 444.08,189.15 445.12,189.22 446.16,189.29 447.20,189.36 448.24,189.43 449.28,189.51 450.32,189.58 451.36,189.65 452.40,189.72 453.44,189.79 454.48,189.86 455.52,189.93 456.56,190.00 457.60,190.07 458.64,190.14 459.68,190.21 460.72,190.28 461.76,190.35 462.80,190.42 463.84,190.49 464.88,190.55 465.92,190.62 466.96,190.69 468.00,190.76"/><polyline fill="none" stroke="#057268"  stroke-width="2.5" points="52.00,30.00 53.04,30.43 54.08,30.51 55.12,30.56 56.16,30.60 57.20,30.63 58.24,30.65 59.28,30.68 60.32,30.70 61.36,30.72 62.40,30.73 63.44,30.75 64.48,30.77 65.52,30.78 66.56,33.35 67.60,36.88 68.64,40.23 69.68,43.41 70.72,46.46 71.76,49.37 72.80,52.17 73.84,54.86 74.88,57.44 75.92,59.94 76.96,62.35 78.00,64.69 79.04,66.95 80.08,69.14 81.12,71.27 82.16,73.34 83.20,75.35 84.24,77.31 85.28,79.22 86.32,81.08 87.36,82.90 88.40,84.68 89.44,86.41 90.48,88.11 91.52,89.77 92.56,91.40 93.60,92.99 94.64,94.55 95.68,96.08 96.72,97.58 97.76,99.05 98.80,100.50 99.84,101.92 100.88,103.32 101.40,104.00 101.50,104.14 101.61,104.28 101.71,104.41 101.82,104.55 101.92,104.69 102.02,104.82 102.13,104.96 102.23,105.09 102.34,105.23 102.44,105.36 102.54,105.50 102.65,105.63 102.75,105.77 102.86,105.90 102.96,106.04 103.06,106.17 103.17,106.30 103.27,106.44 103.38,106.57 103.48,106.70 103.58,106.83 103.69,106.97 103.79,107.10 103.90,107.23 104.00,107.36 104.10,107.49 104.21,107.62 104.31,107.76 104.42,107.89 104.52,108.02 104.62,108.15 104.73,108.28 104.83,108.41 104.94,108.54 105.04,108.67 105.14,108.80 105.25,108.92 105.35,109.05 105.46,109.18 105.56,109.31 105.66,109.44 105.77,109.57 105.87,109.69 105.98,109.82 106.08,109.95 106.18,110.08 106.29,110.20 106.39,110.33 106.50,110.46 106.60,110.58 107.12,111.21 108.16,112.46 109.20,113.68 110.24,114.91 111.28,116.11 112.32,117.30 113.36,118.47 114.40,119.62 115.44,120.76 116.48,121.88 117.52,122.99 118.56,124.09 119.60,125.17 120.64,126.23 121.68,127.29 122.72,128.33 123.76,129.35 124.80,130.37 125.84,131.37 126.88,132.36 127.92,133.34 128.96,134.31 130.00,135.27 131.04,136.21 132.08,137.15 133.12,138.08 134.16,138.99 135.20,139.90 136.24,140.80 137.28,141.68 138.32,142.56 139.36,143.43 140.40,144.29 141.44,145.14 142.48,145.99 143.52,146.82 144.56,147.65 145.60,148.47 146.64,149.28 147.68,150.09 148.72,150.88 149.76,151.67 150.80,152.46 151.84,153.23 152.88,154.00 153.92,154.76 154.96,155.52 156.00,156.26 157.04,157.01 158.08,157.74 159.12,158.47 160.16,159.19 161.20,159.91 162.24,160.62 163.28,161.33 164.32,162.03 165.36,162.72 166.40,163.41 167.44,164.09 168.48,164.77 169.52,165.44 170.56,166.11 171.60,166.77 172.64,167.43 173.68,168.08 174.72,168.73 175.76,169.37 176.80,170.01 177.84,170.65 178.88,171.27 179.92,171.90 180.96,172.52 182.00,173.13 183.04,173.74 184.08,174.35 185.12,174.95 186.16,175.55 187.20,176.14 188.24,176.73 189.28,177.32 190.32,177.90 191.36,178.48 192.40,179.06 193.44,179.63 194.48,180.19 195.52,180.76 196.56,181.31 197.60,181.87 198.64,182.42 199.68,182.97 200.72,183.52 201.76,184.06 202.80,184.60 203.84,185.13 204.88,185.66 205.92,186.19 206.96,186.72 208.00,187.24 209.04,187.76 210.08,188.27 211.12,188.79 212.16,189.30 213.20,189.80 214.24,190.31 215.28,190.81 216.32,191.30 217.36,191.80 218.40,192.29 219.44,192.78 220.48,193.27 221.52,193.75 222.56,194.23 223.60,194.71 224.64,195.18 225.68,195.66 226.72,196.13 227.76,196.60 228.80,197.06 229.84,197.52 230.88,197.75 231.92,197.87 232.96,197.99 234.00,198.11 235.04,198.23 236.08,198.35 237.12,198.47 238.16,198.59 239.20,198.71 240.24,198.82 241.28,198.94 242.32,199.06 243.36,199.17 244.40,199.29 245.44,199.40 246.48,199.51 247.52,199.63 248.56,199.74 249.60,199.85 250.64,199.96 251.68,200.07 252.72,200.18 253.76,200.29 254.80,200.40 255.84,200.51 256.88,200.62 257.92,200.72 258.96,200.83 260.00,200.94 261.04,201.04 262.08,201.15 263.12,201.25 264.16,201.36 265.20,201.46 266.24,201.57 267.28,201.67 268.32,201.77 269.36,201.87 270.40,201.98 271.44,202.08 272.48,202.18 273.52,202.28 274.56,202.38 275.60,202.48 276.64,202.57 277.68,202.67 278.72,202.77 279.76,202.87 280.80,202.97 281.84,203.06 282.88,203.16 283.92,203.25 284.96,203.35 286.00,203.44 287.04,203.54 288.08,203.63 289.12,203.73 290.16,203.82 291.20,203.91 292.24,204.00 293.28,204.10 294.32,204.19 295.36,204.28 296.40,204.37 297.44,204.46 298.48,204.55 299.52,204.64 300.56,204.73 301.60,204.82 302.64,204.91 303.68,205.00 304.72,205.08 305.76,205.17 306.80,205.26 307.84,205.35 308.88,205.43 309.92,205.52 310.96,205.61 312.00,205.69 313.04,205.78 314.08,205.86 315.12,205.95 316.16,206.03 317.20,206.11 318.24,206.20 319.28,206.28 320.32,206.36 321.36,206.44 322.40,206.53 323.44,206.61 324.48,206.69 325.52,206.77 326.56,206.85 327.60,206.93 328.64,207.01 329.68,207.09 330.72,207.17 331.76,207.25 332.80,207.33 333.84,207.41 334.88,207.49 335.92,207.57 336.96,207.64 338.00,207.72 339.04,207.80 340.08,207.88 341.12,207.95 342.16,208.03 343.20,208.11 344.24,208.18 345.28,208.26 346.32,208.33 347.36,208.41 348.40,208.48 349.44,208.56 350.48,208.63 351.52,208.71 352.56,208.78 353.60,208.85 354.64,208.93 355.68,209.00 356.72,209.07 357.76,209.14 358.80,209.22 359.84,209.29 360.88,209.36 361.92,209.43 362.96,209.50 364.00,209.57 365.04,209.64 366.08,209.71 367.12,209.78 368.16,209.85 369.20,209.92 370.24,209.99 371.28,210.06 372.32,210.13 373.36,210.20 374.40,210.27 375.44,210.34 376.48,210.40 377.52,210.47 378.56,210.54 379.60,210.61 380.64,210.67 381.68,210.74 382.72,210.81 383.76,210.87 384.80,210.94 385.84,211.01 386.88,211.07 387.92,211.14 388.96,211.20 390.00,211.27 391.04,211.33 392.08,211.40 393.12,211.46 394.16,211.53 395.20,211.59 396.24,211.65 397.28,211.72 398.32,211.78 399.36,211.84 400.40,211.91 401.44,211.97 402.48,212.03 403.52,212.10 404.56,212.16 405.60,212.22 406.64,212.28 407.68,212.34 408.72,212.40 409.76,212.47 410.80,212.53 411.84,212.59 412.88,212.65 413.92,212.71 414.96,212.77 416.00,212.83 417.04,212.89 418.08,212.95 419.12,213.01 420.16,213.07 421.20,213.13 422.24,213.19 423.28,213.24 424.32,213.30 425.36,213.36 426.40,213.42 427.44,213.48 428.48,213.54 429.52,213.59 430.56,213.65 431.60,213.71 432.64,213.77 433.68,213.82 434.72,213.88 435.76,213.94 436.80,213.99 437.84,214.05 438.88,214.10 439.92,214.16 440.96,214.22 442.00,214.27 443.04,214.33 444.08,214.38 445.12,214.44 446.16,214.49 447.20,214.55 448.24,214.60 449.28,214.66 450.32,214.71 451.36,214.77 452.40,214.82 453.44,214.87 454.48,214.93 455.52,214.98 456.56,215.03 457.60,215.09 458.64,215.14 459.68,215.19 460.72,215.25 461.76,215.30 462.80,215.35 463.84,215.40 464.88,215.46 465.92,215.51 466.96,215.56 468.00,215.59"/><polyline fill="none" stroke="#223647" stroke-dasharray="5 3" stroke-width="2.5" points="52.00,30.00 53.04,30.00 54.08,30.00 55.12,30.00 56.16,30.00 57.20,30.00 58.24,30.00 59.28,30.00 60.32,30.00 61.36,30.00 62.40,30.00 63.44,30.00 64.48,30.00 65.52,30.00 66.56,30.00 67.60,30.00 68.64,30.00 69.68,30.00 70.72,30.00 71.76,30.00 72.80,30.00 73.84,30.00 74.88,30.00 75.92,30.00 76.96,30.00 78.00,30.00 79.04,30.00 80.08,30.00 81.12,30.00 82.16,30.00 83.20,30.00 84.24,30.00 85.28,30.00 86.32,30.00 87.36,30.00 88.40,30.00 89.44,30.00 90.48,30.00 91.52,30.00 92.56,30.00 93.60,30.00 94.64,30.00 95.68,30.00 96.72,30.00 97.76,30.00 98.80,30.00 99.84,30.00 100.88,30.00 101.40,30.00 101.50,30.00 101.61,30.00 101.71,30.00 101.82,30.00 101.92,30.00 102.02,30.00 102.13,30.00 102.23,30.00 102.34,30.00 102.44,30.00 102.54,30.00 102.65,30.00 102.75,30.00 102.86,30.00 102.96,30.00 103.06,30.00 103.17,30.00 103.27,30.00 103.38,30.00 103.48,30.00 103.58,30.00 103.69,30.00 103.79,30.00 103.90,102.13 104.00,137.33 104.10,137.33 104.21,137.33 104.31,137.33 104.42,137.33 104.52,137.33 104.62,137.33 104.73,137.33 104.83,137.33 104.94,137.33 105.04,137.33 105.14,137.33 105.25,137.33 105.35,137.33 105.46,137.33 105.56,137.33 105.66,137.33 105.77,137.33 105.87,137.33 105.98,137.33 106.08,137.33 106.18,137.33 106.29,137.33 106.39,137.33 106.50,137.33 106.60,137.33 107.12,137.33 108.16,137.33 109.20,137.33 110.24,137.33 111.28,137.33 112.32,137.33 113.36,137.33 114.40,137.33 115.44,137.33 116.48,137.33 117.52,137.33 118.56,137.33 119.60,137.33 120.64,137.33 121.68,137.33 122.72,137.33 123.76,137.33 124.80,137.33 125.84,162.03 126.88,162.03 127.92,162.03 128.96,162.03 130.00,162.03 131.04,162.03 132.08,162.03 133.12,162.03 134.16,162.03 135.20,162.03 136.24,162.03 137.28,162.03 138.32,162.03 139.36,162.03 140.40,162.03 141.44,162.03 142.48,162.03 143.52,162.03 144.56,162.03 145.60,162.03 146.64,162.03 147.68,162.03 148.72,162.03 149.76,162.03 150.80,162.03 151.84,162.03 152.88,162.03 153.92,162.03 154.96,162.03 156.00,176.53 157.04,176.53 158.08,176.53 159.12,176.53 160.16,176.53 161.20,176.53 162.24,176.53 163.28,176.53 164.32,176.53 165.36,176.53 166.40,176.53 167.44,176.53 168.48,192.84 169.52,192.84 170.56,192.84 171.60,192.84 172.64,192.84 173.68,192.84 174.72,192.84 175.76,192.84 176.80,192.84 177.84,192.84 178.88,192.84 179.92,192.84 180.96,192.84 182.00,192.84 183.04,192.84 184.08,192.84 185.12,192.84 186.16,192.84 187.20,192.84 188.24,192.84 189.28,192.84 190.32,192.84 191.36,192.84 192.40,192.84 193.44,192.84 194.48,192.84 195.52,192.84 196.56,192.84 197.60,192.84 198.64,192.84 199.68,197.30 200.72,197.30 201.76,197.30 202.80,197.30 203.84,197.30 204.88,197.30 205.92,197.30 206.96,197.30 208.00,200.90 209.04,200.93 210.08,200.93 211.12,200.93 212.16,200.93 213.20,200.93 214.24,200.93 215.28,200.93 216.32,204.90 217.36,205.99 218.40,205.99 219.44,205.99 220.48,205.99 221.52,205.99 222.56,205.99 223.60,205.99 224.64,205.99 225.68,205.99 226.72,205.99 227.76,205.99 228.80,205.99 229.84,205.99 230.88,205.99 231.92,205.99 232.96,205.99 234.00,205.99 235.04,205.99 236.08,205.99 237.12,205.99 238.16,205.99 239.20,207.94 240.24,209.45 241.28,209.45 242.32,209.45 243.36,209.45 244.40,209.45 245.44,209.45 246.48,209.45 247.52,209.45 248.56,209.45 249.60,209.45 250.64,209.45 251.68,209.45 252.72,209.45 253.76,209.45 254.80,209.45 255.84,209.45 256.88,209.45 257.92,209.45 258.96,209.45 260.00,211.14 261.04,211.14 262.08,211.14 263.12,211.14 264.16,211.14 265.20,211.14 266.24,212.72 267.28,213.52 268.32,213.52 269.36,213.52 270.40,213.52 271.44,213.52 272.48,214.51 273.52,214.51 274.56,214.51 275.60,214.51 276.64,214.51 277.68,214.51 278.72,214.51 279.76,214.51 280.80,214.51 281.84,214.51 282.88,214.51 283.92,214.57 284.96,215.89 286.00,215.89 287.04,215.89 288.08,215.89 289.12,215.89 290.16,215.89 291.20,215.89 292.24,215.89 293.28,215.89 294.32,215.89 295.36,215.89 296.40,215.89 297.44,215.89 298.48,215.89 299.52,215.89 300.56,215.89 301.60,215.89 302.64,215.89 303.68,215.89 304.72,215.89 305.76,215.89 306.80,215.89 307.84,215.89 308.88,215.89 309.92,215.89 310.96,215.89 312.00,217.64 313.04,217.64 314.08,217.64 315.12,217.64 316.16,217.64 317.20,218.54 318.24,218.54 319.28,218.54 320.32,218.54 321.36,218.54 322.40,218.54 323.44,218.54 324.48,218.54 325.52,218.54 326.56,218.54 327.60,218.54 328.64,218.54 329.68,218.54 330.72,218.54 331.76,219.00 332.80,219.06 333.84,219.06 334.88,219.06 335.92,219.06 336.96,219.06 338.00,219.06 339.04,219.06 340.08,219.06 341.12,219.06 342.16,219.06 343.20,219.06 344.24,219.06 345.28,219.06 346.32,219.30 347.36,219.30 348.40,219.30 349.44,219.30 350.48,219.30 351.52,219.30 352.56,219.30 353.60,219.30 354.64,219.53 355.68,219.79 356.72,219.79 357.76,219.79 358.80,219.79 359.84,219.79 360.88,219.79 361.92,219.79 362.96,219.82 364.00,220.06 365.04,220.06 366.08,220.06 367.12,220.06 368.16,220.42 369.20,220.48 370.24,220.48 371.28,220.48 372.32,220.48 373.36,220.48 374.40,220.48 375.44,220.48 376.48,220.48 377.52,220.48 378.56,220.48 379.60,220.48 380.64,220.65 381.68,220.72 382.72,220.72 383.76,220.72 384.80,220.88 385.84,220.88 386.88,220.88 387.92,220.88 388.96,220.88 390.00,220.88 391.04,220.88 392.08,220.88 393.12,220.88 394.16,220.88 395.20,220.88 396.24,220.88 397.28,220.88 398.32,220.88 399.36,220.88 400.40,221.01 401.44,221.18 402.48,221.18 403.52,221.18 404.56,221.18 405.60,221.18 406.64,221.18 407.68,221.18 408.72,221.18 409.76,221.18 410.80,221.18 411.84,221.18 412.88,221.18 413.92,221.18 414.96,221.24 416.00,221.31 417.04,221.31 418.08,221.31 419.12,221.48 420.16,221.87 421.20,221.87 422.24,221.87 423.28,221.87 424.32,221.87 425.36,221.87 426.40,221.94 427.44,222.00 428.48,222.00 429.52,222.10 430.56,222.17 431.60,222.17 432.64,222.17 433.68,222.17 434.72,222.17 435.76,222.17 436.80,222.17 437.84,222.17 438.88,222.17 439.92,222.17 440.96,222.17 442.00,222.17 443.04,222.17 444.08,222.17 445.12,222.17 446.16,222.17 447.20,222.20 448.24,222.33 449.28,222.33 450.32,222.33 451.36,222.33 452.40,222.33 453.44,222.33 454.48,222.33 455.52,222.33 456.56,222.33 457.60,222.43 458.64,222.43 459.68,222.43 460.72,222.43 461.76,222.43 462.80,222.43 463.84,222.43 464.88,222.43 465.92,222.43 466.96,222.50 468.00,222.50"/><text x="257" y="268" text-anchor="middle">至历史最近报告格的距离（km）</text></svg></div><div><strong>仅用 2011 年重新拟合</strong><svg viewBox="0 0 484 278" role="img" aria-label="仅用 2011 年重新拟合下的超越概率曲线" fill="#345766" font-size="13"><text x="52" y="17">超过该距离的概率</text><path d="M52 226 H468" stroke="#dfe7e8"/><text x="42" y="230" text-anchor="end">0%</text><path d="M52 177 H468" stroke="#dfe7e8"/><text x="42" y="181" text-anchor="end">25%</text><path d="M52 128 H468" stroke="#dfe7e8"/><text x="42" y="132" text-anchor="end">50%</text><path d="M52 79 H468" stroke="#dfe7e8"/><text x="42" y="83" text-anchor="end">75%</text><path d="M52 30 H468" stroke="#dfe7e8"/><text x="42" y="34" text-anchor="end">100%</text><text x="52" y="246" text-anchor="middle">0</text><text x="104" y="246" text-anchor="middle">1</text><text x="156" y="246" text-anchor="middle">2</text><text x="208" y="246" text-anchor="middle">3</text><text x="260" y="246" text-anchor="middle">4</text><text x="312" y="246" text-anchor="middle">5</text><text x="364" y="246" text-anchor="middle">6</text><text x="416" y="246" text-anchor="middle">7</text><text x="468" y="246" text-anchor="middle">8</text><polyline fill="none" stroke="#bc622f"  stroke-width="2.5" points="52.00,30.00 53.04,30.12 54.08,30.38 55.12,30.73 56.16,31.17 57.20,31.67 58.24,32.24 59.28,32.87 60.32,33.55 61.36,34.27 62.40,35.04 63.44,35.85 64.48,36.70 65.52,37.58 66.56,38.50 67.60,39.44 68.64,40.42 69.68,41.41 70.72,42.44 71.76,43.48 72.80,44.55 73.84,45.63 74.88,46.74 75.92,47.86 76.96,48.99 78.00,50.14 79.04,51.31 80.08,52.48 81.12,53.67 82.16,54.87 83.20,56.07 84.24,57.29 85.28,58.51 86.32,59.74 87.36,60.98 88.40,62.22 89.44,63.47 90.48,64.72 91.52,65.98 92.56,67.24 93.60,68.50 94.64,69.76 95.68,71.02 96.72,72.29 97.76,73.56 98.80,74.82 99.84,76.09 100.88,77.36 101.40,77.99 101.50,78.12 101.61,78.24 101.71,78.37 101.82,78.49 101.92,78.62 102.02,78.75 102.13,78.87 102.23,79.00 102.34,79.13 102.44,79.25 102.54,79.38 102.65,79.51 102.75,79.63 102.86,79.76 102.96,79.88 103.06,80.01 103.17,80.14 103.27,80.26 103.38,80.39 103.48,80.52 103.58,80.64 103.69,80.77 103.79,80.89 103.90,81.02 104.00,81.15 104.10,81.27 104.21,81.40 104.31,81.52 104.42,81.65 104.52,81.78 104.62,81.90 104.73,82.03 104.83,82.15 104.94,82.28 105.04,82.41 105.14,82.53 105.25,82.66 105.35,82.78 105.46,82.91 105.56,83.04 105.66,83.16 105.77,83.29 105.87,83.41 105.98,83.54 106.08,83.66 106.18,83.79 106.29,83.91 106.39,84.04 106.50,84.17 106.60,84.29 107.12,84.92 108.16,86.17 109.20,87.42 110.24,88.66 111.28,89.90 112.32,91.14 113.36,92.37 114.40,93.60 115.44,94.82 116.48,96.04 117.52,97.26 118.56,98.46 119.60,99.67 120.64,100.86 121.68,102.05 122.72,103.24 123.76,104.42 124.80,105.59 125.84,106.76 126.88,107.92 127.92,109.07 128.96,110.22 130.00,111.36 131.04,112.49 132.08,113.62 133.12,114.74 134.16,115.85 135.20,116.95 136.24,118.05 137.28,119.14 138.32,120.23 139.36,121.30 140.40,122.37 141.44,123.43 142.48,124.48 143.52,125.53 144.56,126.57 145.60,127.60 146.64,128.62 147.68,129.63 148.72,130.64 149.76,131.64 150.80,132.63 151.84,133.61 152.88,134.59 153.92,135.56 154.96,136.52 156.00,137.47 157.04,138.42 158.08,139.35 159.12,140.28 160.16,141.20 161.20,142.12 162.24,143.02 163.28,143.92 164.32,144.81 165.36,145.69 166.40,146.57 167.44,147.43 168.48,148.29 169.52,149.14 170.56,149.99 171.60,150.82 172.64,151.65 173.68,152.47 174.72,153.29 175.76,154.09 176.80,154.89 177.84,155.68 178.88,156.47 179.92,157.25 180.96,158.01 182.00,158.78 183.04,159.53 184.08,160.28 185.12,161.02 186.16,161.75 187.20,162.48 188.24,163.20 189.28,163.91 190.32,164.62 191.36,165.31 192.40,166.01 193.44,166.69 194.48,167.37 195.52,168.04 196.56,168.70 197.60,169.36 198.64,170.01 199.68,170.66 200.72,171.29 201.76,171.93 202.80,172.55 203.84,173.17 204.88,173.78 205.92,174.39 206.96,174.99 208.00,175.58 209.04,176.17 210.08,176.75 211.12,177.32 212.16,177.89 213.20,178.46 214.24,179.01 215.28,179.57 216.32,180.11 217.36,180.65 218.40,181.18 219.44,181.71 220.48,182.24 221.52,182.75 222.56,183.26 223.60,183.77 224.64,184.27 225.68,184.77 226.72,185.26 227.76,185.74 228.80,186.22 229.84,186.69 230.88,187.16 231.92,187.63 232.96,188.09 234.00,188.54 235.04,188.99 236.08,189.43 237.12,189.87 238.16,190.30 239.20,190.73 240.24,191.16 241.28,191.58 242.32,191.99 243.36,192.40 244.40,192.81 245.44,193.21 246.48,193.61 247.52,194.00 248.56,194.39 249.60,194.77 250.64,195.15 251.68,195.53 252.72,195.90 253.76,196.26 254.80,196.62 255.84,196.98 256.88,197.34 257.92,197.69 258.96,198.03 260.00,198.38 261.04,198.71 262.08,199.05 263.12,199.38 264.16,199.70 265.20,200.03 266.24,200.35 267.28,200.66 268.32,200.97 269.36,201.28 270.40,201.59 271.44,201.89 272.48,202.19 273.52,202.48 274.56,202.77 275.60,203.06 276.64,203.34 277.68,203.62 278.72,203.90 279.76,204.17 280.80,204.44 281.84,204.71 282.88,204.98 283.92,205.24 284.96,205.50 286.00,205.75 287.04,206.00 288.08,206.25 289.12,206.50 290.16,206.74 291.20,206.98 292.24,207.22 293.28,207.46 294.32,207.69 295.36,207.92 296.40,208.14 297.44,208.37 298.48,208.59 299.52,208.81 300.56,209.02 301.60,209.24 302.64,209.45 303.68,209.66 304.72,209.86 305.76,210.06 306.80,210.27 307.84,210.46 308.88,210.66 309.92,210.85 310.96,211.04 312.00,211.23 313.04,211.42 314.08,211.60 315.12,211.79 316.16,211.97 317.20,212.14 318.24,212.32 319.28,212.49 320.32,212.66 321.36,212.83 322.40,213.00 323.44,213.17 324.48,213.33 325.52,213.49 326.56,213.65 327.60,213.81 328.64,213.96 329.68,214.12 330.72,214.27 331.76,214.42 332.80,214.56 333.84,214.71 334.88,214.85 335.92,215.00 336.96,215.14 338.00,215.28 339.04,215.41 340.08,215.55 341.12,215.68 342.16,215.82 343.20,215.95 344.24,216.07 345.28,216.20 346.32,216.33 347.36,216.45 348.40,216.57 349.44,216.70 350.48,216.82 351.52,216.93 352.56,217.05 353.60,217.17 354.64,217.28 355.68,217.39 356.72,217.50 357.76,217.61 358.80,217.72 359.84,217.83 360.88,217.93 361.92,218.04 362.96,218.14 364.00,218.24 365.04,218.34 366.08,218.44 367.12,218.54 368.16,218.63 369.20,218.73 370.24,218.82 371.28,218.92 372.32,219.01 373.36,219.10 374.40,219.19 375.44,219.28 376.48,219.36 377.52,219.45 378.56,219.54 379.60,219.62 380.64,219.70 381.68,219.78 382.72,219.87 383.76,219.95 384.80,220.02 385.84,220.10 386.88,220.18 387.92,220.25 388.96,220.33 390.00,220.40 391.04,220.48 392.08,220.55 393.12,220.62 394.16,220.69 395.20,220.76 396.24,220.83 397.28,220.90 398.32,220.96 399.36,221.03 400.40,221.09 401.44,221.16 402.48,221.22 403.52,221.28 404.56,221.34 405.60,221.41 406.64,221.47 407.68,221.53 408.72,221.58 409.76,221.64 410.80,221.70 411.84,221.76 412.88,221.81 413.92,221.87 414.96,221.92 416.00,221.97 417.04,222.03 418.08,222.08 419.12,222.13 420.16,222.18 421.20,222.23 422.24,222.28 423.28,222.33 424.32,222.38 425.36,222.43 426.40,222.47 427.44,222.52 428.48,222.57 429.52,222.61 430.56,222.66 431.60,222.70 432.64,222.74 433.68,222.79 434.72,222.83 435.76,222.87 436.80,222.91 437.84,222.95 438.88,222.99 439.92,223.03 440.96,223.07 442.00,223.11 443.04,223.15 444.08,223.19 445.12,223.22 446.16,223.26 447.20,223.30 448.24,223.33 449.28,223.37 450.32,223.40 451.36,223.44 452.40,223.47 453.44,223.51 454.48,223.54 455.52,223.57 456.56,223.60 457.60,223.64 458.64,223.67 459.68,223.70 460.72,223.73 461.76,223.76 462.80,223.79 463.84,223.82 464.88,223.85 465.92,223.88 466.96,223.90 468.00,223.93"/><polyline fill="none" stroke="#057268"  stroke-width="2.5" points="52.00,30.00 53.04,30.00 54.08,30.00 55.12,30.01 56.16,30.01 57.20,30.02 58.24,30.02 59.28,30.03 60.32,30.04 61.36,30.04 62.40,30.05 63.44,30.06 64.48,30.07 65.52,30.08 66.56,30.08 67.60,30.09 68.64,30.10 69.68,30.11 70.72,30.12 71.76,30.13 72.80,30.15 73.84,30.16 74.88,30.17 75.92,30.18 76.96,30.19 78.00,30.20 79.04,30.21 80.08,30.22 81.12,30.24 82.16,30.25 83.20,30.26 84.24,30.27 85.28,30.29 86.32,30.91 87.36,33.12 88.40,35.35 89.44,37.58 90.48,39.82 91.52,42.07 92.56,44.32 93.60,46.58 94.64,48.84 95.68,51.10 96.72,53.37 97.76,55.63 98.80,57.90 99.84,60.17 100.88,62.43 101.40,63.57 101.50,63.79 101.61,64.02 101.71,64.25 101.82,64.47 101.92,64.70 102.02,64.92 102.13,65.15 102.23,65.38 102.34,65.69 102.44,66.01 102.54,66.32 102.65,66.64 102.75,66.95 102.86,67.27 102.96,67.58 103.06,67.90 103.17,68.21 103.27,68.53 103.38,68.84 103.48,69.16 103.58,69.47 103.69,69.79 103.79,70.10 103.90,70.42 104.00,70.73 104.10,71.04 104.21,71.36 104.31,71.67 104.42,71.99 104.52,72.30 104.62,72.62 104.73,72.93 104.83,73.24 104.94,73.56 105.04,73.87 105.14,74.19 105.25,74.50 105.35,74.81 105.46,75.13 105.56,75.44 105.66,75.75 105.77,76.07 105.87,76.38 105.98,76.69 106.08,77.01 106.18,77.32 106.29,77.63 106.39,77.95 106.50,78.26 106.60,78.57 107.12,80.14 108.16,83.26 109.20,86.37 110.24,89.48 111.28,92.57 112.32,95.66 113.36,98.73 114.40,101.79 115.44,104.85 116.48,107.89 117.52,110.91 118.56,113.92 119.60,116.92 120.64,119.91 121.68,122.88 122.72,125.84 123.76,128.78 124.80,131.70 125.84,134.61 126.88,137.51 127.92,139.07 128.96,139.69 130.00,140.30 131.04,140.91 132.08,141.52 133.12,142.12 134.16,142.72 135.20,143.31 136.24,143.90 137.28,144.49 138.32,145.07 139.36,145.65 140.40,146.23 141.44,146.80 142.48,147.36 143.52,147.93 144.56,148.48 145.60,149.04 146.64,149.59 147.68,150.13 148.72,150.68 149.76,151.21 150.80,151.75 151.84,152.28 152.88,152.80 153.92,153.32 154.96,153.84 156.00,154.35 157.04,155.07 158.08,155.90 159.12,156.72 160.16,157.54 161.20,158.34 162.24,159.14 163.28,159.94 164.32,160.73 165.36,161.51 166.40,162.28 167.44,163.05 168.48,163.81 169.52,164.56 170.56,165.30 171.60,166.04 172.64,166.78 173.68,167.50 174.72,168.22 175.76,168.94 176.80,169.64 177.84,170.34 178.88,171.04 179.92,171.72 180.96,172.40 182.00,173.08 183.04,173.74 184.08,174.40 185.12,175.06 186.16,175.71 187.20,176.35 188.24,176.99 189.28,177.62 190.32,178.24 191.36,178.86 192.40,179.47 193.44,180.07 194.48,180.64 195.52,181.08 196.56,181.52 197.60,181.95 198.64,182.38 199.68,182.80 200.72,183.23 201.76,183.64 202.80,184.05 203.84,184.46 204.88,184.87 205.92,185.27 206.96,185.66 208.00,186.05 209.04,186.44 210.08,186.82 211.12,187.20 212.16,187.58 213.20,187.95 214.24,188.32 215.28,188.68 216.32,189.04 217.36,189.40 218.40,189.75 219.44,190.10 220.48,190.44 221.52,190.79 222.56,191.12 223.60,191.46 224.64,191.79 225.68,192.11 226.72,192.44 227.76,192.76 228.80,193.07 229.84,193.39 230.88,193.70 231.92,194.00 232.96,194.30 234.00,194.60 235.04,194.90 236.08,195.19 237.12,195.48 238.16,195.77 239.20,196.05 240.24,196.34 241.28,196.62 242.32,196.89 243.36,197.17 244.40,197.44 245.44,197.71 246.48,197.97 247.52,198.23 248.56,198.49 249.60,198.75 250.64,199.00 251.68,199.25 252.72,199.50 253.76,199.75 254.80,199.99 255.84,200.23 256.88,200.47 257.92,200.70 258.96,200.93 260.00,201.16 261.04,201.39 262.08,201.61 263.12,201.83 264.16,202.05 265.20,202.26 266.24,202.48 267.28,202.69 268.32,202.90 269.36,203.10 270.40,203.31 271.44,203.51 272.48,203.71 273.52,203.90 274.56,204.10 275.60,204.29 276.64,204.48 277.68,204.67 278.72,204.85 279.76,205.04 280.80,205.22 281.84,205.40 282.88,205.57 283.92,205.75 284.96,205.92 286.00,206.09 287.04,206.26 288.08,206.43 289.12,206.59 290.16,206.75 291.20,206.91 292.24,207.07 293.28,207.23 294.32,207.38 295.36,207.54 296.40,207.69 297.44,207.84 298.48,208.01 299.52,208.17 300.56,208.34 301.60,208.50 302.64,208.66 303.68,208.81 304.72,208.97 305.76,209.12 306.80,209.27 307.84,209.42 308.88,209.57 309.92,209.72 310.96,209.86 312.00,210.01 313.04,210.15 314.08,210.29 315.12,210.42 316.16,210.56 317.20,210.69 318.24,210.83 319.28,210.96 320.32,211.09 321.36,211.22 322.40,211.34 323.44,211.47 324.48,211.59 325.52,211.71 326.56,211.83 327.60,211.95 328.64,212.07 329.68,212.18 330.72,212.30 331.76,212.41 332.80,212.52 333.84,212.63 334.88,212.74 335.92,212.85 336.96,212.96 338.00,213.06 339.04,213.17 340.08,213.27 341.12,213.37 342.16,213.47 343.20,213.57 344.24,213.67 345.28,213.76 346.32,213.86 347.36,213.95 348.40,214.04 349.44,214.13 350.48,214.23 351.52,214.31 352.56,214.40 353.60,214.49 354.64,214.58 355.68,214.66 356.72,214.74 357.76,214.83 358.80,214.91 359.84,214.99 360.88,215.07 361.92,215.15 362.96,215.23 364.00,215.30 365.04,215.37 366.08,215.44 367.12,215.51 368.16,215.58 369.20,215.65 370.24,215.72 371.28,215.78 372.32,215.85 373.36,215.92 374.40,215.98 375.44,216.04 376.48,216.11 377.52,216.17 378.56,216.23 379.60,216.29 380.64,216.35 381.68,216.41 382.72,216.46 383.76,216.52 384.80,216.58 385.84,216.63 386.88,216.69 387.92,216.74 388.96,216.80 390.00,216.85 391.04,216.90 392.08,216.95 393.12,217.00 394.16,217.06 395.20,217.10 396.24,217.15 397.28,217.20 398.32,217.25 399.36,217.30 400.40,217.34 401.44,217.39 402.48,217.44 403.52,217.48 404.56,217.52 405.60,217.57 406.64,217.61 407.68,217.65 408.72,217.70 409.76,217.74 410.80,217.78 411.84,217.82 412.88,217.86 413.92,217.90 414.96,217.94 416.00,217.98 417.04,218.01 418.08,218.05 419.12,218.09 420.16,218.12 421.20,218.16 422.24,218.20 423.28,218.23 424.32,218.27 425.36,218.30 426.40,218.33 427.44,218.37 428.48,218.40 429.52,218.43 430.56,218.46 431.60,218.50 432.64,218.53 433.68,218.56 434.72,218.59 435.76,218.62 436.80,218.65 437.84,218.68 438.88,218.71 439.92,218.73 440.96,218.76 442.00,218.79 443.04,218.82 444.08,218.85 445.12,218.87 446.16,218.90 447.20,218.92 448.24,218.95 449.28,218.98 450.32,219.00 451.36,219.02 452.40,219.05 453.44,219.07 454.48,219.10 455.52,219.12 456.56,219.14 457.60,219.17 458.64,219.19 459.68,219.21 460.72,219.23 461.76,219.25 462.80,219.28 463.84,219.30 464.88,219.32 465.92,219.34 466.96,219.36 468.00,219.38"/><polyline fill="none" stroke="#223647" stroke-dasharray="5 3" stroke-width="2.5" points="52.00,30.00 53.04,30.00 54.08,30.00 55.12,30.00 56.16,30.00 57.20,30.00 58.24,30.00 59.28,30.00 60.32,30.00 61.36,30.00 62.40,30.00 63.44,30.00 64.48,30.00 65.52,30.00 66.56,30.00 67.60,30.00 68.64,30.00 69.68,30.00 70.72,30.00 71.76,30.00 72.80,30.00 73.84,30.00 74.88,30.00 75.92,30.00 76.96,30.00 78.00,30.00 79.04,30.00 80.08,30.00 81.12,30.00 82.16,30.00 83.20,30.00 84.24,30.00 85.28,30.00 86.32,30.00 87.36,30.00 88.40,30.00 89.44,30.00 90.48,30.00 91.52,30.00 92.56,30.00 93.60,30.00 94.64,30.00 95.68,30.00 96.72,30.00 97.76,30.00 98.80,30.00 99.84,30.00 100.88,30.00 101.40,30.00 101.50,30.00 101.61,30.00 101.71,30.00 101.82,30.00 101.92,30.00 102.02,30.00 102.13,30.00 102.23,30.00 102.34,30.00 102.44,30.00 102.54,30.00 102.65,30.00 102.75,30.00 102.86,30.00 102.96,30.00 103.06,30.00 103.17,30.00 103.27,30.00 103.38,30.00 103.48,30.00 103.58,30.00 103.69,30.00 103.79,30.00 103.90,102.13 104.00,137.33 104.10,137.33 104.21,137.33 104.31,137.33 104.42,137.33 104.52,137.33 104.62,137.33 104.73,137.33 104.83,137.33 104.94,137.33 105.04,137.33 105.14,137.33 105.25,137.33 105.35,137.33 105.46,137.33 105.56,137.33 105.66,137.33 105.77,137.33 105.87,137.33 105.98,137.33 106.08,137.33 106.18,137.33 106.29,137.33 106.39,137.33 106.50,137.33 106.60,137.33 107.12,137.33 108.16,137.33 109.20,137.33 110.24,137.33 111.28,137.33 112.32,137.33 113.36,137.33 114.40,137.33 115.44,137.33 116.48,137.33 117.52,137.33 118.56,137.33 119.60,137.33 120.64,137.33 121.68,137.33 122.72,137.33 123.76,137.33 124.80,137.33 125.84,162.03 126.88,162.03 127.92,162.03 128.96,162.03 130.00,162.03 131.04,162.03 132.08,162.03 133.12,162.03 134.16,162.03 135.20,162.03 136.24,162.03 137.28,162.03 138.32,162.03 139.36,162.03 140.40,162.03 141.44,162.03 142.48,162.03 143.52,162.03 144.56,162.03 145.60,162.03 146.64,162.03 147.68,162.03 148.72,162.03 149.76,162.03 150.80,162.03 151.84,162.03 152.88,162.03 153.92,162.03 154.96,162.03 156.00,176.53 157.04,176.53 158.08,176.53 159.12,176.53 160.16,176.53 161.20,176.53 162.24,176.53 163.28,176.53 164.32,176.53 165.36,176.53 166.40,176.53 167.44,176.53 168.48,192.84 169.52,192.84 170.56,192.84 171.60,192.84 172.64,192.84 173.68,192.84 174.72,192.84 175.76,192.84 176.80,192.84 177.84,192.84 178.88,192.84 179.92,192.84 180.96,192.84 182.00,192.84 183.04,192.84 184.08,192.84 185.12,192.84 186.16,192.84 187.20,192.84 188.24,192.84 189.28,192.84 190.32,192.84 191.36,192.84 192.40,192.84 193.44,192.84 194.48,192.84 195.52,192.84 196.56,192.84 197.60,192.84 198.64,192.84 199.68,197.30 200.72,197.30 201.76,197.30 202.80,197.30 203.84,197.30 204.88,197.30 205.92,197.30 206.96,197.30 208.00,200.90 209.04,200.93 210.08,200.93 211.12,200.93 212.16,200.93 213.20,200.93 214.24,200.93 215.28,200.93 216.32,204.90 217.36,205.99 218.40,205.99 219.44,205.99 220.48,205.99 221.52,205.99 222.56,205.99 223.60,205.99 224.64,205.99 225.68,205.99 226.72,205.99 227.76,205.99 228.80,205.99 229.84,205.99 230.88,205.99 231.92,205.99 232.96,205.99 234.00,205.99 235.04,205.99 236.08,205.99 237.12,205.99 238.16,205.99 239.20,207.94 240.24,209.45 241.28,209.45 242.32,209.45 243.36,209.45 244.40,209.45 245.44,209.45 246.48,209.45 247.52,209.45 248.56,209.45 249.60,209.45 250.64,209.45 251.68,209.45 252.72,209.45 253.76,209.45 254.80,209.45 255.84,209.45 256.88,209.45 257.92,209.45 258.96,209.45 260.00,211.14 261.04,211.14 262.08,211.14 263.12,211.14 264.16,211.14 265.20,211.14 266.24,212.72 267.28,213.52 268.32,213.52 269.36,213.52 270.40,213.52 271.44,213.52 272.48,214.51 273.52,214.51 274.56,214.51 275.60,214.51 276.64,214.51 277.68,214.51 278.72,214.51 279.76,214.51 280.80,214.51 281.84,214.51 282.88,214.51 283.92,214.57 284.96,215.89 286.00,215.89 287.04,215.89 288.08,215.89 289.12,215.89 290.16,215.89 291.20,215.89 292.24,215.89 293.28,215.89 294.32,215.89 295.36,215.89 296.40,215.89 297.44,215.89 298.48,215.89 299.52,215.89 300.56,215.89 301.60,215.89 302.64,215.89 303.68,215.89 304.72,215.89 305.76,215.89 306.80,215.89 307.84,215.89 308.88,215.89 309.92,215.89 310.96,215.89 312.00,217.64 313.04,217.64 314.08,217.64 315.12,217.64 316.16,217.64 317.20,218.54 318.24,218.54 319.28,218.54 320.32,218.54 321.36,218.54 322.40,218.54 323.44,218.54 324.48,218.54 325.52,218.54 326.56,218.54 327.60,218.54 328.64,218.54 329.68,218.54 330.72,218.54 331.76,219.00 332.80,219.06 333.84,219.06 334.88,219.06 335.92,219.06 336.96,219.06 338.00,219.06 339.04,219.06 340.08,219.06 341.12,219.06 342.16,219.06 343.20,219.06 344.24,219.06 345.28,219.06 346.32,219.30 347.36,219.30 348.40,219.30 349.44,219.30 350.48,219.30 351.52,219.30 352.56,219.30 353.60,219.30 354.64,219.53 355.68,219.79 356.72,219.79 357.76,219.79 358.80,219.79 359.84,219.79 360.88,219.79 361.92,219.79 362.96,219.82 364.00,220.06 365.04,220.06 366.08,220.06 367.12,220.06 368.16,220.42 369.20,220.48 370.24,220.48 371.28,220.48 372.32,220.48 373.36,220.48 374.40,220.48 375.44,220.48 376.48,220.48 377.52,220.48 378.56,220.48 379.60,220.48 380.64,220.65 381.68,220.72 382.72,220.72 383.76,220.72 384.80,220.88 385.84,220.88 386.88,220.88 387.92,220.88 388.96,220.88 390.00,220.88 391.04,220.88 392.08,220.88 393.12,220.88 394.16,220.88 395.20,220.88 396.24,220.88 397.28,220.88 398.32,220.88 399.36,220.88 400.40,221.01 401.44,221.18 402.48,221.18 403.52,221.18 404.56,221.18 405.60,221.18 406.64,221.18 407.68,221.18 408.72,221.18 409.76,221.18 410.80,221.18 411.84,221.18 412.88,221.18 413.92,221.18 414.96,221.24 416.00,221.31 417.04,221.31 418.08,221.31 419.12,221.48 420.16,221.87 421.20,221.87 422.24,221.87 423.28,221.87 424.32,221.87 425.36,221.87 426.40,221.94 427.44,222.00 428.48,222.00 429.52,222.10 430.56,222.17 431.60,222.17 432.64,222.17 433.68,222.17 434.72,222.17 435.76,222.17 436.80,222.17 437.84,222.17 438.88,222.17 439.92,222.17 440.96,222.17 442.00,222.17 443.04,222.17 444.08,222.17 445.12,222.17 446.16,222.17 447.20,222.20 448.24,222.33 449.28,222.33 450.32,222.33 451.36,222.33 452.40,222.33 453.44,222.33 454.48,222.33 455.52,222.33 456.56,222.33 457.60,222.43 458.64,222.43 459.68,222.43 460.72,222.43 461.76,222.43 462.80,222.43 463.84,222.43 464.88,222.43 465.92,222.43 466.96,222.50 468.00,222.50"/><text x="257" y="268" text-anchor="middle">至历史最近报告格的距离（km）</text></svg></div></div><p>图中仅展示 0 至 8 km。积分和评分覆盖完整正半轴。垂直方向表示超越概率，贴近虚线的区间通常贡献较少的平方误差。</p></div>
+<p>原训练均值 4.926 km，后期实测均值 1.943 km。新核把原 Gamma 概率分位
+0.40 至 0.70 之间的质量从 30% 增至约 85.14%，同时最远 0.2%
+区段的质量提高到 3.09%。中段更集中，远尾仍承担均值约束。这解释了较大
+CRPS 收益，也意味着不能把它解读为远尾预测准确。测试中
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>D</mi><mo>&gt;</mo><mn>1</mn><mspace width="0.222em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">m</mi></mrow><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(D&gt;1\ \mathrm{km})</annotation></semantics></math>
+实测 0.452，Gamma 预测 0.462，新核 0.605，该阈值上新核更差。</p>
+<p><strong>把基准做强以后。</strong> 双方仅替换为 2011 年训练均值 2.238
+km，固定原有形状，改善缩至 7.063%。只给 Gamma
+重估形状则反转。公平地让双方都在 2011 年的 1,116 条记录上重新拟合，Gamma
+为 0.85140 km，新核为 0.78909 km，改善
+<strong>7.318%</strong>。末年重拟合属于看到结果后的敏感性分析。此案例适合同时重估尺度和形状。冻结仅指模型参数，计算各年实际距离时历史来源仍随过去的报告更新。该检验不能解释成在
+2011 年已经知道 2016 年所有潜在来源位置。</p>
+<p><a
+href="#theory">全形状证明</a>还检验了相同均值、固定窗口下形状从零到无穷的
+Gamma 族。按逐格条件风险，原共同均值下对整个 Gamma 族的同时下界为
++0.35724 km，末年共同均值下为 +0.03156
+km。未比较可任意改变均值或每格单独选择形状的
+Gamma。这个补充证明和正式固定基准检验分别报告。</p>
+<p><a href="risk-uk-years.csv">逐年分数</a> · <a
+href="risk-uk-summary.csv">时间设置</a> · <a
+href="risk-uk-test.csv">主检验</a> · <a
+href="risk-masses.csv">两套概率质量</a> · <a
+href="risk-uniform-summary.csv">形状区间检验</a> · <a
+href="#review">独立实现复核</a></p>
+<h2 id="跨期预测的改进及残留问题">5　跨期预测的改进及残留问题</h2>
+<p><strong>美国斑衣蜡蝉。</strong>
+原有两个端点、线性或训练估幂、冻结或滚动、是否近期加权，形成 16
+种设置。所有旧 Gamma 和局部核逐年分数复算一致。新核相对 Gamma 从原来的
+0/16 胜变为 <strong>15/16 胜</strong>，平均改善 0.585%，范围 −0.065% 到
++1.197%。相对旧局部核为 16/16 胜。设置共享训练和测试网格，不能按 16
+个独立研究作显著性检验。</p>
+<p>首次定殖的 1,118 格，2021 年末切分，近期权重开启，CRPS 单位
+km。静态列用相同 Gamma
+和新核结构，但按训练内尺度校准，不使用历史前推误差。</p>
+<table>
+<thead>
+<tr>
+<th>设置</th>
+<th style="text-align: right;">Gamma</th>
+<th style="text-align: right;">上一版</th>
+<th style="text-align: right;">新核静态</th>
+<th style="text-align: right;">新核前推</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>冻结、线性</td>
+<td style="text-align: right;">116.275</td>
+<td style="text-align: right;">116.751</td>
+<td style="text-align: right;">120.149</td>
+<td style="text-align: right;">115.568</td>
+</tr>
+<tr>
+<td>冻结、估幂</td>
+<td style="text-align: right;">108.217</td>
+<td style="text-align: right;">108.681</td>
+<td style="text-align: right;">112.069</td>
+<td style="text-align: right;">107.526</td>
+</tr>
+<tr>
+<td>滚动、线性</td>
+<td style="text-align: right;">106.502</td>
+<td style="text-align: right;">106.757</td>
+<td style="text-align: right;">109.134</td>
+<td style="text-align: right;">105.833</td>
+</tr>
+<tr>
+<td>滚动、估幂</td>
+<td style="text-align: right;">100.222</td>
+<td style="text-align: right;">100.416</td>
+<td style="text-align: right;">102.557</td>
+<td style="text-align: right;">99.995</td>
+</tr>
+</tbody>
+</table>
+<p>唯一退步来自首次出现、近期权重、滚动估幂的 1,393 格，Gamma 为 109.401
+km，新核为 109.472 km。全部 16 项中前推校准都优于静态校准。</p>
+<p><strong>更强的共同尺度。</strong>
+额外让双方对过去四个年份的平均半径作局部直线外推，预测设正下限，并用此规则在训练历史中真正产生的误差重估双方形状。首次定殖滚动、近期加权的预测均值由
+297.522 提升到 341.724 km，更接近实测 353.851 km。此时新核 CRPS 降到
+96.425 km，匹配 Gamma 更低，为 96.323
+km。八个时间与端点设置中新核仅赢两个。改善共同尺度以后，原来的形状补偿作用会缩小。该区域目前优先保留这种趋势
+Gamma 作为强对照，不能把整体预测的改进全部算给新核。<a
+href="risk-radial-summary.csv">原 16 项及瑞典</a> · <a
+href="risk-radial-years.csv">逐年</a> · <a
+href="risk-trend-summary.csv">趋势复算</a> · <a
+href="risk-trend.R">脚本</a></p>
+<p><strong>瑞典鸣螽。</strong>
+训练只有两个队列且名义时长相同，只有一次可用前推，跨期误差的形状很难辨识。三个幂次
+0.5、0.75、1 下，前推新核相对 Gamma 分别退步
+4.44%、16.87%、25.65%。静态校准的 CRPS 分别为 15.174、14.593、17.722
+km，优于前推版，第三个情景仍落后 Gamma。仅有一次前推时应保留
+Gamma，或用额外训练历史验证其他规则。</p>
+<p><strong>七项新增有年份的研究。</strong>
+按约前三分之二时期训练，冻结与滚动都测试同一批 1,828
+条后期记录。全部事件时长为 1。冻结对 Gamma 改善 1.070%（4/7），滚动改善
+0.695%（5/7）。但对单指数分别退步 3.026% 和
+2.875%。冈尼森艾草松鸡贡献较大，删除该研究两项均值分别变为 −0.012% 和
+−0.164%。沙巴的时期与样地变化混杂。法国蓝山雀另行排除所有在预测出生年尚未重捕的训练个体后，1,026
+只后期个体、四个种群的相对改善分别为 1.247% 和
+1.061%。仅限事后确认有重捕的个体。<a
+href="risk-blue-time.R">训练可用性脚本</a> · <a
+href="risk-blue-time.csv">四站及逐规则得分</a></p>
+<h2 id="历史资料和方法选用">6　历史资料和方法选用</h2>
+<table>
+<thead>
+<tr>
+<th>旧批次</th>
+<th style="text-align: right;">记录</th>
+<th style="text-align: right;">新核比 Gamma</th>
+<th style="text-align: right;">加强正则化后比 Gamma</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>最初八项</td>
+<td style="text-align: right;">4,028</td>
+<td style="text-align: right;">+0.339%（4 胜）</td>
+<td style="text-align: right;">+0.467%（6 胜）</td>
+</tr>
+<tr>
+<td>第二批九项</td>
+<td style="text-align: right;">3,719</td>
+<td style="text-align: right;">+0.568%（8 胜）</td>
+<td style="text-align: right;">+0.490%（7 胜）</td>
+</tr>
+<tr>
+<td>第三批八项</td>
+<td style="text-align: right;">5,602</td>
+<td style="text-align: right;">+0.598%（7 胜）</td>
+<td style="text-align: right;">+0.714%（7 胜）</td>
+</tr>
+<tr>
+<td>上轮十项</td>
+<td style="text-align: right;">2,931</td>
+<td style="text-align: right;">+0.174%（6 胜）</td>
+<td style="text-align: right;">+0.315%（6 胜）</td>
+</tr>
+<tr>
+<td>Portal 单独研究</td>
+<td style="text-align: right;">4,560</td>
+<td style="text-align: right;">+0.478%</td>
+<td style="text-align: right;">+0.433%</td>
+</tr>
+</tbody>
+</table>
+<p>上一轮十项的胜场由 5 增至 6，平均改善反而由 0.612% 降至
+0.174%。具体退步集中于 Burt、核桃、蝴蝶和
+Sidhu。不能将美国跨期案例的改进等同于这一批直接资料也进步。<a
+href="risk-old-summary.csv">历史汇总</a> · <a
+href="risk-old-sources.csv">逐研究</a> · <a
+href="risk-old-folds.csv">逐折</a></p>
+<p><strong>应用建议。</strong>
+有多个可用于检验的时期时，把前推校准与最新尺度 Gamma
+同时列为候选。历史很短或正样本集中在一两个组时优先使用
+Gamma。一般直接位移仍保留上一版局部核作强对照。不要将已知测试案例选出的优胜者当作下一地区的事先最优方法。</p>
+<pre class="r"><code>library(spatioSDM)
+d &lt;- c(0, 1, 1, 1.1, 3, 2, 0.2, 5, 0.5, 3)
+f &lt;- fit_transport_kernel(d, group = rep(1:5, each = 2))
+f$parameters$weights
+kernel_survival(c(1, 2, 3), f, elapsed_years = 1)
+transport_crps(f, c(0, 1.3, 4.5))
+# 每一行的 gain 是 Gamma 减新核。lower 和 upper 是分差值域。</code></pre>
+<h2 id="复算与检查">7　复算与检查</h2>
+<p>从仓库根目录运行。使用 Windows、R 4.6.1、项目依赖、readxl、Pandoc
+3。原始档案按各数据说明下载及校验。旧区域脚本和诊断保留本机瑞典工作簿默认路径，可传入其他路径。文档和数据清理脚本放在仓库
+docs 目录，未打入安装包。</p>
+<pre class="text"><code>Rscript --vanilla docs/risk-gap.R
+Rscript --vanilla docs/risk-evaluation.R old
+Rscript --vanilla docs/risk-evaluation.R
+Rscript --vanilla docs/risk-test.R
+Rscript --vanilla docs/risk-by-study.R
+Rscript --vanilla docs/risk-stability.R
+Rscript --vanilla docs/risk-blue-time.R
+Rscript --vanilla docs/risk-time.R
+Rscript --vanilla docs/risk-time.R uk
+Rscript --vanilla docs/risk-trend.R
+Rscript --vanilla docs/risk-uniform.R
+Rscript --vanilla docs/risk-review.R
+Rscript --vanilla docs/risk-curves.R
+Rscript --vanilla docs/risk-verify.R
+Rscript --vanilla docs/render-risk.R</code></pre>
+<p>本地全量测试和安装包测试均为 1,593 项断言通过，0 警告、0 失败、0
+跳过。<code>R CMD check --no-manual</code> 状态为 OK。新包保持 0.1.0
+开发版本号，SHA-256 为
+<code>BE52CCD3322C0407952B472E974352147808BCE1675AD2B7A33948AA6B185F27</code>。原安装包已单独备份。<a
+href="../spatioSDM_0.1.0.tar.gz">源码包</a> · <a
+href="../R/transport_kernel.R">新核实现</a> · <a
+href="../tests/testthat/test-transport-kernel.R">测试</a> · <a
+href="population-report.html">上轮报告</a></p>
+<p>统计审查参考 Scientific Agent Skills
+中的统计分析流程，重点用于区分主分析与事后检验、检查依赖和多重比较。<a
+href="https://doi.org/10.48550/arXiv.2609.00065">Kassis、Agarwal、He、Patel
+与 Brueckner，2026</a></p>
+<h1 id="theory">扩散核形状与未知平均风险的有限样本证明</h1>
+<p>假设距离非负，条件一阶矩有限。训练数据、预测规则与评价权重在相应测试结果揭示前固定。本文不要求任何区间不能出现观测，不把极端距离截断，不设与经验分布相差
+1% 的假设。所有结果允许零质量。误差单位为 km 或注明的训练均值倍数。</p>
+<p><strong>推断目标要区分。</strong>
+给定训练，独立样本的目标是实际抽样总体中的期望 CRPS
+差。允许依赖以后，目标变为所经历序列的平均逐步条件期望差。两者均以损失大小为指标。在任意依赖下，第二个量不能代替重复整个研究的无条件平均。后文给出正下界、未过零的下界以及不能普遍严格占优的反例。</p>
+<h2 id="一-从一条修正方向到多维形状">一　从一条修正方向到多维形状</h2>
+<p>设正距离概率
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">p&gt;0</annotation></semantics></math>，窗口无条件均值
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">r&gt;0</annotation></semantics></math>，匹配
+Gamma 的正分量为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mi>k</mi></msub><annotation encoding="application/x-tex">G_k</annotation></semantics></math>，形状与率均为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>，条件标准坐标
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mi>p</mi><mi>d</mi><mi>/</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">z=pd/r</annotation></semantics></math>。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mi>k</mi></msub><annotation encoding="application/x-tex">F_k</annotation></semantics></math>
+表示其 CDF。取固定概率切点</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>.025</mn><mo>,</mo><mn>.075</mn><mo>,</mo><mn>.15</mn><mo>,</mo><mn>.25</mn><mo>,</mo><mn>.4</mn><mo>,</mo><mn>.55</mn><mo>,</mo><mn>.7</mn><mo>,</mo><mn>.82</mn><mo>,</mo><mn>.91</mn><mo>,</mo><mn>.96</mn><mo>,</mo><mn>.99</mn><mo>,</mo><mn>.998</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+u=(0,.025,.075,.15,.25,.4,.55,.7,.82,.91,.96,.99,.998,1).
+</annotation></semantics></math></p>
+<p>令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mi>j</mi></msub><mo>=</mo><msub><mi>u</mi><mi>j</mi></msub><mo>−</mo><msub><mi>u</mi><mrow><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>q</mi><mi>j</mi></msub><mo>=</mo><msubsup><mi>F</mi><mi>k</mi><mrow><mi>−</mi><mn>1</mn></mrow></msubsup><mo stretchy="false" form="prefix">(</mo><msub><mi>u</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">b_j=u_j-u_{j-1},\ q_j=F_k^{-1}(u_j)</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>j</mi></msub><annotation encoding="application/x-tex">X_j</annotation></semantics></math>
+是
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mi>k</mi></msub><annotation encoding="application/x-tex">G_k</annotation></semantics></math>
+落在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>q</mi><mrow><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>,</mo><msub><mi>q</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">(q_{j-1},q_j]</annotation></semantics></math>
+内的条件分布，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>μ</mi><mi>j</mi></msub><mo>=</mo><mi mathvariant="double-struck">𝔼</mi><msub><mi>X</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">\mu_j=\mathbb E X_j</annotation></semantics></math>。用分段线性函数
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>w</mi></msub><annotation encoding="application/x-tex">T_w</annotation></semantics></math>
+把每个
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mi>j</mi></msub><annotation encoding="application/x-tex">u_j</annotation></semantics></math>
+映至
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mrow><mi>ℓ</mi><mo>≤</mo><mi>j</mi></mrow></msub><msub><mi>w</mi><mi>ℓ</mi></msub></mrow><annotation encoding="application/x-tex">\sum_{\ell\le j}w_\ell</annotation></semantics></math>。新核为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>w</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo>+</mo><mi>p</mi><msub><mi>T</mi><mi>w</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>F</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mi>d</mi><mi>/</mi><mi>r</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="1.0em"></mspace><mi>d</mi><mo>≥</mo><mn>0</mn><mo>,</mo><mspace width="2.0em"></mspace><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>w</mi><mi>j</mi></msub><mo>=</mo><mn>1</mn><mo>,</mo><mspace width="1.0em"></mspace><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>μ</mi><mi>j</mi></msub><msub><mi>w</mi><mi>j</mi></msub><mo>=</mo><mn>1</mn><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>w</mi><mi>j</mi></msub><mo>≥</mo><mn>.01</mn><msub><mi>b</mi><mi>j</mi></msub><mi>.</mi><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+F_w(d)=1-p+pT_w(F_k(pd/r)),\quad d\ge0,\qquad
+\sum_j w_j=1,\quad\sum_j\mu_jw_j=1,\quad w_j\ge .01 b_j . \qquad (1)
+</annotation></semantics></math></p>
+<p>在第
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>
+段密度相对原 Gamma 乘以
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>j</mi></msub><mi>/</mi><msub><mi>b</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">w_j/b_j</annotation></semantics></math>。条件均值依约束为
+1，故窗口均值仍为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>，零点质量仍为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">1-p</annotation></semantics></math>。所有正距离上保留连续概率，最远段一直到无穷。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">w=b</annotation></semantics></math>
+是相对内部可行点。因各
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>μ</mi><mi>j</mi></msub><annotation encoding="application/x-tex">\mu_j</annotation></semantics></math>
+严格递增，两条等式独立，13 段留下 <strong>11
+个自由方向</strong>。任意相邻三个区间的改变量可取与
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>μ</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>−</mo><msub><mi>μ</mi><mrow><mi>j</mi><mo>+</mo><mn>2</mn></mrow></msub><mo>,</mo><msub><mi>μ</mi><mrow><mi>j</mi><mo>+</mo><mn>2</mn></mrow></msub><mo>−</mo><msub><mi>μ</mi><mi>j</mi></msub><mo>,</mo><msub><mi>μ</mi><mi>j</mi></msub><mo>−</mo><msub><mi>μ</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\mu_{j+1}-\mu_{j+2},\mu_{j+2}-\mu_j,\mu_j-\mu_{j+1})</annotation></semantics></math>
+成比例，正负均可小幅移动。这允许多个区段同时、独立地增强或减弱。数学上仍可写作互不重叠的条件分布的加权和，已摆脱旧式单一系数沿
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>−</mo><mi>G</mi></mrow><annotation encoding="application/x-tex">U-G</annotation></semantics></math>
+方向的约束。</p>
+<h2 id="二-训练目标解析评分与范围">二　训练目标、解析评分与范围</h2>
+<p>对生存函数
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>，记
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>y</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn mathvariant="bold">𝟏</mn><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo>&lt;</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">I_y(d)=\mathbf1(d&lt;y)</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo>−</mo><msub><mi>I</mi><mi>y</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\ell(S,y)=\int_0^\infty(S-I_y)^2</annotation></semantics></math>。设
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>j</mi></msub><annotation encoding="application/x-tex">S_j</annotation></semantics></math>
+为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>j</mi></msub><annotation encoding="application/x-tex">X_j</annotation></semantics></math>
+的生存函数，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mo>∫</mo><msub><mi>S</mi><mi>i</mi></msub><msub><mi>S</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">H_{ij}=\int S_i S_j</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>z</mi></msubsup><msub><mi>S</mi><mi>j</mi></msub><mo>=</mo><mi mathvariant="double-struck">𝔼</mi><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mi>j</mi></msub><mo>,</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">M_j(z)=\int_0^z S_j=\mathbb E\min(X_j,z)</annotation></semantics></math>。取独立的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>i</mi></msub><mo>,</mo><msub><mi>X</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">X_i,X_j</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mi mathvariant="double-struck">𝔼</mi><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mi>i</mi></msub><mo>,</mo><msub><mi>X</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">H_{ij}=\mathbb E\min(X_i,X_j)</annotation></semantics></math>。当
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>&lt;</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">i&lt;j</annotation></semantics></math>
+时即为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>μ</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\mu_i</annotation></semantics></math>，对角元对每个区间的平方生存函数数值积分。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>
+是半正定 Gram 矩阵。用
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mrow><mi>a</mi><mo>,</mo><mi>k</mi></mrow></msub><annotation encoding="application/x-tex">F_{a,k}</annotation></semantics></math>
+表示形状
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>、率
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+的 Gamma 分布函数。由
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><msub><mi>f</mi><mrow><mi>k</mi><mo>,</mo><mi>k</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>f</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn><mo>,</mo><mi>k</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">x f_{k,k}(x)= f_{k+1,k}(x)</annotation></semantics></math>，在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mrow><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>&lt;</mo><mi>z</mi><mo>&lt;</mo><msub><mi>q</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">q_{j-1}&lt;z&lt;q_j</annotation></semantics></math>
+上</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><msub><mi>F</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn><mo>,</mo><mi>k</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>F</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn><mo>,</mo><mi>k</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>q</mi><mrow><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>z</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>u</mi><mi>j</mi></msub><mo>−</mo><msub><mi>F</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo></mrow><msub><mi>b</mi><mi>j</mi></msub></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+M_j(z)=\frac{F_{k+1,k}(z)-F_{k+1,k}(q_{j-1})+
+ z[u_j-F_k(z)]}{b_j}.
+</annotation></semantics></math></p>
+<p>在左、右外部分别为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>
+和
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>μ</mi><mi>j</mi></msub><annotation encoding="application/x-tex">\mu_j</annotation></semantics></math>。直接展开平方并换元得</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>w</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>y</mi><mo>+</mo><mi>r</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>p</mi><msup><mi>w</mi><mi>⊤</mi></msup><mi>H</mi><mi>w</mi><mo>−</mo><mn>2</mn><msup><mi>w</mi><mi>⊤</mi></msup><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mi>y</mi><mi>/</mi><mi>r</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\ell(w,y)=y+r\left[pw^\top H w-2w^\top M(py/r)\right]. \qquad (2)
+</annotation></semantics></math></p>
+<p>对给定正校准样本，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>M</mi><mo accent="true">‾</mo></mover><annotation encoding="application/x-tex">\bar M</annotation></semantics></math>
+为标准化后的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>
+向量加权均值。令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">g</mi></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mi>/</mi><msub><mi>b</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">D=\mathrm{diag}(1/b_j)</annotation></semantics></math>，最小化</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>w</mi><mi>⊤</mi></msup><mi>H</mi><mi>w</mi><mo>−</mo><mn>2</mn><msup><mi>w</mi><mi>⊤</mi></msup><mover><mi>M</mi><mo accent="true">‾</mo></mover><mo>+</mo><mi>λ</mi><mo stretchy="false" form="prefix">(</mo><mi>w</mi><mo>−</mo><mi>b</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>⊤</mi></msup><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mi>w</mi><mo>−</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+L(w)=w^\top H w-2w^\top\bar M+\lambda(w-b)^\top D(w-b) . \qquad (3)
+</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>0.03</mn><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><msqrt><mrow><msub><mo>∑</mo><mi>g</mi></msub><msubsup><mi>a</mi><mi>g</mi><mn>2</mn></msubsup></mrow></msqrt><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msqrt><msub><mi>n</mi><mo>+</mo></msub></msqrt></mrow><annotation encoding="application/x-tex">\lambda=0.03(1+\sqrt{\sum_g a_g^2})/\sqrt{n_+}</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>g</mi></msub><annotation encoding="application/x-tex">a_g</annotation></semantics></math>
+为全部训练组或时期的权重和，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mo>+</mo></msub><annotation encoding="application/x-tex">n_+</annotation></semantics></math>
+为进入校准的正记录数。无可用正校准记录时回到匹配
+Gamma。组间比较用训练正距离均值标准化。时间比较从训练早期逐段前推，用每个预测时点之前估出的尺度标准化正记录，同一关联组不跨该段的训练与验证。最终
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+用训练内的共同 Gamma 准则拟合，预测期不会参与校准。实际
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0.03</mn><mo>,</mo><mn>200</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0.03,200]</annotation></semantics></math>
+内搜索。基准与新核都保留同一
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>,</mo><mi>p</mi><mo>,</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">k,p,r</annotation></semantics></math>。有近期权重时，等权和半衰期衰减权重各占一半。</p>
+<p><strong>训练性质。</strong> 正的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>
+使目标严格凸，可行集非空紧致，最优解唯一。令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><msub><mi>w</mi><mo>*</mo></msub><mo>−</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">v=w_*-b</annotation></semantics></math>，把可行点
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+代入一阶最优性不等式，有
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>v</mi><mi>⊤</mi></msup><mo stretchy="false" form="prefix">(</mo><mover><mi>M</mi><mo accent="true">‾</mo></mover><mo>−</mo><mi>H</mi><msub><mi>w</mi><mo>*</mo></msub><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mi>λ</mi><msup><mi>v</mi><mi>⊤</mi></msup><mi>D</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">v^\top(\bar M-Hw_*)\ge\lambda v^\top Dv</annotation></semantics></math>。取消式
+(3) 中的惩罚后，标准化训练改善为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msup><mi>v</mi><mi>⊤</mi></msup><mo stretchy="false" form="prefix">(</mo><mover><mi>M</mi><mo accent="true">‾</mo></mover><mo>−</mo><mi>H</mi><msub><mi>w</mi><mo>*</mo></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msup><mi>v</mi><mi>⊤</mi></msup><mi>H</mi><mi>v</mi><mspace width="0.222em"></mspace><mo>≥</mo><mspace width="0.222em"></mspace><msup><mi>v</mi><mi>⊤</mi></msup><mi>H</mi><mi>v</mi><mo>+</mo><mn>2</mn><mi>λ</mi><msup><mi>v</mi><mi>⊤</mi></msup><mi>D</mi><mi>v</mi><mi>.</mi><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+2v^\top(\bar M-Hw_*)+v^\top Hv
+\ \ge\ v^\top Hv+2\lambda v^\top Dv . \qquad (4)
+</annotation></semantics></math></p>
+<p>这条式子只涉及训练目标。<code>stabilize=TRUE</code>
+的事后敏感性规则将
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>
+额外乘
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mn>11</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>g</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi></mrow></msub><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">1+11/(g_{\mathrm{eff}}-1)</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi></mrow></msub><annotation encoding="application/x-tex">g_{\mathrm{eff}}</annotation></semantics></math>
+取正校准组归一权重平方和的倒数。仅一组时令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">w=b</annotation></semantics></math>。这一规则的经验效果需重新验证。</p>
+<p><strong>未知结果的范围。</strong> 以
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>y</mi></msub><mo>=</mo><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>w</mi><mo>*</mo></msub><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">D_y=\ell(b,y)-\ell(w_*,y)</annotation></semantics></math>
+表示 Gamma 减新核。由式 (2) 得</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>y</mi></msub><mi>/</mi><mi>r</mi><mo>=</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>c</mi><mi>G</mi></msub><mo>−</mo><msub><mi>c</mi><mi>A</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>2</mn><msup><mi>v</mi><mi>⊤</mi></msup><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mi>y</mi><mi>/</mi><mi>r</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>c</mi><mi>G</mi></msub><mo>=</mo><msup><mi>b</mi><mi>⊤</mi></msup><mi>H</mi><mi>b</mi><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>c</mi><mi>A</mi></msub><mo>=</mo><msubsup><mi>w</mi><mo>*</mo><mi>⊤</mi></msubsup><mi>H</mi><msub><mi>w</mi><mo>*</mo></msub><mi>.</mi><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>5</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+D_y/r=p(c_G-c_A)+2v^\top M(py/r),
+\quad c_G=b^\top H b,\quad c_A=w_*^\top H w_* . \qquad (5)
+</annotation></semantics></math></p>
+<p>右端随
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mi>p</mi><mi>y</mi><mi>/</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">z=py/r</annotation></semantics></math>
+的导数是
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msup><mi>v</mi><mi>⊤</mi></msup><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">2v^\top S(z)</annotation></semantics></math>。每一段内它是
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">F_k(z)</annotation></semantics></math>
+的仿射函数。因此全域的上下界仅需查切点以及导数变号处的单个根，连同零与无穷。末端
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>v</mi><mi>⊤</mi></msup><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>∞</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>v</mi><mi>⊤</mi></msup><mi>μ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">v^\top M(\infty)=v^\top\mu=0</annotation></semantics></math>。<code>transport_crps()</code>
+在两端再向外留
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>10</mn><mrow><mi>−</mi><mn>10</mn></mrow></msup><mi>r</mi></mrow><annotation encoding="application/x-tex">10^{-10}r</annotation></semantics></math>
+的浮点余量。测试距离可任意大，评分差始终有界。所有计算为双精度数值复核，未使用机器区间算术认证。</p>
+<h2 id="三-定理-1-有限样本的平均风险下界">三　定理
+1　有限样本的平均风险下界</h2>
+<p>给定训练与评价配置，将评分差按预先确定的非负权重相加，得到各块贡献
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>i</mi></msub><annotation encoding="application/x-tex">X_i</annotation></semantics></math>。权重已含总平均分母和需要的单位换算。设
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="script">ℱ</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">\mathcal F_{i-1}</annotation></semantics></math>
+包含已知配置、预测及此前揭示的结果，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>μ</mi><mi>i</mi></msub><mo>=</mo><mi mathvariant="double-struck">𝔼</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>X</mi><mi>i</mi></msub><mo>∣</mo><msub><mi mathvariant="script">ℱ</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\mu_i=\mathbb E[X_i\mid\mathcal F_{i-1}]</annotation></semantics></math>。目标
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>μ</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\Delta=\sum_i\mu_i</annotation></semantics></math>。当各块给定训练独立时，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Δ</mi><annotation encoding="application/x-tex">\Delta</annotation></semantics></math>
+等于相应未知总体平均期望损失差，允许各块异质。依赖时
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Δ</mi><annotation encoding="application/x-tex">\Delta</annotation></semantics></math>
+可随历史改变。</p>
+<p>由式 (5) 得到
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>i</mi></msub><mo>≥</mo><msub><mi>l</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">X_i\ge l_i</annotation></semantics></math>。取
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><msub><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>−</mi><msub><mi>l</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">B=\max_i(-l_i)&gt;0</annotation></semantics></math>，在看到结果前固定
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>j</mi></msub><mo>=</mo><msub><mi>c</mi><mi>j</mi></msub><mi>/</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">\lambda_j=c_j/B</annotation></semantics></math>，其中
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>c</mi><mi>j</mi></msub><annotation encoding="application/x-tex">c_j</annotation></semantics></math>
+为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>128</mn><mo>,</mo><mn>1</mn><mi>/</mi><mn>64</mn><mo>,</mo><mn>1</mn><mi>/</mi><mn>32</mn><mo>,</mo><mn>1</mn><mi>/</mi><mn>16</mn><mo>,</mo><mn>1</mn><mi>/</mi><mn>8</mn><mo>,</mo><mn>1</mn><mi>/</mi><mn>4</mn><mo>,</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo>,</mo><mn>3</mn><mi>/</mi><mn>4</mn><mo>,</mo><mn>0.95</mn></mrow><annotation encoding="application/x-tex">1/128,1/64,1/32,1/16,1/8,1/4,1/2,3/4,0.95</annotation></semantics></math>。定义</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>1</mn><mn>9</mn></mfrac><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mn>9</mn></munderover><mrow><mi mathvariant="normal">exp</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><msub><mi>λ</mi><mi>j</mi></msub><mi>t</mi><mo stretchy="false" form="postfix">)</mo><munderover><mo>∏</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><msub><mi>λ</mi><mi>j</mi></msub><msub><mi>X</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>.</mi><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>6</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+E(t)=\frac1{9}\sum_{j=1}^9
+ \exp(-\lambda_j t)\prod_{i=1}^{n}(1+\lambda_j X_i).
+ \qquad (6)
+</annotation></semantics></math></p>
+<p>下界
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>α</mi></msub><annotation encoding="application/x-tex">L_\alpha</annotation></semantics></math>
+为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mn>1</mn><mi>/</mi><mi>α</mi></mrow><annotation encoding="application/x-tex">E(t)\ge1/\alpha</annotation></semantics></math>
+的最大
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>，并以
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><msub><mi>l</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\sum l_i</annotation></semantics></math>
+作为确定下限。则</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">Pr</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">{</mo><mi mathvariant="normal">Δ</mi><mo>≥</mo><msub><mi>L</mi><mi>α</mi></msub><mo>∣</mo><msub><mi mathvariant="script">ℱ</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">}</mo><mo>≥</mo><mn>1</mn><mo>−</mo><mi>α</mi><mi>.</mi><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>7</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\Pr\{\Delta\ge L_\alpha\mid\mathcal F_0\}\ge1-\alpha . \qquad (7)
+</annotation></semantics></math></p>
+<p><strong>证明。</strong> 因子非负，且
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="double-struck">𝔼</mi><mo stretchy="false" form="prefix">[</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>λ</mi><msub><mi>X</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mrow><mi mathvariant="normal">exp</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>λ</mi><msub><mi>μ</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>∣</mo><msub><mi mathvariant="script">ℱ</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>λ</mi><msub><mi>μ</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mrow><mi mathvariant="normal">exp</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>λ</mi><msub><mi>μ</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\mathbb E[(1+\lambda X_i)\exp(-\lambda\mu_i)\mid\mathcal F_{i-1}]
+=(1+\lambda\mu_i)\exp(-\lambda\mu_i)\le1</annotation></semantics></math>。逐项条件期望，得每个乘积对其真实累计条件分差的期望至多为
+1，等权平均保持此性质。因此
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="double-struck">𝔼</mi><mo stretchy="false" form="prefix">[</mo><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Δ</mi><mo stretchy="false" form="postfix">)</mo><mo>∣</mo><msub><mi mathvariant="script">ℱ</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">]</mo><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\mathbb E[E(\Delta)\mid\mathcal F_0]\le1</annotation></semantics></math>。由于
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math>
+单调递减，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mo>&lt;</mo><msub><mi>L</mi><mi>α</mi></msub></mrow><annotation encoding="application/x-tex">\Delta&lt;L_\alpha</annotation></semantics></math>
+必然导致
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Δ</mi><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mn>1</mn><mi>/</mi><mi>α</mi></mrow><annotation encoding="application/x-tex">E(\Delta)\ge1/\alpha</annotation></semantics></math>，Markov
+不等式即给出式 (7)。证毕。该构造与序列概率预测比较的条件风险目标一致。<a
+href="https://arxiv.org/abs/2110.00115">Choe 与 Ramdas</a></p>
+<p><strong>两项内部事先指定的比较。</strong> 两个主终点各取
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>.025</mn></mrow><annotation encoding="application/x-tex">\alpha=.025</annotation></semantics></math>。第一项用
+11
+个研究为块，训练均值归一，研究内各序列等权，研究间等权。第二项用英爱异色瓢虫新增格，按报告年，年内固定随机顺序揭示，模型全程冻结，权重
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>5935</mn></mrow><annotation encoding="application/x-tex">1/5935</annotation></semantics></math>。按格顺序的结论依赖所定义的信息流，原公式中的乘积与年内次序无关，条件风险目标却可能随信息顺序改变。</p>
+<table>
+<colgroup>
+<col style="width: 21%" />
+<col style="width: 28%" />
+<col style="width: 28%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr>
+<th>比较单位</th>
+<th style="text-align: right;">实测平均分差</th>
+<th style="text-align: right;">单侧 97.5% 下界</th>
+<th>解释</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>11 个独立研究块，2,443 条留出</td>
+<td style="text-align: right;">−0.002124</td>
+<td style="text-align: right;">−0.070267</td>
+<td>无跨研究平均风险优势证据</td>
+</tr>
+<tr>
+<td>同一数据的 110 个实地组</td>
+<td style="text-align: right;">−0.002124</td>
+<td style="text-align: right;">−0.047223</td>
+<td>辅助分析，仍未通过</td>
+</tr>
+<tr>
+<td>英爱瓢虫的 5,935 个新增格</td>
+<td style="text-align: right;">+0.431097 km</td>
+<td style="text-align: right;"><strong>+0.406493 km</strong></td>
+<td>逐格平均条件风险更低</td>
+</tr>
+<tr>
+<td>同一瓢虫序列的 5 个完整年份</td>
+<td style="text-align: right;">+0.431097 km</td>
+<td style="text-align: right;">−3.074409 km</td>
+<td>不支持向新年份直接推广</td>
+</tr>
+</tbody>
+</table>
+<p><strong>直接个体距离的补充结果。</strong> 全部 11
+个研究逐项按记录和实地组各检验一次，在这 22 项内用
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>.05</mn><mi>/</mi><mn>22</mn></mrow><annotation encoding="application/x-tex">\alpha=.05/22</annotation></semantics></math>。Fowler
+氏蟾蜍固定留出的 322 个个体，归一化分差为 0.012301，下界为
+<strong>0.0044475</strong>。训练均值 126.072 m，换算实际 CRPS 分差约
+1.551 m，下界约 <strong>0.561 m</strong>。同一结果按 10
+个年份为块，下界为
+−0.066481。若个体间条件独立，可解释为相应未知个体总体的平均风险差。若年内有共同环境影响，逐条结论限于序列条件风险。该分析在主结果之后提出，全部研究及两种口径都列在<a
+href="risk-by-study.csv">逐研究检验</a>，没有作为主终点。</p>
+<h2 id="四-定理-2-相同均值下同时比较所有正形状-gamma">四　定理
+2　相同均值下同时比较所有正形状 Gamma</h2>
+<p>固定一个训练所得的核
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>，同样的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>,</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">r,p</annotation></semantics></math>，考虑未知分布下的竞争者
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mi>k</mi></msub><annotation encoding="application/x-tex">G_k</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>k</mi><mo>&lt;</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">0&lt;k&lt;\infty</annotation></semantics></math>。下面证明的对象是用<strong>一个固定形状</strong>预测整个冻结留出段的每一个
+Gamma，不能逐条用未来标签切换
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>。</p>
+<p>记
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi mathvariant="double-struck">𝔼</mi><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>G</mi><mi>k</mi></msub><mo>,</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">M_k(z)=\mathbb E\min(G_k,z)</annotation></semantics></math>
+和
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo>∫</mo><msubsup><mi>S</mi><mi>k</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">c(k)=\int S_k^2</annotation></semantics></math>。若
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>a</mi><mo>&lt;</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">0&lt;a&lt;b</annotation></semantics></math>，取独立的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>∼</mo><mrow><mi mathvariant="normal">G</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">a</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">U\sim\mathrm{Gamma}(a,1)</annotation></semantics></math>
+和
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>∼</mo><mrow><mi mathvariant="normal">G</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">a</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">V\sim\mathrm{Gamma}(b-a,1)</annotation></semantics></math>。由变换到
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>U</mi><mo>+</mo><mi>V</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>U</mi><mo>+</mo><mi>V</mi></mrow><annotation encoding="application/x-tex">U/(U+V),U+V</annotation></semantics></math>
+的联合密度，前者为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathrm{Beta}(a,b-a)</annotation></semantics></math>
+且与后者独立。故</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="double-struck">𝔼</mi><mo stretchy="false" form="prefix">[</mo><mi>U</mi><mi>/</mi><mi>a</mi><mo>∣</mo><mi>U</mi><mo>+</mo><mi>V</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>U</mi><mo>+</mo><mi>V</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>b</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\mathbb E[U/a\mid U+V]=(U+V)/b .
+</annotation></semantics></math></p>
+<p>对凹函数
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>↦</mo><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">x\mapsto\min(x,z)</annotation></semantics></math>
+用条件 Jensen 不等式可得
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mi>a</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><msub><mi>M</mi><mi>b</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">M_a(z)\le M_b(z)</annotation></semantics></math>。取两份独立副本，用二元凹函数
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><msub><mi>x</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\min(x_1,x_2)</annotation></semantics></math>
+同理得
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">c(a)\le c(b)</annotation></semantics></math>。由两份等形状
+Gamma 的和及比例独立，对 Beta 密度在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>
+两侧积分，得到</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mrow><mi mathvariant="normal">Γ</mi><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><mrow><msqrt><mi>π</mi></msqrt><mspace width="0.167em"></mspace><mi mathvariant="normal">Γ</mi><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+c(k)=1-\frac{\Gamma(k+1/2)}{\sqrt{\pi}\,\Gamma(k+1)} .
+</annotation></semantics></math></p>
+<p>该式也由
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>,</mo><mi>Y</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>+</mo><mi>Y</mi><mo>−</mo><mo stretchy="false" form="prefix">|</mo><mi>X</mi><mo>−</mo><mi>Y</mi><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\min(X,Y)=(X+Y-|X-Y|)/2</annotation></semantics></math>
+和
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="double-struck">𝔼</mi><mo stretchy="false" form="prefix">|</mo><mn>2</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo>,</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mn>1</mn><mo stretchy="false" form="prefix">|</mo><mo>=</mo><msup><mn>2</mn><mrow><mn>1</mn><mo>−</mo><mn>2</mn><mi>k</mi></mrow></msup><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mspace width="0.167em"></mspace><mi mathvariant="normal">B</mi><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo>,</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathbb E|2\,\mathrm{Beta}(k,k)-1|=2^{1-2k}/(k\,\mathrm B(k,k))</annotation></semantics></math>
+得到。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mi>+</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="0.222em"></mspace><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mi>∞</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">c(0+)=0,\ c(\infty)=1</annotation></semantics></math>。固定
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>
+时
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mi>∞</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">M_\infty(z)=\min(1,z)</annotation></semantics></math>，因为均值为
+1 而方差趋于零。</p>
+<p>按
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">c(k)</annotation></semantics></math>
+的等间隔分出
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mo>=</mo><mn>128</mn></mrow><annotation encoding="application/x-tex">J=128</annotation></semantics></math>
+段，令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>a</mi><mi>J</mi></msub><mo>=</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">a_0=0,\ a_J=\infty</annotation></semantics></math>。对每个
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>∈</mo><mo stretchy="false" form="prefix">[</mo><msub><mi>a</mi><mrow><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>,</mo><msub><mi>a</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">k\in[a_{j-1},a_j]</annotation></semantics></math>
+和任意
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">y\ge0</annotation></semantics></math>，式
+(2) 意味着</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><msub><mi>Z</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>y</mi><mo>−</mo><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>r</mi><mo stretchy="false" form="prefix">[</mo><mi>p</mi><mspace width="0.167em"></mspace><mi>c</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mrow><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mn>2</mn><msub><mi>M</mi><msub><mi>a</mi><mi>j</mi></msub></msub><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mi>y</mi><mi>/</mi><mi>r</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mi>.</mi><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>8</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+D_k(y)\ge Z_j(y)
+=y-\ell(A,y)+r[p\,c(a_{j-1})-2 M_{a_j}(py/r)] . \qquad (8)
+</annotation></semantics></math></p>
+<p>因为两个均值为 1 的正分量的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>
+介于 0 和 1，且
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>A</mi></msub><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">c_A\le1</annotation></semantics></math>，必有
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mi>j</mi></msub><mo>≥</mo><mi>−</mi><mn>3</mn><mi>r</mi></mrow><annotation encoding="application/x-tex">Z_j\ge-3r</annotation></semantics></math>。令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mn>.95</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mi>r</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">s=.95/(3r)</annotation></semantics></math>，对式
+(8) 的右侧用定理 1 的单个乘积。分段用并集界，有至少
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">1-\alpha</annotation></semantics></math>
+的概率，对所有
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">k&gt;0</annotation></semantics></math>
+同时成立</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mi>n</mi></mfrac><munder><mo>∑</mo><mi>i</mi></munder><mi mathvariant="double-struck">𝔼</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>D</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>Y</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>∣</mo><msub><mi mathvariant="script">ℱ</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">]</mo><mspace width="0.222em"></mspace><mo>≥</mo><mspace width="0.222em"></mspace><munder><mi mathvariant="normal">min</mi><mi>j</mi></munder><mfrac><mrow><munder><mo>∑</mo><mi>i</mi></munder><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>s</mi><msub><mi>Z</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>Y</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>J</mi><mi>/</mi><mi>α</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mi>n</mi><mi>s</mi></mrow></mfrac><mi>.</mi><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>9</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\frac{1}{n}\sum_i\mathbb E[D_k(Y_i)\mid\mathcal F_{i-1}]
+\ \ge\
+\min_j\frac{\sum_i\log(1+s Z_j(Y_i))-\log(J/\alpha)}{ns} . \qquad (9)
+</annotation></semantics></math></p>
+<p>该证明覆盖每个区间中的连续参数以及两端极限，无须将若干离散参数的优胜冒充全域证明。另有独立核验。两个
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>
+均单调且值域为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,1]</annotation></semantics></math>
+的子集，二者之差在任意两点间变化不超过 1，故
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Z</mi><mi>j</mi></msub><annotation encoding="application/x-tex">Z_j</annotation></semantics></math>
+值域宽度至多
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>r</mi></mrow><annotation encoding="application/x-tex">2r</annotation></semantics></math>。由条件
+Hoeffding 引理与并集界，另一同时下界为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mi mathvariant="normal">min</mi><mi>j</mi></munder><msub><mover><mi>Z</mi><mo accent="true">‾</mo></mover><mi>j</mi></msub><mo>−</mo><mn>2</mn><mi>r</mi><msqrt><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>J</mi><mi>/</mi><mi>α</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow></msqrt><mi>.</mi><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>10</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\min_j\bar Z_j-2r\sqrt{\log(J/\alpha)/(2n)} . \qquad (10)
+</annotation></semantics></math></p>
+<p><strong>实际样本与边界。</strong>
+这是主比较之后增加的更强检验。两套尺度、两种界在此补充分析内各取
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>0.05</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">\alpha=0.05/4</annotation></semantics></math>。程序向下再留
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>10</mn><mrow><mi>−</mi><mn>8</mn></mrow></msup><mi>r</mi></mrow><annotation encoding="application/x-tex">10^{-8}r</annotation></semantics></math>
+数值余量。两套模型的输入均只用测试之前的历史。</p>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr>
+<th>训练历史</th>
+<th style="text-align: right;">共同均值</th>
+<th style="text-align: right;">样本上数值最优 Gamma</th>
+<th style="text-align: right;">新核</th>
+<th style="text-align: right;">式 (9) 下界</th>
+<th style="text-align: right;">式 (10) 下界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2004–2011 年</td>
+<td style="text-align: right;">4.92641</td>
+<td style="text-align: right;">1.32943</td>
+<td style="text-align: right;">0.89946</td>
+<td style="text-align: right;"><strong>+0.35724</strong></td>
+<td style="text-align: right;">+0.11675</td>
+</tr>
+<tr>
+<td>2011 年单年</td>
+<td style="text-align: right;">2.23821</td>
+<td style="text-align: right;">0.85030</td>
+<td style="text-align: right;">0.78909</td>
+<td style="text-align: right;"><strong>+0.03156</strong></td>
+<td style="text-align: right;">−0.08113</td>
+</tr>
+</tbody>
+</table>
+<p>均为 km。样本最优 Gamma
+用测试数据做单变量优化，仅用于诊断，证明没有使用这个最优参数。式 (9)
+支持固定同均值下新核相对任一固定形状 Gamma
+的逐格平均条件风险优势。区间细节和代码见<a
+href="risk-uniform-intervals.csv">128 段结果</a>与<a
+href="risk-uniform.R">复算脚本</a>。没有把新分支选择的不确定性吸收进主检验，不能宣称所有后续分析合起来仍有
+95% 覆盖率。</p>
+<h2
+id="五-为什么不存在对所有未知总体严格占优的证明">五　为什么不存在对所有未知总体严格占优的证明</h2>
+<p>若真实生存函数恰为某个匹配的 Gamma 生存函数
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>，直接展开平方并取期望得</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="double-struck">𝔼</mi><mi>G</mi></msub><mo stretchy="false" form="prefix">[</mo><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>,</mo><mi>Y</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>G</mi><mo>,</mo><mi>Y</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mo stretchy="false" form="postfix">∥</mo><mi>A</mi><mo>−</mo><mi>G</mi><msubsup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn><mn>2</mn></msubsup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\mathbb E_G[\ell(A,Y)-\ell(G,Y)]=\|A-G\|_2^2 .
+</annotation></semantics></math></p>
+<p>只要新核与之不同，右边严格为正。即便要求真实分布不精确等于
+Gamma，也可取
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>ε</mi><mo stretchy="false" form="postfix">)</mo><mi>G</mi><mo>+</mo><mi>ε</mi><mi>A</mi><mo>,</mo><mspace width="0.222em"></mspace><mn>0</mn><mo>&lt;</mo><mi>ε</mi><mo>&lt;</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">T=(1-\varepsilon)G+\varepsilon A,\ 0&lt;\varepsilon&lt;1/2</annotation></semantics></math>。此时新核多损失
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mn>2</mn><mi>ε</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">∥</mo><mi>A</mi><mo>−</mo><mi>G</mi><msubsup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">(1-2\varepsilon)\|A-G\|_2^2</annotation></semantics></math>。所以平均风险优势只能在具体未知总体、抽样假设和实际样本证据支持下作有限置信度的陈述。本文没有使用观测设计修正、支持集投影或分布扰动半径。</p>
+<p><a href="#results">返回研究结果</a> · <a
+href="../R/transport_kernel.R">预测与评分实现</a> · <a
+href="risk-test.R">有限样本程序</a> · <a href="#review">独立复核</a></p>
+<h1 id="diagnosis">上一版局部带宽核的失分来源</h1>
+<p>这是对<a
+href="population-study.md">上一轮结果</a>的事后复算。沿用原来的 10
+项直接距离研究、74 个整组外折、2,931
+条测试记录，以及美国斑衣蜡蝉两个端点的 16
+个时间设置。主比较始终固定各自的零点概率、训练均值、Gamma
+形状、时间幂次与近期权重。这里的“变带宽”指
+<code>fit_local_kernel</code>，“统一带宽”指正距离分量共用同一个相对半宽、权重采用相同规则的消融版本。</p>
+<p><strong>两处退步的原因不同。</strong> 直接距离中，变带宽落后统一带宽
+0.08027 个百分点，净差的 90.19% 来自只有一个训练组、无法组外选宽度的 4
+折。美国的 16 个设置即使换回统一带宽仍全部落后匹配
+Gamma。固定已经选出的宽度，只去掉向各半混合收缩产生的正权重下限，能消除美国平均额外损失的
+95.79%，但在十项直接距离研究中反而减少平均收益。</p>
+<h2 id="一识别方向权重和带宽">一、识别方向、权重和带宽</h2>
+<p>设
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>G</mi></msub><annotation encoding="application/x-tex">S_G</annotation></semantics></math>
+为匹配 Gamma
+的生存函数，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>U</mi></msub><annotation encoding="application/x-tex">S_U</annotation></semantics></math>
+为局部分量的生存函数，二者都包含同一零点质量与尺度。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><msub><mi>S</mi><mi>U</mi></msub><mo>−</mo><msub><mi>S</mi><mi>G</mi></msub></mrow><annotation encoding="application/x-tex">H=S_U-S_G</annotation></semantics></math>，实际生存函数为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>G</mi></msub><mo>+</mo><mi>a</mi><mi>H</mi></mrow><annotation encoding="application/x-tex">S_G+aH</annotation></semantics></math>。一组测试距离的经验生存函数为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>S</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\widehat S</annotation></semantics></math>。展开
+CRPS 的积分平方得</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>R</mi><mi>G</mi></msub><mo>−</mo><mi>R</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>a</mi><mi>A</mi><mo>−</mo><msup><mi>a</mi><mn>2</mn></msup><mi>C</mi><mo>,</mo><mspace width="1.0em"></mspace><mi>A</mi><mo>=</mo><mn>2</mn><mo>∫</mo><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mover><mi>S</mi><mo accent="true">̂</mo></mover><mo>−</mo><msub><mi>S</mi><mi>G</mi></msub><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>C</mi><mo>=</mo><mo>∫</mo><msup><mi>H</mi><mn>2</mn></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>≥</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+Q(a)=R_G-R(a)=aA-a^2 C,\quad
+A=2\int H(\widehat S-S_G)\,dx,\qquad C=\int H^2\,dx\ge0 .
+</annotation></semantics></math></p>
+<p>正数表示优于
+Gamma。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>≤</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">A\le0</annotation></semantics></math>
+时正权重不能改善该折。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">A&gt;0</annotation></semantics></math>
+时仍可能因
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>C</mi><mo>&gt;</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">aC&gt;A</annotation></semantics></math>
+而退步。令一组折的既定权重分别为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>i</mi></msub><annotation encoding="application/x-tex">a_i</annotation></semantics></math>，汇总系数
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>i</mi></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">w_i&gt;0</annotation></semantics></math>
+保持原口径。把所有局部权重同乘
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>∈</mo><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">c\in[0,1]</annotation></semantics></math>
+后，<strong>整组</strong>分差也有精确公式</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">l</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>c</mi><mi>L</mi><mo>−</mo><msup><mi>c</mi><mn>2</mn></msup><mi>K</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>L</mi><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>w</mi><mi>i</mi></msub><msub><mi>a</mi><mi>i</mi></msub><msub><mi>A</mi><mi>i</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><mi>K</mi><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>w</mi><mi>i</mi></msub><msubsup><mi>a</mi><mi>i</mi><mn>2</mn></msubsup><msub><mi>C</mi><mi>i</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+Q_\mathrm{all}(c)=cL-c^2 K,\qquad
+L=\sum_i w_i a_i A_i,\qquad K=\sum_i w_i a_i^2 C_i .
+</annotation></semantics></math></p>
+<p>因此
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">L&lt;0</annotation></semantics></math>
+时沿这条路径只有
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c=0</annotation></semantics></math>
+最优。若
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>L</mi><mo>&lt;</mo><mi>K</mi></mrow><annotation encoding="application/x-tex">0&lt;L&lt;K</annotation></semantics></math>，缩至
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>c</mi><mo>&lt;</mo><mi>L</mi><mi>/</mi><mi>K</mi></mrow><annotation encoding="application/x-tex">0&lt;c&lt;L/K</annotation></semantics></math>
+可把实测分差转正。这里使用测试结果解释几何关系，不能用这些区间事后选定参数后再称为预测结果。</p>
+<p>在可用内层检验的折，令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>
+为训练内最优比例截到
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,1]</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>
+为训练组权重平方和的平方根。上一版实际先截断再收缩，使用</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>b</mi><mo>+</mo><mi>f</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>b</mi><mo>=</mo><mfrac><mi>u</mi><mrow><mn>1</mn><mo>+</mo><mi>λ</mi></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>f</mi><mo>=</mo><mfrac><mi>λ</mi><mrow><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+a=b+f,\qquad b=\frac{u}{1+\lambda},\qquad f=\frac{\lambda}{2(1+\lambda)} .
+</annotation></semantics></math></p>
+<p>固定宽度时，正下限的边际贡献恰为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>Q</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">[</mo><mi>A</mi><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>b</mi><mo>+</mo><mi>f</mi><mo stretchy="false" form="postfix">)</mo><mi>C</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">Q(a)-Q(b)=f[A-(2b+f)C]</annotation></semantics></math>。只剩一个训练组时没有内层组外选择，实际规则直接采用中档宽度与
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">a=1/2</annotation></semantics></math>，此处单列为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>0</mn><mo>,</mo><mi>f</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">b=0,f=1/2</annotation></semantics></math>。另按旧权重规则<strong>重新选择</strong>宽度，检验直接去掉下限与重选宽度是否混淆。</p>
+<p>设
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mi>V</mi></msub><mo>,</mo><msub><mi>Q</mi><mi>F</mi></msub></mrow><annotation encoding="application/x-tex">Q_V,Q_F</annotation></semantics></math>
+分别为变带宽、统一带宽所得的分差函数，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>V</mi></msub><mo>,</mo><msub><mi>a</mi><mi>F</mi></msub></mrow><annotation encoding="application/x-tex">a_V,a_F</annotation></semantics></math>
+为各自训练得到的权重。为了把两项改变分开，交换次序后取平均，形状贡献为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><msub><mi>Q</mi><mi>V</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mi>V</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>Q</mi><mi>F</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mi>V</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>Q</mi><mi>V</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mi>F</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>Q</mi><mi>F</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mi>F</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><mn>2</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\frac{Q_V(a_V)-Q_F(a_V)+Q_V(a_F)-Q_F(a_F)}2 .
+</annotation></semantics></math></p>
+<p>总差减去它即是调权贡献。这两项是同一分差的加性分解。下文按回退状态、按下限和按阈值的分解是不同视角，不能跨表相加。</p>
+<h2 id="二为什么十项研究只赢五项">二、为什么十项研究只赢五项</h2>
+<p>每序列先按测试行数加权，除以本序列 Gamma
+总损失，再按研究内序列等权、十研究等权。下表单位均为相对 Gamma
+的百分点。因此“变减统一”一列可直接相加，不能解释成以统一带宽损失为分母的百分比。</p>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr>
+<th>研究</th>
+<th style="text-align: right;">变带宽</th>
+<th style="text-align: right;">统一带宽</th>
+<th style="text-align: right;">变减统一</th>
+<th style="text-align: right;">一阶项
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math></th>
+<th style="text-align: right;">平方代价
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>backswimmer</td>
+<td style="text-align: right;">+0.3274</td>
+<td style="text-align: right;">+0.3400</td>
+<td style="text-align: right;">−0.0127</td>
+<td style="text-align: right;">+0.5400</td>
+<td style="text-align: right;">0.2126</td>
+</tr>
+<tr>
+<td>BenZvi</td>
+<td style="text-align: right;">+3.9823</td>
+<td style="text-align: right;">+3.9871</td>
+<td style="text-align: right;">−0.0048</td>
+<td style="text-align: right;">+7.2533</td>
+<td style="text-align: right;">3.2709</td>
+</tr>
+<tr>
+<td>Burt</td>
+<td style="text-align: right;">−0.0220</td>
+<td style="text-align: right;">+0.1591</td>
+<td style="text-align: right;">−0.1812</td>
+<td style="text-align: right;">+0.1683</td>
+<td style="text-align: right;">0.1903</td>
+</tr>
+<tr>
+<td>Butler</td>
+<td style="text-align: right;">−0.0392</td>
+<td style="text-align: right;">+0.1163</td>
+<td style="text-align: right;">−0.1555</td>
+<td style="text-align: right;">+0.0859</td>
+<td style="text-align: right;">0.1251</td>
+</tr>
+<tr>
+<td>cane_toad</td>
+<td style="text-align: right;">+0.9463</td>
+<td style="text-align: right;">+0.9569</td>
+<td style="text-align: right;">−0.0106</td>
+<td style="text-align: right;">+0.9889</td>
+<td style="text-align: right;">0.0427</td>
+</tr>
+<tr>
+<td>common_buzzard</td>
+<td style="text-align: right;">−0.0619</td>
+<td style="text-align: right;">−0.0918</td>
+<td style="text-align: right;">+0.0299</td>
+<td style="text-align: right;">−0.0531</td>
+<td style="text-align: right;">0.0087</td>
+</tr>
+<tr>
+<td>MolinaMorales</td>
+<td style="text-align: right;">−0.4164</td>
+<td style="text-align: right;">+0.1317</td>
+<td style="text-align: right;">−0.5482</td>
+<td style="text-align: right;">−0.3029</td>
+<td style="text-align: right;">0.1135</td>
+</tr>
+<tr>
+<td>mount_graham_squirrel</td>
+<td style="text-align: right;">+0.6381</td>
+<td style="text-align: right;">+0.5916</td>
+<td style="text-align: right;">+0.0465</td>
+<td style="text-align: right;">+0.9907</td>
+<td style="text-align: right;">0.3527</td>
+</tr>
+<tr>
+<td>Sidhu</td>
+<td style="text-align: right;">−0.1278</td>
+<td style="text-align: right;">−0.0342</td>
+<td style="text-align: right;">−0.0936</td>
+<td style="text-align: right;">−0.0964</td>
+<td style="text-align: right;">0.0314</td>
+</tr>
+<tr>
+<td>teleius_butterfly</td>
+<td style="text-align: right;">+0.8940</td>
+<td style="text-align: right;">+0.7666</td>
+<td style="text-align: right;">+0.1275</td>
+<td style="text-align: right;">+1.5044</td>
+<td style="text-align: right;">0.6104</td>
+</tr>
+<tr>
+<td><strong>等权平均</strong></td>
+<td style="text-align: right;"><strong>+0.6121</strong></td>
+<td style="text-align: right;"><strong>+0.6923</strong></td>
+<td style="text-align: right;"><strong>−0.0803</strong></td>
+<td style="text-align: right;"><strong>+1.1079</strong></td>
+<td style="text-align: right;"><strong>0.4958</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>变带宽相对 Gamma 胜 5/10，统一带宽胜 8/10，二者直接比较变带宽仅胜
+3/10。Burt、Butler、MolinaMorales 是从正转负的三项。</li>
+<li>普通鵟、MolinaMorales 与 Sidhu 的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">L&lt;0</annotation></semantics></math>，保留当前形状和各折相对权重时，任何共同正比例都不能胜
+Gamma。Burt、Butler 的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">L&gt;0</annotation></semantics></math>，但平方代价更大，实测转正的比例上限分别为
+0.8842、0.6865。十项合在一起
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>K</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1.1172</mn><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">L/(2K)=1.1172&gt;1</annotation></semantics></math>，所以统一压低全部权重会损失平均收益。</li>
+<li>74 折中 45 折改善，27 折方向不利，另 2
+折方向有利但权重过大。对十研究等权成绩的贡献分别为
++0.86934、−0.25644、−0.00082 个百分点。不能把 74 折视为 74
+个独立实验。</li>
+<li>BenZvi 占总净改善的约 65%。剔除它，剩余九项等权改善
+0.2376%。该影响分析不改变原结论。</li>
+</ul>
+<h3 id="宽度落后的具体位置">宽度落后的具体位置</h3>
+<p>交叉交换形状和比例后，总差 <strong>−0.08027</strong>
+个百分点中，形状变化贡献 <strong>−0.08988</strong>，权重变化抵消
+<strong>+0.00961</strong>。再按变带宽模型在训练中得到的状态分层，数值为各层对总体分数的贡献，保留原权重，未在层内重新归一。</p>
+<table>
+<thead>
+<tr>
+<th>训练状态</th>
+<th style="text-align: right;">折数</th>
+<th style="text-align: right;">变带宽</th>
+<th style="text-align: right;">统一带宽</th>
+<th style="text-align: right;">变减统一</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>仅一组，直接各半</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">−0.06447</td>
+<td style="text-align: right;">+0.00792</td>
+<td style="text-align: right;">−0.07239</td>
+</tr>
+<tr>
+<td>多组，内层比例截至 0</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">+0.12687</td>
+<td style="text-align: right;">+0.14729</td>
+<td style="text-align: right;">−0.02042</td>
+</tr>
+<tr>
+<td>多组，内层比例为正</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">+0.54968</td>
+<td style="text-align: right;">+0.53713</td>
+<td style="text-align: right;">+0.01255</td>
+</tr>
+</tbody>
+</table>
+<p>一组回退的 4 折来自核桃两个饲喂点和 Butler 的 Cumberland
+两个调查年。此时统一相对半宽为 0.3，变带宽乘数为 1，双方权重均为
+0.5。核桃在两折中的预测均值与实测均值分别为 34.97 对 25.87 m、25.87 对
+34.97 m，变带宽的两个方向均不利。单该研究贡献整体宽度净差的
+68.29%。其余九项重新等权，差距缩至 −0.02828 个百分点。</p>
+<p>只移除正权重下限，冻结已选的宽度，变带宽改善从 0.61207% 降至
+0.48377%，统一带宽从 0.69234% 降至
+0.47707%。下限给两种宽度带来的收益相差 −0.08696
+个百分点，足以反转去下限时变带宽的 +0.00669
+个百分点微弱优势。若同时允许旧权重规则重选宽度，变带宽改善为
+0.48318%。<strong>训练内局部权重为零时，强制加回局部分量有时能救回遗漏的信息，也会放大没有验证依据的形状偏差。</strong></p>
+<h2 id="三美国两个端点的-16-个设置为何全部退步">三、美国两个端点的 16
+个设置为何全部退步</h2>
+<p>设置来自两种端点、冻结或滚动、线性或训练估幂、启用或关闭近期加权。每设置按各年新增网格数加权，端点内再等权平均八种设置。时间顺序、测试网格和权重均与<a
+href="population-radial-summary.csv">上一轮</a>一致。两个端点有重叠，同一端点不同设置反复使用相同测试网格。</p>
+<table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th>端点</th>
+<th style="text-align: right;">新核分差</th>
+<th style="text-align: right;">一阶项
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math></th>
+<th style="text-align: right;">平方代价
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math></th>
+<th style="text-align: right;">统一宽度分差</th>
+<th style="text-align: right;">固定宽度去下限</th>
+<th style="text-align: right;">双方代入当年实测均值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>首次定殖，1,118 格</td>
+<td style="text-align: right;">−0.33040</td>
+<td style="text-align: right;">−0.24590</td>
+<td style="text-align: right;">0.08450</td>
+<td style="text-align: right;">−0.32379</td>
+<td style="text-align: right;">−0.02134</td>
+<td style="text-align: right;">+0.30141</td>
+</tr>
+<tr>
+<td>首次出现，1,393 格</td>
+<td style="text-align: right;">−0.47466</td>
+<td style="text-align: right;">−0.42160</td>
+<td style="text-align: right;">0.05306</td>
+<td style="text-align: right;">−0.47690</td>
+<td style="text-align: right;">−0.01253</td>
+<td style="text-align: right;">−0.21036</td>
+</tr>
+</tbody>
+</table>
+<p>损失单位为 km，正分差仍代表低于同信息 Gamma。16
+个设置等权的平均分差为 −0.40253 km。一阶项 −0.33375 km，占额外损失的
+82.91%，平方项另扣 0.06878 km。所有设置的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>
+均为负，介于 −0.49269 与 −0.11975 km。因此沿现有各年比例进行任何共同缩放
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>c</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0&lt;c\le1</annotation></semantics></math>，仍会严格落后于
+Gamma。该结论只约束这个方向，允许重新选择形状或逐年独立改变比例时并无这种保证。</p>
+<p>32 个不同的训练配置全部选择最小候选乘数 0.5。21
+个训练配置的内部比例为零，全部配置的内部比例不超过 0.06911，但正下限为
+0.13758 至 0.17154。展开成 64 个设置与年份组合，45
+个完全靠下限引入局部分量。50 个一阶方向不利，5 个方向有利但过量，只有 9
+个单年取得正收益，均为首次出现端点的 2022 或 2023 年。2022
+年冻结与滚动拟合同源，这些计数只描述失效位置。</p>
+<p>统一带宽采用相同收缩时，平均分差仍为 −0.40034
+km。冻结各自已选变带宽、只移除下限后，平均分差为 −0.01694 km，9
+个设置退回 Gamma，7 个仍落后。消除的 95.79%
+按合计额外损失之比计算。它和前面一阶项占比属于不同分解。</p>
+<h2 id="四失分集中在哪些距离阈值">四、失分集中在哪些距离阈值</h2>
+<p>下表按
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mi>x</mi><mi>p</mi><mi>/</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">z=xp/m</annotation></semantics></math>
+划分 CRPS 的积分阈值
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+为预测均值，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+为正距离概率。每段贡献是整个经验分布在这一段的积分，不能当作落入该段的几条距离的损失。美国的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">p=1</annotation></semantics></math>。对任一生存函数，设
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>v</mi></msubsup><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">M(v)=\int_0^v S(x)\,dx</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>v</mi></msubsup><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">J(v)=\int_0^v S(x)^2\,dx</annotation></semantics></math>，累计至阈值
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+的平均 CRPS 为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mn>2</mn><mspace width="0.167em"></mspace><msub><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">n</mi></mrow><mi>j</mi></msub><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo>,</mo><msub><mi>y</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">n</mi></mrow><mi>j</mi></msub><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo>,</mo><msub><mi>y</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+J(v)-2\,\mathrm{mean}_j M(\min(v,y_j))+\mathrm{mean}_j\min(v,y_j).
+</annotation></semantics></math></p>
+<p>相邻端点做差即得分段积分。脚本使用积分原函数及 Gamma
+平方项的数值积分，保留无穷尾段，逐折核对总和。</p>
+<table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>
+阈值段</th>
+<th style="text-align: right;">直接距离对 Gamma，百分点</th>
+<th style="text-align: right;">直接距离变减统一，百分点</th>
+<th style="text-align: right;">美国定殖对 Gamma，km</th>
+<th style="text-align: right;">美国出现对 Gamma，km</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–0.25</td>
+<td style="text-align: right;">+0.17665</td>
+<td style="text-align: right;">−0.00534</td>
+<td style="text-align: right;">+0.00017</td>
+<td style="text-align: right;">+0.00057</td>
+</tr>
+<tr>
+<td>0.25–0.5</td>
+<td style="text-align: right;">+0.08841</td>
+<td style="text-align: right;">+0.02396</td>
+<td style="text-align: right;">+0.02644</td>
+<td style="text-align: right;">+0.05199</td>
+</tr>
+<tr>
+<td>0.5–1</td>
+<td style="text-align: right;">+0.08632</td>
+<td style="text-align: right;">−0.06346</td>
+<td style="text-align: right;">−0.57500</td>
+<td style="text-align: right;">−0.64286</td>
+</tr>
+<tr>
+<td>1–1.5</td>
+<td style="text-align: right;">+0.11688</td>
+<td style="text-align: right;">+0.00357</td>
+<td style="text-align: right;">−0.28721</td>
+<td style="text-align: right;">−0.16225</td>
+</tr>
+<tr>
+<td>1.5–2</td>
+<td style="text-align: right;">+0.04865</td>
+<td style="text-align: right;">−0.03124</td>
+<td style="text-align: right;">+0.33819</td>
+<td style="text-align: right;">+0.22087</td>
+</tr>
+<tr>
+<td>2–3</td>
+<td style="text-align: right;">+0.05199</td>
+<td style="text-align: right;">−0.01680</td>
+<td style="text-align: right;">+0.16350</td>
+<td style="text-align: right;">+0.05683</td>
+</tr>
+<tr>
+<td>3 以上</td>
+<td style="text-align: right;">+0.04317</td>
+<td style="text-align: right;">+0.00904</td>
+<td style="text-align: right;">+0.00350</td>
+<td style="text-align: right;">+0.00019</td>
+</tr>
+</tbody>
+</table>
+<p>直接距离 0.5–1 段的宽度净损失为 0.06346 个百分点，核桃单项贡献
+−0.06908，其他研究合计略正。美国最明显的问题也出在预测均值附近。把超越概率沿
+0.5–1.5 段积分，首次定殖的实测相对 Gamma 高 40.043 km，新核相对 Gamma
+反降 2.642 km。首次出现对应 +55.070 与 −2.318
+km。这些数值是<strong>概率曲线的积分面积</strong>，不是观测个体的移动量。新核在
+1.5–3
+段增加了超越概率，方向有利，但不能抵消中段失分。保持均值要求整个距离轴上的生存函数改变积分为零，实际需要提高多个区间的超越率时，只改变形状会受限。</p>
+<h2 id="五尺度和形状能否分别解释">五、尺度和形状能否分别解释</h2>
+<p>事后把两个模型的均值同时替换为该测试年的观测均值，其余参数不动。定殖端点全部
+8 个设置由负转正，改善 0.246 至 0.382 km。首次出现端点的 8
+个设置仍然落后 0.094 至 0.340 km。尤其在 2025 年，首次出现端点的 8
+设置平均分差为 −1.062 km，替换均值后仍为 −0.878
+km。尺度低估与形状偏差有交互，单靠改善均值难以解决出现端点的全部问题。这里使用测试均值，既不能上线预测，也不是
+CRPS 的理论最优尺度。</p>
+<p>另把同一新核从线性冻结变为滚动估幂，按标准化形状和预测均值交叉重算四个损失，平均两个替换次序，得到不借用未来观测均值的分解。</p>
+<table>
+<thead>
+<tr>
+<th>端点</th>
+<th>近期加权</th>
+<th style="text-align: right;">CRPS 降幅，km</th>
+<th style="text-align: right;">尺度贡献</th>
+<th style="text-align: right;">形状贡献</th>
+<th style="text-align: right;">尺度占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>定殖</td>
+<td>关</td>
+<td style="text-align: right;">17.863</td>
+<td style="text-align: right;">17.695</td>
+<td style="text-align: right;">+0.168</td>
+<td style="text-align: right;">99.06%</td>
+</tr>
+<tr>
+<td>出现</td>
+<td>关</td>
+<td style="text-align: right;">17.554</td>
+<td style="text-align: right;">17.506</td>
+<td style="text-align: right;">+0.048</td>
+<td style="text-align: right;">99.73%</td>
+</tr>
+<tr>
+<td>定殖</td>
+<td>开</td>
+<td style="text-align: right;">16.335</td>
+<td style="text-align: right;">16.159</td>
+<td style="text-align: right;">+0.176</td>
+<td style="text-align: right;">98.92%</td>
+</tr>
+<tr>
+<td>出现</td>
+<td>开</td>
+<td style="text-align: right;">16.051</td>
+<td style="text-align: right;">16.131</td>
+<td style="text-align: right;">−0.080</td>
+<td style="text-align: right;">100.50%</td>
+</tr>
+</tbody>
+</table>
+<p>占比超过 100%
+表示形状更新抵消部分尺度收益。滚动方案多使用了后来可见的训练年份。区域首次报告网格半径与直接个体位移有不同生成机制，不能把区域尺度更新的收益当作个体扩散核形状的证据。</p>
+<h2 id="复算与表字段">复算与表字段</h2>
+<p>项目根目录运行
+<code>Rscript --vanilla docs/risk-gap.R</code>。原始资料来自<a
+href="population-animal/README.md">动物</a>、<a
+href="population-plant/README.md">植物</a>和<a
+href="population-radial.R">美国区域复算</a>。脚本核对原 74 折五列和美国
+64 行的同尺度得分，不调整原拆分或选取优胜子集。</p>
+<ul>
+<li>直接距离的<a href="risk-gap-folds.csv">折结果</a>、<a
+href="risk-gap-series.csv">序列</a>、<a
+href="risk-gap-sources.csv">研究</a>、<a
+href="risk-gap-parts.csv">训练状态</a>与<a
+href="risk-gap-bands.csv">分段</a>。<code>factor</code> 是将折平均 km
+分差换算为原研究等权贡献的乘数。序列、研究与训练状态表为比值，乘 100
+即为文中百分点。</li>
+<li>美国的<a href="risk-gap-us_years.csv">分年</a>、<a
+href="risk-gap-us.csv">设置</a>、<a
+href="risk-gap-us_bands.csv">分段</a>和<a
+href="risk-gap-scale.csv">尺度交叉替换</a>。<a
+href="risk-gap-segments.csv">分段总表</a>中
+<code>walnut_contribution</code> 保留该研究的 1/10
+权重。<code>area_shift</code> 与 <code>area_residual</code>
+分别为模型相对 Gamma、经验超越率相对 Gamma 的积分差。</li>
+<li><code>gain</code>、<code>fixed_gain</code>、<code>old_gain</code>、<code>transfer_gain</code>
+分别指变带宽、统一带宽、变带宽旧权重、统一带宽旧权重相对 Gamma
+的改善。<code>no_floor_gain</code>
+只在既定变带宽上移除下限。<code>matched_gain</code>、<code>oracle_gain</code>
+分别使用测试均值、逐折测试最优比例，只用于诊断。</li>
+</ul>
+<h1 id="review">英爱异色瓢虫冻结检验的独立复核</h1>
+<p><strong>原定分差复算通过，结论取决于对照与推断目标。</strong>
+2012–2016 年共 5,935 个新增格，按格等权，原匹配 Gamma 的 CRPS 为
+1.330553 km，transport 为 0.899456 km，下降
+32.400%。逐格乘积法对实际序列上逐步条件期望分差给出 <strong>+0.406493
+km</strong> 的单侧 97.5% 下界。若按年整块揭示结果，下界为
+<strong>−3.074409
+km</strong>，没有证明年度条件风险优势。另做的训练末年尺度与 Gamma
+形状敏感性比较出现反转，不能据原表声称已胜过所有合理拟合的 Gamma。</p>
+<h2 id="独立实现及切分">独立实现及切分</h2>
+<p><a href="risk-review.R">复核脚本</a>只读<a
+href="risk-ladybird/README.md">原始数据包</a>、<a
+href="risk-uk-years.csv">原逐年表</a>和<a
+href="risk-uk-test.csv">原检验表</a>。它没有调用正式数据准备、拟合、评分或下界函数。项目根目录运行
+<code>Rscript --vanilla docs/risk-review.R</code>，结果输出到控制台。</p>
+<ol type="1">
+<li>核对源文本 MD5，筛选有 1 km 格号及格中心的 48,027
+条记录。按格和中心分组，取最早 <code>ENDDATE</code>
+年，核实每格只有一个中心，共 16,101 格。2003 年的 3
+个初始格只作历史来源。</li>
+<li>将各格中心转为单位球三维向量，逐年分批枚举所有严格早于当年的格，取点积最大者，再从三维弦长恢复球面距离。没有同年互作来源。2004–2011
+年训练 10,163 格，2012–2016 年测试 5,935 格。年内用种子 41073
+随机排列。模型参数冻结，但每年定义最近历史距离时，会把先前留出年份已出现的格纳入来源集合。这是逐年更新观测端点的检验。</li>
+<li>独立重算训练权重。每行取等权与近期指数权重的平均。训练内部以
+2004–2005 年为起点，依次用早年均值预测 2006–2011 年的新增距离，得到
+9,583 条前推记录。以原距离尺度的 CRPS 拟合 Gamma，得到
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>0.22943343</mn></mrow><annotation encoding="application/x-tex">k=0.22943343</annotation></semantics></math>。在<a
+href="risk-design.md">原方案</a>的 13
+个概率区间上，独立积分各条件生存函数及平方，枚举权重触及下限的约束面，检验等式约束与最优性条件。惩罚系数为
+0.00043128。</li>
+<li>在每个区间直接积分校准后的生存函数及其平方，不靠训练目标矩阵出分。对测试最小值、中位数、最大值另用分段数值积分核对单条
+CRPS，误差均小于
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>9</mn></mrow></msup><annotation encoding="application/x-tex">10^{-9}</annotation></semantics></math>
+km。分差对观测距离的导数为两条生存函数差的两倍，逐段在 Gamma
+概率坐标中求相交点，连同端点检查全域极值。两个预测均值相同，零点和无穷远处的分差一致。</li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr>
+<th>留出年</th>
+<th style="text-align: right;">新格数</th>
+<th style="text-align: right;">Gamma，km</th>
+<th style="text-align: right;">transport，km</th>
+<th style="text-align: right;">平均分差，km</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2012</td>
+<td style="text-align: right;">551</td>
+<td style="text-align: right;">1.315576</td>
+<td style="text-align: right;">0.889413</td>
+<td style="text-align: right;">+0.426163</td>
+</tr>
+<tr>
+<td>2013</td>
+<td style="text-align: right;">801</td>
+<td style="text-align: right;">1.341234</td>
+<td style="text-align: right;">0.920771</td>
+<td style="text-align: right;">+0.420463</td>
+</tr>
+<tr>
+<td>2014</td>
+<td style="text-align: right;">1,948</td>
+<td style="text-align: right;">1.322947</td>
+<td style="text-align: right;">0.891924</td>
+<td style="text-align: right;">+0.431023</td>
+</tr>
+<tr>
+<td>2015</td>
+<td style="text-align: right;">1,479</td>
+<td style="text-align: right;">1.379194</td>
+<td style="text-align: right;">0.950696</td>
+<td style="text-align: right;">+0.428498</td>
+</tr>
+<tr>
+<td>2016</td>
+<td style="text-align: right;">1,156</td>
+<td style="text-align: right;">1.280874</td>
+<td style="text-align: right;">0.836608</td>
+<td style="text-align: right;">+0.444266</td>
+</tr>
+<tr>
+<td><strong>按格等权</strong></td>
+<td style="text-align: right;"><strong>5,935</strong></td>
+<td style="text-align: right;"><strong>1.330553</strong></td>
+<td style="text-align: right;"><strong>0.899456</strong></td>
+<td style="text-align: right;"><strong>+0.431097</strong></td>
+</tr>
+</tbody>
+</table>
+<p>原逐年脚本按格号顺序拟合，原乘积检验按年内随机次序拟合，浮点求和与数值寻优末位会有差异。本次逐年分数及分差与原逐年表最大绝对差
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.67</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>9</mn></mrow></msup></mrow><annotation encoding="application/x-tex">2.67\times10^{-9}</annotation></semantics></math>
+km 以内。总体分数及分差与原检验表最大绝对差
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7.1</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>10</mn></mrow></msup></mrow><annotation encoding="application/x-tex">7.1\times10^{-10}</annotation></semantics></math>
+km 以内。下界绝对差小于
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4.7</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>9</mn></mrow></msup></mrow><annotation encoding="application/x-tex">4.7\times10^{-9}</annotation></semantics></math>
+km。</p>
+<h2 id="逐格乘积到底检验什么">逐格乘积到底检验什么</h2>
+<p>令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="script">ℱ</mi><mn>0</mn></msub><annotation encoding="application/x-tex">\mathcal F_0</annotation></semantics></math>
+包含训练资料、固定模型和采样配置，含各年新增格数及已固定的排序机制。年度计数来自完整档案，推断以这些计数为条件。按年和年内次序逐步揭示新增记录，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="script">ℱ</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">\mathcal F_{i-1}</annotation></semantics></math>
+只含此前可见的信息，不把未来新格位置或测试距离预先放进去。记
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mi>i</mi></msub><annotation encoding="application/x-tex">D_i</annotation></semantics></math>
+为第
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+格的 Gamma 减 transport
+分差，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>5935</mn></mrow><annotation encoding="application/x-tex">N=5935</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>i</mi></msub><mo>=</mo><msub><mi>D</mi><mi>i</mi></msub><mi>/</mi><mi>N</mi></mrow><annotation encoding="application/x-tex">X_i=D_i/N</annotation></semantics></math>。目标为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><msub><mi>μ</mi><mi>i</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>μ</mi><mi>i</mi></msub><mo>=</mo><mi mathvariant="double-struck">𝔼</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>X</mi><mi>i</mi></msub><mo>∣</mo><msub><mi mathvariant="script">ℱ</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">]</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+U=\sum_{i=1}^N \mu_i,\qquad \mu_i=\mathbb E[X_i\mid\mathcal F_{i-1}].
+</annotation></semantics></math></p>
+<p>在有依赖的序列中，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>
+本身会随历史变化。按年分块时，把
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>i</mi></msub><annotation encoding="application/x-tex">X_i</annotation></semantics></math>
+换成该年所有格的分差之和除以
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>，并将条件信息改为年初已知的历史。<strong>两种方法观测到的总分差相同，预测条件不同。</strong>
+年内随机排列不产生独立性。当区间界和权重不变时，最终乘积也不随格子的排列次序变化。</p>
+<p>对每个块给定可预先计算的界
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ℓ</mi><mi>i</mi></msub><mo>≤</mo><msub><mi>X</mi><mi>i</mi></msub><mo>≤</mo><msub><mi>h</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\ell_i\le X_i\le h_i</annotation></semantics></math>。逐格时，未除以
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+的分差全域为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mn>3.07440908</mn><mo>,</mo><mn>0.60571572</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-3.07440908,0.60571572]</annotation></semantics></math>
+km。年度块使用对应年度行数乘每格界。取
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><msub><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>−</mi><msub><mi>ℓ</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">B=\max_i(-\ell_i)</annotation></semantics></math>，固定九个系数
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>j</mi></msub><mo>=</mo><msub><mi>c</mi><mi>j</mi></msub><mi>/</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">\lambda_j=c_j/B</annotation></semantics></math>，其中</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>j</mi></msub><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mi>/</mi><mn>128</mn><mo>,</mo><mn>1</mn><mi>/</mi><mn>64</mn><mo>,</mo><mn>1</mn><mi>/</mi><mn>32</mn><mo>,</mo><mn>1</mn><mi>/</mi><mn>16</mn><mo>,</mo><mn>1</mn><mi>/</mi><mn>8</mn><mo>,</mo><mn>1</mn><mi>/</mi><mn>4</mn><mo>,</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo>,</mo><mn>3</mn><mi>/</mi><mn>4</mn><mo>,</mo><mn>0.95</mn><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+c_j\in\{1/128,1/64,1/32,1/16,1/8,1/4,1/2,3/4,0.95\}.
+</annotation></semantics></math></p>
+<p>对任一该系数，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mi>λ</mi><msub><mi>X</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">1+\lambda X_i</annotation></semantics></math>
+非负，而且</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="double-struck">𝔼</mi><mo stretchy="false" form="prefix">[</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>λ</mi><msub><mi>X</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mrow><mi mathvariant="normal">exp</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>λ</mi><msub><mi>μ</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>∣</mo><msub><mi mathvariant="script">ℱ</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>λ</mi><msub><mi>μ</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mrow><mi mathvariant="normal">exp</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>λ</mi><msub><mi>μ</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\mathbb E[(1+\lambda X_i)\exp(-\lambda\mu_i)\mid\mathcal F_{i-1}]
+=(1+\lambda\mu_i)\exp(-\lambda\mu_i)\le1 .
+</annotation></semantics></math></p>
+<p>逐项取条件期望可得非负乘积的期望不超过 1。令</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>1</mn><mn>9</mn></mfrac><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mn>9</mn></munderover><mrow><mi mathvariant="normal">exp</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><msub><mi>λ</mi><mi>j</mi></msub><mi>v</mi><mo stretchy="false" form="postfix">)</mo><munder><mo>∏</mo><mi>i</mi></munder><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><msub><mi>λ</mi><mi>j</mi></msub><msub><mi>X</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+e(v)=\frac19\sum_{j=1}^9
+ \exp(-\lambda_jv)\prod_i(1+\lambda_jX_i).
+</annotation></semantics></math></p>
+<p>则
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="double-struck">𝔼</mi><mo stretchy="false" form="prefix">[</mo><mi>e</mi><mo stretchy="false" form="prefix">(</mo><mi>U</mi><mo stretchy="false" form="postfix">)</mo><mo>∣</mo><msub><mi mathvariant="script">ℱ</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">]</mo><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\mathbb E[e(U)\mid\mathcal F_0]\le1</annotation></semantics></math>，无须假定格间独立。因
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">e(v)</annotation></semantics></math>
+单调递减，反演
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>40</mn></mrow><annotation encoding="application/x-tex">e(v)=40</annotation></semantics></math>
+得到单侧 97.5% 下界
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>，若没有超过阈值就取总值域底部。由
+Markov 不等式，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">Pr</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>L</mi><mo>&gt;</mo><mi>U</mi><mo>∣</mo><msub><mi mathvariant="script">ℱ</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mrow><mi mathvariant="normal">Pr</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>e</mi><mo stretchy="false" form="prefix">(</mo><mi>U</mi><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mn>40</mn><mo>∣</mo><msub><mi mathvariant="script">ℱ</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mn>0.025</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\Pr(L&gt;U\mid\mathcal F_0)\le\Pr(e(U)\ge40\mid\mathcal F_0)\le0.025 .
+</annotation></semantics></math></p>
+<p>对要求
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>≤</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">U\le0</annotation></semantics></math>
+几乎处处成立的零假设，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mi>e</mi><mo stretchy="false" form="prefix">(</mo><mi>U</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">e(0)\le e(U)</annotation></semantics></math>，因此
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mi>/</mi><mi>e</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\min(1,1/e(0))</annotation></semantics></math>
+是有效的保守单侧
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+值。若进一步假设给定训练和设计后格间独立，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>
+就是这套固定设计的非随机条件平均分差。数据中历史库逐年增长，空间和记录来源也可能共享，不能仅凭不同格号断言这一额外假设成立。</p>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr>
+<th>揭示单位</th>
+<th style="text-align: right;">正分差</th>
+<th
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>e</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\log e(0)</annotation></semantics></math></th>
+<th style="text-align: right;">保守单侧
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math></th>
+<th style="text-align: right;">97.5% 下界，km</th>
+<th style="text-align: right;">辅助 Hoeffding 下界，km</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>逐格</td>
+<td style="text-align: right;">5,629/5,935</td>
+<td style="text-align: right;">675.593164</td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.923</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>294</mn></mrow></msup></mrow><annotation encoding="application/x-tex">3.923\times10^{-294}</annotation></semantics></math></td>
+<td style="text-align: right;">+0.406493</td>
+<td style="text-align: right;">+0.366221</td>
+</tr>
+<tr>
+<td>逐年</td>
+<td style="text-align: right;">5/5</td>
+<td style="text-align: right;">0.133329</td>
+<td style="text-align: right;">0.875177</td>
+<td style="text-align: right;">−3.074409</td>
+<td style="text-align: right;">−1.989714</td>
+</tr>
+</tbody>
+</table>
+<p><strong>边界反例。</strong> 假设未知序列只是以各半概率取一个共同的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><mi>+</mi><mn>0.4</mn></mrow><annotation encoding="application/x-tex">Z=+0.4</annotation></semantics></math>
+或
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.4</mn></mrow><annotation encoding="application/x-tex">-0.4</annotation></semantics></math>
+km，所有格分差都等于
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>，仍满足本次分差界。此时无条件平均期望为零。观察第一格后就知道其余分差，故
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>N</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>Z</mi><mi>/</mi><mi>N</mi></mrow><annotation encoding="application/x-tex">U=(N-1)Z/N</annotation></semantics></math>。正分支会产生很大的逐格乘积，却以一半的概率发生。可见仅要求
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="double-struck">𝔼</mi><mo stretchy="false" form="prefix">[</mo><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>X</mi><mi>i</mi></msub><mo>∣</mo><msub><mi mathvariant="script">ℱ</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">]</mo><mo>≤</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\mathbb E[\sum_i X_i\mid\mathcal F_0]\le0</annotation></semantics></math>
+时，不能把逐格的极小
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+值当成这个更弱零假设的检验结果。由同一推导也不能对未来独立年份、其他国家、或真实个体位移作总体保证。</p>
+<h2 id="事后敏感性比较">事后敏感性比较</h2>
+<p>下表全部沿用同一批 5,935 格，分差为 Gamma 减 transport，正值有利于
+transport。第一行是原方案。其余行在知道原始结果后追加，没有重新计算显著性或回填正式检验。</p>
+<p>先把双方预测均值从 2004–2011 年近期加权的 4.926413 km 换成
+<strong>2011 年 1,116 格的等权均值 2.238208
+km</strong>。原来的两个标准化分布均冻结。接下来保留 transport
+的原形状，单独让 Gamma 在新均值下按指定训练记录最小化
+CRPS。比较的都是每条记录等权，所有训练年份合并时没有按年份等权。最后一行额外用测试记录找出固定均值和
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>∈</mo><mo stretchy="false" form="prefix">[</mo><mn>0.03</mn><mo>,</mo><mn>200</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">k\in[0.03,200]</annotation></semantics></math>
+搜索区间内的数值最优值。</p>
+<table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th>情形</th>
+<th style="text-align: right;">共用均值，km</th>
+<th style="text-align: right;">Gamma 的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math></th>
+<th style="text-align: right;">Gamma，km</th>
+<th style="text-align: right;">transport，km</th>
+<th style="text-align: right;">分差，km</th>
+<th style="text-align: right;">相对下降</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>正式冻结</td>
+<td style="text-align: right;">4.926413</td>
+<td style="text-align: right;">0.229433</td>
+<td style="text-align: right;">1.330553</td>
+<td style="text-align: right;">0.899456</td>
+<td style="text-align: right;">+0.431097</td>
+<td style="text-align: right;">+32.400%</td>
+</tr>
+<tr>
+<td>只换均值</td>
+<td style="text-align: right;">2.238208</td>
+<td style="text-align: right;">0.229433</td>
+<td style="text-align: right;">1.088296</td>
+<td style="text-align: right;">1.011426</td>
+<td style="text-align: right;">+0.076870</td>
+<td style="text-align: right;">+7.063%</td>
+</tr>
+<tr>
+<td>Gamma 用 2011 年重拟合</td>
+<td style="text-align: right;">2.238208</td>
+<td style="text-align: right;">1.658229</td>
+<td style="text-align: right;">0.851402</td>
+<td style="text-align: right;">1.011426</td>
+<td style="text-align: right;">−0.160024</td>
+<td style="text-align: right;">−18.795%</td>
+</tr>
+<tr>
+<td>Gamma 用 2004–2011 年重拟合</td>
+<td style="text-align: right;">2.238208</td>
+<td style="text-align: right;">1.226250</td>
+<td style="text-align: right;">0.852028</td>
+<td style="text-align: right;">1.011426</td>
+<td style="text-align: right;">−0.159398</td>
+<td style="text-align: right;">−18.708%</td>
+</tr>
+<tr>
+<td>Gamma 测试期事后搜索</td>
+<td style="text-align: right;">2.238208</td>
+<td style="text-align: right;">1.447924</td>
+<td style="text-align: right;">0.850301</td>
+<td style="text-align: right;">1.011426</td>
+<td style="text-align: right;">−0.161126</td>
+<td style="text-align: right;">−18.949%</td>
+</tr>
+</tbody>
+</table>
+<p>测试期均值为 1.943359 km。只换尺度，Gamma 损失减少 0.242257
+km，transport 损失增加 0.111970 km，原优势缩小
+82.17%。两条预测共用均值并不意味着形状收益对尺度不敏感。原始形状是在早期训练向后预测的标准化误差上学习的，直接移植到末年尺度会改变其中的补偿作用。双方同换均值仍有正收益。允许
+Gamma
+仅用训练记录重估形状后出现反转，且两组训练估计接近同尺度的测试期数值最优分数。</p>
+<p>后两种训练重拟合对照考察了一个更灵活的 Gamma
+基准，因为只重拟合一方，不能据此断定双方均重拟合时的优劣。末年均值方案也是事后选择。原先
+32.400% 的实测优势只针对预设的共同尺度与匹配 Gamma，不能自动解释为
+transport 校准在更强基准下普遍占优。</p>
+</body>
+</html>

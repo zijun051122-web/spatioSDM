@@ -13,29 +13,44 @@ multi_year_kernel(
 )
 }
 \arguments{
-\item{spec}{来自 \code{\link[=dispersal_kernel_spec]{dispersal_kernel_spec()}} 的规格对象。}
+\item{spec}{来自 \code{\link{dispersal_kernel_spec}}、\code{\link{fit_speed_kernel}}、\code{\link{fit_adaptive_kernel}}、\code{\link{fit_transfer_kernel}}、\code{\link{fit_local_kernel}} 或 \code{\link{fit_transport_kernel}} 的规格对象。}
 
 \item{elapsed_years}{正整数。累计年数。}
 
-\item{method}{\code{"auto"}（默认，按核选择）或 \code{"fft"}（强制数值卷积）。}
+\item{method}{\code{"auto"}（默认，优先精确解）、\code{"exact"}（要求精确解）或 \code{"fft"}（强制数值卷积）。}
 
-\item{tail_probability}{数值。FFT 网格的尾部截断预算（总和量级），默认 \code{1e-8}。}
+\item{tail_probability}{数值。FFT 网格的尾部截断预算，介于 0 与 1 之间，默认 \code{1e-8}。}
 
-\item{grid_points}{整数。FFT 年度分布的网格点数，默认 \code{2^14}。}
+\item{grid_points}{至少为 2 的整数。FFT 年度分布的网格点数，默认 \code{2^14}。}
 }
 \value{
 一个列表，含 \code{method}（\code{"exact"} / \code{"fft"}）、\code{elapsed_years}、
-\code{survival_fn}（\code{d -> P(S_n >= d)} 的函数）、\code{quantile}（\code{p -> d}，\code{P(S_n >= d) = p}）。
-\code{fft} 方法另含网格 \code{x}、\code{pdf}、\code{cdf}、\code{survival}。
+\code{survival_fn}（\code{d -> P(S_n >= d)} 的函数）、\code{quantile}（达到概率阈值的最远距离，零点跳跃处可返回零）。
+\code{survival_bounds(d)} 返回两列矩阵 \code{lower}、\code{upper}，精确解的上下界相等。
+\code{fft} 方法另含网格 \code{x}、\code{pdf}（条件概率质量）、\code{cdf}、\code{survival}、\code{grid_dx}。
 }
 \description{
 把年度扩散核 \code{D_1} 传播到 \code{elapsed_years} 年的\strong{累计位移} \code{S_n = D_1 + ... + D_n}。
 方法：
 \itemize{
+\item \code{\link{fit_transfer_kernel}}、\code{\link{fit_local_kernel}} 和 \code{\link{fit_transport_kernel}} 的距离尺度按窗口长度的指定幂次变化，不适用独立卷积。
+\item \code{\link{fit_speed_kernel}} 与 \code{\link{fit_adaptive_kernel}} 所得混合核按窗口内持续速度放大距离。年际速度相同，不适用独立卷积。
 \item \code{exponential} 年度核：\code{S_n ~ Gamma(shape = n, rate = 1/r)}（\strong{精确}）。
 \item \code{gamma(k, rate = k/r)} 年度核：\code{S_n ~ Gamma(shape = n*k, rate = k/r)}（\strong{精确}）。
-\item \code{weibull} / \code{log-normal}：无闭式卷积，用 \strong{FFT 数值卷积}（\code{method = "fft"}），
+\item \code{shared-rate} 在窗口内共享逆速率，解析计算，不能用独立卷积。
+\item 所有单年分布以及 \code{shape = 1} 的多年 Weibull 均可精确计算。
+\item 其余多年 \code{weibull} / \code{log-normal} 用 \strong{FFT 数值卷积}（\code{method = "fft"}），
 以 \code{tail_probability} 与 \code{grid_points} 控制截断与分辨率。
 }
-\strong{绝不}用 \verb{scale × n} 冒充多年分布。
+FFT 要求年度推进距离独立同分布且非负。FFT 截断总概率至多为 \code{tail_probability}，
+在保留事件上，舍入和与真实和相差至多 \code{elapsed_years * grid_dx / 2}。
+记年度最大距离为 \eqn{M}，利用 \eqn{M \le S_n \le n M} 进一步收紧上下界，
+同时将插值概率和逆分位限制在对应的解析范围内。平台处取达到概率阈值的最远距离。
+\code{survival_bounds(d)} 给出理论界，不包括浮点舍入、模型和参数误差。
+若上下界跨越判定阈值，建议增加 \code{grid_points} 并复查。
+}
+\examples{
+k <- multi_year_kernel(dispersal_kernel_spec("weibull", 10, shape = 2), 3)
+k$survival_fn(c(20, 30, 40))
+k$survival_bounds(c(20, 30, 40))
 }

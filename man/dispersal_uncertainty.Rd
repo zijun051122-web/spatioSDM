@@ -19,40 +19,45 @@ dispersal_uncertainty(
 \arguments{
 \item{current}{当前占据区（SpatRaster >0 / SpatVector / 坐标矩阵）。}
 
-\item{future}{未来适生度 SpatRaster；\strong{单层}表示单步，\strong{多层}表示时间序列
-（每一层一个时间步，按层序推进）。}
+\item{future}{适生度 SpatRaster。单层表示未来单步。多层时首层提供基准网格，
+初始占据取自 \code{current}，从第二层开始更新。}
 
 \item{uncertainty}{来自 \code{\link[=dispersal_uncertainty_spec]{dispersal_uncertainty_spec()}}。}
 
-\item{elapsed_years}{数值向量。各步的年间隔；单层时长度 1，多层时长度 = 层数-1。}
+\item{elapsed_years}{正整数年间隔。可传单值供各步共用，或多层时按顺序传入层数减一个间隔。}
 
 \item{kernel}{字符串。第一版只接受 \code{"exponential"}。}
 
-\item{suitability_threshold}{数值。\code{future} 二值化阈值，默认 0.5。}
+\item{suitability_threshold}{介于 0 与 1 之间（含端点）的二值化阈值，默认 0.5。}
 
-\item{n_sim}{整数。模拟次数，默认 1000。}
+\item{n_sim}{正整数。模拟次数，默认 1000。}
 
 \item{seed}{整数或 \code{NULL}。随机种子，相同 seed 必得相同结果（用于复现）。}
 
-\item{store_probability_draws}{逻辑值。是否保存每次模拟的候选到达概率（默认 \code{FALSE}，
-仅流式累加 mean/variance）。}
+\item{store_probability_draws}{逻辑值。单步时是否保存每次模拟的候选到达概率，默认 \code{FALSE}。}
 }
 \value{
-一个列表，含：
+单步模式返回列表，含：
 \itemize{
 \item \code{accessibility_probability}：候选处「二值可达」的跨模拟比例（0–1 栅格）。
 \item \code{mean_reach_probability}：候选处「到达概率」的跨模拟均值（0–1 栅格）。
 \item \code{reach_probability_sd}：到达概率的跨模拟标准差。
-\item \code{saturation_probability}、\code{saturation_mcse}。
+\item \code{saturation_probability}、\code{saturation_mcse}。无源但有候选时到达与饱和概率
+为零。无候选时饱和概率、标准误和分类比例均为 \code{NA}。
 \item \code{range_metrics}：\code{accessible_cells} /
 \code{accessible_range_centroid_lat} / \code{accessible_range_centroid_lon} /
 \code{accessible_range_centroid_shift_km} 的
-\code{mean/sd/q05/q25/median/q75/q95}。\strong{命名有意区别于气候适宜度驱动的
-分布质心位移}（如 megaSDM 的 latitude-only shift）——本指标是\strong{可达范围}
-（源像元 ∪ 新可达候选，按像元数加权）相对\strong{源质心}的二维 haversine 位移。
+\code{mean/sd/q05/q25/median/q75/q95}。\code{accessible_cells} 只计新增候选。
+质心按源与新增可达像元等权计算，相对原源质心的位移在经纬网格上用
+haversine 距离，在投影网格上用平面距离。
 \item \code{classification_probability}：各 F50 类别的出现比例。
 \item \code{n_sim}、\code{seed}、\code{uncertainty_spec}、\code{kernel}、\code{elapsed_years}、\code{metadata}。
 }
+多步模式沿用累积源语义，已占据像元即使失去适宜性也保留为源。
+历史字段 \code{occupancy_probability} 仅记录各步\strong{新增}可达像元的模拟比例。
+\code{accessible_cells_by_step} 为逐轨迹、逐步新增数。\code{saturation_probability_by_step}
+记录有候选且全部可达的轨迹比例，\code{saturation_probability} 和 \code{saturation_mcse}
+对应最后一步。需更新局地消失、成熟期和当前占据概率时可用 \code{\link{dispersal_frontier}()}。
 }
 \description{
 把年均扩散距离 \code{R ~ f(r)} 的不确定性，通过 \code{\link[=dispersal_kernel_spec]{dispersal_kernel_spec()}}→多年累计→

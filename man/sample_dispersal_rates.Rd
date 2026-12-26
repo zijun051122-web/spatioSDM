@@ -9,12 +9,12 @@ sample_dispersal_rates(spec, n, seed = NULL)
 \arguments{
 \item{spec}{来自 \code{\link[=dispersal_uncertainty_spec]{dispersal_uncertainty_spec()}}。}
 
-\item{n}{整数。抽样数。}
+\item{n}{正整数。抽样数。}
 
-\item{seed}{整数或 \code{NULL}。相同 seed 必得相同样本。}
+\item{seed}{R 整数范围内的单个整数或 \code{NULL}。相同 seed 可复现样本。}
 }
 \value{
-长度 \code{n} 的正值向量（km/年）。
+长度 \code{n} 的有限正值向量（km/年）。数值上溢或下溢导致无效抽样时会报错。
 }
 \description{
 从扩散率不确定性规格抽样

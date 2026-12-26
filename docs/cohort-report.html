@@ -1,0 +1,1845 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.11" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>spatioSDM·多区间扩散核与跨研究风险</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+  :root{color-scheme:light;--ink:#172f3a;--teal:#006e68;--grey:#526b76;--line:#cfdddf}
+  *{box-sizing:border-box}html{background:#f6f8f7;color:var(--ink)}
+  body{margin:auto;padding:30px 5vw 120px;max-width:1160px;font:16px/1.85 "Segoe UI","Microsoft YaHei",sans-serif;background:white}
+  header{border-bottom:3px solid var(--teal);margin-bottom:1em}
+  .title{font-size:1rem;letter-spacing:.12em;margin:0;padding:0 0 .6em;border:0;color:var(--teal)}
+  nav>ul{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:0;font-size:.95em}
+  nav>ul>li{list-style:none;background:#f0f6f5;padding:10px 16px;border-radius:5px}nav ul ul{display:none}
+  a{color:var(--teal);text-underline-offset:.2em}a:hover{color:#a04425}nav a{text-decoration:none}
+  h1,h2,h3{line-height:1.45;break-after:avoid}h1{margin:2em 0 .6em;font-size:1.85rem;border-top:2px solid var(--teal);padding-top:1.2em}
+  #results{border:0;margin-top:.75em;padding-top:.3em}h2{margin:2em 0 .75em;font-size:1.4em}h3{font-size:1.05em;color:var(--teal)}li{margin-bottom:.5em}
+  body{overflow-wrap:anywhere}table{display:block;width:100%!important;overflow-x:auto;border-collapse:collapse;font-size:.94em;font-variant-numeric:tabular-nums;margin:1.2rem 0}
+  th,td{padding:7px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+  th{color:white;background:#204354}tr:nth-child(even){background:#f2f7f7}td strong{color:var(--teal)}
+  code{background:#f0f5f5;font-size:.92em;overflow-wrap:anywhere;padding:1px 3px}
+  pre{background:#f0f5f5;overflow:auto;padding:14px;line-height:1.6;font-size:.95rem}
+  math{font-family:"Cambria Math",math}math[display=block]{display:block;max-width:100%;padding:.7em 0;overflow-x:auto;overflow-y:hidden}
+  .forest{border:1px solid var(--line);padding:20px;border-radius:8px;break-inside:avoid}.label{font-weight:700;display:inline-block;margin:0 20px 8px 0}
+  .forest label{font-size:.94rem;cursor:pointer;padding-right:.76em;white-space:nowrap}.forest input:checked+label{font-weight:700;color:var(--teal)}.forest input{accent-color:var(--teal)}
+  .forest p{font-size:.9em;margin:.6em 0 0;color:var(--grey)}.panel{display:none;margin:.65em 0;font-size:.91em}
+  #h1:checked~.p1,#h2:checked~.p2,#h3:checked~.p3,#h4:checked~.p4,#h5:checked~.p5,#h6:checked~.p6{display:block}.row{display:grid;grid-template-columns:9em 1fr 5.7em;align-items:center;gap:12px;font-variant-numeric:tabular-nums}
+  .row>:last-child{text-align:right}.axis{color:var(--grey)}.axis>div{display:flex;justify-content:space-between}
+  .dual{border-left:1px solid var(--grey);background:#f2f6f6}.dual i{display:block;height:13px;margin:6px 0}.track{height:33px;position:relative;background:linear-gradient(90deg,#fbf3ec 50%,#eaf5f3 50%);border-bottom:1px solid white}
+  .track:before{content:"";position:absolute;left:50%;height:100%;border-left:1px dashed #47747c}
+  .track i,.track b{position:absolute;top:50%;background:#126969;height:13px;transform:translateY(-50%)}.track b{transform:translate(-50%,-50%);height:11px;width:11px;border-radius:50%;border:1px solid white}
+  .curves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.curves svg{width:100%}
+  @media(max-width:650px){.curves{grid-template-columns:1fr}body{font-size:15px;padding:16px}nav>ul{grid-template-columns:1fr}h1{font-size:1.45rem}.forest{padding:10px}.row{font-size:.86em;gap:5px;grid-template-columns:7.5em 1fr 5.9em}}
+  @media print{body{font-size:10pt;padding:0}h1:not(.title):not(#results){break-before:page}nav{display:none}tr{break-inside:avoid}th{background:white;color:black}math[display=block]{font-size:9pt}}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">spatioSDM·多区间扩散核与跨研究风险</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#results"
+id="toc-results">同一个扩散核能否兼顾新研究与未来年份</a></li>
+<li><a href="#theory"
+id="toc-theory">保留研究权重的有限样本风险证明</a></li>
+<li><a href="#diagnosis"
+id="toc-diagnosis">旧谱核和峰值核的失分复算</a></li>
+<li><a href="#review"
+id="toc-review">全局损失界与求解精度的独立复核</a></li>
+</ul>
+</nav>
+<h1 id="results">同一个扩散核能否兼顾新研究与未来年份</h1>
+<p><strong>本轮新增 17 个研究项目，共 8,798 条位移记录。</strong>
+只改扩散核形状，固定留出的平均归一化 CRPS 比匹配 Gamma 低
+<strong>0.4963%</strong>，跨年冻结低
+<strong>0.5006%</strong>。与变带宽核相比，两项分别高 0.5569% 和
+0.4815%。现有证据不足以将新核设为统一默认方法。若首要目标是这类已观测扩散事件的跨年
+CRPS，当前以变带宽核为首选对照。</p>
+<p>同一新核在两个任务都有正的平均样本分差。按研究等权、允许簇内任意相关的预定检验，联合
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.7706</mn></mrow><annotation encoding="application/x-tex">p=0.7706</annotation></semantics></math>，未证明未知总体优势。额外假设下能得到正下界，假设稍放宽就能翻转。下文给出边界与反例。</p>
+<p><a href="cohort-design.md">研究设计</a> · <a
+href="#theory">证明与反例</a> · <a href="#diagnosis">旧方法复算</a> · <a
+href="#review">连续距离与数值核查</a> · <a
+href="cohort-run.R">一键复算</a></p>
+<h2 id="原来的三个数字各说明什么">1　原来的三个数字各说明什么</h2>
+<p>在原研究上重算 125 行固定或跨年序列分数，和存档相差至多
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.35</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>14</mn></mrow></msup></mrow><annotation encoding="application/x-tex">2.35\times10^{-14}</annotation></semantics></math>。令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+为匹配
+Gamma，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mi>F</mi><mo>−</mo><mi>G</mi></mrow><annotation encoding="application/x-tex">v=F-G</annotation></semantics></math>
+为候选核的 CDF
+改动，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>I</mi><mi>y</mi></msub><annotation encoding="application/x-tex">I_y</annotation></semantics></math>
+为观测阶跃函数。内积按训练均值
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+归一。沿同一方向统一调整倍率
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>，CRPS
+改善恰为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>c</mi><mi>L</mi><mo>−</mo><msup><mi>c</mi><mn>2</mn></msup><mi>K</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>L</mi><mo>=</mo><mn>2</mn><mo stretchy="false" form="prefix">⟨</mo><msub><mi>I</mi><mi>y</mi></msub><mo>−</mo><mi>G</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">⟩</mo><mo>,</mo><mspace width="1.0em"></mspace><mi>K</mi><mo>=</mo><mo stretchy="false" form="postfix">∥</mo><mi>v</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+D(c)=cL-c^2K,\qquad L=2\langle I_y-G,v\rangle,\quad K=\|v\|^2 .
+</annotation></semantics></math></p>
+<ul>
+<li><strong>固定留出为什么只有 0.381%。</strong> 谱核的残差投影贡献
+0.77639 个百分点，改变分布的平方代价消耗 0.39587 个百分点。49 项中有 10
+项方向相反，另 5
+项改动过大。即使看过测试答案、忽略概率约束，统一最优倍数也只有
+0.981，改善上界仅 0.38067%。改变全局倍率几乎没有空间。</li>
+<li><strong>跨年为什么只赢变带宽核 12/37。</strong> 差距按同一 Gamma
+分母计为 0.26015 个百分点，方向损失占 0.19623，幅度损失占
+0.06392。只有两个训练年的 11
+项中，旧谱核按有效年数把最后倍率压到至多三分之一，实测平均 0.231，只赢 2
+项。只有一年时则常选错方向。分层和去掉单个大项目的结果见<a
+href="#diagnosis">诊断</a>。</li>
+<li><strong>峰值核为何有统计证据却只改善 0.0149%。</strong>
+它只允许一次从两边向一个中心搬移质量。原 52 条固定序列中，37 条受
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.0002</mn><mi>r</mi></mrow><annotation encoding="application/x-tex">0.0002r</annotation></semantics></math>
+的最坏额外损失上限约束。即使把上限放宽 400 倍，沿原方向只到
+0.02806%，用训练资料重选峰也只到
+0.09111%。很小的最坏损失可带来很强的检验信号，实际收益仍小。上一轮正证据限于固定任务及相应依赖和权重假设。<a
+href="block-proof.md">原证明</a></li>
+</ul>
+<h2 id="新核如何改变形状">2　新核如何改变形状</h2>
+<p>新增公开接口 <a
+href="../R/envelope_kernel.R">fit_envelope_kernel</a>。保留零点质量、含零均值、时间幂次、近期权重和正距离
+Gamma 形状。把正距分布切成 32 个等概率区间并在 99%、99.8%
+加两个结点，得到 34 段。段内沿用原连续分布。总质量、正均值两项约束后，有
+32 个可调整方向，允许不同区间同时增减。每段保留至少原质量的
+1%，尾端仍延伸至无穷。这个尾部最终仍与相同 Gamma
+成比例，不能把极远尾改成幂律。</p>
+<p>与原谱核先定方向再把整条曲线统一缩小的做法相比，新核在优化过程中逐一限制各距离可能的额外损失。一个局部区间触及上限时，仍可沿其他可行方向优化。以完整训练集在最终公共尺度上构造校准矩。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mo>+</mo></msub><annotation encoding="application/x-tex">n_+</annotation></semantics></math>
+是正距离数，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi></mrow></msub><annotation encoding="application/x-tex">G_{\mathrm{eff}}</annotation></semantics></math>
+是按训练正样本组权重平方和取倒数得到的有效组数。正则系数为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.015</mn><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><msubsup><mi>G</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi></mrow><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msubsup><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msqrt><msub><mi>n</mi><mo>+</mo></msub></msqrt></mrow><annotation encoding="application/x-tex">0.015(1+G_{\mathrm{eff}}^{-1/2})/\sqrt{n_+}</annotation></semantics></math>，部署倍率为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mo>+</mo></msub><mi>p</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>60</mn><mo>+</mo><msub><mi>n</mi><mo>+</mo></msub><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">n_+p/(60+n_+p)</annotation></semantics></math>，正值不足
+3 条时原样返回
+Gamma。倍率不再因两个训练年被限定在三分之一以下。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mo>+</mo></msub><annotation encoding="application/x-tex">n_+</annotation></semantics></math>
+在有重复样地时会高估可用独立信息，这个经验倍率不充当统计推断的样本量。</p>
+<p><a href="#theory">数学推导</a>给出完整优化式。对任意非负距离，额外
+CRPS 至多为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.08</mn><mi>r</mi></mrow><annotation encoding="application/x-tex">0.08r</annotation></semantics></math>
+乘部署倍率。这里 0.08 相对预测均值，不能解释成损失增长率。独立积分核对
+42 个观察点，最大归一误差小于
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.76</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>14</mn></mrow></msup></mrow><annotation encoding="application/x-tex">3.76\times10^{-14}</annotation></semantics></math>，11
+个求解例的收缩前目标差上界约
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.60</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>8</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1.60\times10^{-8}</annotation></semantics></math>。</p>
+<p><strong>近期研究对设计的影响</strong></p>
+<ul>
+<li>2026 年的欧洲鸟类研究区分出生扩散与繁殖地变更，使用 122 种与 113
+种的相应档案估计，并讨论远距离事件。这里按原项目、物种、生命阶段保留分开的序列，另算评分对尾部的敏感度。没有把论文里的物种均值重复当作独立个体。<a
+href="https://www.nature.com/articles/s42003-026-09676-x">Communications
+Biology</a></li>
+<li>种内种子扩散研究讨论个体内外变异与时空结构。本轮将同一实地组整体留出，并专门检查时间和实地组同时变化时的结果。<a
+href="https://doi.org/10.1111/1365-2435.70288">Functional
+Ecology</a></li>
+<li>群落模拟研究分析核形状对群落动态的作用，因此我们固定时间尺度和平均距离，单独检验可预测的形状差异。由位移
+CRPS 无法直接推出群落预测或入侵前沿一定更准。<a
+href="https://doi.org/10.1002/ecy.70484">Ecology</a></li>
+<li>近期均值检验研究讨论复合备择下的 e
+值。这里单独推导研究等权、簇大小不等时的检验和反例，未假定文献已证明本算法最优。<a
+href="https://doi.org/10.1093/biomet/asag070">Biometrika</a></li>
+</ul>
+<h2 id="旧批复算与新批资料">3　旧批复算与新批资料</h2>
+<p>旧 49 项共 12,002 条，包含 9 项实地资料和 40 项 GPS
+代理。用旧批探索了<a href="cohort-dev.csv">集中质量</a>、<a
+href="cohort-free.csv">多方向调整</a>与<a
+href="cohort-reg.csv">正则强度</a>三组配置，共 32、40、27
+个设置，含重复。旧批同时参与选择收缩程度。这些结果只解释开发过程，不进入新研究检验。</p>
+<table>
+<thead>
+<tr>
+<th>旧批任务</th>
+<th style="text-align: right;">新核对 Gamma</th>
+<th style="text-align: right;">谱核对 Gamma</th>
+<th style="text-align: right;">变带宽对 Gamma</th>
+<th style="text-align: right;">新核胜变带宽</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>固定 49 项</td>
+<td style="text-align: right;">+0.4228%</td>
+<td style="text-align: right;">+0.3805%</td>
+<td style="text-align: right;">+0.2743%</td>
+<td style="text-align: right;">27/49</td>
+</tr>
+<tr>
+<td>跨年冻结 37 项</td>
+<td style="text-align: right;">+0.9039%</td>
+<td style="text-align: right;">+0.3760%</td>
+<td style="text-align: right;">+0.6362%</td>
+<td style="text-align: right;">23/37</td>
+</tr>
+<tr>
+<td>跨年滚动 37 项</td>
+<td style="text-align: right;">+0.7565%</td>
+<td style="text-align: right;">+0.2892%</td>
+<td style="text-align: right;">+0.4558%</td>
+<td style="text-align: right;">23/37</td>
+</tr>
+</tbody>
+</table>
+<p>旧批冻结的 30 个 GPS 项目改善 1.170%，7 个实地项目反而退步
+0.378%。旧批整体收益主要来自 GPS。下列新增资料排除普通 GPS
+步长。新资料评分前记录<a
+href="cohort-design.md">算法文件哈希和分析方案</a>，用内部文件留痕，没有外部预注册。两项补充鸟类项目在新批首次出分前确认。未从新增项目选参数，也未把一个项目中的多个物种分别计作研究。</p>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr>
+<th>新资料及原始档案索引</th>
+<th style="text-align: right;">项目</th>
+<th style="text-align: right;">序列</th>
+<th style="text-align: right;">全部记录</th>
+<th style="text-align: right;">固定测试</th>
+<th style="text-align: right;">跨年测试</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a
+href="cohort-animal/README.md">出生扩散、繁殖地和社群变更</a></td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">469</td>
+<td style="text-align: right;">229</td>
+<td style="text-align: right;">102</td>
+</tr>
+<tr>
+<td><a href="cohort-plant/README.md">带源种子位移与首次贮藏</a></td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">7,647</td>
+<td style="text-align: right;">3,827</td>
+<td style="text-align: right;">2,363</td>
+</tr>
+<tr>
+<td><a href="cohort-bbl/README.md">北美蓝鸲幼鸟到巢位重遇代理</a></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">502</td>
+<td style="text-align: right;">119</td>
+<td style="text-align: right;">347</td>
+</tr>
+<tr>
+<td><a href="cohort-extra/README.md">黑腹滨鹬和纵纹腹小鸮</a></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">180</td>
+<td style="text-align: right;">101</td>
+<td style="text-align: right;">76</td>
+</tr>
+<tr>
+<td>合计</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">8,798</td>
+<td style="text-align: right;">4,276</td>
+<td style="text-align: right;">2,888</td>
+</tr>
+</tbody>
+</table>
+<p>17
+个项目未发现相同原始样本的重复使用。共享作者的东部花栗鼠与东灰大袋鼠合为一簇。部分研究和更早开发资料存在作者或物种联系，无法保证所有来源独立或对全球扩散事件有代表性。敏感性分析把三项栎属资料与另一项中国种子研究传递合并。各档案索引列出原文、版本、校验、重复检查与纳排理由。北美环志档案的
+502 条中有 353 条报告零位移，449 条两端都是 10
+分网格中心，不能解释成真实静止。<a
+href="https://www.usgs.gov/data/north-american-bird-banding-program-dataset-1960-2025-retrieved-2025-07-11">USGS
+快照</a></p>
+<p>种子资料包含被搬运后取食的结局，鸟类受重遇和返回影响。推断对象为<strong>能确定观测终点的位移分布</strong>，不包括没有被找到的个体，也不直接估计存活、成功建群或未探测到的尾部。同批投放跨年才确认时用整批最晚确认年份上界。爱尔兰獾缺两条终点年，只用于固定和分组循环。群织雀的群位置需全档案推回，444
+条只作<a href="cohort-weaver-summary.csv">补充检查</a>，未计入 17
+项。</p>
+<h2 id="新增项目的同条件结果">4　新增项目的同条件结果</h2>
+<div class="forest"><div class="label">新核相对各参照核的分项目改善</div><br><input id="h1" name="split" type="radio" checked><label for="h1">固定 · Gamma</label><input id="h2" name="split" type="radio"><label for="h2">跨年 · Gamma</label><input id="h3" name="split" type="radio"><label for="h3">固定 · 变带宽</label><input id="h4" name="split" type="radio"><label for="h4">跨年 · 变带宽</label><input id="h5" name="split" type="radio"><label for="h5">跨年 · 谱核</label><input id="h6" name="split" type="radio"><label for="h6">跨年分组 · Gamma</label><div class="panel p1"><div class="row axis"><span>研究</span><div><span>−5.8%</span><span>0</span><span>+5.8%</span></div><span>改善</span></div><div class="row"><span>欧洲山毛榉</span><div class="track"><i style="left:50.0000%;width:45.3481%;background:#057268"></i></div><strong>+5.2604%</strong></div><div class="row"><span>巴西蚂蚁搬运</span><div class="track"><i style="left:50.0000%;width:30.6691%;background:#057268"></i></div><strong>+3.5576%</strong></div><div class="row"><span>东灰大袋鼠</span><div class="track"><i style="left:50.0000%;width:29.8909%;background:#057268"></i></div><strong>+3.4673%</strong></div><div class="row"><span>白眉雀织布鸟</span><div class="track"><i style="left:50.0000%;width:16.7753%;background:#057268"></i></div><strong>+1.9459%</strong></div><div class="row"><span>无斑椋鸟</span><div class="track"><i style="left:50.0000%;width:5.8297%;background:#057268"></i></div><strong>+0.6762%</strong></div><div class="row"><span>爱尔兰獾</span><div class="track"><i style="left:50.0000%;width:5.5687%;background:#057268"></i></div><strong>+0.6460%</strong></div><div class="row"><span>智利棘尾雀</span><div class="track"><i style="left:50.0000%;width:2.9038%;background:#057268"></i></div><strong>+0.3368%</strong></div><div class="row"><span>石栎属种子</span><div class="track"><i style="left:50.0000%;width:2.3325%;background:#057268"></i></div><strong>+0.2706%</strong></div><div class="row"><span>东部花栗鼠</span><div class="track"><i style="left:50.0000%;width:0.3977%;background:#057268"></i></div><strong>+0.0461%</strong></div><div class="row"><span>北美蓝鸲</span><div class="track"><i style="left:50.0000%;width:0.3828%;background:#057268"></i></div><strong>+0.0444%</strong></div><div class="row"><span>喜鹊贮橡实</span><div class="track"><i style="left:50.0000%;width:0.2791%;background:#057268"></i></div><strong>+0.0324%</strong></div><div class="row"><span>纵纹腹小鸮</span><div class="track"><i style="left:49.5169%;width:0.4831%;background:#b45829"></i></div><strong>-0.0560%</strong></div><div class="row"><span>都江堰种子</span><div class="track"><i style="left:49.2515%;width:0.7485%;background:#b45829"></i></div><strong>-0.0868%</strong></div><div class="row"><span>黑雀鹰</span><div class="track"><i style="left:47.9792%;width:2.0208%;background:#b45829"></i></div><strong>-0.2344%</strong></div><div class="row"><span>黑腹滨鹬</span><div class="track"><i style="left:47.0501%;width:2.9499%;background:#b45829"></i></div><strong>-0.3422%</strong></div><div class="row"><span>暗眼灯草鹀</span><div class="track"><i style="left:45.1738%;width:4.8262%;background:#b45829"></i></div><strong>-0.5598%</strong></div><div class="row"><span>狐松鼠搬运</span><div class="track"><i style="left:44.9640%;width:5.0360%;background:#b45829"></i></div><strong>-0.5842%</strong></div><div class="row"><strong>汇总改善</strong><span></span><strong>+0.4963%</strong></div></div><div class="panel p2"><div class="row axis"><span>研究</span><div><span>−2.8%</span><span>0</span><span>+2.8%</span></div><span>改善</span></div><div class="row"><span>巴西蚂蚁搬运</span><div class="track"><i style="left:50.0000%;width:45.1312%;background:#057268"></i></div><strong>+2.5273%</strong></div><div class="row"><span>狐松鼠搬运</span><div class="track"><i style="left:50.0000%;width:23.2134%;background:#057268"></i></div><strong>+1.3000%</strong></div><div class="row"><span>无斑椋鸟</span><div class="track"><i style="left:50.0000%;width:18.5259%;background:#057268"></i></div><strong>+1.0374%</strong></div><div class="row"><span>纵纹腹小鸮</span><div class="track"><i style="left:50.0000%;width:15.7442%;background:#057268"></i></div><strong>+0.8817%</strong></div><div class="row"><span>北美蓝鸲</span><div class="track"><i style="left:50.0000%;width:15.1667%;background:#057268"></i></div><strong>+0.8493%</strong></div><div class="row"><span>智利棘尾雀</span><div class="track"><i style="left:50.0000%;width:8.0281%;background:#057268"></i></div><strong>+0.4496%</strong></div><div class="row"><span>暗眼灯草鹀</span><div class="track"><i style="left:50.0000%;width:0.6137%;background:#057268"></i></div><strong>+0.0344%</strong></div><div class="row"><span>喜鹊贮橡实</span><div class="track"><i style="left:47.2195%;width:2.7805%;background:#b45829"></i></div><strong>-0.1557%</strong></div><div class="row"><span>黑腹滨鹬</span><div class="track"><i style="left:45.2804%;width:4.7196%;background:#b45829"></i></div><strong>-0.2643%</strong></div><div class="row"><span>都江堰种子</span><div class="track"><i style="left:38.6298%;width:11.3702%;background:#b45829"></i></div><strong>-0.6367%</strong></div><div class="row"><strong>汇总改善</strong><span></span><strong>+0.5006%</strong></div></div><div class="panel p3"><div class="row axis"><span>研究</span><div><span>−6.4%</span><span>0</span><span>+6.4%</span></div><span>改善</span></div><div class="row"><span>欧洲山毛榉</span><div class="track"><i style="left:50.0000%;width:15.9474%;background:#057268"></i></div><strong>+2.0413%</strong></div><div class="row"><span>石栎属种子</span><div class="track"><i style="left:50.0000%;width:1.1479%;background:#057268"></i></div><strong>+0.1469%</strong></div><div class="row"><span>无斑椋鸟</span><div class="track"><i style="left:50.0000%;width:1.1435%;background:#057268"></i></div><strong>+0.1464%</strong></div><div class="row"><span>喜鹊贮橡实</span><div class="track"><i style="left:50.0000%;width:0.7137%;background:#057268"></i></div><strong>+0.0913%</strong></div><div class="row"><span>东部花栗鼠</span><div class="track"><i style="left:50.0000%;width:0.2816%;background:#057268"></i></div><strong>+0.0361%</strong></div><div class="row"><span>都江堰种子</span><div class="track"><i style="left:50.0000%;width:0.0901%;background:#057268"></i></div><strong>+0.0115%</strong></div><div class="row"><span>纵纹腹小鸮</span><div class="track"><i style="left:49.6690%;width:0.3310%;background:#b45829"></i></div><strong>-0.0424%</strong></div><div class="row"><span>黑腹滨鹬</span><div class="track"><i style="left:49.1210%;width:0.8790%;background:#b45829"></i></div><strong>-0.1125%</strong></div><div class="row"><span>黑雀鹰</span><div class="track"><i style="left:47.5249%;width:2.4751%;background:#b45829"></i></div><strong>-0.3168%</strong></div><div class="row"><span>北美蓝鸲</span><div class="track"><i style="left:46.8333%;width:3.1667%;background:#b45829"></i></div><strong>-0.4053%</strong></div><div class="row"><span>狐松鼠搬运</span><div class="track"><i style="left:43.8084%;width:6.1916%;background:#b45829"></i></div><strong>-0.7925%</strong></div><div class="row"><span>暗眼灯草鹀</span><div class="track"><i style="left:43.4794%;width:6.5206%;background:#b45829"></i></div><strong>-0.8346%</strong></div><div class="row"><span>智利棘尾雀</span><div class="track"><i style="left:42.9076%;width:7.0924%;background:#b45829"></i></div><strong>-0.9078%</strong></div><div class="row"><span>白眉雀织布鸟</span><div class="track"><i style="left:39.2143%;width:10.7857%;background:#b45829"></i></div><strong>-1.3806%</strong></div><div class="row"><span>爱尔兰獾</span><div class="track"><i style="left:36.6116%;width:13.3884%;background:#b45829"></i></div><strong>-1.7137%</strong></div><div class="row"><span>东灰大袋鼠</span><div class="track"><i style="left:32.4530%;width:17.5470%;background:#b45829"></i></div><strong>-2.2460%</strong></div><div class="row"><span>巴西蚂蚁搬运</span><div class="track"><i style="left:4.8786%;width:45.1214%;background:#b45829"></i></div><strong>-5.7755%</strong></div><div class="row"><strong>汇总改善</strong><span></span><strong>-0.5569%</strong></div></div><div class="panel p4"><div class="row axis"><span>研究</span><div><span>−3.3%</span><span>0</span><span>+3.3%</span></div><span>改善</span></div><div class="row"><span>无斑椋鸟</span><div class="track"><i style="left:50.0000%;width:8.1582%;background:#057268"></i></div><strong>+0.5384%</strong></div><div class="row"><span>纵纹腹小鸮</span><div class="track"><i style="left:50.0000%;width:7.0854%;background:#057268"></i></div><strong>+0.4676%</strong></div><div class="row"><span>狐松鼠搬运</span><div class="track"><i style="left:48.6786%;width:1.3214%;background:#b45829"></i></div><strong>-0.0872%</strong></div><div class="row"><span>喜鹊贮橡实</span><div class="track"><i style="left:47.6819%;width:2.3181%;background:#b45829"></i></div><strong>-0.1530%</strong></div><div class="row"><span>暗眼灯草鹀</span><div class="track"><i style="left:47.1609%;width:2.8391%;background:#b45829"></i></div><strong>-0.1874%</strong></div><div class="row"><span>都江堰种子</span><div class="track"><i style="left:46.1333%;width:3.8667%;background:#b45829"></i></div><strong>-0.2552%</strong></div><div class="row"><span>黑腹滨鹬</span><div class="track"><i style="left:41.9750%;width:8.0250%;background:#b45829"></i></div><strong>-0.5297%</strong></div><div class="row"><span>北美蓝鸲</span><div class="track"><i style="left:40.7609%;width:9.2391%;background:#b45829"></i></div><strong>-0.6098%</strong></div><div class="row"><span>智利棘尾雀</span><div class="track"><i style="left:36.4035%;width:13.5965%;background:#b45829"></i></div><strong>-0.8974%</strong></div><div class="row"><span>巴西蚂蚁搬运</span><div class="track"><i style="left:4.1592%;width:45.8408%;background:#b45829"></i></div><strong>-3.0255%</strong></div><div class="row"><strong>汇总改善</strong><span></span><strong>-0.4815%</strong></div></div><div class="panel p5"><div class="row axis"><span>研究</span><div><span>−1.4%</span><span>0</span><span>+1.4%</span></div><span>改善</span></div><div class="row"><span>狐松鼠搬运</span><div class="track"><i style="left:50.0000%;width:46.5426%;background:#057268"></i></div><strong>+1.3032%</strong></div><div class="row"><span>巴西蚂蚁搬运</span><div class="track"><i style="left:50.0000%;width:32.2731%;background:#057268"></i></div><strong>+0.9036%</strong></div><div class="row"><span>无斑椋鸟</span><div class="track"><i style="left:50.0000%;width:20.8168%;background:#057268"></i></div><strong>+0.5829%</strong></div><div class="row"><span>纵纹腹小鸮</span><div class="track"><i style="left:50.0000%;width:17.7181%;background:#057268"></i></div><strong>+0.4961%</strong></div><div class="row"><span>智利棘尾雀</span><div class="track"><i style="left:50.0000%;width:1.9172%;background:#057268"></i></div><strong>+0.0537%</strong></div><div class="row"><span>喜鹊贮橡实</span><div class="track"><i style="left:49.5375%;width:0.4625%;background:#b45829"></i></div><strong>-0.0129%</strong></div><div class="row"><span>暗眼灯草鹀</span><div class="track"><i style="left:47.5681%;width:2.4319%;background:#b45829"></i></div><strong>-0.0681%</strong></div><div class="row"><span>都江堰种子</span><div class="track"><i style="left:45.4143%;width:4.5857%;background:#b45829"></i></div><strong>-0.1284%</strong></div><div class="row"><span>北美蓝鸲</span><div class="track"><i style="left:43.7905%;width:6.2095%;background:#b45829"></i></div><strong>-0.1739%</strong></div><div class="row"><span>黑腹滨鹬</span><div class="track"><i style="left:23.9594%;width:26.0406%;background:#b45829"></i></div><strong>-0.7291%</strong></div><div class="row"><strong>汇总改善</strong><span></span><strong>+0.1537%</strong></div></div><div class="panel p6"><div class="row axis"><span>研究</span><div><span>−3.6%</span><span>0</span><span>+3.6%</span></div><span>改善</span></div><div class="row"><span>狐松鼠搬运</span><div class="track"><i style="left:50.0000%;width:45.9591%;background:#057268"></i></div><strong>+3.3091%</strong></div><div class="row"><span>巴西蚂蚁搬运</span><div class="track"><i style="left:50.0000%;width:16.7079%;background:#057268"></i></div><strong>+1.2030%</strong></div><div class="row"><span>都江堰种子</span><div class="track"><i style="left:50.0000%;width:12.7561%;background:#057268"></i></div><strong>+0.9184%</strong></div><div class="row"><span>喜鹊贮橡实</span><div class="track"><i style="left:50.0000%;width:11.6730%;background:#057268"></i></div><strong>+0.8405%</strong></div><div class="row"><span>智利棘尾雀</span><div class="track"><i style="left:50.0000%;width:1.2636%;background:#057268"></i></div><strong>+0.0910%</strong></div><div class="row"><span>北美蓝鸲</span><div class="track"><i style="left:49.3588%;width:0.6412%;background:#b45829"></i></div><strong>-0.0462%</strong></div><div class="row"><span>暗眼灯草鹀</span><div class="track"><i style="left:47.3351%;width:2.6649%;background:#b45829"></i></div><strong>-0.1919%</strong></div><div class="row"><span>无斑椋鸟</span><div class="track"><i style="left:43.8971%;width:6.1029%;background:#b45829"></i></div><strong>-0.4394%</strong></div><div class="row"><span>纵纹腹小鸮</span><div class="track"><i style="left:43.2883%;width:6.7117%;background:#b45829"></i></div><strong>-0.4832%</strong></div><div class="row"><span>黑腹滨鹬</span><div class="track"><i style="left:43.2232%;width:6.7768%;background:#b45829"></i></div><strong>-0.4879%</strong></div><div class="row"><strong>汇总改善</strong><span></span><strong>+0.2338%</strong></div></div><p>绿色为新核损失更低，橙色为参照核更低。横轴随选项变化。跨年采用冻结预测，末项另要求实地组分离。底部按研究等权汇总损失后计算改善率。</p></div>
+<p>正数代表平均归一化 CRPS
+下降。先除以双方共同训练均值，年内按记录等权，然后在序列内按测试年等权、项目内按序列等权、项目间等权。固定留出每条序列只有一个测试期。改善率用两个汇总风险的比值计算。统计推断使用平均配对分差，图中每项百分比仅便于展示。</p>
+<table>
+<thead>
+<tr>
+<th>预测核相对匹配 Gamma</th>
+<th style="text-align: right;">固定留出</th>
+<th style="text-align: right;">整组循环</th>
+<th style="text-align: right;">跨年冻结</th>
+<th style="text-align: right;">逐年滚动</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>多区间联合校准核</td>
+<td style="text-align: right;"><strong>+0.4963%</strong></td>
+<td style="text-align: right;">+0.5792%</td>
+<td style="text-align: right;"><strong>+0.5006%</strong></td>
+<td style="text-align: right;">+0.6111%</td>
+</tr>
+<tr>
+<td>谱核</td>
+<td style="text-align: right;">+1.3546%</td>
+<td style="text-align: right;">+0.8853%</td>
+<td style="text-align: right;">+0.3474%</td>
+<td style="text-align: right;">+0.3912%</td>
+</tr>
+<tr>
+<td>变带宽核</td>
+<td style="text-align: right;">+1.0473%</td>
+<td style="text-align: right;">+0.7445%</td>
+<td style="text-align: right;">+0.9774%</td>
+<td style="text-align: right;">+1.0873%</td>
+</tr>
+<tr>
+<td>峰值核</td>
+<td style="text-align: right;">+0.0437%</td>
+<td style="text-align: right;">+0.0199%</td>
+<td style="text-align: right;">+0.0088%</td>
+<td style="text-align: right;">+0.0414%</td>
+</tr>
+<tr>
+<td>原概率校准核</td>
+<td style="text-align: right;">+2.1524%</td>
+<td style="text-align: right;">+1.2915%</td>
+<td style="text-align: right;">+0.9449%</td>
+<td style="text-align: right;">+0.5858%</td>
+</tr>
+<tr>
+<td>单指数</td>
+<td style="text-align: right;">+0.6240%</td>
+<td style="text-align: right;">−0.3167%</td>
+<td style="text-align: right;">−0.0349%</td>
+<td style="text-align: right;">−1.1096%</td>
+</tr>
+<tr>
+<td>对数正态</td>
+<td style="text-align: right;">+0.2695%</td>
+<td style="text-align: right;">+0.4894%</td>
+<td style="text-align: right;">+0.5983%</td>
+<td style="text-align: right;">+0.4867%</td>
+</tr>
+</tbody>
+</table>
+<p>主比较为新核对匹配 Gamma。固定训练 4,522 条、测试 4,276 条，风险从
+0.679150 降至 0.675780，胜 11/17。跨年按每条序列前
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⌊</mo><mn>2</mn><mi>T</mi><mi>/</mi><mn>3</mn><mo stretchy="false" form="postfix">⌋</mo></mrow><annotation encoding="application/x-tex">\lfloor 2T/3\rfloor</annotation></semantics></math>
+个可用年份训练一次，冻结预测以后所有年份。20 条有效序列，训练 2,788
+条、测试 2,888 条，涉及 40 个研究年份、24 个不同日历年。风险从 0.658916
+降至 0.655617，胜 7/10。对谱核分别胜 8/17、5/10，对变带宽核分别胜
+6/17、2/10。滚动更新对变带宽核胜 4/10。整组循环对全部 8,798
+条各测一次。旧式先按记录汇总绝对 CRPS、再算序列比值的 <code>cv</code>
+列另存，整组循环为 +0.5894%。</p>
+<p><a href="cohort-new-split.csv">固定分组</a> · <a
+href="cohort-new-folds.csv">逐折及逐年</a> · <a
+href="cohort-new-series.csv">逐序列</a> · <a
+href="cohort-new-studies.csv">逐研究</a> · <a
+href="cohort-new-summary.csv">全模型汇总</a></p>
+<h2
+id="改进有效在哪里为什么仍输给变带宽核">5　改进有效在哪里，为什么仍输给变带宽核</h2>
+<p><strong>分布中段。</strong> 用训练 Gamma
+正距离的分位点作为积分区间边界，将每条记录的 CRPS
+差沿距离轴拆开。表中单位是相对汇总 Gamma
+分数的百分点。每条记录都参加四段计算。加总误差不超过
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.79</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>14</mn></mrow></msup></mrow><annotation encoding="application/x-tex">3.79\times10^{-14}</annotation></semantics></math>。<a
+href="cohort-tail.csv">分段结果</a> · <a
+href="cohort-tail.R">积分程序</a></p>
+<table>
+<thead>
+<tr>
+<th>积分区间</th>
+<th style="text-align: right;">固定新核</th>
+<th style="text-align: right;">固定变带宽</th>
+<th style="text-align: right;">跨年新核</th>
+<th style="text-align: right;">跨年变带宽</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–50%</td>
+<td style="text-align: right;">0.25442</td>
+<td style="text-align: right;">0.32361</td>
+<td style="text-align: right;">0.22096</td>
+<td style="text-align: right;">0.25378</td>
+</tr>
+<tr>
+<td>50–90%</td>
+<td style="text-align: right;">0.19246</td>
+<td style="text-align: right;">0.59576</td>
+<td style="text-align: right;">0.27484</td>
+<td style="text-align: right;">0.63164</td>
+</tr>
+<tr>
+<td>90–99%</td>
+<td style="text-align: right;">0.03765</td>
+<td style="text-align: right;">0.09415</td>
+<td style="text-align: right;">0.01802</td>
+<td style="text-align: right;">0.10444</td>
+</tr>
+<tr>
+<td>99–100%</td>
+<td style="text-align: right;">0.01173</td>
+<td style="text-align: right;">0.03376</td>
+<td style="text-align: right;">−0.01325</td>
+<td style="text-align: right;">−0.01249</td>
+</tr>
+</tbody>
+</table>
+<p><strong>50–90% 区间占净差距的 73.2% 和 74.8%。</strong> 跨年最后 1%
+的积分段只拉开约 0.00076
+个百分点。变带宽核按相邻排序距离确定每个正样本的平滑宽度，能跟随间距变化。新核受固定概率格、惩罚和全局倍率共同限制。差距定位支持下一次把主要精力用于中段平滑，尚不能判定其中哪一项机制单独造成差距。按项目拆分，巴西蚂蚁搬运和智利棘尾雀分别贡献跨年净落后的
+56.0% 和 25.2%。每次删去一个完整簇，跨年对变带宽的相对变化仍落在 −0.579%
+至 −0.233% 之间。</p>
+<p><strong>小样本和收缩。</strong>
+以下是同一训练解只去掉最后倍率的事后消融，保留全部可行约束。去掉后在旧批固定任务退步，在新批固定任务反而上升。新批东灰大袋鼠只有
+4
+条固定测试记录，北美混合精度档案的正值比例在组间差异大。放大这两项和西班牙山毛榉的改动对平均分影响很大。固定胜场却从
+11 降到 9，跨年对变带宽仍只赢 2
+项。单纯放宽所有小样本的收缩缺乏稳定依据。</p>
+<table>
+<thead>
+<tr>
+<th>对 Gamma 改善</th>
+<th style="text-align: right;">原批固定</th>
+<th style="text-align: right;">原批冻结</th>
+<th style="text-align: right;">新批固定</th>
+<th style="text-align: right;">新批冻结</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>部署规则</td>
+<td style="text-align: right;">0.4228%</td>
+<td style="text-align: right;">0.9039%</td>
+<td style="text-align: right;">0.4963%</td>
+<td style="text-align: right;">0.5006%</td>
+</tr>
+<tr>
+<td>去掉最后倍率</td>
+<td style="text-align: right;">0.3015%</td>
+<td style="text-align: right;">0.9623%</td>
+<td style="text-align: right;">1.8572%</td>
+<td style="text-align: right;">0.6238%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>跨年漂移。</strong>
+保持预测完全不变，在诊断中依次将测试正值概率换为训练概率，再按比例把测试正距离的加权均值拉回训练正均值。两次变化的差和最后剩余分数恰好加总为原改善。固定三项依次是
++0.0202、−0.0524、+0.5285 个百分点。跨年三项是 +0.0337、+0.2549、+0.2120
+个百分点。两个模型从头至尾用了同一时间尺度。数值反映预测形状与测试尺度漂移的相互作用。它依赖替换顺序，不能解释成额外估计了时间参数。测试分布只用于事后解释。<a
+href="cohort-witness.csv">分解与消融</a> · <a
+href="cohort-witness.R">计算方法</a></p>
+<h2
+id="跨年跨组和区域外推的压力测试">6　跨年、跨组和区域外推的压力测试</h2>
+<p>主跨年验证严格按日期前推，同一项目各序列分别训练。20 条序列中有 12
+条在前后期出现相同组号，含样地、家庭或位置。没有把它们当成独立新组。再将截点统一到每个项目的前
+2/3 个观测年，并附加只用前期奇数组、只测后期偶数组的双重留出。两次都保留
+10 个项目。Ma2026 中 Qa
+仅一个季节，不计后期。双重留出还缺少有合格后期偶数组的东蓝鸲，项目另两个物种继续计分。</p>
+<table>
+<thead>
+<tr>
+<th>附加检查</th>
+<th style="text-align: right;">测试数</th>
+<th style="text-align: right;">新核对 Gamma</th>
+<th style="text-align: right;">胜 Gamma</th>
+<th style="text-align: right;">对变带宽</th>
+<th style="text-align: right;">胜变带宽</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全项目共用一个日历截点</td>
+<td style="text-align: right;">3,145</td>
+<td style="text-align: right;">+0.4614%</td>
+<td style="text-align: right;">7/10</td>
+<td style="text-align: right;">−0.4790%</td>
+<td style="text-align: right;">2/10</td>
+</tr>
+<tr>
+<td>同一截点且实地组分离</td>
+<td style="text-align: right;">1,490</td>
+<td style="text-align: right;">+0.2338%</td>
+<td style="text-align: right;">5/10</td>
+<td style="text-align: right;">−0.3667%</td>
+<td style="text-align: right;">3/10</td>
+</tr>
+<tr>
+<td>剔除北美重遇代理 · 固定</td>
+<td style="text-align: right;">4,157</td>
+<td style="text-align: right;">+0.6907%</td>
+<td style="text-align: right;">10/16</td>
+<td style="text-align: right;">−0.6226%</td>
+<td style="text-align: right;">6/16</td>
+</tr>
+<tr>
+<td>剔除北美重遇代理 · 跨年</td>
+<td style="text-align: right;">2,541</td>
+<td style="text-align: right;">+0.4789%</td>
+<td style="text-align: right;">6/9</td>
+<td style="text-align: right;">−0.4736%</td>
+<td style="text-align: right;">2/9</td>
+</tr>
+</tbody>
+</table>
+<p><a href="cohort-transfer-split.csv">双重留出切分</a> · <a
+href="cohort-transfer-summary.csv">评分</a> · <a
+href="cohort-transfer.R">核验脚本</a> · <a
+href="cohort-inference.csv">删簇范围与剔除代理</a></p>
+<p><strong>历史区域案例保留全部失败结果。</strong> 瑞典鸣螽固定时间幂次
+0.5、0.75、1 时相对 Gamma 分别为
++3.346%、+2.702%、−1.434%。美国斑衣蜡蝉普通及估计幂次的 16
+种设置全部落后，强趋势的 8 种只赢 2 种，最差
+−0.986%。英国瓢虫的最近距离代理在冻结及滚动时改善
+18.29%、20.75%，仍低于原概率校准核。它不能替代英国蛾类的独立验证。区域表依原实验按观测数加权，任何设置均不作为新独立研究。美国前沿预测暂不建议替换原谱核。<a
+href="cohort-regional.csv">区域明细</a> · <a
+href="cohort-regional-years.csv">逐年结果</a> · <a
+href="cohort-regional.R">时间尺度实现</a></p>
+<h2 id="如何解释数学证明">7　如何解释数学证明</h2>
+<p><strong>当前可以证明。</strong>
+对每次可拟合训练集，约束保证质量非负、均值和零点不变、额外损失有全域上界。对未知总体，给出按实际权重的有限样本检验、现有数据为何无法在宽泛假设下拒绝零假设的具体反例，以及允许有限异质性的条件定理。<a
+href="#theory">完整推导</a></p>
+<ul>
+<li><strong>主检验。</strong> 17 项按 16 簇、10 项按 10
+簇，允许簇内任意相关。两个平均风险差分别为 +0.003370 和
++0.003298。单侧联合覆盖 95% 的两个下界为
+−0.020876、−0.028475。按相同研究权重进一步合并成 13 簇、8
+簇，点估计不变，两个下界仍然为负。</li>
+<li><strong>事后条件结论。</strong>
+若簇分差围绕各自期望对称，且两个任务各自的真实簇效应加权标准差至多
+0.00025，则枚举整簇符号得两项中较小平均风险差的单侧 95% 下界
++0.00012339。放宽到 0.00050 时下界转为
+−0.00020614。对称和很小的真实异质性没有由这批资料验证。该分析不能替代预定检验。</li>
+<li><strong>决策。</strong>
+固定任务本批最低风险来自原概率校准核，跨年最低来自变带宽核。新核可用于重视最坏额外损失上限的场合。保留各方案的独立入口和原默认值。后续独立试验应优先检查中段平滑和跨期稳定性，避免在这批档案上继续选参并把结果当成新的确认。</li>
+</ul>
+<h2 id="复算与软件">8　复算与软件</h2>
+<p>从包根目录执行 <code>Rscript --vanilla docs/cohort-run.R</code>。需要
+R 和 <code>readxl</code>。缺少内置 SHA-256 时需要
+<code>digest</code>。首次需联网读公开档案，按来源校验。北美环志用已冻结的<a
+href="cohort-bbl/distances.csv">匿名距离表</a>，原档重建按<a
+href="cohort-bbl/README.md">说明</a>运行。入口复跑新批、检验、敏感性、尾部积分和数值检查。如果
+Python 和 Pandoc 3 在 PATH 上还会复核表格和生成报告。主评测使用 3 个 R
+工作进程。旧批筛选和区域复核独立运行，区域复核还需要原瑞典工作簿。</p>
+<pre class="r"><code>library(spatioSDM)
+x &lt;- c(0, 0.1, 0.4, 0.6, 0.1, 0.8, 1, 1.7, 3, 4)
+fit &lt;- fit_envelope_kernel(x, year = rep(2018:2022, each = 2))
+transport_crps(fit, c(0, 0.3, 1, 5))</code></pre>
+<p>输出 <code>transport</code> 是传入的新核得分，<code>gamma</code>
+是同训练条件的参照，<code>gain</code> 为 Gamma
+减新核。长距离时优先使用解析 <code>gain</code>，防止大数相减损失精度。<a
+href="cohort-evaluation.R">主评测源程序</a> · <a
+href="cohort-development-summary.csv">旧批结果</a> · <a
+href="../man/fit_envelope_kernel.Rd">模型接口</a> · <a
+href="../tests/testthat/test-envelope-kernel.R">模型测试</a></p>
+<p><a href="cohort-verify.py">独立 Python
+核验</a>在传入整理后事件时重建测试集合、训练权重和基准分数。按存档形状复算
+Gamma 的归一误差小于
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4.8</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>14</mn></mrow></msup></mrow><annotation encoding="application/x-tex">4.8\times10^{-14}</annotation></semantics></math>，八模型各层汇总误差不超过
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.07</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>14</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1.07\times10^{-14}</annotation></semantics></math>。新核的数值积分另作<a
+href="#review">独立核对</a>。R 包 1,701
+个断言通过，<code>R CMD check --no-manual</code> 状态 OK。研究材料在
+<code>docs</code>，不随 R 源包打包。复核流程参考 <a
+href="https://arxiv.org/abs/2609.00065">Kassis
+等，2026，研究工作流程说明</a>，它不构成扩散效果的证据。</p>
+<h1 id="theory">保留研究权重的有限样本风险证明</h1>
+<p><a href="cohort-proof-check.py">独立数值核验</a>使用 Python
+标准库，通过另一种求解偏移常数的方法、直接计算乘积和逐位枚举子集，核对
+14 行簇检验、两点反例与 210 行条件敏感性结果。</p>
+<p><strong>结论分两层。</strong> 按<a
+href="cohort-design.md">评分前方案</a>，允许任意簇内依赖和簇间效应异质性，主检验未能证明同一个新核同时降低两种总体风险。下文给出与实际样本相容的零假设反例。增加对簇分差分布的对称性和异质性限制后，可以在实际样本量下导出正下界。后者属于事后敏感性分析，资料本身没有验证这些额外条件。</p>
+<h2
+id="同一个预测规则和同一个估计目标">1　同一个预测规则和同一个估计目标</h2>
+<p>两项任务均调用 <a
+href="../R/envelope_kernel.R">fit_envelope_kernel</a>。固定用实地组，跨期按可用过去年份估计同一个训练基准。每次拟合后，双方共用正值概率
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>、窗口均值
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>、形状
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+和时间尺度。正距离以
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mi>/</mi><mi>p</mi></mrow><annotation encoding="application/x-tex">r/p</annotation></semantics></math>
+为单位。将单位均值 Gamma 按概率切为 34
+段，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+是原段概率，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math>
+是段内均值向量，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>E</mi><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mi>i</mi></msub><mo>,</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">M_i(z)=E\min(X_i,z)</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mi>E</mi><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mi>i</mi></msub><mo>,</mo><msubsup><mi>X</mi><mi>j</mi><mo>′</mo></msubsup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">H_{ij}=E\min(X_i,X&#39;_j)</annotation></semantics></math>，其中
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>i</mi></msub><mo>,</mo><msubsup><mi>X</mi><mi>j</mi><mo>′</mo></msubsup></mrow><annotation encoding="application/x-tex">X_i,X&#39;_j</annotation></semantics></math>
+为相互独立的段内抽样。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+为正距离训练样本的加权
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>
+向量。定义
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>μ</mi><mi>i</mi></msub><mo>,</mo><msub><mi>μ</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">C_{ij}=\min(\mu_i,\mu_j)</annotation></semantics></math>。收缩前求解</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><munder><mi mathvariant="normal">min</mi><mi>d</mi></munder><mspace width="1.0em"></mspace></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><msup><mi>d</mi><mi>⊤</mi></msup><mi>H</mi><mi>d</mi><mo>+</mo><mi>λ</mi><munder><mo>∑</mo><mi>i</mi></munder><msubsup><mi>d</mi><mi>i</mi><mn>2</mn></msubsup><mi>/</mi><msub><mi>b</mi><mi>i</mi></msub><mo>−</mo><mn>2</mn><msup><mi>d</mi><mi>⊤</mi></msup><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo>−</mo><mi>H</mi><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mtext mathvariant="normal">约束</mtext><mspace width="1.0em"></mspace></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><msup><mn mathvariant="bold">𝟏</mn><mi>⊤</mi></msup><mi>d</mi><mo>=</mo><msup><mi>μ</mi><mi>⊤</mi></msup><mi>d</mi><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>d</mi><mi>i</mi></msub><mo>≥</mo><mi>−</mi><mn>0.99</mn><msub><mi>b</mi><mi>i</mi></msub><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><msup><mi>d</mi><mi>⊤</mi></msup><mi>H</mi><mi>b</mi><mo>+</mo><msup><mi>d</mi><mi>⊤</mi></msup><mi>H</mi><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mi>d</mi><msub><mo stretchy="false" form="postfix">)</mo><mi>i</mi></msub><mo>≤</mo><mn>0.08</mn><mspace width="1.0em"></mspace><mrow><mtext mathvariant="normal">对每一行 </mtext><mspace width="0.333em"></mspace></mrow><mi>i</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+\min_d\quad &amp; d^\top H d+\lambda\sum_i d_i^2/b_i-2d^\top(T-Hb)\\
+\text{约束}\quad &amp;\mathbf 1^\top d=\mu^\top d=0,\qquad d_i\ge -0.99 b_i,\\
+&amp; p(2d^\top Hb+d^\top H d)-2(Cd)_i\le 0.08\quad\text{对每一行 }i.
+\end{aligned}
+</annotation></semantics></math></p>
+<p>可行域凸，原点严格满足不等式。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\lambda&gt;0</annotation></semantics></math>
+保证唯一解。少于 3 个正观测时直接令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">d=0</annotation></semantics></math>。其他情况令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><msub><mi>n</mi><mo>+</mo></msub><mi>p</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>60</mn><mo>+</mo><msub><mi>n</mi><mo>+</mo></msub><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\rho=n_+p/(60+n_+p)</annotation></semantics></math>，使用
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>+</mo><mi>ρ</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">b+\rho d</annotation></semantics></math>。由
+<a
+href="#review">连续区间证明与数值复核</a>，对任意可拟合的训练档案和非负观测都有</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mfrac><mrow><msub><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">R</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">S</mi></mrow><mi mathvariant="normal">Γ</mi></msub><mo>−</mo><msub><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">R</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">S</mi></mrow><mi>F</mi></msub></mrow><mi>r</mi></mfrac><mo>=</mo><mn>2</mn><mi>ρ</mi><msup><mi>d</mi><mi>⊤</mi></msup><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mi>y</mi><mi>/</mi><mi>r</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>ρ</mi><msup><mi>d</mi><mi>⊤</mi></msup><mi>H</mi><mi>b</mi><mo>+</mo><msup><mi>ρ</mi><mn>2</mn></msup><msup><mi>d</mi><mi>⊤</mi></msup><mi>H</mi><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mi>−</mi><mn>0.08</mn><mi>ρ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+D=\frac{\mathrm{CRPS}_{\Gamma}-\mathrm{CRPS}_{F}}{r}
+=2\rho d^\top M(py/r)-p(2\rho d^\top Hb+\rho^2d^\top H d)\ge -0.08\rho.
+</annotation></semantics></math></p>
+<p>该结论不要求真实分布服从 Gamma。它对任意基准形状成立，代码估计范围为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0.03</mn><mo>,</mo><mn>200</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0.03,200]</annotation></semantics></math>。统计检验固定取
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mn>0.08000001</mn></mrow><annotation encoding="application/x-tex">B=0.08000001</annotation></semantics></math>，留出数值余量。不能改用看过训练资料后才知道的最小安全界。</p>
+<p>对每种任务分别定义
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>W</mi><mi>i</mi></msub><annotation encoding="application/x-tex">W_i</annotation></semantics></math>
+为完整的第
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+项研究，包括训练和未来年份、切分、拟合参数、测试样本大小及所有结果。记
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mi>i</mi></msub><annotation encoding="application/x-tex">s_i</annotation></semantics></math>
+为有效序列数，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mrow><mi>i</mi><mi>h</mi></mrow></msub><annotation encoding="application/x-tex">T_{ih}</annotation></semantics></math>
+为第
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+序列的测试年份集合，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mrow><mi>i</mi><mi>h</mi><mi>t</mi></mrow></msub><annotation encoding="application/x-tex">n_{iht}</annotation></semantics></math>
+为该年观测数。固定留出把整个测试集当作一期。定义</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>i</mi></msub><mo>=</mo><mfrac><mn>1</mn><msub><mi>s</mi><mi>i</mi></msub></mfrac><munderover><mo>∑</mo><mrow><mi>h</mi><mo>=</mo><mn>1</mn></mrow><msub><mi>s</mi><mi>i</mi></msub></munderover><mfrac><mn>1</mn><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>T</mi><mrow><mi>i</mi><mi>h</mi></mrow></msub><mo stretchy="false" form="prefix">|</mo></mrow></mfrac><munder><mo>∑</mo><mrow><mi>t</mi><mo>∈</mo><msub><mi>T</mi><mrow><mi>i</mi><mi>h</mi></mrow></msub></mrow></munder><mfrac><mn>1</mn><msub><mi>n</mi><mrow><mi>i</mi><mi>h</mi><mi>t</mi></mrow></msub></mfrac><munderover><mo>∑</mo><mrow><mi>a</mi><mo>=</mo><mn>1</mn></mrow><msub><mi>n</mi><mrow><mi>i</mi><mi>h</mi><mi>t</mi></mrow></msub></munderover><msub><mi>D</mi><mrow><mi>i</mi><mi>h</mi><mi>t</mi><mi>a</mi></mrow></msub><mo>,</mo><mspace width="2.0em"></mspace><mi mathvariant="normal">Δ</mi><mo>=</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><msub><mi>E</mi><msub><mi>W</mi><mi>i</mi></msub></msub><msub><mi>X</mi><mi>i</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+X_i=\frac1{s_i}\sum_{h=1}^{s_i}\frac1{|T_{ih}|}
+\sum_{t\in T_{ih}}\frac1{n_{iht}}\sum_{a=1}^{n_{iht}}D_{ihta},
+\qquad
+\Delta=\frac1N\sum_{i=1}^N E_{W_i} X_i .
+</annotation></semantics></math></p>
+<p>设两方归一化损失期望有限，则
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mo>=</mo><msub><mi>R</mi><mi mathvariant="normal">Γ</mi></msub><mo>−</mo><msub><mi>R</mi><mi>F</mi></msub></mrow><annotation encoding="application/x-tex">\Delta=R_\Gamma-R_F</annotation></semantics></math>。积分包含<strong>重新采集研究、重新训练并观察未来年份</strong>，允许年内、年间和训练与测试相关。目标是以原权重重抽这些来源类型的可评估档案。若来源是从目标研究总体代表性抽样，还可解释为新抽同类研究的风险差。便利样本的代表性无法由评分推出。没有覆盖不同动物群、不同检测范围和未来气候下的一切外推。</p>
+<p>分簇方案和各簇研究数固定。不同簇的完整档案独立，或相对于共同设计量条件独立且目标相应条件化。以
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math>
+表示簇数，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>m</mi><mi>j</mi></msub><annotation encoding="application/x-tex">m_j</annotation></semantics></math>
+表示第
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>
+簇内项目数，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mi>j</mi></msub><mo>=</mo><mfrac><mn>1</mn><msub><mi>m</mi><mi>j</mi></msub></mfrac><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>j</mi></mrow></munder><msub><mi>X</mi><mi>i</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>w</mi><mi>j</mi></msub><mo>=</mo><mfrac><msub><mi>m</mi><mi>j</mi></msub><mi>N</mi></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mover><mi mathvariant="normal">Δ</mi><mo accent="true">̂</mo></mover><mo>=</mo><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>w</mi><mi>j</mi></msub><msub><mi>Y</mi><mi>j</mi></msub><mo>=</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>X</mi><mi>i</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msubsup><mi>μ</mi><mi>j</mi><mo>*</mo></msubsup><mo>=</mo><mi>E</mi><msub><mi>Y</mi><mi>j</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><mi mathvariant="normal">Δ</mi><mo>=</mo><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>w</mi><mi>j</mi></msub><msubsup><mi>μ</mi><mi>j</mi><mo>*</mo></msubsup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+Y_j=\frac1{m_j}\sum_{i\in j}X_i,\qquad
+w_j=\frac{m_j}{N},\qquad
+\widehat\Delta=\sum_jw_jY_j=\frac1N\sum_iX_i,\qquad
+\mu_j^*=E Y_j,\qquad \Delta=\sum_j w_j\mu_j^* .
+</annotation></semantics></math></p>
+<p>簇内相关结构完全任意。例如固定留出的共享作者簇占
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mn>17</mn></mrow><annotation encoding="application/x-tex">2/17</annotation></semantics></math>，单项簇各占
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>17</mn></mrow><annotation encoding="application/x-tex">1/17</annotation></semantics></math>。更强合并时四项簇仍占
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>/</mi><mn>17</mn></mrow><annotation encoding="application/x-tex">4/17</annotation></semantics></math>。簇数只进入推断，不改变点估计。簇之间如果受未建模的共同冲击，独立假设会失效。</p>
+<h2
+id="允许不同簇有不同期望的主检验">2　允许不同簇有不同期望的主检验</h2>
+<p><strong>定理一。</strong> 设
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mi>j</mi></msub><mo>≥</mo><mi>−</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">Y_j\ge-B</annotation></semantics></math>，各簇独立。固定
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>α</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0&lt;\alpha&lt;1</annotation></semantics></math>，令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>j</mi></msub><mo>=</mo><mi>α</mi><mi>J</mi><msub><mi>w</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">h_j=\alpha J w_j</annotation></semantics></math>，取
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>j</mi></msub><mo>=</mo><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>h</mi><mi>j</mi></msub><mo>,</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">c_j=\max(h_j,t)</annotation></semantics></math>，使
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>j</mi></msub><msub><mi>c</mi><mi>j</mi></msub><mo>=</mo><mi>J</mi></mrow><annotation encoding="application/x-tex">\sum_jc_j=J</annotation></semantics></math>。因
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>j</mi></msub><msub><mi>h</mi><mi>j</mi></msub><mo>=</mo><mi>α</mi><mi>J</mi><mo>&lt;</mo><mi>J</mi></mrow><annotation encoding="application/x-tex">\sum_jh_j=\alpha J&lt;J</annotation></semantics></math>，可在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,1]</annotation></semantics></math>
+内取到这样的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>。对
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>≥</mo><mi>−</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">\delta\ge -B</annotation></semantics></math>
+定义</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mi>α</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>δ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><munder><mo>∏</mo><mi>j</mi></munder><mo stretchy="false" form="prefix">(</mo><msub><mi>c</mi><mi>j</mi></msub><mo>+</mo><msub><mi>h</mi><mi>j</mi></msub><msub><mi>Y</mi><mi>j</mi></msub><mi>/</mi><mi>B</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>α</mi><mi>δ</mi><mi>/</mi><mi>B</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>J</mi></msup></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+E_\alpha(\delta)=\frac{\prod_j(c_j+h_jY_j/B)}{(1+\alpha\delta/B)^J}.
+</annotation></semantics></math></p>
+<p>在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub><mspace width="-0.167em"></mspace><mo>:</mo><mi mathvariant="normal">Δ</mi><mo>≤</mo><mi>δ</mi></mrow><annotation encoding="application/x-tex">H_0\!:\Delta\le\delta</annotation></semantics></math>
+下，它是期望不超过 1 的非负统计量。这里没有假定各个
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>μ</mi><mi>j</mi><mo>*</mo></msubsup><annotation encoding="application/x-tex">\mu_j^*</annotation></semantics></math>
+都不超过
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>δ</mi><annotation encoding="application/x-tex">\delta</annotation></semantics></math>。</p>
+<p><strong>证明。</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>j</mi></msub><mo>≥</mo><msub><mi>h</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">c_j\ge h_j</annotation></semantics></math>
+保证因子非负。先用簇间独立性，再用算术几何均值不等式，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><munder><mo>∏</mo><mi>j</mi></munder><mo stretchy="false" form="prefix">(</mo><msub><mi>c</mi><mi>j</mi></msub><mo>+</mo><msub><mi>h</mi><mi>j</mi></msub><msub><mi>Y</mi><mi>j</mi></msub><mi>/</mi><mi>B</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mo>∏</mo><mi>j</mi></munder><mo stretchy="false" form="prefix">(</mo><msub><mi>c</mi><mi>j</mi></msub><mo>+</mo><msub><mi>h</mi><mi>j</mi></msub><msubsup><mi>μ</mi><mi>j</mi><mo>*</mo></msubsup><mi>/</mi><mi>B</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><msup><mrow><mo stretchy="true" form="prefix">[</mo><mfrac><mrow><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>c</mi><mi>j</mi></msub><mo>+</mo><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>h</mi><mi>j</mi></msub><msubsup><mi>μ</mi><mi>j</mi><mo>*</mo></msubsup><mi>/</mi><mi>B</mi></mrow><mi>J</mi></mfrac><mo stretchy="true" form="postfix">]</mo></mrow><mi>J</mi></msup><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>α</mi><mi mathvariant="normal">Δ</mi><mi>/</mi><mi>B</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>J</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+E\prod_j(c_j+h_jY_j/B)=\prod_j(c_j+h_j\mu_j^*/B)
+\le\left[\frac{\sum_jc_j+\sum_jh_j\mu_j^*/B}{J}\right]^J
+=(1+\alpha\Delta/B)^J .
+</annotation></semantics></math></p>
+<p>除以正分母即得。给定斜率时，上述截平规则在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>j</mi></msub><mo>≥</mo><msub><mi>h</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">c_j\ge h_j</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><msub><mi>c</mi><mi>j</mi></msub><mo>=</mo><mi>J</mi></mrow><annotation encoding="application/x-tex">\sum c_j=J</annotation></semantics></math>
+下最大化
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><msub><mi>c</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">\sum\log c_j</annotation></semantics></math>，因为未触下界者若不相等，向两者均值移动会提高目标。这使零分差时的乘积尽可能接近
+1，不能保证每个备择下都最优。相较把所有簇的损失界统一放大到最大簇，这里每项研究在期望上保留相同系数。</p>
+<p>预定六个
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math>
+为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.2</mn><mo>,</mo><mn>0.4</mn><mo>,</mo><mn>0.6</mn><mo>,</mo><mn>0.8</mn><mo>,</mo><mn>0.95</mn><mo>,</mo><mn>0.95</mn><mi>N</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>J</mi><msub><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mi>j</mi></msub><msub><mi>m</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">0.2,0.4,0.6,0.8,0.95,0.95N/(J\max_jm_j)</annotation></semantics></math>，重复值照计。等权混合
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">ℰ</mi><annotation encoding="application/x-tex">\mathcal E</annotation></semantics></math>
+仍满足上述性质。由 Markov
+不等式，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>e</mi></msub><mo>=</mo><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mi>/</mi><mi mathvariant="script">ℰ</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p_e=\min(1,1/\mathcal E(0))</annotation></semantics></math>
+有效。解
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">ℰ</mi><mo stretchy="false" form="prefix">(</mo><mi>L</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>40</mn></mrow><annotation encoding="application/x-tex">\mathcal E(L)=40</annotation></semantics></math>
+得单侧 97.5% 下界，无可拒绝点时取
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">-B</annotation></semantics></math>。两个任务下界的联合覆盖至少为
+95%。如果只检验“两项风险差都为正”，零假设是两项非正假设的并集，取
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mrow><mi mathvariant="normal">j</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>=</mo><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>p</mi><mn>1</mn></msub><mo>,</mo><msub><mi>p</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p_{\mathrm{joint}}=\max(p_1,p_2)</annotation></semantics></math>。只要其中一项原假设成立，两个都拒绝的概率就至多
+5%，因此两个
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">ℰ</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal E(0)</annotation></semantics></math>
+各达到 20 即可，不需两项任务独立。</p>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr>
+<th>合并方式和任务</th>
+<th style="text-align: right;">研究数 / 簇数</th>
+<th
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi mathvariant="normal">Δ</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\widehat\Delta</annotation></semantics></math></th>
+<th
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">ℰ</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal E(0)</annotation></semantics></math></th>
+<th
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mi>e</mi></msub><annotation encoding="application/x-tex">p_e</annotation></semantics></math></th>
+<th style="text-align: right;">单侧下界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主分析 · 固定</td>
+<td style="text-align: right;">17 / 16</td>
+<td style="text-align: right;">0.00337029</td>
+<td style="text-align: right;">1.3522</td>
+<td style="text-align: right;">0.7396</td>
+<td style="text-align: right;">−0.020876</td>
+</tr>
+<tr>
+<td>主分析 · 跨年</td>
+<td style="text-align: right;">10 / 10</td>
+<td style="text-align: right;">0.00329835</td>
+<td style="text-align: right;">1.2978</td>
+<td style="text-align: right;">0.7706</td>
+<td style="text-align: right;">−0.028475</td>
+</tr>
+<tr>
+<td>扩大合并 · 固定</td>
+<td style="text-align: right;">17 / 13</td>
+<td style="text-align: right;">0.00337029</td>
+<td style="text-align: right;">0.9811</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">−0.029080</td>
+</tr>
+<tr>
+<td>扩大合并 · 跨年</td>
+<td style="text-align: right;">10 / 8</td>
+<td style="text-align: right;">0.00329835</td>
+<td style="text-align: right;">1.0333</td>
+<td style="text-align: right;">0.9678</td>
+<td style="text-align: right;">−0.040321</td>
+</tr>
+</tbody>
+</table>
+<p>扩大合并将栎属项目和中国两个相近研究传递合为一簇。主分析的跨年资料没有识别出多项目簇，扩大合并提供了实际不等簇规模的跨年复算。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mrow><mi mathvariant="normal">j</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>=</mo><mn>0.7706</mn></mrow><annotation encoding="application/x-tex">p_{\mathrm{joint}}=0.7706</annotation></semantics></math>。这些下界的单位是共同预测均值的倍数，不能除以样本
+Gamma 风险当成总体百分比置信下界。旧峰值核在新增固定留出另算得到
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">ℰ</mi><mo>=</mo><mn>558.20</mn></mrow><annotation encoding="application/x-tex">\mathcal E=558.20</annotation></semantics></math>，跨年只有
+1.314，这两项是次要比较，不能给新核提供显著性。<a
+href="cohort-inference.csv">逐项检验</a> · <a
+href="cohort-weights.csv">逐簇权重</a> · <a
+href="cohort-test.R">程序</a></p>
+<h2
+id="实际样本量下的不可识别性反例">3　实际样本量下的不可识别性反例</h2>
+<p><strong>定理二。</strong>
+对允许各簇独立异质、簇内任意相关、非负距离不受额外限制的档案模型，这次两个主任务中任意一个，都不能在当前数据点由确定性的、分布无关的
+5% 水平检验判为显著。即使更换检验统计量，困难仍然存在。</p>
+<p><strong>构造。</strong>
+保持全部训练数据、样本量、分组和测试零值位置。在每个序列的测试期内，把所有正距离替换为这一期内使新核相对
+Gamma
+得分最差的那个已观测正距离，没有正值时不变。跨年逐年替换，固定留出以整段测试集为一期。构造只用于证明，实际成绩仍按原始记录计算。记实际簇分差为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>y</mi><mi>j</mi></msub><annotation encoding="application/x-tex">y_j</annotation></semantics></math>，替代为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>j</mi></msub><mo>≤</mo><msub><mi>y</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">a_j\le y_j</annotation></semantics></math>。允许按簇联合改变整份测试档案。它保留相同零值个数和样本量，没有要求替代档案符合某一具体鸟巢、栖地或网格的几何条件。若限制相应条件，必须重新证明。</p>
+<p>令簇
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>
+以概率
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>r</mi><mi>j</mi></msub><annotation encoding="application/x-tex">r_j</annotation></semantics></math>
+产生真实观测到的整个档案，以概率
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><msub><mi>r</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">1-r_j</annotation></semantics></math>
+产生替代档案，各簇独立。这是未知总体类中的一个候选，允许训练资料退化为常量。令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>j</mi></msub><mo>=</mo><msub><mi>m</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>y</mi><mi>j</mi></msub><mo>−</mo><msub><mi>a</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">v_j=m_j(y_j-a_j)</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mi>−</mi><msub><mo>∑</mo><mi>j</mi></msub><msub><mi>m</mi><mi>j</mi></msub><msub><mi>a</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">C=-\sum_jm_ja_j</annotation></semantics></math>。只要
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>j</mi></msub><msub><mi>v</mi><mi>j</mi></msub><msub><mi>r</mi><mi>j</mi></msub><mo>≤</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">\sum_j v_j r_j\le C</annotation></semantics></math>，就有
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mo>≤</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\Delta\le0</annotation></semantics></math>。当
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>C</mi><mo>&lt;</mo><mo>∑</mo><msub><mi>v</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">0&lt;C&lt;\sum v_j</annotation></semantics></math>，在这个两点族内最大化观测到当前全套资料的概率，等价于最大化
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><msub><mi>r</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">\sum\log r_j</annotation></semantics></math>。拉格朗日条件给出</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>j</mi></msub><mo>=</mo><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mi>k</mi><mi>/</mi><msub><mi>v</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><munder><mo>∑</mo><mi>j</mi></munder><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo>,</mo><msub><mi>v</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>C</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+r_j=\min(1,k/v_j),\qquad \sum_j\min(k,v_j)=C .
+</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>j</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">v_j=0</annotation></semantics></math>
+时取
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>j</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r_j=1</annotation></semantics></math>。程序将未封顶概率向下微调以留出数值余量。两种零假设下观测到当前全套档案的概率至少分别为
+<strong>0.22025 和
+0.42392</strong>。若确定性检验在当前数据点拒绝，其在这个零假设总体下的错误率至少为上述概率，超过
+5%。任何对此模型类有效的非随机
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+值在该点也不能低于这一界。这是反例概率，不能解释成零假设为真的概率。扩大合并后这两项为
+0.45744、0.64581。<a href="cohort-witness.R">构造脚本</a> · <a
+href="cohort-witness-folds.csv">逐期结果</a> · <a
+href="cohort-weights.csv">替代概率 <code>r_zero</code></a></p>
+<p>仅用全局支持下界
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>j</mi></msub><mo>=</mo><mi>−</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">a_j=-B</annotation></semantics></math>
+放宽模型类，同一计算给出 0.66601 和
+0.67841。这个较大数值只适用于抽象分差类，因为特定已拟合的核未必能达到
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">-B</annotation></semantics></math>。上面的实际档案反例没有使用这个放宽。</p>
+<p>另一个限制来自 CRPS
+自身。若每个测试观测给定训练资料的真实条件分布恰好是匹配 Gamma
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>，则</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false" form="prefix">[</mo><mi>D</mi><mo>∣</mo><msub><mi>W</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mi>−</mi><mfrac><mn>1</mn><mi>r</mi></mfrac><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><mo stretchy="false" form="prefix">(</mo><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>G</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>≤</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+E[D\mid W_{\mathrm{train}}]=-\frac1r\int_0^\infty(F(x)-G(x))^2\,dx\le0 .
+</annotation></semantics></math></p>
+<p>对年份、研究及训练档案再平均，符号不变。只要核在正概率情形改变了
+CDF，就可能严格更差。因此要求对一切未知总体严格占优与严格适当评分规则不相容。</p>
+<h2
+id="何种额外条件足以得到同一核的正下界">4　何种额外条件足以得到同一核的正下界</h2>
+<p>以下检验在看到结果后补充，<strong>没有替换主检验</strong>。它给出明确、可反驳的充分条件，不把单次观测的项目差异视为对总体假设的验证。设每个任务的真实簇效应标准差和中心化误差满足</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>w</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><msubsup><mi>μ</mi><mi>j</mi><mo>*</mo></msubsup><mo>−</mo><mi mathvariant="normal">Δ</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>≤</mo><msup><mi>τ</mi><mn>2</mn></msup><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>e</mi><mi>j</mi></msub><mo>=</mo><msub><mi>Y</mi><mi>j</mi></msub><mo>−</mo><msubsup><mi>μ</mi><mi>j</mi><mo>*</mo></msubsup><mo>,</mo><mspace width="2.0em"></mspace><munder><mi mathvariant="normal">max</mi><mrow><mi>σ</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo></mrow></munder><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">n</mi></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>e</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>σ</mi><mo>∣</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>e</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mi>q</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\sum_j w_j(\mu_j^*-\Delta)^2\le \tau^2,\qquad
+e_j=Y_j-\mu_j^*,\qquad
+\max_{\sigma\in\{-1,1\}}P(\mathrm{sign}(e_j)=\sigma\mid |e_j|)\le q .
+</annotation></semantics></math></p>
+<p>零误差用独立公平符号分解。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">q=0.5</annotation></semantics></math>
+对应簇分差围绕各自期望对称。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>&gt;</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">q&gt;0.5</annotation></semantics></math>
+允许有限程度的方向不平衡。该约束逐种误差幅度成立，强于无条件正负各半。仍允许簇内任意依赖、簇间不同噪声方差和一定的真实效应异质性。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math>
+以归一化 CRPS 差计，不是对距离分布的扰动百分比。</p>
+<p><strong>定理三。</strong> 对任一给定的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>τ</mi><mo>,</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\tau,q)</annotation></semantics></math>，记子集权重
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mi>S</mi></msub><mo>=</mo><msub><mo>∑</mo><mrow><mi>j</mi><mo>∈</mo><mi>S</mi></mrow></msub><msub><mi>w</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">W_S=\sum_{j\in S}w_j</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>U</mi><mi>S</mi></msub><mo>=</mo><msub><mo>∑</mo><mrow><mi>j</mi><mo>∈</mo><mi>S</mi></mrow></msub><msub><mi>w</mi><mi>j</mi></msub><msub><mi>y</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">U_S=\sum_{j\in S}w_jy_j</annotation></semantics></math>。在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mo>≤</mo><mi>δ</mi></mrow><annotation encoding="application/x-tex">\Delta\le\delta</annotation></semantics></math>
+下，下面给出有限样本有效的保守
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+值</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mrow><mi>τ</mi><mo>,</mo><mi>q</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>δ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><msup><mi>q</mi><mi>J</mi></msup><munder><mo>∑</mo><mrow><mi>S</mi><mo>⊆</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>J</mi><mo stretchy="false" form="postfix">}</mo></mrow></munder><mn mathvariant="bold">𝟏</mn><mo stretchy="false" form="prefix">{</mo><msub><mi>U</mi><mi>S</mi></msub><mo>≤</mo><mi>δ</mi><msub><mi>W</mi><mi>S</mi></msub><mo>+</mo><mi>τ</mi><msqrt><mrow><msub><mi>W</mi><mi>S</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>W</mi><mi>S</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow></msqrt><mo stretchy="false" form="postfix">}</mo><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+p_{\tau,q}(\delta)=\min\left(1,q^J
+\sum_{S\subseteq\{1,\ldots,J\}}
+\mathbf1\{U_S\le\delta W_S+\tau\sqrt{W_S(1-W_S)}\}\right).
+</annotation></semantics></math></p>
+<p><strong>证明。</strong>
+给定真实的中心向量及所有误差绝对值，簇间独立使任何完整符号向量的条件概率至多为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>q</mi><mi>J</mi></msup><annotation encoding="application/x-tex">q^J</annotation></semantics></math>。若将当前符号在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+翻转，新的加权误差和不小于原值，当且仅当
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mrow><mi>j</mi><mo>∈</mo><mi>S</mi></mrow></msub><msub><mi>w</mi><mi>j</mi></msub><msub><mi>e</mi><mi>j</mi></msub><mo>≤</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sum_{j\in S}w_j e_j\le0</annotation></semantics></math>。由加权
+Cauchy–Schwarz 不等式，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>U</mi><mi>S</mi></msub><mo>≤</mo><munder><mo>∑</mo><mrow><mi>j</mi><mo>∈</mo><mi>S</mi></mrow></munder><msub><mi>w</mi><mi>j</mi></msub><msubsup><mi>μ</mi><mi>j</mi><mo>*</mo></msubsup><mo>=</mo><msub><mi>W</mi><mi>S</mi></msub><mi mathvariant="normal">Δ</mi><mo>+</mo><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>w</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mn mathvariant="bold">𝟏</mn><mrow><mi>j</mi><mo>∈</mo><mi>S</mi></mrow></msub><mo>−</mo><msub><mi>W</mi><mi>S</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><msubsup><mi>μ</mi><mi>j</mi><mo>*</mo></msubsup><mo>−</mo><mi mathvariant="normal">Δ</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><msub><mi>W</mi><mi>S</mi></msub><mi>δ</mi><mo>+</mo><mi>τ</mi><msqrt><mrow><msub><mi>W</mi><mi>S</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>W</mi><mi>S</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow></msqrt><mi>.</mi></mrow><annotation encoding="application/x-tex">
+U_S\le\sum_{j\in S}w_j\mu_j^*
+=W_S\Delta+\sum_j w_j(\mathbf1_{j\in S}-W_S)(\mu_j^*-\Delta)
+\le W_S\delta+\tau\sqrt{W_S(1-W_S)} .
+</annotation></semantics></math></p>
+<p>于是条件上尾概率至多为式中计数乘
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>q</mi><mi>J</mi></msup><annotation encoding="application/x-tex">q^J</annotation></semantics></math>。含相等项的真实条件上尾概率是保守有效的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+值，该上界同样有效。积分掉误差大小即得无条件结论。枚举整簇符号，固定
+65,536 种，跨年 1,024
+种。没有对个体独立性、正态性或大样本近似的要求。</p>
+<p>空集始终计一次。令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mo stretchy="false" form="prefix">⌊</mo><mn>0.05</mn><mi>/</mi><msup><mi>q</mi><mi>J</mi></msup><mo stretchy="false" form="postfix">⌋</mo></mrow><annotation encoding="application/x-tex">k=\lfloor0.05/q^J\rfloor</annotation></semantics></math>，若
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k\ge1</annotation></semantics></math>，将非空子集的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>U</mi><mi>S</mi></msub><mo>−</mo><mi>τ</mi><msqrt><mrow><msub><mi>W</mi><mi>S</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>W</mi><mi>S</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow></msqrt><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msub><mi>W</mi><mi>S</mi></msub></mrow><annotation encoding="application/x-tex">(U_S-\tau\sqrt{W_S(1-W_S)})/W_S</annotation></semantics></math>
+排序，第
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+小给出单侧 95% 下界。实现以
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>13</mn></mrow></msup><annotation encoding="application/x-tex">10^{-13}</annotation></semantics></math>
+向保守方向处理并列。两种任务下界的较小值是
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi mathvariant="normal">Δ</mi><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">x</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi></mrow></msub><mo>,</mo><msub><mi mathvariant="normal">Δ</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\min(\Delta_{\mathrm{fixed}},\Delta_{\mathrm{later}})</annotation></semantics></math>
+的单侧 95% 下界，因为真正较小的那项被高估的概率至多
+5%。此结论针对一个最小值，不能当作两条各自具有同时 95% 覆盖的区间。</p>
+<table>
+<thead>
+<tr>
+<th
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math></th>
+<th
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math></th>
+<th style="text-align: right;">固定
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math></th>
+<th style="text-align: right;">跨年
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math></th>
+<th style="text-align: right;">两项中较小风险差的下界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0.500</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.02629</td>
+<td style="text-align: right;">0.02832</td>
+<td style="text-align: right;">+0.00043305</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.500</td>
+<td style="text-align: right;">0.00025</td>
+<td style="text-align: right;">0.04254</td>
+<td style="text-align: right;">0.04297</td>
+<td style="text-align: right;">+0.00012339</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.500</td>
+<td style="text-align: right;">0.00050</td>
+<td style="text-align: right;">0.06232</td>
+<td style="text-align: right;">0.06250</td>
+<td style="text-align: right;">−0.00020614</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.510</td>
+<td style="text-align: right;">0.00010</td>
+<td style="text-align: right;">0.04432</td>
+<td style="text-align: right;">0.03928</td>
+<td style="text-align: right;">+0.00008017</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.510</td>
+<td style="text-align: right;">0.00025</td>
+<td style="text-align: right;">0.05840</td>
+<td style="text-align: right;">0.05238</td>
+<td style="text-align: right;">−0.00011223</td>
+</tr>
+</tbody>
+</table>
+<p>当
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">q=0.5</annotation></semantics></math>
+时，正下界要求
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math>
+严格小于约 0.000343。观察到的簇分差标准差约为
+0.00638、0.00499，含抽样噪声，无法从一次档案观测中分离真正的簇间效应标准差。去掉北美环志档案，跨年的可容许上限降至约
+0.0000446。故这些正值说明<strong>何种模型条件足够</strong>，实际是否满足仍无独立依据。事后尝试多项条件与分簇，不对选出的设置作确证性显著声明。所有计算均比较同一个核和匹配
+Gamma，不能推广为胜过局部核。<a
+href="cohort-symmetry.csv">完整敏感性表</a> · <a
+href="cohort-symmetry.R">枚举程序</a></p>
+<p>方法背景可参阅 <a
+href="https://doi.org/10.1093/biomet/asag070">Arnold 与
+Clerico，Biometrika 2026</a> 关于均值检验的 e 值，以及<a
+href="https://arxiv.org/abs/2406.09521">随机化推断综述</a>对精确性条件的讨论。此处针对原研究权重的偏移、反例和异质性界均在文内推导，未把参考论文的假设直接套用于这些资料。</p>
+<h1 id="diagnosis">旧谱核和峰值核的失分复算</h1>
+<p><strong>固定留出时，统一放大已经没有收益空间。跨期时，只有两年训练资料的研究收缩过多，只有一年训练资料的研究更常选错方向。峰值核还受单峰形状约束。</strong>
+这些判断只用<a href="block-study.md">上一轮的 49
+项研究</a>。本报告是看过分数后的机制诊断，不能据此选择倍数再声称在这些研究上得到了独立验证。</p>
+<h2 id="复算范围和可比性">1　复算范围和可比性</h2>
+<p>从项目根目录执行
+<code>Rscript --vanilla docs/cohort-gap.R</code>。脚本只调用原有的 <a
+href="block-evaluation.R">block 数据与分折</a>、<a
+href="../R/block_kernel.R">谱核及峰值核</a>、<a
+href="../R/local_kernel.R">局部核</a>，对照原始分组次序和存档分数。9
+项现场研究加 40 项 GPS 研究共 12,002 条。固定留出 49 项、52
+条序列、6,090 个测试观测，后期冻结 37 项、38 条序列、4,667
+个测试观测。后期的 73 个序列与年份组合对应 72 个研究年份。125 行的
+Gamma、谱核、峰值核、局部核归一化分数与原表最大差
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.35</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>14</mn></mrow></msup></mrow><annotation encoding="application/x-tex">2.35\times10^{-14}</annotation></semantics></math>。</p>
+<p>每次比较的训练资料、正值概率
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>、预测均值
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>、Gamma
+形状以及时间权重均相同。固定留出以原组号奇数组训练、偶数组测试，后期按系列的前
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⌊</mo><mn>2</mn><mi>T</mi><mi>/</mi><mn>3</mn><mo stretchy="false" form="postfix">⌋</mo></mrow><annotation encoding="application/x-tex">\lfloor 2T/3\rfloor</annotation></semantics></math>
+个观测年拟合一次后冻结。CRPS 越小越好。先除以
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>，再等权平均年内记录、同序列的测试年、同研究的序列和研究。下文百分数均为降低量除以汇总
+Gamma
+风险，分解项单位为该百分数的百分点。若直接以局部核为分母，谱核在固定留出改善
+0.10653%，后期退步 0.26182%。</p>
+<h2 id="把修正的方向和幅度分开">2　把修正的方向和幅度分开</h2>
+<p>设
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>f</mi><mo>,</mo><mi>g</mi><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><msup><mi>r</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\langle f,g\rangle=r^{-1}\int_0^\infty f(x)g(x)\,dx</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+是含零点质量的 Gamma 基线
+CDF，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>
+是任一候选
+CDF，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mi>F</mi><mo>−</mo><mi>G</mi></mrow><annotation encoding="application/x-tex">v=F-G</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mi>y</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mo stretchy="false" form="prefix">{</mo><mi>y</mi><mo>≤</mo><mi>x</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">Y_y(x)=1\{y\le x\}</annotation></semantics></math>。把修正量乘以非负常数
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>，由平方差直接得到</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="postfix">∥</mo><mi>G</mi><mo>−</mo><msub><mi>Y</mi><mi>y</mi></msub><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mi>−</mi><mo stretchy="false" form="postfix">∥</mo><mi>G</mi><mo>+</mo><mi>c</mi><mi>v</mi><mo>−</mo><msub><mi>Y</mi><mi>y</mi></msub><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>=</mo><mi>c</mi><mi>L</mi><mo>−</mo><msup><mi>c</mi><mn>2</mn></msup><mi>K</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>L</mi><mo>=</mo><mn>2</mn><mo stretchy="false" form="prefix">⟨</mo><msub><mi>Y</mi><mi>y</mi></msub><mo>−</mo><mi>G</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">⟩</mo><mo>,</mo><mspace width="1.0em"></mspace><mi>K</mi><mo>=</mo><mo stretchy="false" form="postfix">∥</mo><mi>v</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+D(c)=\|G-Y_y\|^2-\|G+cv-Y_y\|^2=cL-c^2K,
+\qquad L=2\langle Y_y-G,v\rangle,\quad K=\|v\|^2.
+</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>
+衡量测试残差沿修正方向的投影与修正幅度的乘积，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>
+是改动代价。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">L&lt;0</annotation></semantics></math>
+时，沿此方向的所有正倍数都输给
+Gamma。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>L</mi><mo>&lt;</mo><mi>K</mi></mrow><annotation encoding="application/x-tex">0\le L&lt;K</annotation></semantics></math>
+时，原幅度过大。对谱核和峰值核，设分段质量差为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>，段生存函数的
+Gram 矩阵为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>，则
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mi>p</mi><mspace width="0.167em"></mspace><msup><mi>d</mi><mi>⊤</mi></msup><mi>H</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">K=p\,d^\top H d</annotation></semantics></math>。局部核的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mi>p</mi><mspace width="0.167em"></mspace><msup><mi>a</mi><mn>2</mn></msup><mo stretchy="false" form="prefix">(</mo><msub><mi>C</mi><mi>U</mi></msub><mo>+</mo><msub><mi>C</mi><mi>G</mi></msub><mo>−</mo><mn>2</mn><msub><mi>C</mi><mrow><mi>U</mi><mi>G</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">K=p\,a^2(C_U+C_G-2C_{UG})</annotation></semantics></math>，其中
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+是局部成分占比，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>
+为相应正距离生存函数的平方积分或交叉积分。脚本独立计算线性项，并用原始逐点
+CRPS 相减复核。</p>
+<table>
+<thead>
+<tr>
+<th>任务与核</th>
+<th
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math></th>
+<th
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math></th>
+<th style="text-align: right;">净改善</th>
+<th style="text-align: right;">胜 Gamma</th>
+<th style="text-align: right;">方向反向</th>
+<th style="text-align: right;">幅度过大而输</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>固定谱核</td>
+<td style="text-align: right;">0.77639</td>
+<td style="text-align: right;">0.39587</td>
+<td style="text-align: right;">0.38052%</td>
+<td style="text-align: right;">34/49</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>固定局部核</td>
+<td style="text-align: right;">0.47322</td>
+<td style="text-align: right;">0.19893</td>
+<td style="text-align: right;">0.27429%</td>
+<td style="text-align: right;">34/49</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>固定峰值核</td>
+<td style="text-align: right;">0.01739</td>
+<td style="text-align: right;">0.00254</td>
+<td style="text-align: right;">0.01485%</td>
+<td style="text-align: right;">33/49</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>后期谱核</td>
+<td style="text-align: right;">0.61555</td>
+<td style="text-align: right;">0.23952</td>
+<td style="text-align: right;">0.37603%</td>
+<td style="text-align: right;">22/37</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>后期局部核</td>
+<td style="text-align: right;">1.19585</td>
+<td style="text-align: right;">0.55967</td>
+<td style="text-align: right;">0.63618%</td>
+<td style="text-align: right;">26/37</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>后期峰值核</td>
+<td style="text-align: right;">0.01076</td>
+<td style="text-align: right;">0.00292</td>
+<td style="text-align: right;">0.00783%</td>
+<td style="text-align: right;">20/37</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>为什么固定只赢 0.381%。</strong> 34 项谱核胜场合计贡献
++0.56108 个百分点，10 项方向反向消耗 0.16224，另 5 项过调只消耗
+0.01832。失分最大三项为德国大冠螈、佛罗里达野猪和红尾热带鸟，其归一化分差分别为
+−0.01449、−0.01409、−0.01250，三者
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>
+均为负。把所有研究一起放大无法纠正它们。</p>
+<p>所有研究共用同一倍数时，取平均仍是二次式，故在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>K</mi><mo accent="true">‾</mo></mover><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\bar K&gt;0</annotation></semantics></math>
+下，忽略概率合法性与损失预算的事后上界为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mover><mi>L</mi><mo accent="true">‾</mo></mover><mo>+</mo></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mover><mi>K</mi><mo accent="true">‾</mo></mover><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\bar L_+)^2/(4\bar K)</annotation></semantics></math>，最优倍数为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>L</mi><mo accent="true">‾</mo></mover><mo>+</mo></msub><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mover><mi>K</mi><mo accent="true">‾</mo></mover><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\bar L_+/(2\bar K)</annotation></semantics></math>。固定谱核的最佳倍数为
+0.981，只能达到 <strong>0.38067%</strong>。跨期最佳倍数 1.285 也只达到
+<strong>0.39548%</strong>，仍低于局部核的
+0.63618%。再要求保持每段至少原质量的 1% 以及最坏额外损失不超过
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.08</mn><mi>r</mi></mrow><annotation encoding="application/x-tex">0.08r</annotation></semantics></math>，跨期共同倍数上限降至
+1.00276，改善上限约 0.37641%。具体计算利用
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">inf</mi><mo>&#8289;</mo></mrow><mi>y</mi></msub><msub><mi>D</mi><mi>y</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>c</mi><msub><mrow><mi mathvariant="normal">inf</mi><mo>&#8289;</mo></mrow><mi>y</mi></msub><msub><mi>L</mi><mi>y</mi></msub><mo>−</mo><msup><mi>c</mi><mn>2</mn></msup><mi>K</mi></mrow><annotation encoding="application/x-tex">\inf_y D_y(c)=c\inf_y L_y-c^2K</annotation></semantics></math>，与每段质量不等式的可行区间取交集。这里的预算以
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+为单位，和表中以 Gamma 风险为分母的比例不能直接相减。</p>
+<p>还可事后把观察加权的测试经验 CDF
+直接当预测。这给出同一序列全年冻结时的样本内最低分
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="false"><mfrac><mn>1</mn><mrow><mn>2</mn><mi>r</mi></mrow></mfrac></mstyle><msub><mo>∑</mo><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>w</mi><mi>i</mi></msub><msub><mi>w</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">|</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><msub><mi>y</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">\tfrac{1}{2r}\sum_{ij}w_iw_j|y_i-y_j|</annotation></semantics></math>。固定
+Gamma 分为 0.66903，经验最低分 0.63202，谱核降低 0.002546，占这段差距
+6.88%。后期对应比例为 2.97%。经验 CDF
+使用了全部答案，含测试样本随机波动，还可改变均值和零点质量，不能把差距解释成可实现收益或真实不可约噪声。</p>
+<h2 id="为什么冻结预测只赢局部核-12-项">3　为什么冻结预测只赢局部核 12
+项</h2>
+<p>为单独比较方向，令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>j</mi></msub><mo>=</mo><msqrt><msub><mi>K</mi><mi>j</mi></msub></msqrt></mrow><annotation encoding="application/x-tex">a_j=\sqrt{K_j}</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>j</mi></msub><mo>=</mo><msub><mi>L</mi><mi>j</mi></msub><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><msub><mi>a</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">u_j=L_j/(2a_j)</annotation></semantics></math>。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mi>j</mi></msub><annotation encoding="application/x-tex">u_j</annotation></semantics></math>
+是测试残差在单位方向上的投影。对同一模型
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>j</mi></msub><mo>=</mo><mn>2</mn><msub><mi>a</mi><mi>j</mi></msub><msub><mi>u</mi><mi>j</mi></msub><mo>−</mo><msubsup><mi>a</mi><mi>j</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">D_j=2a_ju_j-a_j^2</annotation></semantics></math>。按先换方向和先换幅度两种顺序各取一半，得精确恒等式</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>S</mi></msub><mo>−</mo><msub><mi>D</mi><mi>L</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mi>S</mi></msub><mo>+</mo><msub><mi>a</mi><mi>L</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>u</mi><mi>S</mi></msub><mo>−</mo><msub><mi>u</mi><mi>L</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mi>S</mi></msub><mo>−</mo><msub><mi>a</mi><mi>L</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>u</mi><mi>S</mi></msub><mo>+</mo><msub><mi>u</mi><mi>L</mi></msub><mo>−</mo><msub><mi>a</mi><mi>S</mi></msub><mo>−</mo><msub><mi>a</mi><mi>L</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+D_S-D_L=(a_S+a_L)(u_S-u_L)
+ +(a_S-a_L)(u_S+u_L-a_S-a_L).
+</annotation></semantics></math></p>
+<p>第一项是方向差，第二项是幅度差。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+表示谱核，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>
+下标表示局部核。分解先在单个序列与测试年计算，再聚合。中间交换向量只用于代数分解，未用于生成可能不合法的分布。</p>
+<table>
+<colgroup>
+<col style="width: 9%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr>
+<th>训练年数</th>
+<th style="text-align: right;">项数</th>
+<th style="text-align: right;">谱核胜局部</th>
+<th style="text-align: right;">谱核改善</th>
+<th style="text-align: right;">局部改善</th>
+<th style="text-align: right;">方向差</th>
+<th style="text-align: right;">幅度差</th>
+<th style="text-align: right;">平均最终倍率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 年</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0.30894%</td>
+<td style="text-align: right;">0.41855%</td>
+<td style="text-align: right;">−0.54283</td>
+<td style="text-align: right;">+0.43321</td>
+<td style="text-align: right;">0.759</td>
+</tr>
+<tr>
+<td>2 年</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.82344%</td>
+<td style="text-align: right;">1.64174%</td>
+<td style="text-align: right;">−0.13989</td>
+<td style="text-align: right;">−0.67841</td>
+<td style="text-align: right;">0.231</td>
+</tr>
+<tr>
+<td>至少 3 年</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0.00577%</td>
+<td style="text-align: right;">−0.14054%</td>
+<td style="text-align: right;">+0.03757</td>
+<td style="text-align: right;">+0.10874</td>
+<td style="text-align: right;">0.384</td>
+</tr>
+<tr>
+<td>后期合计</td>
+<td style="text-align: right;">37</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">0.37603%</td>
+<td style="text-align: right;">0.63618%</td>
+<td style="text-align: right;">−0.19623</td>
+<td style="text-align: right;">−0.06392</td>
+<td style="text-align: right;">0.501</td>
+</tr>
+<tr>
+<td>固定留出</td>
+<td style="text-align: right;">49</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">0.38052%</td>
+<td style="text-align: right;">0.27429%</td>
+<td style="text-align: right;">−0.08066</td>
+<td style="text-align: right;">+0.18689</td>
+<td style="text-align: right;">0.835</td>
+</tr>
+</tbody>
+</table>
+<p><strong>两年训练是最突出的失分层。</strong> 11 项合计归一化分差
+−0.06268，超过后期 37 项净分差 −0.05822，其余 26 项合计稍正。这 11 项有
+10 项胜 Gamma，却只有 2
+项胜局部核。恰好只有一次有效内部前推，谱核按原规则用全训练正值构造校准矩，却仍用时间版最终可信度倍率</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mfrac><mrow><msub><mi>n</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi></mrow></msub><mo>−</mo><mn>1</mn></mrow><mrow><msub><mi>n</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi></mrow></msub><mo>+</mo><mn>1</mn></mrow></mfrac><mfrac><msub><mi>n</mi><mo>+</mo></msub><mrow><msub><mi>n</mi><mo>+</mo></msub><mo>+</mo><mn>12</mn></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+t=\frac{n_{\mathrm{eff}}-1}{n_{\mathrm{eff}}+1}\frac{n_{+}}{n_{+}+12}.
+</annotation></semantics></math></p>
+<p>其中
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mo>+</mo></msub><annotation encoding="application/x-tex">n_{+}</annotation></semantics></math>
+为校准正值数。此时按年权重平方和的倒数计算的有效年数
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi></mrow></msub><mo>≤</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">n_{\mathrm{eff}}\le 2</annotation></semantics></math>，所以即使观察很多，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+也不超过三分之一。原始预测中该层没有一次触发 8%
+额外损失上限。下表保留原谱核训练出的方向、方向内收缩和惩罚，只在最后两道限制上做替换。取消倍率、保留预算时重新计算原代码的预算缩放。</p>
+<table>
+<thead>
+<tr>
+<th>任务</th>
+<th style="text-align: right;">原谱核</th>
+<th style="text-align: right;">仅取消预算</th>
+<th style="text-align: right;">仅取消最终倍率</th>
+<th style="text-align: right;">两者都取消</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>固定</td>
+<td style="text-align: right;">0.38052%</td>
+<td style="text-align: right;">0.36255%</td>
+<td style="text-align: right;">0.31590%</td>
+<td style="text-align: right;">0.28859%</td>
+</tr>
+<tr>
+<td>后期 1 年训练</td>
+<td style="text-align: right;">0.30894%</td>
+<td style="text-align: right;">0.18511%</td>
+<td style="text-align: right;">0.18674%</td>
+<td style="text-align: right;">−0.47881%</td>
+</tr>
+<tr>
+<td>后期 2 年训练</td>
+<td style="text-align: right;">0.82344%</td>
+<td style="text-align: right;">0.82344%</td>
+<td style="text-align: right;">1.50130%</td>
+<td style="text-align: right;">2.50124%</td>
+</tr>
+<tr>
+<td>后期至少 3 年训练</td>
+<td style="text-align: right;">0.00577%</td>
+<td style="text-align: right;">0.00577%</td>
+<td style="text-align: right;">−0.07675%</td>
+<td style="text-align: right;">−0.07675%</td>
+</tr>
+<tr>
+<td>后期合计</td>
+<td style="text-align: right;">0.37603%</td>
+<td style="text-align: right;">0.33911%</td>
+<td style="text-align: right;">0.54193%</td>
+<td style="text-align: right;">0.68572%</td>
+</tr>
+</tbody>
+</table>
+<p>取消两者等于对每个序列使用不同的倍数。后期汇总虽反超局部核，胜场仍仅
+15/37。去掉褐鹈鹕 <code>GPS621703893</code> 一项即成 0.20164% 对
+0.38357%，再次落后。没有依据对全部研究放开倍率或预算。</p>
+<p><strong>时间尺度漂移也会改变形状得分。</strong> 套用<a
+href="block-diagnose.R">上轮正值比例、均值和形状分解</a>，冻结所有预测，仅在事后分解中先把测试正值比例替换成训练比例，再按测试正距的加权均值把测试正距缩放至训练正均值。后期两核的
+−0.26015 个百分点中，正值比例、正均值和剩余形状分别占
+−0.01208、−0.05928、−0.18878。只有一年训练时，均值项 −0.68002
+抵消了形状项 +0.61486。两年训练时均值项 +0.03037，形状项
+−0.83893。这套分解与上面的方向、幅度分解回答不同问题，不能叠加，也不作因果解释。</p>
+<p><strong>测试年影响。</strong> 限定同样 16
+项有多个测试年的研究，第一测试年谱核与局部核的差距为 −0.98916
+个百分点，随后各年在每项内等权平均为
+−0.15347。逐研究归一化分差的前后变化中位数只有 +0.000099。绿海龟
+<code>GPS3267664208</code> 和歌带鹀 <code>song_sparrow</code>
+的变化分别为 +0.08360、+0.04330，去掉这两项后，变化之和从 +0.08503 转为
+−0.04187。现有证据不能说明外推越远差距越小。训练年数组间的研究构成也不同。</p>
+<h2 id="峰值核为什么只有-0.0149">4　峰值核为什么只有 0.0149%</h2>
+<p>峰值核将两个边段的质量移至中间，按均值约束确定左右比例。设这个方向为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>d</mi><mn>0</mn></msub><annotation encoding="application/x-tex">d_0</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+为 Gamma
+的分段质量，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><msubsup><mi>d</mi><mn>0</mn><mi>⊤</mi></msubsup><mi>H</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">A=d_0^\top H b</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><msubsup><mi>d</mi><mn>0</mn><mi>⊤</mi></msubsup><mi>H</mi><msub><mi>d</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">C=d_0^\top H d_0</annotation></semantics></math>。各段支持区间有序，保持均值的向内移动使
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">E</mi><mo stretchy="false" form="prefix">[</mo><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>,</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\mathrm{E}[\min(X,z)]</annotation></semantics></math>
+对任意
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>
+不减，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">z=0</annotation></semantics></math>
+时增量恰为零。因此最坏超额损失除以
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>A</mi><mi>α</mi><mo>+</mo><mi>C</mi><msup><mi>α</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p(2A\alpha+C\alpha^2)</annotation></semantics></math>，预算
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+给出</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>≤</mo><mfrac><mi>B</mi><mrow><mi>p</mi><mi>A</mi><mo>+</mo><msqrt><mrow><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mi>A</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>+</mo><mi>p</mi><mi>C</mi><mi>B</mi></mrow></msqrt></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\alpha\le\frac{B}{pA+\sqrt{(pA)^2+pCB}}.
+</annotation></semantics></math></p>
+<p>还要取段质量下限与扣除一个标准误后的训练最优量两者中的较小值。固定 52
+条序列中，37 条被预算卡住、5 条被段质量卡住、10 条由训练目标决定。后期为
+30、5、3。固定有 33 项获胜，方向收益却只有 0.01739
+个百分点。对所有峰统一放大，忽略合法性时最佳倍数为 3.423，收益仍至多
+0.02976%，保持原约束时共同倍数至多为 1。</p>
+<p>下表使用原峰值核。第一种只沿原训练选出的峰方向重新计算允许的量，第二种让原算法在新预算下用相同训练资料重选峰。没有在测试集上选择哪个峰。</p>
+<table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr>
+<th>最坏损失上限占
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math></th>
+<th style="text-align: right;">固定保留原峰</th>
+<th style="text-align: right;">固定重选峰</th>
+<th style="text-align: right;">后期保留原峰</th>
+<th style="text-align: right;">后期重选峰</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.02%</td>
+<td style="text-align: right;">0.01485%</td>
+<td style="text-align: right;">0.01485%</td>
+<td style="text-align: right;">0.00783%</td>
+<td style="text-align: right;">0.00783%</td>
+</tr>
+<tr>
+<td>0.10%</td>
+<td style="text-align: right;">0.02530%</td>
+<td style="text-align: right;">0.04402%</td>
+<td style="text-align: right;">0.01186%</td>
+<td style="text-align: right;">0.03971%</td>
+</tr>
+<tr>
+<td>0.20%</td>
+<td style="text-align: right;">0.02745%</td>
+<td style="text-align: right;">0.06160%</td>
+<td style="text-align: right;">0.00589%</td>
+<td style="text-align: right;">0.07067%</td>
+</tr>
+<tr>
+<td>1%</td>
+<td style="text-align: right;">0.02806%</td>
+<td style="text-align: right;">0.09008%</td>
+<td style="text-align: right;">0.00395%</td>
+<td style="text-align: right;">0.13549%</td>
+</tr>
+<tr>
+<td>8%</td>
+<td style="text-align: right;">0.02806%</td>
+<td style="text-align: right;">0.09111%</td>
+<td style="text-align: right;">0.00395%</td>
+<td style="text-align: right;">0.13734%</td>
+</tr>
+</tbody>
+</table>
+<p>从 0.02% 放宽到 8%，固定有 30/52 条序列改换峰，后期有 22/38
+条改换。进一步放至 100%
+不再改变得分。后期保留原峰加量反而变差。即使重选，后期胜 Gamma
+的研究也从 20 项降到 19 项，最差研究分差由 −0.000186 降至
+−0.005068。更大的平均收益伴随更高的潜在损失，不能沿用旧预算的统计下界。</p>
+<h2 id="依赖性与复核表">5　依赖性与复核表</h2>
+<p>沿用<a
+href="block-clusters.csv">旧合作及物种簇</a>，每次删除一个完整簇，保留其余研究等权，重新计算两个汇总风险之比。固定
+36 簇、后期 29 簇。谱核相对 Gamma 的改善范围分别为
+0.24495%–0.45741%、0.20975%–0.45572%。谱核与局部核的百分点差固定为
++0.03781 至 +0.17549，后期为 −0.37218 至 −0.15278。以
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math>
+个删除结果
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>θ</mi><mi>j</mi></msub><annotation encoding="application/x-tex">\theta_j</annotation></semantics></math>
+算
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mrow><mo stretchy="false" form="prefix">(</mo><mi>J</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><msub><mo>∑</mo><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>θ</mi><mi>j</mi></msub><mo>−</mo><mover><mi>θ</mi><mo accent="true">‾</mo></mover><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mi>/</mi><mi>J</mi></mrow></msqrt><annotation encoding="application/x-tex">\sqrt{(J-1)\sum_j(\theta_j-\bar\theta)^2/J}</annotation></semantics></math>，后期差的删簇标准误约
+0.24353
+个百分点，与点估计量级相近。该分析描述样本敏感性。研究来自便利样本，共享作者和物种之外还可能相关，不能把删簇范围解释为置信区间，也不能从这些事后诊断推出总体优势。原始检验仍以<a
+href="block-design.md">冻结方案</a>和<a
+href="block-proof.md">原证明</a>为准。</p>
+<ul>
+<li><a href="cohort-gap.R">复算程序</a>、<a
+href="cohort-gap-folds.csv">逐序列与年份</a>、<a
+href="cohort-gap-studies.csv">研究汇总</a>。<code>s</code>、<code>peak</code>、<code>l</code>
+是相对 Gamma 的归一化分差。<code>sL</code>、<code>sK</code>
+等为各自的线性项、平方代价。以
+<code>_zero</code>、<code>_scale</code>、<code>_shape</code>
+结尾的项按整个测试序列计算，逐年表中重复列出。</li>
+<li><a href="cohort-gap-multipliers.csv">统一倍数和误差类型</a>、<a
+href="cohort-gap-gaps.csv">方向与幅度、训练年分层</a>、<a
+href="cohort-gap-windows.csv">测试年份对照</a>、<a
+href="cohort-gap-influence.csv">删簇影响</a>。<code>one</code>、<code>two</code>、<code>many</code>
+分别指训练有 1、2、至少 3 个观测年。<code>safe_cap</code>
+对局部核只要求混合份额不超过 1。<code>twice</code>
+是不检查合法性的二次式外推。</li>
+<li><a href="cohort-gap-budget.csv">峰值核各预算逐序列</a>、<a
+href="cohort-gap-peak.csv">汇总</a>。汇总的 <code>fixed_direction</code>
+和 <code>retrained</code> 是改善百分数，<code>budget</code> 和
+<code>worst_case</code> 是相对
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+的小数比例。</li>
+</ul>
+<h1 id="review">全局损失界与求解精度的独立复核</h1>
+<p>本页核查 <a href="../R/envelope_kernel.R">envelope_kernel.R</a>。<a
+href="cohort-check.R">复算脚本</a>只用固定人造数组，未读取任何验证集。在仓库根目录运行
+<code>Rscript --vanilla docs/cohort-check.R</code> 即可。</p>
+<p><strong>结论</strong>　固定已拟合参照分布后，新核在任意未来距离上的额外
+CRPS 至多为预测窗口均值乘以
+<code>trust × 0.08</code>。这个界控制逐点最坏损失，不能推出对任意总体、每个观测或重新拟合的单指数基线都有严格优势。下面同时给出反例、训练增益条件和数值精度检查。</p>
+<h2 id="为什么有限个约束能覆盖连续距离">1.
+为什么有限个约束能覆盖连续距离</h2>
+<p>设同一预测窗口下，参照和新核共享无条件均值
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">r&gt;0</annotation></semantics></math>、正距离概率
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>p</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0&lt;p\le1</annotation></semantics></math>、正值基准形状
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">k&gt;0</annotation></semantics></math>。参照以概率
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">1-p</annotation></semantics></math>
+取零，否则取
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>r</mi><mi>/</mi><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mi>X</mi></mrow><annotation encoding="application/x-tex">(r/p)X</annotation></semantics></math>，其中
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>∼</mo><mrow><mi mathvariant="normal">G</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">a</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo>,</mo><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi></mrow><mo>=</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">X\sim\mathrm{Gamma}(k,\mathrm{rate}=k)</annotation></semantics></math>。将
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
+按严格递增的概率节点
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>=</mo><msub><mi>u</mi><mn>0</mn></msub><mo>&lt;</mo><mi>⋯</mi><mo>&lt;</mo><msub><mi>u</mi><mi>J</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0=u_0&lt;\cdots&lt;u_J=1</annotation></semantics></math>
+划分成有序区间，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mi>i</mi></msub><annotation encoding="application/x-tex">q_i</annotation></semantics></math>
+是相应分位数，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mi>J</mi></msub><mo>=</mo><mi>+</mi><mi>∞</mi></mrow><annotation encoding="application/x-tex">q_J=+\infty</annotation></semantics></math>。记</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mi>i</mi></msub><mo>=</mo><msub><mi>u</mi><mi>i</mi></msub><mo>−</mo><msub><mi>u</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>X</mi><mi>i</mi></msub><mo>∼</mo><mi>X</mi><mo>∣</mo><msub><mi>q</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>&lt;</mo><mi>X</mi><mo>≤</mo><msub><mi>q</mi><mi>i</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>μ</mi><mi>i</mi></msub><mo>=</mo><mi>E</mi><msub><mi>X</mi><mi>i</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>S</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mi>i</mi></msub><mo>&gt;</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+b_i=u_i-u_{i-1},\qquad
+X_i\sim X\mid q_{i-1}&lt;X\le q_i,\qquad
+\mu_i=E X_i,\qquad S_i(x)=P(X_i&gt;x).
+</annotation></semantics></math></p>
+<p>区间权重从
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+变为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mi>b</mi><mo>+</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">w=b+d</annotation></semantics></math>，满足
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn mathvariant="bold">𝟏</mn><mi>⊤</mi></msup><mi>d</mi><mo>=</mo><msup><mi>μ</mi><mi>⊤</mi></msup><mi>d</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\mathbf1^\top d=\mu^\top d=0</annotation></semantics></math>
+和
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>i</mi></msub><mo>≥</mo><mn>0.01</mn><msub><mi>b</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">w_i\ge0.01 b_i</annotation></semantics></math>。这保持总概率、零质量和均值。定义</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>z</mi></msubsup><msub><mi>S</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mi>E</mi><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo>,</mo><msub><mi>X</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>H</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><msub><mi>S</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>S</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+M_i(z)=\int_0^z S_i(x)\,dx=E\min(z,X_i),\qquad
+H_{ij}=\int_0^\infty S_i(x) S_j(x)\,dx .
+</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>
+是 Gram 矩阵，故半正定。设
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">y\ge0</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mi>p</mi><mi>y</mi><mi>/</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">z=py/r</annotation></semantics></math>。由
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">R</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">S</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>F</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><mo stretchy="false" form="prefix">(</mo><msub><mi>S</mi><mi>F</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mn mathvariant="bold">𝟏</mn><mrow><mi>x</mi><mo>&lt;</mo><mi>y</mi></mrow></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\mathrm{CRPS}(F,y)=\int_0^\infty (S_F(x)-\mathbf1_{x&lt;y})^2\,dx</annotation></semantics></math>
+展开得</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>d</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><msub><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">R</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">S</mi></mrow><mi>b</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">R</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">S</mi></mrow><mrow><mi>b</mi><mo>+</mo><mi>d</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><mi>r</mi></mfrac><mo>=</mo><mn>2</mn><msup><mi>d</mi><mi>⊤</mi></msup><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><msup><mi>d</mi><mi>⊤</mi></msup><mi>H</mi><mi>b</mi><mo>+</mo><msup><mi>d</mi><mi>⊤</mi></msup><mi>H</mi><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+G_d(z)=\frac{\mathrm{CRPS}_b(y)-\mathrm{CRPS}_{b+d}(y)}r
+      =2d^\top M(z)-p\left(2d^\top Hb+d^\top H d\right).
+</annotation></semantics></math></p>
+<p>正值表示新核减少了损失。令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mo>∑</mo><mi>j</mi></msub><msub><mi>d</mi><mi>j</mi></msub><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><msub><mi>μ</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">L(x)=\sum_j d_j \min(x,\mu_j)</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>μ</mi><mi>i</mi></msub><mo>,</mo><msub><mi>μ</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">C_{ij}=\min(\mu_i,\mu_j)</annotation></semantics></math>。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>
+是连续分段线性函数，折点在各条件均值，首尾分别为零。因而
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><msub><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mi>d</mi><msub><mo stretchy="false" form="postfix">)</mo><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">m=\min(0,\min_i (Cd)_i)</annotation></semantics></math>
+是它的全域最小值。对任意
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>，都有
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>d</mi><mi>⊤</mi></msup><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">d^\top M(z)\ge m</annotation></semantics></math>，证明如下。</p>
+<ol type="1">
+<li>若
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>
+在第
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+个区间，则其他分量
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo>,</mo><msub><mi>μ</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">M_j(z)=\min(z,\mu_j)</annotation></semantics></math>，且在整个该区间内均为仿射函数。任一有限区间端点
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mi>i</mi></msub><annotation encoding="application/x-tex">q_i</annotation></semantics></math>
+都有
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>d</mi><mi>⊤</mi></msup><mi>M</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>q</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>L</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>q</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">d^\top M(q_i)=L(q_i)</annotation></semantics></math>。</li>
+<li>若
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>i</mi></msub><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">d_i&lt;0</annotation></semantics></math>，由
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>↦</mo><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo>,</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">x\mapsto\min(z,x)</annotation></semantics></math>
+的凹性及 Jensen 不等式得
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo>,</mo><msub><mi>μ</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">M_i(z)\le\min(z,\mu_i)</annotation></semantics></math>，乘以负数后方向反转，从而
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>d</mi><mi>⊤</mi></msup><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">d^\top M(z)\ge L(z)\ge m</annotation></semantics></math>。</li>
+<li>若
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>i</mi></msub><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">d_i\ge0</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>M</mi><mi>i</mi></msub><annotation encoding="application/x-tex">M_i</annotation></semantics></math>
+对
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>
+凹，故
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>d</mi><mi>⊤</mi></msup><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">d^\top M(z)</annotation></semantics></math>
+在该区间上凹，其下界由两端给出。对最后一个无界区间，先取有限右端再令其趋于无穷，极限为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>μ</mi><mi>⊤</mi></msup><mi>d</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\mu^\top d=0</annotation></semantics></math>。正增量情形仅需端点下界，无需假设
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>d</mi><mi>⊤</mi></msup><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">d^\top M(z)\ge L(z)</annotation></semantics></math>
+处处成立。</li>
+</ol>
+<p>于是对所有
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">z\ge0</annotation></semantics></math>，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>d</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mi>−</mi><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><msup><mi>d</mi><mi>⊤</mi></msup><mi>H</mi><mi>b</mi><mo>+</mo><msup><mi>d</mi><mi>⊤</mi></msup><mi>H</mi><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mn>2</mn><mi>m</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+G_d(z)\ge -h(d),\qquad
+h(d)=p(2d^\top Hb+d^\top Hd)-2m.
+</annotation></semantics></math></p>
+<p>由于
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mi>d</mi><msub><mo stretchy="false" form="postfix">)</mo><mn>1</mn></msub><mo>=</mo><msub><mi>μ</mi><mn>1</mn></msub><msup><mn mathvariant="bold">𝟏</mn><mi>⊤</mi></msup><mi>d</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">(Cd)_1=\mu_1\mathbf1^\top d=0</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mi>d</mi><msub><mo stretchy="false" form="postfix">)</mo><mi>J</mi></msub><mo>=</mo><msup><mi>μ</mi><mi>⊤</mi></msup><mi>d</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">(Cd)_J=\mu^\top d=0</annotation></semantics></math>，代码保留首行并略去末行不会损失任何约束。令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mn>0.08</mn></mrow><annotation encoding="application/x-tex">B=0.08</annotation></semantics></math>，求解器用
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">h(d)\le B</annotation></semantics></math>
+作为充分条件。它是保守界，可能大于实际最大损失。</p>
+<p>部署时使用
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi></mrow><mo>∈</mo><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\rho=\mathrm{trust}\in[0,1]</annotation></semantics></math>
+和
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">\rho d</annotation></semantics></math>。直接代入得到</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mrow><mi>ρ</mi><mi>d</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>ρ</mi><msub><mi>G</mi><mi>d</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>p</mi><mi>ρ</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo><msup><mi>d</mi><mi>⊤</mi></msup><mi>H</mi><mi>d</mi><mo>≥</mo><mi>−</mi><mi>ρ</mi><mi>B</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+G_{\rho d}(z)=\rho G_d(z)+p\rho(1-\rho)d^\top Hd\ge -\rho B.
+</annotation></semantics></math></p>
+<p>因此任意未来分布下，只要相关期望存在，期望额外损失也不超过
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mi>ρ</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">r\rho B</annotation></semantics></math>。此处给的是加性损失，不能解释为相对
+CRPS 增幅百分比。仅当
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>1</mn><mo>,</mo><mi>k</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">p=1,k=1</annotation></semantics></math>
+时参照为同均值的普通单指数。不同形状、均值或零概率的另一个基线需要另行比较。</p>
+<h2 id="训练目标与求解器的绝对误差界">2.
+训练目标与求解器的绝对误差界</h2>
+<p>令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+为正距离标准化样本的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">M(z)</annotation></semantics></math>
+加权均值，权重在正样本内归一化。令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mi>T</mi><mo>−</mo><mi>H</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">c=T-Hb</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mi>H</mi><mo>+</mo><mi>λ</mi><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">g</mi></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mi>/</mi><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">R=H+\lambda\,\mathrm{diag}(1/b)</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\lambda&gt;0</annotation></semantics></math>。在两个等式和上述不等式下，收缩前的目标为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mi mathvariant="normal">min</mi><mi>d</mi></munder><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>d</mi><mi>⊤</mi></msup><mi>R</mi><mi>d</mi><mo>−</mo><mn>2</mn><msup><mi>c</mi><mi>⊤</mi></msup><mi>d</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\min_d f(d)=d^\top R d-2c^\top d .
+</annotation></semantics></math></p>
+<p>这是严格凸问题，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">d=0</annotation></semantics></math>
+满足所有严格不等式。代码采用带权正交基。复核脚本独立构造
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mi>N</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">d=Nv</annotation></semantics></math>，直接消去首尾两项。对
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>=</mo><mn>2</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>J</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">i=2,\ldots,J-1</annotation></semantics></math>，第
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+个自由增量的首、末补偿系数分别为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>μ</mi><mi>i</mi></msub><mo>−</mo><msub><mi>μ</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>μ</mi><mi>J</mi></msub><mo>−</mo><msub><mi>μ</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">(\mu_i-\mu_1)/(\mu_J-\mu_1)-1</annotation></semantics></math>
+和
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>μ</mi><mi>i</mi></msub><mo>−</mo><msub><mi>μ</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>μ</mi><mi>J</mi></msub><mo>−</mo><msub><mi>μ</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">-(\mu_i-\mu_1)/(\mu_J-\mu_1)</annotation></semantics></math>。这样
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+满列秩，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn mathvariant="bold">𝟏</mn><mi>⊤</mi></msup><mi>N</mi><mo>=</mo><msup><mi>μ</mi><mi>⊤</mi></msup><mi>N</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\mathbf1^\top N=\mu^\top N=0</annotation></semantics></math>。</p>
+<p>令可行点的不等式余量
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+包括各分量
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.99</mn><msub><mi>b</mi><mi>i</mi></msub><mo>+</mo><msub><mi>d</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">0.99b_i+d_i</annotation></semantics></math>
+和各行</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>+</mo><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mi>d</mi><msub><mo stretchy="false" form="postfix">)</mo><mi>i</mi></msub><mo>−</mo><mn>2</mn><mi>p</mi><msup><mi>d</mi><mi>⊤</mi></msup><mi>H</mi><mi>b</mi><mo>−</mo><mi>p</mi><msup><mi>d</mi><mi>⊤</mi></msup><mi>H</mi><mi>d</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>i</mi><mo>&lt;</mo><mi>J</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+B+2(Cd)_i-2p d^\top Hb-p d^\top Hd,\qquad i&lt;J .
+</annotation></semantics></math></p>
+<p>对任意非负乘子
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>η</mi><annotation encoding="application/x-tex">\eta</annotation></semantics></math>，拉格朗日函数
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">ℒ</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>N</mi><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msup><mi>η</mi><mi>⊤</mi></msup><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal L(v)=f(Nv)-\eta^\top s(v)</annotation></semantics></math>
+的二次项系数为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>η</mi></msub><mo>=</mo><msup><mi>N</mi><mi>⊤</mi></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>R</mi><mo>+</mo><mi>p</mi><munder><mo>∑</mo><mrow><mi>i</mi><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> 为预算行</mtext></mrow></mrow></munder><msub><mi>η</mi><mi>i</mi></msub><mspace width="0.167em"></mspace><mi>H</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>N</mi><mo>≻</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+A_\eta=N^\top\left(R+p\sum_{i\text{ 为预算行}}\eta_i\, H\right)N\succ0 .
+</annotation></semantics></math></p>
+<p>在待核验点计算
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>=</mo><msub><mi>∇</mi><mi>v</mi></msub><mi mathvariant="script">ℒ</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">e=\nabla_v\mathcal L(v)</annotation></semantics></math>。将
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">ℒ</mi><annotation encoding="application/x-tex">\mathcal L</annotation></semantics></math>
+配方求全空间最小值，再由弱对偶得到</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>N</mi><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msup><mi>f</mi><mo>⋆</mo></msup><mo>≤</mo><msup><mi>η</mi><mi>⊤</mi></msup><mi>s</mi><mo>+</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>4</mn></mfrac></mstyle><msup><mi>e</mi><mi>⊤</mi></msup><msubsup><mi>A</mi><mi>η</mi><mrow><mi>−</mi><mn>1</mn></mrow></msubsup><mi>e</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+0\le f(Nv)-f^\star\le\eta^\top s+\tfrac14 e^\top A_\eta^{-1}e.
+</annotation></semantics></math></p>
+<p>右端第一项度量互补性，第二项度量驻点残差在目标曲率下的影响。脚本通过独立的
+L-BFGS-B 选择非负乘子。选取时用
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>N</mi><mi>⊤</mi></msup><mi>R</mi><mi>N</mi></mrow><annotation encoding="application/x-tex">N^\top RN</annotation></semantics></math>
+代替
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>η</mi></msub><annotation encoding="application/x-tex">A_\eta</annotation></semantics></math>
+以简化计算，最后用真实
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>η</mi></msub><annotation encoding="application/x-tex">A_\eta</annotation></semantics></math>
+做 Cholesky
+分解求界。即便乘子搜索提前结束，任何非负乘子在精确算术下仍给出有效上界。复核同时检查原解与等式消元后解的偏差、可行余量及目标变化。该证书针对收缩前的受约束目标。最终部署权重无需满足同一个最优性条件。</p>
+<p><strong>训练增益。</strong> 令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><msup><mi>d</mi><mi>⊤</mi></msup><mi>R</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">D=d^\top Rd</annotation></semantics></math>，已知
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msup><mi>f</mi><mo>⋆</mo></msup><mo>≤</mo><mi>ϵ</mi></mrow><annotation encoding="application/x-tex">f(d)-f^\star\le\epsilon</annotation></semantics></math>。对任意
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>a</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0&lt;a\le1</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">(1-a)d</annotation></semantics></math>
+可行。由
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mi>−</mi><mi>ϵ</mi></mrow><annotation encoding="application/x-tex">f((1-a)d)-f(d)\ge-\epsilon</annotation></semantics></math>
+得
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo stretchy="false" form="prefix">(</mo><msup><mi>c</mi><mi>⊤</mi></msup><mi>d</mi><mo>−</mo><mi>D</mi><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mi>−</mi><mi>a</mi><mi>D</mi><mo>−</mo><mi>ϵ</mi><mi>/</mi><mi>a</mi></mrow><annotation encoding="application/x-tex">2(c^\top d-D)\ge-aD-\epsilon/a</annotation></semantics></math>。对同一套归一化训练样本及其权重，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">training_gain</mtext><mo>=</mo><mi>p</mi><mi>ρ</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><msup><mi>c</mi><mi>⊤</mi></msup><mi>d</mi><mo>−</mo><mi>ρ</mi><msup><mi>d</mi><mi>⊤</mi></msup><mi>H</mi><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mi>p</mi><mi>ρ</mi><mrow><mo stretchy="true" form="prefix">[</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>−</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo><msup><mi>d</mi><mi>⊤</mi></msup><mi>H</mi><mi>d</mi><mo>+</mo><mn>2</mn><mi>λ</mi><munder><mo>∑</mo><mi>i</mi></munder><msubsup><mi>d</mi><mi>i</mi><mn>2</mn></msubsup><mi>/</mi><msub><mi>b</mi><mi>i</mi></msub><mo>−</mo><mi>a</mi><mi>D</mi><mo>−</mo><mi>ϵ</mi><mi>/</mi><mi>a</mi><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\text{training_gain}
+=p\rho(2c^\top d-\rho d^\top Hd)
+\ge p\rho\left[(2-\rho)d^\top Hd+
+2\lambda\sum_i d_i^2/b_i-aD-\epsilon/a\right].
+</annotation></semantics></math></p>
+<p>精确最优时令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϵ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\epsilon=0</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>↓</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a\downarrow0</annotation></semantics></math>，只要
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\rho&gt;0</annotation></semantics></math>
+且
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">d\ne0</annotation></semantics></math>，该训练增益严格为正。有限精度时可用
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><msqrt><mrow><mi>ϵ</mi><mi>/</mi><mi>D</mi></mrow></msqrt><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">a=\min(1,\sqrt{\epsilon/D})</annotation></semantics></math>（<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">D&gt;0</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϵ</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\epsilon&gt;0</annotation></semantics></math>）。代码还拒绝非负目标值的非零更新。此处的训练增益按各观测的窗口均值归一化，使用形状校准的训练样本。即使启用年份权重，也不能直接解释为未来年份的平均收益。</p>
+<h2 id="固定测试与数值结果">3. 固定测试与数值结果</h2>
+<p>脚本从条件生存函数积分核对分量均值、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>
+和
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>。另由
+Gamma
+尾概率上的线性插值独立构造拟合分布，对每个观察值分段积分其两侧的平方误差。增益导数为两条生存曲线之差的两倍，区间内在
+Gamma
+尾概率坐标上为仿射函数。脚本在该坐标内求全部符号变化的根并积分至各根、端点及正无穷，以核对解析极值。导数在某段恒为零时，端点足够。</p>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr>
+<th>公开入口人造样本</th>
+<th style="text-align: right;">形状
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math></th>
+<th style="text-align: right;">正概率
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math></th>
+<th style="text-align: right;">全域最小归一化增益</th>
+<th style="text-align: right;">允许的最低值
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>ρ</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">-\rho B</annotation></semantics></math></th>
+<th style="text-align: right;">收缩前目标差上界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>八组，时长幂次 0.75</td>
+<td style="text-align: right;">0.24191</td>
+<td style="text-align: right;">0.79167</td>
+<td style="text-align: right;">−0.014266</td>
+<td style="text-align: right;">−0.016036</td>
+<td style="text-align: right;">7.43×10⁻¹⁰</td>
+</tr>
+<tr>
+<td>四个历史年份，近期增权</td>
+<td style="text-align: right;">0.13316</td>
+<td style="text-align: right;">0.79902</td>
+<td style="text-align: right;">−0.011277</td>
+<td style="text-align: right;">−0.016154</td>
+<td style="text-align: right;">5.97×10⁻¹⁰</td>
+</tr>
+<tr>
+<td>形状下端</td>
+<td style="text-align: right;">0.03</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">−0.059308</td>
+<td style="text-align: right;">−0.059661</td>
+<td style="text-align: right;">2.07×10⁻⁹</td>
+</tr>
+<tr>
+<td>形状上端</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">−0.003388</td>
+<td style="text-align: right;">−0.016842</td>
+<td style="text-align: right;">1.28×10⁻¹⁵</td>
+</tr>
+<tr>
+<td>90 个零与 5 个正值</td>
+<td style="text-align: right;">0.43665</td>
+<td style="text-align: right;">0.05263</td>
+<td style="text-align: right;">−0.000038</td>
+<td style="text-align: right;">−0.000349</td>
+<td style="text-align: right;">8.16×10⁻¹⁰</td>
+</tr>
+<tr>
+<td>仅 2 个正值</td>
+<td style="text-align: right;">0.17445</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">−0.001311</td>
+<td style="text-align: right;">按规则保留原核</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>6 组共 42 个观察值，归一化 CRPS 及其差的最大绝对误差为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.76</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>14</mn></mrow></msup></mrow><annotation encoding="application/x-tex">3.76\times10^{-14}</annotation></semantics></math>
+以内，独立积分的最小和最大增益与 <code>transport_crps</code>
+的界相差不超过
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.01</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>10</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1.01\times10^{-10}</annotation></semantics></math>，包含接口主动加的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>10</mn></mrow></msup><annotation encoding="application/x-tex">10^{-10}</annotation></semantics></math>
+余量。</li>
+<li>另用 6 组固定参数检查内部求解器，包含
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.01</mn></mrow><annotation encoding="application/x-tex">p=0.01</annotation></semantics></math>、形状上下端、权重触及下界附近和预算缩至
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>5</mn></mrow></msup><annotation encoding="application/x-tex">10^{-5}</annotation></semantics></math>
+的情形。合计 11 个实际求解问题中，等式或重构的最大误差小于
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>16</mn></mrow></msup></mrow><annotation encoding="application/x-tex">6\times10^{-16}</annotation></semantics></math>，所有不等式余量非负。独立乘子对应的驻点残差无穷范数最大约
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.15</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>6</mn></mrow></msup></mrow><annotation encoding="application/x-tex">3.15\times10^{-6}</annotation></semantics></math>，互补项最大约
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.60</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>8</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1.60\times10^{-8}</annotation></semantics></math>，目标绝对差上界最大约
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.60</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>8</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1.60\times10^{-8}</annotation></semantics></math>。</li>
+<li>数值结果来自双精度运算。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>0.03</mn></mrow><annotation encoding="application/x-tex">k=0.03</annotation></semantics></math>
+时
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>
+的数值最小特征值可约为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2.4</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>14</mn></mrow></msup></mrow><annotation encoding="application/x-tex">-2.4\times10^{-14}</annotation></semantics></math>，正则化后的消元矩阵在全部示例中均能作
+Cholesky
+分解。上述数值没有经过严格区间算术外包，不能推广为所有输入下的求解误差上限。脚本的回归阈值对目标差取
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>7</mn></mrow></msup><annotation encoding="application/x-tex">10^{-7}</annotation></semantics></math>、驻点残差取
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>4</mn></mrow></msup><annotation encoding="application/x-tex">10^{-4}</annotation></semantics></math>，为平台误差留出余量。</li>
+</ul>
+<h2 id="单指数反例">4. 单指数反例</h2>
+<p>固定
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mi>p</mi><mo>=</mo><mi>r</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k=p=r=1</annotation></semantics></math>，标准化训练距离均为
+1，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>4</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\lambda=10^{-4}</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mn>0.08</mn></mrow><annotation encoding="application/x-tex">B=0.08</annotation></semantics></math>。直接调用内部求解器并考察收缩前的可行权重，以分离核形状的作用。单位均值单指数的解析
+CRPS 为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>−</mo><mn>1.5</mn><mo>+</mo><mn>2</mn><msup><mi>e</mi><mrow><mi>−</mi><mi>y</mi></mrow></msup></mrow><annotation encoding="application/x-tex">y-1.5+2e^{-y}</annotation></semantics></math>。脚本核对该闭式值后得到下表。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">未来距离</th>
+<th style="text-align: right;">单指数 CRPS</th>
+<th style="text-align: right;">新核 CRPS</th>
+<th style="text-align: right;">单指数减新核</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.500000</td>
+<td style="text-align: right;">0.580000</td>
+<td style="text-align: right;">−0.080000</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.235759</td>
+<td style="text-align: right;">0.107483</td>
+<td style="text-align: right;">+0.128276</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.770671</td>
+<td style="text-align: right;">0.846766</td>
+<td style="text-align: right;">−0.076095</td>
+</tr>
+</tbody>
+</table>
+<p>当未来距离集中在训练峰值附近，新核受益。若未来样本改由零值或峰外观测主导，排序可以反转。更一般地，若真实分布恰为参照
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mi>b</mi></msub><annotation encoding="application/x-tex">F_b</annotation></semantics></math>，将
+CRPS 定义取期望并配方可得
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mi>b</mi></msub><mo stretchy="false" form="prefix">[</mo><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">R</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">S</mi></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>F</mi><mi>w</mi></msub><mo>,</mo><mi>Y</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">R</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">S</mi></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>F</mi><mi>b</mi></msub><mo>,</mo><mi>Y</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mo>∫</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>F</mi><mi>w</mi></msub><mo>−</mo><msub><mi>F</mi><mi>b</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">E_b[\mathrm{CRPS}(F_w,Y)-\mathrm{CRPS}(F_b,Y)]=\int(F_w-F_b)^2\,dx</annotation></semantics></math>。只要两分布不同，该量严格为正。因而对所有真实分布一律优于单指数在数学上不可能。</p>
+<p>同一反例取
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><msup><mn>10</mn><mn>17</mn></msup></mrow><annotation encoding="application/x-tex">y=10^{17}</annotation></semantics></math>，两个大总分直接相减在本机得到
+0，而接口给出的解析 <code>gain</code> 约为 −0.08。比较配对分差时应直接用
+<code>transport_crps(...)$gain</code>，避免大数相减丢失有效数字。</p>
+</body>
+</html>

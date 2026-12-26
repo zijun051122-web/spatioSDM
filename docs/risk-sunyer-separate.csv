@@ -1,0 +1,9 @@
+"panel","dataset","mode","model","gain","vs_gamma"
+"fresh","Sunyer2013","group","exponential",0.01349374494231,0.00433188643161429
+"fresh","Sunyer2013","group","fixed",0.00147961090994932,0.0162461765404708
+"fresh","Sunyer2013","group","gamma",0.0177018850877528,0
+"fresh","Sunyer2013","group","local",0.00168084664304328,0.0160638016914844
+"fresh","Sunyer2013","group","lognormal",-0.0016799066899485,0.019443313128431
+"fresh","Sunyer2013","group","stabilized",0.00128323765644665,0.0164861601112961
+"fresh","Sunyer2013","group","static",0,0.0177018850877528
+"fresh","Sunyer2013","group","transport",0,0.0177018850877528

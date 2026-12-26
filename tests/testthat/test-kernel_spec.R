@@ -163,4 +163,75 @@ test_that("multi_year_kernel validates its inputs", {
   expect_error(multi_year_kernel(s, 0), ">= 1")
   expect_error(multi_year_kernel(list(), 10), "spec")
   expect_error(multi_year_kernel(s, 10, method = "bogus"), "method")
+  for (bad in list(NA_real_, Inf, c(1, 2), numeric())) {
+    expect_error(dispersal_kernel_spec("gamma", 10, shape = bad), "shape")
+    expect_error(dispersal_kernel_spec("weibull", 10, shape = bad), "shape")
+    expect_error(dispersal_kernel_spec("log-normal", 10, sigma = bad), "sigma")
+  }
+  for (p in c(0, 1, NA, Inf)) {
+    expect_error(multi_year_kernel(s, 2, "fft", tail_probability = p), "tail_probability")
+  }
+  for (g in c(1, 1.5, NA, Inf, 2^32)) {
+    expect_error(multi_year_kernel(s, 2, "fft", grid_points = g), "grid_points")
+  }
+})
+
+test_that("single years, Weibull shape one and rare Gamma tails use exact laws", {
+  u <- multi_year_kernel(dispersal_kernel_spec("exponential", 1), 1)
+  expect_identical(u$quantile(0.5), log(2))
+  expect_identical(u$survival_fn(log(2)), 0.5)
+  expect_equal(c(u$shape, u$rate), c(1, 1))
+  l <- dispersal_kernel_spec("log-normal", 10, sigma = 2)
+  w <- dispersal_kernel_spec("weibull", 10, shape = 0.4)
+  d <- c(NA, 0, exp(log(10) - 2), 1000, Inf)
+  a <- multi_year_kernel(l, 1)
+  expect_equal(a$method, "exact")
+  expect_equal(a$quantile(0.5), d[3])
+  expect_equal(a$survival_fn(d), plnorm(d, log(10) - 2, 2, lower.tail = FALSE))
+  expect_equal(kernel_survival(d, w, 1), pweibull(d, 0.4, 10 / gamma(3.5), lower.tail = FALSE))
+  e <- multi_year_kernel(dispersal_kernel_spec("weibull", 10, shape = 1), 5)
+  expect_equal(e$method, "exact")
+  ref <- pgamma(d, 5, rate = 0.1, lower.tail = FALSE)
+  expect_equal(e$survival_bounds(d), cbind(lower = ref, upper = ref))
+  expect_equal(e$quantile(1e-20), qgamma(1e-20, 5, rate = 0.1, lower.tail = FALSE))
+})
+
+test_that("FFT truncation and rounding bounds bracket the exact Gamma survival", {
+  s <- dispersal_kernel_spec("gamma", 1, shape = 2)
+  d <- c(seq(0, 12, by = 0.01), Inf)
+  truth <- pgamma(d, shape = 8, rate = 2, lower.tail = FALSE)
+  widths <- sapply(c(128, 2048), function(g) {
+    k <- multi_year_kernel(s, 4, method = "fft", grid_points = g)
+    b <- k$survival_bounds(d)
+    expect_true(all(b[, "lower"] <= truth + 1e-12))
+    expect_true(all(b[, "upper"] >= truth - 1e-12))
+    expect_true(all(is.na(k$survival_bounds(NA_real_))))
+    expect_equal(k$survival_fn(k$x), k$survival, tolerance = 1e-12)
+    max(b[, "upper"] - b[, "lower"])
+  })
+  expect_lt(widths[2], widths[1] / 5)
+})
+
+test_that("heavy-tail FFT is bounded, invertible and scales with the annual mean", {
+  coarse <- function(r) multi_year_kernel(
+    dispersal_kernel_spec("log-normal", r, sigma = 2), 2, grid_points = 1024)
+  expect_warning(k <- coarse(1), "one FFT bin")
+  expect_warning(scaled <- coarse(3), "one FFT bin")
+  p <- c(1e-10, 0.01, 0.1, 0.5, 0.9, 0.99)
+  q <- k$quantile(p)
+  expect_equal(k$survival_fn(q), p, tolerance = 1e-12)
+  expect_equal(scaled$quantile(p), 3 * q, tolerance = 1e-10)
+  expect_equal(k$quantile(c(1, 0, NA)), c(0, Inf, NA))
+  d <- c(0.01, 0.1, 0.25, 0.5, 1, 2, 10)
+  truth <- vapply(d, function(z) {
+    1 - integrate(function(x) dlnorm(x, -2, 2) * plnorm(z - x, -2, 2),
+                  0, z, rel.tol = 1e-9)$value
+  }, numeric(1))
+  b <- k$survival_bounds(d)
+  expect_true(all(b[, "lower"] <= truth & truth <= b[, "upper"]))
+  est <- k$survival_fn(d)
+  expect_true(all(b[, "lower"] <= est & est <= b[, "upper"]))
+  expect_true(all(diff(est) <= 0))
+  expect_true(all(est >= 1 - plnorm(d, -2, 2)^2 - 1e-12))
+  expect_true(all(est <= 1 - plnorm(d / 2, -2, 2)^2 + 1e-12))
 })

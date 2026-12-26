@@ -5,18 +5,18 @@
 \title{构造生态标准化的扩散核规格}
 \usage{
 dispersal_kernel_spec(
-  kernel = c("exponential", "gamma", "weibull", "log-normal"),
+  kernel = c("exponential", "gamma", "weibull", "log-normal", "shared-rate"),
   annual_mean,
   shape = NULL,
   sigma = NULL
 )
 }
 \arguments{
-\item{kernel}{字符串。\code{"exponential"} / \code{"gamma"} / \code{"weibull"} / \code{"log-normal"}。}
+\item{kernel}{字符串。\code{"exponential"} / \code{"gamma"} / \code{"weibull"} / \code{"log-normal"} / \code{"shared-rate"}。}
 
 \item{annual_mean}{数值。年均扩散距离 \code{E[D_annual]}（km/年），正值。这是\strong{生态}参数。}
 
-\item{shape}{数值。\code{gamma} / \code{weibull} 的形状参数（\strong{生态}用尾部控制；正值）。}
+\item{shape}{数值。\code{gamma} / \code{weibull} 要求正值。\code{shared-rate} 要求大于 1，至多为 2 时方差无穷。}
 
 \item{sigma}{数值。\code{log-normal} 的对数尺度标准差（正值）。}
 }
@@ -32,6 +32,8 @@ dispersal_kernel_spec(
 \details{
 参数化（记 \code{annual_mean} 为 \eqn{r}）：
 \itemize{
+\item \code{shared-rate} 在每个窗口内共享随机逆速率。见 \code{\link{mixed_reach}}。
+各投影步分别使用该步的边际核，跨步不更新潜在速率的后验分布。
 \item \code{exponential}：\eqn{D \sim Exp(\mathrm{rate} = 1/r)}，均值 = r，CV = 1。
 \item \code{gamma}：\eqn{D \sim \Gamma(k,\ \mathrm{rate}=k/r)}，均值 = r，CV = \eqn{1/\sqrt{k}}；
 \code{shape}（即 k）控制尾部（越小尾越重）。\strong{必须指定 \code{shape}}。

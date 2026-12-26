@@ -20,7 +20,8 @@ dispersal_diagnostics(
 }
 \arguments{
 \item{current}{当前时间已占据（或可达）区域的 SpatRaster（值 > 0 即占据），或
-SpatVector / 2 列坐标矩阵。会与 \code{future} 对齐到同一网格。}
+SpatVector / 2 列坐标矩阵。会与 \code{future} 对齐到同一网格。原始栅格中仅正值作源，
+缺测按无源处理。若要排除这些位置，应在未来适宜度中也将其屏蔽。}
 
 \item{future}{下一时间点\strong{连续}栖息地适宜度的 SpatRaster（单层或首层）。}
 
@@ -29,8 +30,8 @@ SpatVector / 2 列坐标矩阵。会与 \code{future} 对齐到同一网格。}
 
 \item{elapsed_years}{数值。从 \code{current} 到 \code{future} 的间隔年数（>= 1）。}
 
-\item{kernel}{字符串。\code{"exponential"} / \code{"gamma"} / \code{"weibull"} / \code{"log-normal"}。
-非 exponential 核需相应给出 \code{shape}（gamma/weibull）或 \code{sigma}（log-normal）。}
+\item{kernel}{字符串。\code{"exponential"} / \code{"gamma"} / \code{"weibull"} / \code{"log-normal"} / \code{"shared-rate"}。
+非 exponential 核需相应给出 \code{shape}（gamma/weibull/shared-rate）或 \code{sigma}（log-normal）。}
 
 \item{suitability_threshold}{数值。把 \code{future} 二值化的阈值：\code{future >= 该值}
 视为适生。默认 0.5。}
@@ -45,7 +46,7 @@ SpatVector / 2 列坐标矩阵。会与 \code{future} 对齐到同一网格。}
 \item{spec}{可选的 \code{\link[=dispersal_kernel_spec]{dispersal_kernel_spec()}} 对象。给定后忽略 \code{rate}/\code{kernel}/\code{shape}/\code{sigma}。}
 
 \item{shape, sigma}{传给 \code{\link[=dispersal_kernel_spec]{dispersal_kernel_spec()}} 的尾部形状参数
-（gamma/weibull 用 \code{shape}，log-normal 用 \code{sigma}）。}
+（gamma/weibull/shared-rate 用 \code{shape}，log-normal 用 \code{sigma}）。}
 }
 \value{
 一个列表，含：
@@ -58,7 +59,10 @@ SpatVector / 2 列坐标矩阵。会与 \code{future} 对齐到同一网格。}
 \code{min/q25/median/q75/q90/q95/max}。
 \item \code{fraction_reachable}：默认 \code{p10/p50/p90}，即 \code{P_i >= p} 的候选占比。
 \item \code{saturation_index_q95} = \code{d50 / Q95(d)}；\code{saturation_index_max} = \code{d50 / max(d)}。
-\item \code{binary_saturation}：\code{F50 == 1} 时为 \code{TRUE}（二值结果不再随 rate 变化）。
+\item \code{binary_saturation}：\code{F50 == 1} 时为 \code{TRUE}（固定其他条件，继续增大年率不改变二值结果）。
+\item \code{fraction_reachable_bounds}：各概率阈值的可达比例上下界和数值上尚未判定的
+候选数 \code{unresolved}。解析法两界相同。FFT 界只涵盖截断与离散化误差，参见
+\code{\link{multi_year_kernel}}。没有源时距离为无穷，可达概率为零。没有候选时比例为 NA。
 \item \code{classification}：基于 \code{F50} 的标签（\code{classify = TRUE} 时）。
 \item \code{candidate_distances_km}：候选距离向量。
 \item \code{candidate_reach_probabilities}：逐候选到达概率向量。
@@ -77,7 +81,7 @@ SpatVector / 2 列坐标矩阵。会与 \code{future} 对齐到同一网格。}
 并区分 \strong{binary saturation}（二值结果不再变化）与 \strong{probability saturation}
 （二值相同但概率面仍有差异）。
 
-支持 exponential / gamma / weibull / log-normal 四个核（通过
+支持 exponential / gamma / weibull / log-normal / shared-rate（通过
 \code{\link[=dispersal_kernel_spec]{dispersal_kernel_spec()}} 与 \code{\link[=kernel_survival]{kernel_survival()}} 统一查询）。\code{kernel = "exponential"}
 时与 megaSDM 官方多年 Gamma 累计严格一致。
 }

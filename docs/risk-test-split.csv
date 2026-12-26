@@ -1,0 +1,299 @@
+"dataset","series","group","set","n"
+"Sunyer2013","ilex_Control","10","test",2
+"Sunyer2013","ilex_Genet","10","test",2
+"Sunyer2013","ilex_Rodent","10","test",2
+"Sunyer2013","pubescens_Control","10","test",2
+"Sunyer2013","pubescens_Genet","10","test",3
+"Sunyer2013","pubescens_Rodent","10","test",3
+"Galvez2022","ocelote.high","11","test",16
+"Sunyer2013","ilex_Control","12","test",2
+"Sunyer2013","pubescens_Control","12","test",3
+"Sunyer2013","pubescens_Genet","12","test",1
+"Sunyer2013","ilex_Control","14","test",3
+"Sunyer2013","ilex_Genet","14","test",2
+"Sunyer2013","ilex_Rodent","14","test",3
+"Sunyer2013","pubescens_Control","14","test",1
+"Sunyer2013","pubescens_Genet","14","test",2
+"Sunyer2013","pubescens_Rodent","14","test",3
+"Galvez2022","ocelote.high","15","test",5
+"Sunyer2013","ilex_Control","16","test",3
+"Sunyer2013","ilex_Genet","16","test",3
+"Sunyer2013","ilex_Rodent","16","test",3
+"Galvez2022","ocelote.low","16","test",14
+"Sunyer2013","pubescens_Control","16","test",3
+"Sunyer2013","pubescens_Genet","16","test",3
+"Sunyer2013","pubescens_Rodent","16","test",3
+"Sunyer2013","ilex_Genet","18","test",3
+"Sunyer2013","ilex_Rodent","18","test",2
+"Galvez2022","ocelote.low","18","test",4
+"Sunyer2013","pubescens_Genet","18","test",1
+"Sunyer2013","pubescens_Rodent","18","test",3
+"borneo_butterflies","fruit_feeding_butterflies","2","test",89
+"Sunyer2013","ilex_Control","2","test",3
+"Sunyer2013","ilex_Genet","2","test",1
+"Sunyer2013","ilex_Rodent","2","test",3
+"Sunyer2013","pubescens_Control","2","test",3
+"Sunyer2013","pubescens_Rodent","2","test",3
+"Galvez2022","ocelote.low","20","test",10
+"fowlers_toad","Anaxyrus fowleri","2003","test",14
+"fowlers_toad","Anaxyrus fowleri","2005","test",15
+"fowlers_toad","Anaxyrus fowleri","2007","test",12
+"gunnison_sage_grouse","Centrocercus minimus","2007","test",5
+"fowlers_toad","Anaxyrus fowleri","2009","test",11
+"gunnison_sage_grouse","Centrocercus minimus","2009","test",8
+"fowlers_toad","Anaxyrus fowleri","2011","test",5
+"saltmarsh_sparrow","Ammodramus caudacutus","2012","test",23
+"whimbrel","Numenius phaeopus","2012","test",2
+"fowlers_toad","Anaxyrus fowleri","2013","test",24
+"saltmarsh_sparrow","Ammodramus caudacutus","2014","test",17
+"whimbrel","Numenius phaeopus","2014","test",4
+"fowlers_toad","Anaxyrus fowleri","2015","test",81
+"fowlers_toad","Anaxyrus fowleri","2017","test",62
+"fowlers_toad","Anaxyrus fowleri","2019","test",52
+"fowlers_toad","Anaxyrus fowleri","2021","test",46
+"houbara_bustard","Chlamydotis undulata","2022","test",3
+"Sunyer2013","ilex_Rodent","3","test",1
+"Sunyer2013","pubescens_Rodent","3","test",1
+"borneo_butterflies","fruit_feeding_butterflies","4","test",127
+"Galvez2022","ocelote.high","4","test",7
+"Sunyer2013","ilex_Control","5","test",3
+"Sunyer2013","ilex_Genet","5","test",3
+"Sunyer2013","ilex_Rodent","5","test",3
+"Sunyer2013","pubescens_Control","5","test",3
+"Sunyer2013","pubescens_Genet","5","test",3
+"Sunyer2013","pubescens_Rodent","5","test",2
+"Sunyer2013","ilex_Control","7","test",3
+"Sunyer2013","ilex_Genet","7","test",3
+"Sunyer2013","ilex_Rodent","7","test",3
+"Galvez2022","ocelote.low","7","test",12
+"Sunyer2013","pubescens_Control","7","test",3
+"Sunyer2013","pubescens_Genet","7","test",2
+"Sunyer2013","pubescens_Rodent","7","test",3
+"Sunyer2013","ilex_Control","9","test",2
+"Sunyer2013","ilex_Genet","9","test",2
+"Sunyer2013","ilex_Rodent","9","test",3
+"Galvez2022","ocelote.low","9","test",11
+"lance_tailed_manakin","Chiroxiphia lanceolata","code_12","test",10
+"lance_tailed_manakin","Chiroxiphia lanceolata","code_14","test",8
+"lance_tailed_manakin","Chiroxiphia lanceolata","code_17","test",7
+"lance_tailed_manakin","Chiroxiphia lanceolata","code_3","test",19
+"lance_tailed_manakin","Chiroxiphia lanceolata","code_5","test",10
+"lance_tailed_manakin","Chiroxiphia lanceolata","code_8","test",8
+"blue_tit","Dmuro","Dmuro_1994","test",10
+"blue_tit","Dmuro","Dmuro_1996","test",9
+"blue_tit","Dmuro","Dmuro_1998","test",11
+"blue_tit","Dmuro","Dmuro_2000","test",23
+"blue_tit","Dmuro","Dmuro_2002","test",31
+"blue_tit","Dmuro","Dmuro_2004","test",17
+"blue_tit","Dmuro","Dmuro_2006","test",17
+"blue_tit","Dmuro","Dmuro_2008","test",20
+"blue_tit","Dmuro","Dmuro_2010","test",18
+"blue_tit","Dmuro","Dmuro_2012","test",11
+"blue_tit","Dmuro","Dmuro_2014","test",25
+"blue_tit","Dmuro","Dmuro_2016","test",29
+"blue_tit","Dmuro","Dmuro_2018","test",34
+"blue_tit","Dmuro","Dmuro_2020","test",27
+"blue_tit","Dmuro","Dmuro_2022","test",21
+"blue_tit","Emuro","Emuro_1999","test",3
+"blue_tit","Emuro","Emuro_2001","test",16
+"blue_tit","Emuro","Emuro_2003","test",7
+"blue_tit","Emuro","Emuro_2005","test",13
+"blue_tit","Emuro","Emuro_2007","test",6
+"blue_tit","Emuro","Emuro_2009","test",15
+"blue_tit","Emuro","Emuro_2011","test",27
+"blue_tit","Emuro","Emuro_2013","test",17
+"blue_tit","Emuro","Emuro_2015","test",11
+"blue_tit","Emuro","Emuro_2017","test",16
+"blue_tit","Emuro","Emuro_2019","test",16
+"blue_tit","Emuro","Emuro_2021","test",15
+"blue_tit","Epirio","Epirio_1980","test",4
+"blue_tit","Epirio","Epirio_1982","test",4
+"blue_tit","Epirio","Epirio_1984","test",6
+"blue_tit","Epirio","Epirio_1986","test",20
+"blue_tit","Epirio","Epirio_1988","test",12
+"blue_tit","Epirio","Epirio_1990","test",16
+"blue_tit","Epirio","Epirio_1992","test",16
+"blue_tit","Epirio","Epirio_1994","test",13
+"blue_tit","Epirio","Epirio_1996","test",11
+"blue_tit","Epirio","Epirio_1998","test",10
+"blue_tit","Epirio","Epirio_2000","test",15
+"blue_tit","Epirio","Epirio_2002","test",19
+"blue_tit","Epirio","Epirio_2004","test",17
+"blue_tit","Epirio","Epirio_2006","test",15
+"blue_tit","Epirio","Epirio_2008","test",5
+"blue_tit","Epirio","Epirio_2010","test",18
+"blue_tit","Epirio","Epirio_2012","test",9
+"blue_tit","Epirio","Epirio_2014","test",16
+"blue_tit","Epirio","Epirio_2016","test",18
+"blue_tit","Epirio","Epirio_2018","test",7
+"blue_tit","Epirio","Epirio_2020","test",13
+"blue_tit","Epirio","Epirio_2022","test",6
+"Lenda2018","sloping","f2","test",90
+"Lenda2018","flat","f5","test",91
+"blue_tit","Rouviere","Rouviere_1992","test",10
+"blue_tit","Rouviere","Rouviere_1994","test",12
+"blue_tit","Rouviere","Rouviere_1996","test",50
+"blue_tit","Rouviere","Rouviere_1998","test",36
+"blue_tit","Rouviere","Rouviere_2000","test",48
+"blue_tit","Rouviere","Rouviere_2002","test",39
+"blue_tit","Rouviere","Rouviere_2004","test",58
+"blue_tit","Rouviere","Rouviere_2006","test",60
+"blue_tit","Rouviere","Rouviere_2008","test",41
+"blue_tit","Rouviere","Rouviere_2010","test",74
+"blue_tit","Rouviere","Rouviere_2012","test",17
+"blue_tit","Rouviere","Rouviere_2014","test",44
+"blue_tit","Rouviere","Rouviere_2016","test",18
+"blue_tit","Rouviere","Rouviere_2018","test",55
+"blue_tit","Rouviere","Rouviere_2020","test",56
+"blue_tit","Rouviere","Rouviere_2022","test",51
+"borneo_butterflies","fruit_feeding_butterflies","1","train",82
+"Sunyer2013","ilex_Control","1","train",3
+"Sunyer2013","ilex_Genet","1","train",3
+"Sunyer2013","ilex_Rodent","1","train",3
+"Galvez2022","ocelote.high","1","train",18
+"Sunyer2013","pubescens_Control","1","train",3
+"Sunyer2013","pubescens_Genet","1","train",3
+"Sunyer2013","pubescens_Rodent","1","train",3
+"Galvez2022","ocelote.low","10","train",13
+"Sunyer2013","ilex_Genet","11","train",1
+"Sunyer2013","ilex_Rodent","11","train",1
+"Sunyer2013","pubescens_Genet","11","train",1
+"Sunyer2013","pubescens_Rodent","11","train",2
+"Sunyer2013","pubescens_Genet","13","train",1
+"Galvez2022","ocelote.high","14","train",1
+"Sunyer2013","ilex_Control","15","train",3
+"Sunyer2013","ilex_Genet","15","train",3
+"Sunyer2013","ilex_Rodent","15","train",2
+"Sunyer2013","pubescens_Control","15","train",2
+"Sunyer2013","pubescens_Genet","15","train",1
+"Sunyer2013","pubescens_Rodent","15","train",3
+"Sunyer2013","ilex_Control","17","train",2
+"Sunyer2013","ilex_Genet","17","train",1
+"Sunyer2013","ilex_Rodent","17","train",3
+"Galvez2022","ocelote.low","17","train",9
+"Sunyer2013","pubescens_Control","17","train",1
+"Sunyer2013","pubescens_Rodent","17","train",2
+"Sunyer2013","ilex_Control","19","train",3
+"Sunyer2013","ilex_Genet","19","train",3
+"Sunyer2013","ilex_Rodent","19","train",3
+"Galvez2022","ocelote.low","19","train",14
+"Sunyer2013","pubescens_Control","19","train",3
+"Sunyer2013","pubescens_Genet","19","train",3
+"Sunyer2013","pubescens_Rodent","19","train",2
+"Galvez2022","ocelote.high","2","train",1
+"Sunyer2013","ilex_Control","20","train",1
+"Sunyer2013","ilex_Genet","20","train",2
+"Sunyer2013","ilex_Rodent","20","train",3
+"Sunyer2013","pubescens_Genet","20","train",1
+"fowlers_toad","Anaxyrus fowleri","2002","train",68
+"fowlers_toad","Anaxyrus fowleri","2004","train",40
+"fowlers_toad","Anaxyrus fowleri","2006","train",2
+"gunnison_sage_grouse","Centrocercus minimus","2006","train",4
+"fowlers_toad","Anaxyrus fowleri","2008","train",7
+"gunnison_sage_grouse","Centrocercus minimus","2008","train",9
+"fowlers_toad","Anaxyrus fowleri","2010","train",10
+"gunnison_sage_grouse","Centrocercus minimus","2010","train",10
+"saltmarsh_sparrow","Ammodramus caudacutus","2011","train",20
+"whimbrel","Numenius phaeopus","2011","train",2
+"fowlers_toad","Anaxyrus fowleri","2012","train",83
+"saltmarsh_sparrow","Ammodramus caudacutus","2013","train",25
+"whimbrel","Numenius phaeopus","2013","train",12
+"fowlers_toad","Anaxyrus fowleri","2014","train",45
+"saltmarsh_sparrow","Ammodramus caudacutus","2015","train",15
+"fowlers_toad","Anaxyrus fowleri","2016","train",59
+"fowlers_toad","Anaxyrus fowleri","2018","train",7
+"fowlers_toad","Anaxyrus fowleri","2020","train",70
+"houbara_bustard","Chlamydotis undulata","2021","train",12
+"borneo_butterflies","fruit_feeding_butterflies","3","train",229
+"Sunyer2013","ilex_Control","4","train",2
+"Sunyer2013","ilex_Genet","4","train",2
+"Sunyer2013","ilex_Rodent","4","train",3
+"Sunyer2013","pubescens_Control","4","train",3
+"Sunyer2013","pubescens_Genet","4","train",2
+"Sunyer2013","pubescens_Rodent","4","train",1
+"Galvez2022","ocelote.high","5","train",2
+"Sunyer2013","ilex_Control","6","train",3
+"Sunyer2013","ilex_Genet","6","train",1
+"Galvez2022","ocelote.low","6","train",11
+"Sunyer2013","pubescens_Control","6","train",2
+"Sunyer2013","ilex_Rodent","8","train",1
+"Galvez2022","ocelote.low","8","train",3
+"Sunyer2013","pubescens_Control","8","train",1
+"Sunyer2013","pubescens_Rodent","8","train",1
+"lance_tailed_manakin","Chiroxiphia lanceolata","code_10","train",13
+"lance_tailed_manakin","Chiroxiphia lanceolata","code_13","train",6
+"lance_tailed_manakin","Chiroxiphia lanceolata","code_16","train",14
+"lance_tailed_manakin","Chiroxiphia lanceolata","code_18","train",9
+"lance_tailed_manakin","Chiroxiphia lanceolata","code_4","train",19
+"lance_tailed_manakin","Chiroxiphia lanceolata","code_6","train",1
+"lance_tailed_manakin","Chiroxiphia lanceolata","code_9","train",14
+"blue_tit","Dmuro","Dmuro_1993","train",2
+"blue_tit","Dmuro","Dmuro_1995","train",8
+"blue_tit","Dmuro","Dmuro_1997","train",4
+"blue_tit","Dmuro","Dmuro_1999","train",6
+"blue_tit","Dmuro","Dmuro_2001","train",17
+"blue_tit","Dmuro","Dmuro_2003","train",28
+"blue_tit","Dmuro","Dmuro_2005","train",28
+"blue_tit","Dmuro","Dmuro_2007","train",15
+"blue_tit","Dmuro","Dmuro_2009","train",30
+"blue_tit","Dmuro","Dmuro_2011","train",32
+"blue_tit","Dmuro","Dmuro_2013","train",15
+"blue_tit","Dmuro","Dmuro_2015","train",21
+"blue_tit","Dmuro","Dmuro_2017","train",23
+"blue_tit","Dmuro","Dmuro_2019","train",28
+"blue_tit","Dmuro","Dmuro_2021","train",24
+"blue_tit","Emuro","Emuro_1998","train",3
+"blue_tit","Emuro","Emuro_2000","train",5
+"blue_tit","Emuro","Emuro_2002","train",6
+"blue_tit","Emuro","Emuro_2004","train",12
+"blue_tit","Emuro","Emuro_2006","train",8
+"blue_tit","Emuro","Emuro_2008","train",4
+"blue_tit","Emuro","Emuro_2010","train",19
+"blue_tit","Emuro","Emuro_2012","train",12
+"blue_tit","Emuro","Emuro_2014","train",21
+"blue_tit","Emuro","Emuro_2016","train",21
+"blue_tit","Emuro","Emuro_2018","train",14
+"blue_tit","Emuro","Emuro_2020","train",11
+"blue_tit","Emuro","Emuro_2022","train",10
+"blue_tit","Epirio","Epirio_1976","train",2
+"blue_tit","Epirio","Epirio_1981","train",2
+"blue_tit","Epirio","Epirio_1983","train",3
+"blue_tit","Epirio","Epirio_1985","train",5
+"blue_tit","Epirio","Epirio_1987","train",16
+"blue_tit","Epirio","Epirio_1989","train",7
+"blue_tit","Epirio","Epirio_1991","train",20
+"blue_tit","Epirio","Epirio_1993","train",12
+"blue_tit","Epirio","Epirio_1995","train",19
+"blue_tit","Epirio","Epirio_1997","train",1
+"blue_tit","Epirio","Epirio_1999","train",14
+"blue_tit","Epirio","Epirio_2001","train",6
+"blue_tit","Epirio","Epirio_2003","train",3
+"blue_tit","Epirio","Epirio_2005","train",24
+"blue_tit","Epirio","Epirio_2007","train",32
+"blue_tit","Epirio","Epirio_2009","train",14
+"blue_tit","Epirio","Epirio_2011","train",17
+"blue_tit","Epirio","Epirio_2013","train",26
+"blue_tit","Epirio","Epirio_2015","train",28
+"blue_tit","Epirio","Epirio_2017","train",18
+"blue_tit","Epirio","Epirio_2019","train",27
+"blue_tit","Epirio","Epirio_2021","train",21
+"Lenda2018","sloping","f1","train",87
+"Lenda2018","sloping","f3","train",95
+"Lenda2018","flat","f4","train",88
+"Lenda2018","flat","f6","train",79
+"blue_tit","Rouviere","Rouviere_1991","train",14
+"blue_tit","Rouviere","Rouviere_1993","train",24
+"blue_tit","Rouviere","Rouviere_1995","train",24
+"blue_tit","Rouviere","Rouviere_1997","train",40
+"blue_tit","Rouviere","Rouviere_1999","train",49
+"blue_tit","Rouviere","Rouviere_2001","train",19
+"blue_tit","Rouviere","Rouviere_2003","train",57
+"blue_tit","Rouviere","Rouviere_2005","train",35
+"blue_tit","Rouviere","Rouviere_2007","train",67
+"blue_tit","Rouviere","Rouviere_2009","train",27
+"blue_tit","Rouviere","Rouviere_2011","train",54
+"blue_tit","Rouviere","Rouviere_2013","train",56
+"blue_tit","Rouviere","Rouviere_2015","train",16
+"blue_tit","Rouviere","Rouviere_2017","train",20
+"blue_tit","Rouviere","Rouviere_2019","train",24
+"blue_tit","Rouviere","Rouviere_2021","train",44

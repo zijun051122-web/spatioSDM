@@ -10,6 +10,27 @@
 #   * 只处理 rate 不确定性（不含 kernel / shape / 气候 / 算法不确定性）；
 #   * 流式累加，不保存 N 张栅格。
 
+.rate_scalar <- function(x) {
+  is.numeric(x) && is.null(dim(x)) && length(x) == 1L && is.finite(x)
+}
+
+.rate_draw_count <- function(n, name) {
+  if (!.rate_scalar(n) || n < 1 || n != floor(n) || n > .Machine$integer.max) {
+    stop("`", name, "` must be a positive integer within R's integer range.")
+  }
+}
+
+# 在对数上尾上归一化，避免截断点位于远右尾时 1 - pnorm(...) 舍入为零。
+.trunc_log_survival <- function(x, m, s) {
+  stats::pnorm(pmax(x, 0), m, s, lower.tail = FALSE, log.p = TRUE) -
+    stats::pnorm(0, m, s, lower.tail = FALSE, log.p = TRUE)
+}
+
+.trunc_rate_quantile <- function(p, m, s) {
+  log_tail <- stats::pnorm(0, m, s, lower.tail = FALSE, log.p = TRUE)
+  stats::qnorm(log_tail + log1p(-p), m, s, lower.tail = FALSE, log.p = TRUE)
+}
+
 #' 构造年扩散距离的不确定性规格
 #'
 #' 把年均扩散距离 `R` 描述为一个正值随机变量。第一版只处理 **rate 不确定性**
@@ -27,13 +48,14 @@
 #' }
 #'
 #' @param type 字符串。见上。
-#' @param annual_mean 数值。`type = "fixed"` 时的常数。
-#' @param values 数值向量。`type = "samples"` 的经验样本（正值）。
-#' @param meanlog,sdlog 数值。`type = "lognormal"` 的对数均值/标准差（与 `median` 二选一）。
-#' @param median,q05,q95 数值。`type = "lognormal"` 的分位数输入；
-#'   由 `median`（必需）与 `q05`、`q95`（至少其一）反解 `sdlog`。
-#' @param mean,sd 数值。`type = "normal_truncated_positive"` 的均值/标准差。
-#' @param shape 数值。`type = "gamma"` 的形状（与 `mean` 配合）。
+#' @param annual_mean 有限正数。`type = "fixed"` 时的常数。
+#' @param values 非空、有限正数向量。经验样本可包含重复值，单值样本每次抽取均返回该值。
+#' @param meanlog,sdlog 对数正态的有限对数均值与正标准差。与分位数输入二选一。
+#' @param median,q05,q95 有限正分位数。提供中位数及至少一个尾部分位数，
+#'   并满足 `q05 < median < q95`（按已提供项）。若两端均给出，以中位数定位、
+#'   以两端对数差估计标准差，只有对数对称时才能精确匹配全部三个分位数。
+#' @param mean,sd 正截断正态的截断前均值与正标准差。Gamma 分布使用正均值 `mean`。
+#' @param shape 有限正数。`type = "gamma"` 的形状（与 `mean` 配合）。
 #' @param evidence 字符串。该分布的证据等级，默认 `"unspecified"`。取值
 #'   `"A"`（原始经验样本）/ `"B"`（多个已发表估计）/ `"C"`（仅已发表区间）/
 #'   `"D"`（单点估计）/ `"illustrative"`（**仅为方法演示的人为分布，非经验估计**）/
@@ -53,32 +75,46 @@ dispersal_uncertainty_spec <- function(
     meanlog = NULL, sdlog = NULL, median = NULL, q05 = NULL, q95 = NULL,
     mean = NULL, sd = NULL, shape = NULL, evidence = "unspecified") {
   type <- match.arg(type)
+  if (!is.character(evidence) || length(evidence) != 1L || is.na(evidence)) {
+    stop("`evidence` must be a single evidence label.")
+  }
   evidence <- match.arg(evidence,
                         c("A", "B", "C", "D", "illustrative", "unspecified"))
   params <- list(); sampler <- NULL; cdf <- NULL
 
   if (type == "fixed") {
-    if (is.null(annual_mean) || annual_mean <= 0) stop("`annual_mean` must be positive.")
+    if (!.rate_scalar(annual_mean) || annual_mean <= 0) stop("`annual_mean` must be positive and finite.")
     params$annual_mean <- annual_mean
     sampler <- function(n) rep(annual_mean, n)
     cdf <- function(x) as.numeric(x >= annual_mean)
   } else if (type == "samples") {
-    if (is.null(values) || length(values) < 1 || any(values <= 0)) {
-      stop("`values` must be a non-empty vector of positive numbers.")
+    if (!is.numeric(values) || !is.null(dim(values)) || !length(values) ||
+        any(!is.finite(values)) || any(values <= 0)) {
+      stop("`values` must be a non-empty vector of positive finite numbers.")
     }
     params$values <- values
-    sampler <- function(n) sample(values, n, replace = TRUE)
+    sampler <- function(n) values[sample.int(length(values), n, replace = TRUE)]
     ec <- stats::ecdf(values)
     cdf <- function(x) ec(x)
   } else if (type == "lognormal") {
     if (!is.null(meanlog) || !is.null(sdlog)) {
-      if (is.null(meanlog) || is.null(sdlog)) stop("Provide both `meanlog` and `sdlog`.")
+      if (!.rate_scalar(meanlog) || !.rate_scalar(sdlog) || sdlog <= 0) {
+        stop("Provide finite `meanlog` and positive finite `sdlog`.")
+      }
+      if (!is.null(median) || !is.null(q05) || !is.null(q95)) {
+        stop("Use either `meanlog` and `sdlog` or the quantile inputs.")
+      }
       mu <- meanlog; sig <- sdlog
     } else {
-      if (is.null(median) || median <= 0) stop("Provide `median` (positive) or `meanlog`+`sdlog`.")
+      if (!.rate_scalar(median) || median <= 0) stop("Provide a positive finite `median`.")
+      if (!is.null(q05) && (!.rate_scalar(q05) || q05 <= 0 || q05 >= median)) {
+        stop("Require finite 0 < q05 < median.")
+      }
+      if (!is.null(q95) && (!.rate_scalar(q95) || q95 <= median)) {
+        stop("Require finite median < q95.")
+      }
       mu <- log(median)
       if (!is.null(q05) && !is.null(q95)) {
-        if (q05 <= 0 || q95 <= 0 || q05 >= q95) stop("Require 0 < q05 < q95.")
         sig <- (log(q95) - log(q05)) / (stats::qnorm(0.95) - stats::qnorm(0.05))
       } else if (!is.null(q95)) {
         sig <- (log(q95) - mu) / stats::qnorm(0.95)
@@ -91,33 +127,26 @@ dispersal_uncertainty_spec <- function(
     sampler <- function(n) stats::rlnorm(n, mu, sig)
     cdf <- function(x) stats::plnorm(x, mu, sig)
   } else if (type == "normal_truncated_positive") {
-    if (is.null(mean) || is.null(sd) || sd <= 0) stop("Provide `mean` and positive `sd`.")
-    a <- stats::pnorm(0, mean, sd)                    # 截断点 0 处的 CDF
-    sampler <- function(n) {
-      u <- stats::runif(n)
-      stats::qnorm(a + u * (1 - a)) * sd + mean
+    if (!.rate_scalar(mean) || !.rate_scalar(sd) || sd <= 0) {
+      stop("Provide finite `mean` and positive finite `sd`.")
     }
-    cdf <- function(x) {
-      out <- ((stats::pnorm(x, mean, sd) - a) / (1 - a))
-      out[x < 0] <- 0
-      pmax(pmin(out, 1), 0)
-    }
+    sampler <- function(n) .trunc_rate_quantile(stats::runif(n), mean, sd)
+    cdf <- function(x) -expm1(.trunc_log_survival(x, mean, sd))
     params$mean <- mean; params$sd <- sd
   } else { # gamma
-    if (is.null(shape) || shape <= 0) stop("`shape` must be positive.")
-    if (is.null(mean) || mean <= 0) stop("`mean` must be positive.")
+    if (!.rate_scalar(shape) || shape <= 0) stop("`shape` must be positive and finite.")
+    if (!.rate_scalar(mean) || mean <= 0) stop("`mean` must be positive and finite.")
     rate_param <- shape / mean
+    if (!is.finite(rate_param) || rate_param <= 0) stop("Gamma rate outside numerical range.")
     params$shape <- shape; params$rate <- rate_param; params$mean <- mean
     sampler <- function(n) stats::rgamma(n, shape = shape, rate = rate_param)
     cdf <- function(x) stats::pgamma(x, shape = shape, rate = rate_param)
   }
 
-  qf <- function(p) {
-    u <- stats::runif(1e6)
-    stats::quantile(sampler(1e6), p, names = FALSE)  # 仅用于尽量快的 summary
+  summ <- .uncertainty_summary(type, params)
+  if (any(!is.finite(unlist(summ))) || any(unlist(summ) <= 0)) {
+    stop("Rate summary outside the positive finite numerical range. Check the distribution parameters.")
   }
-  # summary 用解析/抽样混合：优先解析
-  summ <- .uncertainty_summary(type, params, cdf, sampler)
   spec <- list(type = type, params = params, evidence = evidence,
                illustrative = identical(evidence, "illustrative"), summary = summ)
   attr(spec, "sampler") <- sampler
@@ -127,7 +156,7 @@ dispersal_uncertainty_spec <- function(
 }
 
 # summary 的解析优先实现（避免抽样噪声）。
-.uncertainty_summary <- function(type, params, cdf, sampler) {
+.uncertainty_summary <- function(type, params) {
   if (type == "fixed") {
     m <- params$annual_mean
     return(list(mean = m, q05 = m, median = m, q95 = m))
@@ -143,9 +172,10 @@ dispersal_uncertainty_spec <- function(
                 median = exp(mu), q95 = stats::qlnorm(0.95, mu, s)))
   }
   if (type == "normal_truncated_positive") {
-    m <- params$mean; s <- params$sd; a <- stats::pnorm(0, m, s)
-    qf <- function(p) stats::qnorm(a + p * (1 - a)) * s + m
-    return(list(mean = m + s * stats::dnorm(0, m, s) / (1 - a),
+    m <- params$mean; s <- params$sd
+    log_tail <- stats::pnorm(0, m, s, lower.tail = FALSE, log.p = TRUE)
+    qf <- function(p) .trunc_rate_quantile(p, m, s)
+    return(list(mean = m + s * exp(stats::dnorm(-m / s, log = TRUE) - log_tail),
                 q05 = qf(0.05), median = qf(0.5), q95 = qf(0.95)))
   }
   sh <- params$shape; rt <- params$rate
@@ -156,23 +186,46 @@ dispersal_uncertainty_spec <- function(
 #' 从扩散率不确定性规格抽样
 #'
 #' @param spec 来自 [dispersal_uncertainty_spec()]。
-#' @param n 整数。抽样数。
-#' @param seed 整数或 `NULL`。相同 seed 必得相同样本。
-#' @return 长度 `n` 的正值向量（km/年）。
+#' @param n 正整数。抽样数。
+#' @param seed R 整数范围内的单个整数或 `NULL`。相同 seed 可复现样本。
+#' @return 长度 `n` 的有限正值向量（km/年）。数值上溢或下溢导致无效抽样时会报错。
 #' @export
 sample_dispersal_rates <- function(spec, n, seed = NULL) {
   if (!inherits(spec, "dispersal_uncertainty_spec")) stop("`spec` must come from dispersal_uncertainty_spec().")
-  if (!is.numeric(n) || n < 1) stop("`n` must be >= 1.")
-  if (!is.null(seed)) set.seed(seed)
+  .rate_draw_count(n, "n")
+  if (!is.null(seed)) {
+    if (!.rate_scalar(seed) || abs(seed) > .Machine$integer.max || seed != floor(seed)) {
+      stop("`seed` must be NULL or a single integer within R's integer range.")
+    }
+    set.seed(seed)
+  }
   out <- attr(spec, "sampler")(as.integer(n))
-  # 正截断路径数值上保证 >0；其余类型分布本身支撑在正半轴，但仍做防御。
-  ok <- is.finite(out) & out > 0
-  if (!all(ok)) out <- out[ok]
+  if (length(out) != n || any(!is.finite(out)) || any(out <= 0)) {
+    stop("Unable to generate the requested number of positive finite rates. Check numerical range.")
+  }
   out
 }
 
 # 内部：R 的 CDF。
 .uncertainty_cdf <- function(spec) attr(spec, "cdf")
+
+# P(R >= x) 包括恰好等于临界速率的质量。连续分布直接查询上尾。
+.rate_survival <- function(spec, x) {
+  if (!inherits(spec, "dispersal_uncertainty_spec")) stop("Invalid rate uncertainty specification.")
+  p <- spec$params
+  switch(spec$type,
+    fixed = as.numeric(x <= p$annual_mean),
+    samples = {
+      n <- length(p$values)
+      below <- findInterval(x, sort(p$values), left.open = TRUE)
+      (n - below) / n
+    },
+    lognormal = stats::plnorm(x, p$meanlog, p$sdlog, lower.tail = FALSE),
+    normal_truncated_positive = exp(.trunc_log_survival(x, p$mean, p$sd)),
+    gamma = stats::pgamma(x, shape = p$shape, rate = p$rate, lower.tail = FALSE),
+    stop("Unknown rate distribution.")
+  )
+}
 
 # ======================================================================
 # 解析 oracle：单个候选像元
@@ -181,10 +234,14 @@ sample_dispersal_rates <- function(spec, n, seed = NULL) {
 #   multi-year 位移 S_n | R ~ Gamma(shape = n, scale = R)
 #   中位可达距离 = R * qgamma(0.5, shape = n)
 #   二值可达 ⟺ P(S_n >= d | R) >= 0.5 ⟺ R >= r*,  其中 r* = d / qgamma(0.5, shape = n)
-# 故  P(accessible) = P(R >= r*) = 1 - F_R(r*)。
+# 故  P(accessible) = P(R >= r*) = 1 - F_R(r*-)。
+# 直接使用同一临界值比较，避免 qgamma 再经 pgamma 时恰好 0.5 的概率向下舍入。
+.critical_exponential_rate <- function(d, elapsed) {
+  d / multi_year_kernel(dispersal_kernel_spec("exponential", 1), elapsed)$quantile(0.5)
+}
+
 .accessibility_prob_analytic <- function(spec, d, elapsed) {
-  rstar <- d / stats::qgamma(0.5, shape = elapsed)
-  1 - .uncertainty_cdf(spec)(rstar)
+  .rate_survival(spec, .critical_exponential_rate(d, elapsed))
 }
 
 # ======================================================================
@@ -201,32 +258,37 @@ sample_dispersal_rates <- function(spec, n, seed = NULL) {
 #' 第一版 `kernel` 固定为 `"exponential"`（megaSDM 兼容基线），以隔离 rate 不确定性。
 #'
 #' @param current 当前占据区（SpatRaster >0 / SpatVector / 坐标矩阵）。
-#' @param future 未来适生度 SpatRaster；**单层**表示单步，**多层**表示时间序列
-#'   （每一层一个时间步，按层序推进）。
+#' @param future 适生度 SpatRaster。单层表示未来单步。多层时首层提供基准网格，
+#'   初始占据取自 `current`，从第二层开始更新。
 #' @param uncertainty 来自 [dispersal_uncertainty_spec()]。
-#' @param elapsed_years 数值向量。各步的年间隔；单层时长度 1，多层时长度 = 层数-1。
+#' @param elapsed_years 正整数年间隔。可传单值供各步共用，或多层时按顺序传入层数减一个间隔。
 #' @param kernel 字符串。第一版只接受 `"exponential"`。
-#' @param suitability_threshold 数值。`future` 二值化阈值，默认 0.5。
-#' @param n_sim 整数。模拟次数，默认 1000。
+#' @param suitability_threshold 介于 0 与 1 之间（含端点）的二值化阈值，默认 0.5。
+#' @param n_sim 正整数。模拟次数，默认 1000。
 #' @param seed 整数或 `NULL`。随机种子，相同 seed 必得相同结果（用于复现）。
-#' @param store_probability_draws 逻辑值。是否保存每次模拟的候选到达概率（默认 `FALSE`，
-#'   仅流式累加 mean/variance）。
+#' @param store_probability_draws 逻辑值。单步时是否保存每次模拟的候选到达概率，默认 `FALSE`。
 #'
-#' @return 一个列表，含：
+#' @return 单步模式返回列表，含：
 #'   \itemize{
 #'     \item `accessibility_probability`：候选处「二值可达」的跨模拟比例（0–1 栅格）。
 #'     \item `mean_reach_probability`：候选处「到达概率」的跨模拟均值（0–1 栅格）。
 #'     \item `reach_probability_sd`：到达概率的跨模拟标准差。
-#'     \item `saturation_probability`、`saturation_mcse`。
+#'     \item `saturation_probability`、`saturation_mcse`。无源但有候选时到达与饱和概率
+#'       为零。无候选时饱和概率、标准误和分类比例均为 `NA`。
 #'     \item `range_metrics`：`accessible_cells` /
 #'       `accessible_range_centroid_lat` / `accessible_range_centroid_lon` /
 #'       `accessible_range_centroid_shift_km` 的
-#'       `mean/sd/q05/q25/median/q75/q95`。**命名有意区别于气候适宜度驱动的
-#'       分布质心位移**（如 megaSDM 的 latitude-only shift）——本指标是**可达范围**
-#'       （源像元 ∪ 新可达候选，按像元数加权）相对**源质心**的二维 haversine 位移。
+#'       `mean/sd/q05/q25/median/q75/q95`。`accessible_cells` 只计新增候选。
+#'       质心按源与新增可达像元等权计算，相对原源质心的位移在经纬网格上用
+#'       haversine 距离，在投影网格上用平面距离。
 #'     \item `classification_probability`：各 F50 类别的出现比例。
 #'     \item `n_sim`、`seed`、`uncertainty_spec`、`kernel`、`elapsed_years`、`metadata`。
 #'   }
+#'   多步模式沿用累积源语义，已占据像元即使失去适宜性也保留为源。
+#'   历史字段 `occupancy_probability` 仅记录各步**新增**可达像元的模拟比例。
+#'   `accessible_cells_by_step` 为逐轨迹、逐步新增数。`saturation_probability_by_step`
+#'   记录有候选且全部可达的轨迹比例，`saturation_probability` 和 `saturation_mcse`
+#'   对应最后一步。需更新局地消失、成熟期和当前占据概率时可用 [dispersal_frontier()]。
 #' @export
 dispersal_uncertainty <- function(current, future, uncertainty, elapsed_years,
                                   kernel = "exponential", suitability_threshold = 0.5,
@@ -243,9 +305,14 @@ dispersal_uncertainty <- function(current, future, uncertainty, elapsed_years,
             "It is NOT an empirical estimate and is for method demonstration only.")
   }
   if (!inherits(future, "SpatRaster")) future <- terra::rast(future)
-  if (!is.numeric(n_sim) || n_sim < 1) stop("`n_sim` must be >= 1.")
-  if (!is.numeric(elapsed_years) || any(elapsed_years <= 0)) stop("`elapsed_years` must be positive.")
-  if (!is.null(seed)) set.seed(seed)
+  .rate_draw_count(n_sim, "n_sim")
+  .check_habitat_threshold(suitability_threshold)
+  if (!is.logical(store_probability_draws) || length(store_probability_draws) != 1L ||
+      is.na(store_probability_draws)) stop("`store_probability_draws` must be TRUE or FALSE.")
+  if (!is.numeric(elapsed_years) || !is.null(dim(elapsed_years)) || !length(elapsed_years) ||
+      any(!is.finite(elapsed_years)) || any(elapsed_years < 1 | elapsed_years != floor(elapsed_years))) {
+    stop("`elapsed_years` must contain positive whole years.")
+  }
 
   nlyr <- terra::nlyr(future)
   if (length(elapsed_years) != nlyr - 1 && length(elapsed_years) != 1) {
@@ -254,68 +321,77 @@ dispersal_uncertainty <- function(current, future, uncertainty, elapsed_years,
   if (length(elapsed_years) == 1 && nlyr > 2) elapsed_years <- rep(elapsed_years, nlyr - 1)
 
   occ_bin <- .as_binary_raster(current, future[[1]])
-  occ_xy  <- terra::xyFromCell(future, which(terra::values(occ_bin, mat = FALSE) > 0))
-  source_centroid <- if (nrow(occ_xy)) colMeans(occ_xy) else c(NA, NA)
-  iso <- terra::is.lonlat(future)
 
   # ---- 单步：距离只算一次（不随 draw 变），流式累加 --------------------
   if (nlyr == 1) {
-    return(.uncertainty_single_step(future, occ_bin, source_centroid, iso, uncertainty,
-                                    elapsed_years[1], suitability_threshold, n_sim,
-                                    store_probability_draws, seed))
+    return(.uncertainty_single_step(future, occ_bin, uncertainty, elapsed_years[1],
+                                    suitability_threshold, n_sim, store_probability_draws, seed))
   }
 
   # ---- 多步：每次 draw 一个 rate，贯穿整条轨迹 --------------------------
-  .uncertainty_trajectory(future, occ_bin, iso, uncertainty, elapsed_years,
+  .uncertainty_trajectory(future, occ_bin, uncertainty, elapsed_years,
                           suitability_threshold, n_sim, seed)
 }
 
 # 单步的流式累加实现。
-.uncertainty_single_step <- function(future, occ_bin, source_centroid, iso, uncertainty,
-                                     elapsed, thr, n_sim, store_draws, seed) {
+.uncertainty_single_step <- function(future, occ_bin, uncertainty, elapsed, thr, n_sim,
+                                     store_draws, seed) {
+  rates <- sample_dispersal_rates(uncertainty, n_sim, seed)
   future1 <- future[[1]]
-  is_occ  <- terra::values(occ_bin, mat = FALSE) > 0
+  is_occ  <- terra::values(occ_bin, mat = FALSE) %in% TRUE
   is_suit <- terra::values(future1, mat = FALSE) >= thr
   is_cand <- is_suit & !is_occ; is_cand[is.na(is_cand)] <- FALSE
   cand_idx <- which(is_cand)
   n_cand <- length(cand_idx)
-  n_source <- sum(is_occ, na.rm = TRUE)     # 源像元数（质心加权用）
-  dv <- terra::values(.distance_km_raster(future1, occ_bin), mat = FALSE)[cand_idx]
+  n_source <- sum(is_occ)
+  source_centroid <- if (n_source) {
+    colMeans(terra::xyFromCell(future, which(is_occ)))
+  } else c(NA_real_, NA_real_)
+  if (n_source && n_cand) {
+    dv <- terra::values(.distance_km_raster(future1, occ_bin), mat = FALSE)[cand_idx]
+    critical <- .critical_exponential_rate(dv, elapsed)
+  } else {
+    critical <- rep(Inf, n_cand)
+  }
 
   if (n_cand == 0) {
     warning("No colonization candidates.", call. = FALSE)
   }
 
-  acc_count <- numeric(n_cand); sum_P <- numeric(n_cand); sum_P2 <- numeric(n_cand)
+  acc_count <- numeric(n_cand); mean_P <- numeric(n_cand); m2 <- numeric(n_cand)
   sat <- logical(n_sim); F50v <- numeric(n_sim)
   acc_cells <- numeric(n_sim); clat <- numeric(n_sim); clon <- numeric(n_sim)
   draws <- if (store_draws) matrix(NA_real_, n_sim, n_cand) else NULL
 
   for (j in seq_len(n_sim)) {
-    rj <- sample_dispersal_rates(uncertainty, 1)
-    Pj <- if (n_cand) kernel_survival(dv, dispersal_kernel_spec("exponential", annual_mean = rj), elapsed) else numeric(0)
-    aj <- Pj >= 0.5
+    Pj <- if (n_source && n_cand) {
+      kernel_survival(dv, dispersal_kernel_spec("exponential", annual_mean = rates[j]), elapsed)
+    } else numeric(n_cand)
+    aj <- rates[j] >= critical
     acc_count <- acc_count + aj
-    sum_P <- sum_P + Pj; sum_P2 <- sum_P2 + Pj^2
+    # Welford 累计，固定速率下标准差精确为零。
+    delta <- Pj - mean_P
+    mean_P <- mean_P + delta / j
+    m2 <- m2 + delta * (Pj - mean_P)
     if (store_draws) draws[j, ] <- Pj
-    sat[j] <- length(Pj) > 0 && all(aj)
-    F50v[j] <- if (n_cand) mean(Pj >= 0.5) else NA_real_
+    sat[j] <- if (n_cand) all(aj) else NA
+    F50v[j] <- if (n_cand) mean(aj) else NA_real_
     acc_cells[j] <- sum(aj)
     cen <- .combined_centroid(source_centroid, n_source, future, cand_idx, aj)
     clat[j] <- cen[2]; clon[j] <- cen[1]
   }
 
-  acc_prob <- acc_count / max(n_sim, 1)
-  mean_P <- sum_P / max(n_sim, 1)
-  var_P <- pmax(sum_P2 / max(n_sim, 1) - mean_P^2, 0)
-  sd_P <- sqrt(var_P)
+  acc_prob <- acc_count / n_sim
+  sd_P <- sqrt(m2 / n_sim)
 
   empty_rast <- future1 * 0
   mk <- function(vals) { r <- empty_rast; w <- terra::values(r, mat = FALSE); w[cand_idx] <- vals; terra::values(r) <- w; r }
 
   p_sat <- mean(sat); mcse <- sqrt(p_sat * (1 - p_sat) / n_sim)
   cls <- .classification_probabilities(F50v)
+  iso <- terra::is.lonlat(future)
   shift <- .centroid_shift_km(clon, clat, source_centroid, iso)
+  if (!iso) shift <- shift * terra::linearUnits(future)
 
   list(
     accessibility_probability = mk(acc_prob),
@@ -345,35 +421,29 @@ dispersal_uncertainty <- function(current, future, uncertainty, elapsed_years,
   )
 }
 
-# 多步轨迹：每个 draw 一个 rate 跑完全程，累加每步占用概率。
-.uncertainty_trajectory <- function(future, occ_bin, iso, uncertainty, elapsed_years,
+# 多步轨迹：每个 draw 一个 rate 跑完全程，累加每步新增可达概率。
+.uncertainty_trajectory <- function(future, occ_bin, uncertainty, elapsed_years,
                                     thr, n_sim, seed) {
+  rates <- sample_dispersal_rates(uncertainty, n_sim, seed)
   nlyr <- terra::nlyr(future)
   nc <- terra::ncell(future)
-  occ_prob <- vector("list", nlyr - 1)   # 每步占用概率累加器
-  acc_prob <- vector("list", nlyr - 1)
   sat <- matrix(FALSE, n_sim, nlyr - 1)
   acc_cells <- matrix(0, n_sim, nlyr - 1)
 
   occ_count <- lapply(seq_len(nlyr - 1), function(k) numeric(nc))
-  acc_count <- lapply(seq_len(nlyr - 1), function(k) numeric(nc))
-
   for (j in seq_len(n_sim)) {
-    rj <- sample_dispersal_rates(uncertainty, 1)
-    specj <- dispersal_kernel_spec("exponential", annual_mean = rj)
     src <- occ_bin
     for (k in seq_len(nlyr - 1)) {
       fk <- future[[k + 1]]
-      is_occ  <- terra::values(src, mat = FALSE) > 0
+      is_occ  <- terra::values(src, mat = FALSE) %in% TRUE
       is_suit <- terra::values(fk, mat = FALSE) >= thr
       is_cand <- is_suit & !is_occ; is_cand[is.na(is_cand)] <- FALSE
       ci <- which(is_cand)
+      if (!length(ci) || !any(is_occ)) next
       dvk <- terra::values(.distance_km_raster(fk, src), mat = FALSE)[ci]
-      Pk <- if (length(ci)) kernel_survival(dvk, specj, elapsed_years[k]) else numeric(0)
-      ak <- Pk >= 0.5
+      ak <- rates[j] >= .critical_exponential_rate(dvk, elapsed_years[k])
       occ_count[[k]][ci[ak]] <- occ_count[[k]][ci[ak]] + 1
-      acc_count[[k]][ci] <- acc_count[[k]][ci] + as.numeric(ak)
-      sat[j, k] <- length(Pk) > 0 && all(ak)
+      sat[j, k] <- all(ak)
       acc_cells[j, k] <- sum(ak)
       # 该步之后：源 = 原源 ∪ 新可达
       new_src <- src
@@ -427,7 +497,8 @@ dispersal_uncertainty <- function(current, future, uncertainty, elapsed_years,
 .metric_table <- function(named_vectors) {
   rows <- lapply(names(named_vectors), function(nm) {
     v <- named_vectors[[nm]]
-    data.frame(metric = nm, mean = mean(v, na.rm = TRUE), sd = stats::sd(v, na.rm = TRUE),
+    data.frame(metric = nm, mean = if (all(is.na(v))) NA_real_ else mean(v, na.rm = TRUE),
+               sd = stats::sd(v, na.rm = TRUE),
                q05 = stats::quantile(v, 0.05, na.rm = TRUE, names = FALSE),
                q25 = stats::quantile(v, 0.25, na.rm = TRUE, names = FALSE),
                median = stats::median(v, na.rm = TRUE),
@@ -442,6 +513,6 @@ dispersal_uncertainty <- function(current, future, uncertainty, elapsed_years,
   cls <- vapply(F50v, .classify_limitation, character(1))
   lv <- c("strongly limited", "partially limited", "weakly limited",
           "near saturation", "binary saturated")
-  out <- vapply(lv, function(l) mean(cls == l, na.rm = TRUE), numeric(1))
-  out
+  if (all(is.na(cls))) return(stats::setNames(rep(NA_real_, length(lv)), lv))
+  vapply(lv, function(l) mean(cls == l, na.rm = TRUE), numeric(1))
 }

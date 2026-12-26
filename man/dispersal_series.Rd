@@ -14,7 +14,8 @@ dispersal_series(
   binary_threshold = 0.5,
   suitability_mode = c("binary", "continuous"),
   ...,
-  maturity_years = 0
+  maturity_years = 0,
+  suitability_threshold = binary_threshold
 )
 }
 \arguments{
@@ -52,6 +53,10 @@ maxTSS 阈值二值化的，与这里的适宜度口径需由调用方对齐。}
 }}
 
 \item{maturity_years}{新占据像元成为扩散源所需的年数，默认 0。初始种群视为已成熟。仅在每个给定时间步的起点检查成熟条件。等待期间适生像元可维持占据，局地消失后重新定殖会重新计时。若需要逐年更新，请提供逐年的适宜度图层。}
+
+\item{suitability_threshold}{二值模式中，基准年之后的适宜度阈值，范围为 [0,1]。
+默认沿用 \code{binary_threshold}。可单独指定为训练期估计的阈值，此时
+\code{binary_threshold} 仅控制可达概率。参见 \code{\link{dispersal_frontier}}。}
 
 \item{...}{传给 \code{\link[=constrain_dispersal]{constrain_dispersal()}} / \code{\link[=dispersal_kernel]{dispersal_kernel()}} 的额外参数（如
 \code{resistance}、\code{direction}、\code{anisotropy}、\code{drift}、\code{shape}）。}

@@ -1,0 +1,43 @@
+"panel","dataset","series","mode","cut","train","test","ready"
+"extra","baltic_dunlin","Calidris alpina schinzii","calendar",2015,68,23,TRUE
+"extra","baltic_dunlin","Calidris alpina schinzii","both",2015,27,13,TRUE
+"animal","dark_eyed_junco","Junco hyemalis","calendar",2003,19,13,TRUE
+"animal","dark_eyed_junco","Junco hyemalis","both",2003,5,3,TRUE
+"extra","little_owl","Athene noctua","calendar",2010,36,53,TRUE
+"extra","little_owl","Athene noctua","both",2010,21,32,TRUE
+"plant","Ma2026","Ca","calendar",2017,45,42,TRUE
+"plant","Ma2026","Ca","both",2017,17,7,TRUE
+"plant","Ma2026","Cf","calendar",2017,105,114,TRUE
+"plant","Ma2026","Cf","both",2017,82,94,TRUE
+"plant","Ma2026","Cg","calendar",2017,102,437,TRUE
+"plant","Ma2026","Cg","both",2017,87,221,TRUE
+"plant","Ma2026","Co","calendar",2017,545,537,TRUE
+"plant","Ma2026","Co","both",2017,235,271,TRUE
+"plant","Ma2026","Qa","calendar",2017,145,0,FALSE
+"plant","Ma2026","Qa","both",2017,17,0,FALSE
+"plant","Ma2026","Qs","calendar",2017,257,279,TRUE
+"plant","Ma2026","Qs","both",2017,158,162,TRUE
+"plant","Ma2026","Qv","calendar",2017,509,856,TRUE
+"plant","Ma2026","Qv","both",2017,298,432,TRUE
+"plant","MartinezBaroja2021","acorn","calendar",2016,178,42,TRUE
+"plant","MartinezBaroja2021","acorn","both",2016,84,13,TRUE
+"banding","NABBP2025","Sialia currucoides","calendar",2004,45,50,TRUE
+"banding","NABBP2025","Sialia currucoides","both",2004,17,18,TRUE
+"banding","NABBP2025","Sialia mexicana","calendar",2004,33,13,TRUE
+"banding","NABBP2025","Sialia mexicana","both",2004,11,10,TRUE
+"banding","NABBP2025","Sialia sialis","calendar",2004,63,298,TRUE
+"banding","NABBP2025","Sialia sialis","both",2004,22,0,FALSE
+"plant","Nascimento2026","Cu","calendar",2024,136,186,TRUE
+"plant","Nascimento2026","Cu","both",2024,71,110,TRUE
+"plant","Nascimento2026","Jm","calendar",2024,80,45,TRUE
+"plant","Nascimento2026","Jm","both",2024,40,26,TRUE
+"plant","PuenteRuiz2026","agrifolia","calendar",2015,68,24,TRUE
+"plant","PuenteRuiz2026","agrifolia","both",2015,57,11,TRUE
+"plant","PuenteRuiz2026","lobata","calendar",2015,58,44,TRUE
+"plant","PuenteRuiz2026","lobata","both",2015,47,26,TRUE
+"animal","spotless_starling","Sturnus unicolor","calendar",2008,87,26,TRUE
+"animal","spotless_starling","Sturnus unicolor","both",2008,41,12,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","calendar",2012,38,30,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","both",2012,18,14,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","calendar",2012,59,33,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","both",2012,28,15,TRUE

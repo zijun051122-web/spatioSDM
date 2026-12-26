@@ -68,7 +68,7 @@ dispersal_kernel <- function(kernel = c("exponential", "log-normal", "weibull",
       sigma <- if (is.null(shape)) 0.5 else shape
       mu <- log(rate) - sigma^2 / 2   # 均值恰为 rate
       function(d) {
-        out <- 1 - stats::plnorm(d, meanlog = mu, sdlog = sigma)
+        out <- stats::plnorm(d, meanlog = mu, sdlog = sigma, lower.tail = FALSE)
         out[d <= 0] <- 1
         out
       }
@@ -78,7 +78,7 @@ dispersal_kernel <- function(kernel = c("exponential", "log-normal", "weibull",
       k <- if (is.null(shape)) 2 else shape
       lambda <- rate / gamma(1 + 1 / k)   # 解 Weibull 均值等于 `rate`
       function(d) {
-        out <- 1 - stats::pweibull(d, shape = k, scale = lambda)
+        out <- stats::pweibull(d, shape = k, scale = lambda, lower.tail = FALSE)
         out[d <= 0] <- 1
         out
       }
@@ -97,7 +97,7 @@ dispersal_kernel <- function(kernel = c("exponential", "log-normal", "weibull",
     normal = {
       sd <- if (is.null(shape)) rate / 3 else shape
       function(d) {
-        out <- 1 - stats::pnorm(d, mean = rate, sd = sd)
+        out <- stats::pnorm(d, mean = rate, sd = sd, lower.tail = FALSE)
         out[d <= 0] <- 1
         out
       }
@@ -106,7 +106,7 @@ dispersal_kernel <- function(kernel = c("exponential", "log-normal", "weibull",
     cauchy = {
       # Cauchy 没有有限均值；`rate` 是尺度（半峰半宽）。
       function(d) {
-        out <- 1 - stats::pcauchy(d, location = 0, scale = rate)
+        out <- stats::pcauchy(d, location = 0, scale = rate, lower.tail = FALSE)
         out[d <= 0] <- 1
         out
       }
@@ -337,6 +337,17 @@ constrain_dispersal <- function(suitability, source, rate = NULL,
                                 direction = NULL, anisotropy = 1, drift = NULL,
                                 elapsed_years = 1, return_probability = FALSE,
                                 ...) {
+  step <- .project_dispersal(suitability, source, rate, kernel, resistance, direction,
+                             anisotropy, drift, elapsed_years, ...)
+  if (return_probability) return(step$probability)
+  invadable <- step$suitability * step$probability
+  names(invadable) <- "invadable_suitability"
+  invadable
+}
+
+.project_dispersal <- function(suitability, source, rate, kernel, resistance = NULL,
+                               direction = NULL, anisotropy = 1, drift = NULL,
+                               elapsed_years = 1, ..., gate = NULL) {
   if (!inherits(suitability, "SpatRaster")) {
     stop("`suitability` must be a SpatRaster.")
   }
@@ -412,9 +423,17 @@ constrain_dispersal <- function(suitability, source, rate = NULL,
     dvals <- .effective_distance(suitability, pts, direction, anisotropy, drift)
   }
 
+  reached <- NULL
   if (use_spec) {
-    annual_sum <- multi_year_kernel(kernel, elapsed_years)
-    k <- function(d) annual_sum$survival_fn(d * km_per_unit)
+    annual_sum <- multi_year_kernel(.unit_kernel(kernel), elapsed_years)
+    k <- function(d) annual_sum$survival_fn(d * km_per_unit / kernel$annual_mean)
+    if (!is.null(gate)) {
+      # Comparing probabilities after a quantile round trip can lose ties.
+      km <- dvals * km_per_unit
+      cutoff <- if (gate == 1) 0 else annual_sum$quantile(gate)
+      hit <- if (cutoff == 0) km == 0 else km / cutoff <= kernel$annual_mean
+      reached <- terra::setValues(terra::rast(suitability), as.numeric(hit))
+    }
   } else if (identical(kernel, "exponential") && elapsed_years > 1) {
     k <- function(d) .gamma_survival(d, rate, elapsed_years)
   } else {
@@ -435,14 +454,8 @@ constrain_dispersal <- function(suitability, source, rate = NULL,
   p_rast <- suitability
   terra::values(p_rast) <- p
 
-  if (return_probability) {
-    names(p_rast) <- "dispersal_probability"
-    return(p_rast)
-  }
-
-  invadable <- suitability * p_rast
-  names(invadable) <- "invadable_suitability"
-  invadable
+  names(p_rast) <- "dispersal_probability"
+  list(probability = p_rast, suitability = suitability, reached = reached)
 }
 
 # 带可选各向异性和平流漂移的有效距离。O(ncell x nsrc)：对典型源足迹足够；
@@ -624,6 +637,8 @@ source_coords <- function(source) {
 #'       `(概率 × 连续适宜度) >= binary_threshold` 得到更严格的二值图。
 #'   }
 #' @param maturity_years 新占据像元成为扩散源所需的年数，默认 0。初始种群视为已成熟。仅在每个给定时间步的起点检查成熟条件。等待期间适生像元可维持占据，局地消失后重新定殖会重新计时。若需要逐年更新，请提供逐年的适宜度图层。
+#' @param suitability_threshold 二值模式下基准年之后的适宜度阈值，默认与
+#'   `binary_threshold` 相同。可单独设为训练期估计的值。
 #' @param ... 传给 [constrain_dispersal()] / [dispersal_kernel()] 的额外参数（如
 #'   `resistance`、`direction`、`anisotropy`、`drift`、`shape`）。
 #'
@@ -647,8 +662,11 @@ dispersal_series <- function(suitability, time_steps, source = NULL, rate_per_ye
                              kernel = "exponential", threshold = NULL,
                              binary_threshold = 0.5,
                              suitability_mode = c("binary", "continuous"), ...,
-                             maturity_years = 0) {
+                             maturity_years = 0, suitability_threshold = binary_threshold) {
   suitability_mode <- match.arg(suitability_mode)
+  if (!missing(suitability_threshold) && suitability_mode != "binary") {
+    stop("Use 'suitability_threshold' only in binary mode.")
+  }
   if (!inherits(suitability, "SpatRaster")) {
     suitability <- terra::rast(suitability)
   }
@@ -677,6 +695,7 @@ dispersal_series <- function(suitability, time_steps, source = NULL, rate_per_ye
       !is.finite(binary_threshold) || binary_threshold <= 0 || binary_threshold > 1) {
     stop("`binary_threshold` must be in (0, 1].")
   }
+  if (suitability_mode == "binary") .check_habitat_threshold(suitability_threshold)
 
   # 基准源：显式给定则用它，否则用阈值把第一层适宜度二值化。
   if (is.null(source)) {
@@ -727,24 +746,28 @@ dispersal_series <- function(suitability, time_steps, source = NULL, rate_per_ye
       have_sources <- any(mature)
     }
 
+    reached <- NULL
     if (have_sources) {
       window_rate <- if (is.null(rate_per_year)) NULL else rate_per_year * dt
-      prob <- constrain_dispersal(suitability[[i]], sources, rate = window_rate,
-                                  kernel = kernel, elapsed_years = dt,
-                                  return_probability = TRUE, ...)
+      step <- .project_dispersal(suitability[[i]], sources, rate = window_rate,
+                                 kernel = kernel, elapsed_years = dt, ...,
+                                 gate = if (suitability_mode == "binary") binary_threshold)
+      prob <- step$probability
+      reached <- step$reached
     } else {
       prob <- suitability[[i]] * 0
     }
     if (maturity_years > 0) {
       # A resident population can persist without immigration.
       prob[which(!is.na(established))] <- 1
+      if (!is.null(reached)) reached[which(!is.na(established))] <- 1
     }
     gate_suit <- if (suitability_mode == "binary") {
-      (suitability[[i]] >= binary_threshold) * 1
+      (suitability[[i]] >= suitability_threshold) * 1
     } else {
       suitability[[i]]
     }
-    bin <- ((prob * gate_suit) >= binary_threshold) * 1
+    bin <- if (is.null(reached)) ((prob * gate_suit) >= binary_threshold) * 1 else reached * gate_suit
     # invadable 层保留连续的「适宜度 × 概率」，供查看扩散梯度。
     if (maturity_years > 0) {
       occupied <- terra::values(bin, mat = FALSE) %in% TRUE

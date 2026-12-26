@@ -1,0 +1,711 @@
+"panel","dataset","series","group","rank","n","training"
+"animal","dark_eyed_junco","Junco hyemalis","1",1,1,TRUE
+"plant","Zhang2025","Lithocarpus_hancei","1",1,13,TRUE
+"plant","Zhang2025","Lithocarpus_pachyphyllus","1",1,39,TRUE
+"plant","Nascimento2026","Cu","1_1",1,13,TRUE
+"plant","Nascimento2026","Jm","1_1",1,7,TRUE
+"extra","baltic_dunlin","Calidris alpina schinzii","2003",1,2,TRUE
+"animal","eastern_grey_kangaroo","Macropus giganteus","2007",1,2,TRUE
+"plant","MartinezBaroja2021","acorn","2015-2016_1",1,23,TRUE
+"plant","Ma2026","Co","A",1,63,TRUE
+"plant","Ma2026","Qs","A",1,98,TRUE
+"plant","Ma2026","Qv","A",1,262,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","A02810",1,1,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","A07730",1,1,TRUE
+"animal","black_sparrowhawk","Accipiter melanoleucus","Alphen Trail",1,1,TRUE
+"animal","white_browed_sparrow_weaver","Plocepasser mahali","AYEAYE",1,1,TRUE
+"animal","irish_badger","Meles meles","Ballad",1,4,TRUE
+"plant","Milleron2013","Fagus_sylvatica","cluster_1",1,1,TRUE
+"extra","little_owl","Athene noctua","family004",1,1,TRUE
+"plant","PuenteRuiz2026","agrifolia","JR1",1,42,TRUE
+"plant","PuenteRuiz2026","lobata","JR1",1,29,TRUE
+"animal","eastern_chipmunk","Tamias striatus","Mast autumn 143",1,12,TRUE
+"banding","NABBP2025","Sialia currucoides","s0001",1,2,TRUE
+"banding","NABBP2025","Sialia sialis","s0002",1,1,TRUE
+"banding","NABBP2025","Sialia mexicana","s0003",1,3,TRUE
+"animal","spotless_starling","Sturnus unicolor","sire_3069347",1,2,TRUE
+"plant","Nascimento2026","Cu","1_10",2,9,FALSE
+"plant","Nascimento2026","Jm","1_10",2,1,FALSE
+"animal","dark_eyed_junco","Junco hyemalis","10",2,2,FALSE
+"plant","Zhang2025","Lithocarpus_hancei","10",2,20,FALSE
+"plant","Zhang2025","Lithocarpus_pachyphyllus","10",2,47,FALSE
+"extra","baltic_dunlin","Calidris alpina schinzii","2004",2,6,FALSE
+"animal","eastern_grey_kangaroo","Macropus giganteus","2008",2,4,FALSE
+"plant","MartinezBaroja2021","acorn","2015-2016_2",2,21,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","A02811",2,1,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","A07751",2,1,FALSE
+"animal","black_sparrowhawk","Accipiter melanoleucus","Audreys nest",2,1,FALSE
+"plant","Ma2026","Co","B1",2,163,FALSE
+"plant","Ma2026","Qs","B1",2,139,FALSE
+"plant","Ma2026","Qv","B1",2,304,FALSE
+"animal","irish_badger","Meles meles","Bluebell Woods",2,4,FALSE
+"animal","white_browed_sparrow_weaver","Plocepasser mahali","CHIMP",2,2,FALSE
+"plant","Milleron2013","Fagus_sylvatica","cluster_2",2,47,FALSE
+"extra","little_owl","Athene noctua","family005",2,1,FALSE
+"plant","PuenteRuiz2026","agrifolia","JR2",2,22,FALSE
+"plant","PuenteRuiz2026","lobata","JR2",2,37,FALSE
+"animal","eastern_chipmunk","Tamias striatus","Mast autumn 260",2,13,FALSE
+"banding","NABBP2025","Sialia currucoides","s0004",2,1,FALSE
+"banding","NABBP2025","Sialia sialis","s0009",2,3,FALSE
+"banding","NABBP2025","Sialia mexicana","s0012",2,3,FALSE
+"animal","spotless_starling","Sturnus unicolor","sire_3135043",2,2,FALSE
+"plant","Nascimento2026","Cu","1_2",3,7,TRUE
+"plant","Nascimento2026","Jm","1_2",3,1,TRUE
+"animal","dark_eyed_junco","Junco hyemalis","11",3,1,TRUE
+"plant","Zhang2025","Lithocarpus_hancei","11",3,18,TRUE
+"plant","Zhang2025","Lithocarpus_pachyphyllus","11",3,37,TRUE
+"extra","baltic_dunlin","Calidris alpina schinzii","2005",3,3,TRUE
+"animal","eastern_grey_kangaroo","Macropus giganteus","2009",3,13,TRUE
+"plant","MartinezBaroja2021","acorn","2015-2016_3",3,29,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","A02823",3,1,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","A07757",3,1,TRUE
+"plant","Ma2026","Ca","B2",3,8,TRUE
+"plant","Ma2026","Cf","B2",3,74,TRUE
+"plant","Ma2026","Cg","B2",3,94,TRUE
+"plant","Ma2026","Co","B2",3,122,TRUE
+"plant","Ma2026","Qa","B2",3,17,TRUE
+"plant","Ma2026","Qs","B2",3,25,TRUE
+"animal","black_sparrowhawk","Accipiter melanoleucus","Bergvliet",3,2,TRUE
+"animal","irish_badger","Meles meles","Cemetary",3,4,TRUE
+"plant","Milleron2013","Fagus_sylvatica","cluster_4",3,9,TRUE
+"animal","white_browed_sparrow_weaver","Plocepasser mahali","DIKDIK",3,2,TRUE
+"extra","little_owl","Athene noctua","family006",3,2,TRUE
+"plant","PuenteRuiz2026","agrifolia","JR3",3,28,TRUE
+"plant","PuenteRuiz2026","lobata","JR3",3,36,TRUE
+"animal","eastern_chipmunk","Tamias striatus","Non mast autumn 229",3,5,TRUE
+"banding","NABBP2025","Sialia currucoides","s0005",3,1,TRUE
+"banding","NABBP2025","Sialia sialis","s0013",3,3,TRUE
+"banding","NABBP2025","Sialia mexicana","s0016",3,1,TRUE
+"animal","spotless_starling","Sturnus unicolor","sire_3135065",3,2,TRUE
+"plant","Nascimento2026","Cu","1_3",4,10,FALSE
+"plant","Nascimento2026","Jm","1_3",4,4,FALSE
+"animal","dark_eyed_junco","Junco hyemalis","12",4,1,FALSE
+"plant","Zhang2025","Lithocarpus_hancei","12",4,27,FALSE
+"plant","Zhang2025","Lithocarpus_pachyphyllus","12",4,36,FALSE
+"extra","baltic_dunlin","Calidris alpina schinzii","2006",4,11,FALSE
+"plant","MartinezBaroja2021","acorn","2015-2016_4",4,41,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","A02830",4,1,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","AA00306",4,1,FALSE
+"animal","black_sparrowhawk","Accipiter melanoleucus","Bishops Court East",4,1,FALSE
+"plant","Ma2026","Cg","C",4,100,FALSE
+"plant","Ma2026","Co","C",4,104,FALSE
+"plant","Milleron2013","Fagus_sylvatica","cluster_5",4,1,FALSE
+"animal","white_browed_sparrow_weaver","Plocepasser mahali","ELAND",4,3,FALSE
+"extra","little_owl","Athene noctua","family008",4,1,FALSE
+"banding","NABBP2025","Sialia currucoides","s0006",4,2,FALSE
+"banding","NABBP2025","Sialia sialis","s0014",4,1,FALSE
+"banding","NABBP2025","Sialia mexicana","s0020",4,5,FALSE
+"animal","spotless_starling","Sturnus unicolor","sire_3135097",4,1,FALSE
+"animal","eastern_chipmunk","Tamias striatus","Spring 195",4,9,FALSE
+"animal","irish_badger","Meles meles","Sycamore",4,2,FALSE
+"plant","Nascimento2026","Cu","1_4",5,4,TRUE
+"plant","Nascimento2026","Jm","1_4",5,4,TRUE
+"animal","dark_eyed_junco","Junco hyemalis","13",5,1,TRUE
+"plant","Zhang2025","Lithocarpus_hancei","13",5,25,TRUE
+"plant","Zhang2025","Lithocarpus_pachyphyllus","13",5,43,TRUE
+"extra","baltic_dunlin","Calidris alpina schinzii","2007",5,2,TRUE
+"plant","MartinezBaroja2021","acorn","2015-2016_5",5,32,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","A02838",5,1,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","AA00314",5,1,TRUE
+"animal","black_sparrowhawk","Accipiter melanoleucus","Cecilia Forest",5,1,TRUE
+"plant","Milleron2013","Fagus_sylvatica","cluster_6",5,7,TRUE
+"plant","Ma2026","Ca","D",5,9,TRUE
+"plant","Ma2026","Cf","D",5,8,TRUE
+"plant","Ma2026","Qs","D",5,118,TRUE
+"plant","Ma2026","Qv","D",5,171,TRUE
+"extra","little_owl","Athene noctua","family009",5,1,TRUE
+"animal","white_browed_sparrow_weaver","Plocepasser mahali","FOSA",5,2,TRUE
+"banding","NABBP2025","Sialia currucoides","s0007",5,1,TRUE
+"banding","NABBP2025","Sialia sialis","s0018",5,1,TRUE
+"banding","NABBP2025","Sialia mexicana","s0024",5,2,TRUE
+"animal","spotless_starling","Sturnus unicolor","sire_3135099",5,1,TRUE
+"animal","eastern_chipmunk","Tamias striatus","Spring 257",5,11,TRUE
+"animal","irish_badger","Meles meles","The Lodge",5,1,TRUE
+"plant","Nascimento2026","Cu","1_5",6,7,FALSE
+"plant","Nascimento2026","Jm","1_5",6,5,FALSE
+"animal","dark_eyed_junco","Junco hyemalis","14",6,1,FALSE
+"plant","Zhang2025","Lithocarpus_hancei","14",6,22,FALSE
+"plant","Zhang2025","Lithocarpus_pachyphyllus","14",6,45,FALSE
+"extra","baltic_dunlin","Calidris alpina schinzii","2008",6,5,FALSE
+"plant","MartinezBaroja2021","acorn","2015-2016_6",6,32,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","A02839",6,1,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","AA00321",6,1,FALSE
+"animal","black_sparrowhawk","Accipiter melanoleucus","Cecilia Forest 1",6,1,FALSE
+"plant","Milleron2013","Fagus_sylvatica","cluster_7",6,1,FALSE
+"plant","Ma2026","Co","F",6,314,FALSE
+"plant","Ma2026","Qv","F",6,339,FALSE
+"extra","little_owl","Athene noctua","family011",6,2,FALSE
+"animal","white_browed_sparrow_weaver","Plocepasser mahali","GELADA",6,1,FALSE
+"banding","NABBP2025","Sialia currucoides","s0008",6,1,FALSE
+"banding","NABBP2025","Sialia sialis","s0021",6,1,FALSE
+"banding","NABBP2025","Sialia mexicana","s0037",6,1,FALSE
+"animal","spotless_starling","Sturnus unicolor","sire_3135214",6,2,FALSE
+"animal","irish_badger","Meles meles","The Oak",6,6,FALSE
+"plant","Nascimento2026","Cu","1_6",7,19,TRUE
+"plant","Nascimento2026","Jm","1_6",7,3,TRUE
+"animal","dark_eyed_junco","Junco hyemalis","15",7,1,TRUE
+"plant","Zhang2025","Lithocarpus_hancei","15",7,15,TRUE
+"plant","Zhang2025","Lithocarpus_pachyphyllus","15",7,45,TRUE
+"extra","baltic_dunlin","Calidris alpina schinzii","2009",7,6,TRUE
+"plant","MartinezBaroja2021","acorn","2016-2017_11",7,1,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","A03104",7,1,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","AA00322",7,1,TRUE
+"animal","black_sparrowhawk","Accipiter melanoleucus","Cecilia Forest South",7,1,TRUE
+"plant","Milleron2013","Fagus_sylvatica","cluster_8",7,2,TRUE
+"extra","little_owl","Athene noctua","family012",7,6,TRUE
+"plant","Ma2026","Co","H",7,129,TRUE
+"plant","Ma2026","Qv","H",7,289,TRUE
+"animal","white_browed_sparrow_weaver","Plocepasser mahali","HYRAX",7,2,TRUE
+"banding","NABBP2025","Sialia currucoides","s0010",7,1,TRUE
+"banding","NABBP2025","Sialia sialis","s0022",7,1,TRUE
+"banding","NABBP2025","Sialia mexicana","s0042",7,1,TRUE
+"animal","spotless_starling","Sturnus unicolor","sire_3135299",7,2,TRUE
+"animal","irish_badger","Meles meles","The Orchard",7,1,TRUE
+"plant","Nascimento2026","Cu","1_7",8,7,FALSE
+"plant","Nascimento2026","Jm","1_7",8,2,FALSE
+"animal","dark_eyed_junco","Junco hyemalis","16",8,1,FALSE
+"plant","Zhang2025","Lithocarpus_hancei","16",8,26,FALSE
+"plant","Zhang2025","Lithocarpus_pachyphyllus","16",8,43,FALSE
+"extra","baltic_dunlin","Calidris alpina schinzii","2010",8,10,FALSE
+"plant","MartinezBaroja2021","acorn","2016-2017_12",8,1,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","A03123",8,1,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","AA00375",8,1,FALSE
+"animal","black_sparrowhawk","Accipiter melanoleucus","Cecilia South",8,1,FALSE
+"extra","little_owl","Athene noctua","family013",8,1,FALSE
+"animal","white_browed_sparrow_weaver","Plocepasser mahali","INDRI",8,3,FALSE
+"plant","Ma2026","Cg","K",8,93,FALSE
+"plant","Ma2026","Qa","K",8,66,FALSE
+"plant","Ma2026","Qs","K",8,78,FALSE
+"banding","NABBP2025","Sialia currucoides","s0011",8,3,FALSE
+"banding","NABBP2025","Sialia sialis","s0025",8,1,FALSE
+"banding","NABBP2025","Sialia mexicana","s0054",8,9,FALSE
+"animal","spotless_starling","Sturnus unicolor","sire_3135371",8,1,FALSE
+"animal","irish_badger","Meles meles","The Pines",8,1,FALSE
+"plant","Nascimento2026","Cu","1_8",9,11,TRUE
+"plant","Nascimento2026","Jm","1_8",9,8,TRUE
+"animal","dark_eyed_junco","Junco hyemalis","17",9,2,TRUE
+"plant","Zhang2025","Lithocarpus_hancei","17",9,15,TRUE
+"plant","Zhang2025","Lithocarpus_pachyphyllus","17",9,34,TRUE
+"extra","baltic_dunlin","Calidris alpina schinzii","2011",9,8,TRUE
+"plant","MartinezBaroja2021","acorn","2016-2017_13",9,2,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","A03131",9,1,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","AA00382",9,1,TRUE
+"animal","black_sparrowhawk","Accipiter melanoleucus","De Hel",9,3,TRUE
+"extra","little_owl","Athene noctua","family014",9,4,TRUE
+"animal","white_browed_sparrow_weaver","Plocepasser mahali","JACKAL",9,3,TRUE
+"plant","Ma2026","Cg","L",9,209,TRUE
+"plant","Ma2026","Co","L",9,187,TRUE
+"plant","Ma2026","Qs","L",9,34,TRUE
+"banding","NABBP2025","Sialia currucoides","s0015",9,1,TRUE
+"banding","NABBP2025","Sialia sialis","s0029",9,1,TRUE
+"banding","NABBP2025","Sialia mexicana","s0063",9,1,TRUE
+"animal","spotless_starling","Sturnus unicolor","sire_3135376",9,1,TRUE
+"plant","Nascimento2026","Cu","1_9",10,11,FALSE
+"plant","Nascimento2026","Jm","1_9",10,5,FALSE
+"animal","dark_eyed_junco","Junco hyemalis","18",10,1,FALSE
+"plant","Zhang2025","Lithocarpus_hancei","18",10,23,FALSE
+"plant","Zhang2025","Lithocarpus_pachyphyllus","18",10,37,FALSE
+"extra","baltic_dunlin","Calidris alpina schinzii","2012",10,4,FALSE
+"plant","MartinezBaroja2021","acorn","2016-2017_15",10,6,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","A03136",10,1,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","AA00393",10,1,FALSE
+"animal","black_sparrowhawk","Accipiter melanoleucus","Deer Park",10,4,FALSE
+"extra","little_owl","Athene noctua","family015",10,1,FALSE
+"animal","white_browed_sparrow_weaver","Plocepasser mahali","KUDU",10,1,FALSE
+"plant","Ma2026","Ca","M",10,28,FALSE
+"plant","Ma2026","Cf","M",10,23,FALSE
+"plant","Ma2026","Cg","M",10,43,FALSE
+"plant","Ma2026","Qa","M",10,62,FALSE
+"plant","Ma2026","Qs","M",10,44,FALSE
+"banding","NABBP2025","Sialia currucoides","s0017",10,1,FALSE
+"banding","NABBP2025","Sialia sialis","s0030",10,12,FALSE
+"banding","NABBP2025","Sialia mexicana","s0089",10,4,FALSE
+"animal","spotless_starling","Sturnus unicolor","sire_3135895",10,2,FALSE
+"animal","dark_eyed_junco","Junco hyemalis","19",11,1,TRUE
+"plant","Zhang2025","Lithocarpus_hancei","19",11,26,TRUE
+"plant","Zhang2025","Lithocarpus_pachyphyllus","19",11,30,TRUE
+"plant","Nascimento2026","Cu","2_1",11,6,TRUE
+"plant","Nascimento2026","Jm","2_1",11,2,TRUE
+"extra","baltic_dunlin","Calidris alpina schinzii","2013",11,5,TRUE
+"plant","MartinezBaroja2021","acorn","2016-2017_16",11,3,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","A03140",11,1,TRUE
+"extra","little_owl","Athene noctua","family016",11,1,TRUE
+"animal","black_sparrowhawk","Accipiter melanoleucus","Fernwood",11,1,TRUE
+"animal","white_browed_sparrow_weaver","Plocepasser mahali","LEMUR",11,2,TRUE
+"plant","Ma2026","Ca","R",11,26,TRUE
+"plant","Ma2026","Cf","R",11,5,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","RR291",11,1,TRUE
+"banding","NABBP2025","Sialia currucoides","s0019",11,1,TRUE
+"banding","NABBP2025","Sialia sialis","s0031",11,2,TRUE
+"banding","NABBP2025","Sialia mexicana","s0090",11,2,TRUE
+"animal","spotless_starling","Sturnus unicolor","sire_3135909",11,1,TRUE
+"animal","dark_eyed_junco","Junco hyemalis","2",12,1,FALSE
+"plant","Zhang2025","Lithocarpus_hancei","2",12,17,FALSE
+"plant","Zhang2025","Lithocarpus_pachyphyllus","2",12,55,FALSE
+"plant","Nascimento2026","Cu","2_10",12,12,FALSE
+"plant","Nascimento2026","Jm","2_10",12,4,FALSE
+"extra","baltic_dunlin","Calidris alpina schinzii","2014",12,5,FALSE
+"plant","MartinezBaroja2021","acorn","2016-2017_18",12,2,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","A03147",12,1,FALSE
+"extra","little_owl","Athene noctua","family018",12,4,FALSE
+"animal","black_sparrowhawk","Accipiter melanoleucus","Lower Tokai 1",12,1,FALSE
+"animal","white_browed_sparrow_weaver","Plocepasser mahali","NYALA",12,1,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","RR306",12,1,FALSE
+"plant","Ma2026","Ca","S",12,7,FALSE
+"plant","Ma2026","Cf","S",12,94,FALSE
+"banding","NABBP2025","Sialia currucoides","s0023",12,1,FALSE
+"banding","NABBP2025","Sialia sialis","s0034",12,1,FALSE
+"banding","NABBP2025","Sialia mexicana","s0093",12,9,FALSE
+"animal","spotless_starling","Sturnus unicolor","sire_3135949",12,3,FALSE
+"plant","Nascimento2026","Cu","2_2",13,4,TRUE
+"plant","Nascimento2026","Jm","2_2",13,4,TRUE
+"animal","dark_eyed_junco","Junco hyemalis","20",13,1,TRUE
+"plant","Zhang2025","Lithocarpus_hancei","20",13,23,TRUE
+"plant","Zhang2025","Lithocarpus_pachyphyllus","20",13,48,TRUE
+"extra","baltic_dunlin","Calidris alpina schinzii","2015",13,1,TRUE
+"plant","MartinezBaroja2021","acorn","2016-2017_19",13,10,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","A03154",13,1,TRUE
+"extra","little_owl","Athene noctua","family020",13,1,TRUE
+"animal","black_sparrowhawk","Accipiter melanoleucus","Marlenes Nest",13,2,TRUE
+"animal","white_browed_sparrow_weaver","Plocepasser mahali","OKAPI",13,1,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","RR307",13,1,TRUE
+"banding","NABBP2025","Sialia currucoides","s0026",13,1,TRUE
+"banding","NABBP2025","Sialia sialis","s0035",13,1,TRUE
+"banding","NABBP2025","Sialia mexicana","s0102",13,1,TRUE
+"animal","spotless_starling","Sturnus unicolor","sire_3135969",13,1,TRUE
+"plant","Ma2026","Ca","V",13,9,TRUE
+"plant","Ma2026","Cf","V",13,15,TRUE
+"plant","Nascimento2026","Cu","2_3",14,10,FALSE
+"plant","Nascimento2026","Jm","2_3",14,5,FALSE
+"extra","baltic_dunlin","Calidris alpina schinzii","2016",14,2,FALSE
+"plant","MartinezBaroja2021","acorn","2016-2017_2",14,2,FALSE
+"animal","dark_eyed_junco","Junco hyemalis","21",14,1,FALSE
+"plant","Zhang2025","Lithocarpus_hancei","21",14,28,FALSE
+"plant","Zhang2025","Lithocarpus_pachyphyllus","21",14,39,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","A03183",14,1,FALSE
+"extra","little_owl","Athene noctua","family021",14,1,FALSE
+"animal","black_sparrowhawk","Accipiter melanoleucus","Marlenes nest",14,1,FALSE
+"animal","white_browed_sparrow_weaver","Plocepasser mahali","PUKU",14,2,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","RR313",14,1,FALSE
+"banding","NABBP2025","Sialia currucoides","s0027",14,1,FALSE
+"banding","NABBP2025","Sialia sialis","s0036",14,1,FALSE
+"banding","NABBP2025","Sialia mexicana","s0103",14,1,FALSE
+"animal","spotless_starling","Sturnus unicolor","sire_3135976",14,1,FALSE
+"plant","Nascimento2026","Cu","2_4",15,18,TRUE
+"plant","Nascimento2026","Jm","2_4",15,7,TRUE
+"plant","MartinezBaroja2021","acorn","2016-2017_20",15,2,TRUE
+"extra","baltic_dunlin","Calidris alpina schinzii","2017",15,5,TRUE
+"animal","dark_eyed_junco","Junco hyemalis","22",15,1,TRUE
+"plant","Zhang2025","Lithocarpus_hancei","22",15,29,TRUE
+"plant","Zhang2025","Lithocarpus_pachyphyllus","22",15,49,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","A03184",15,1,TRUE
+"extra","little_owl","Athene noctua","family022",15,1,TRUE
+"animal","black_sparrowhawk","Accipiter melanoleucus","Middle Tokai 2",15,1,TRUE
+"animal","white_browed_sparrow_weaver","Plocepasser mahali","RATEL",15,2,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","RR315",15,1,TRUE
+"banding","NABBP2025","Sialia currucoides","s0028",15,4,TRUE
+"banding","NABBP2025","Sialia sialis","s0038",15,1,TRUE
+"banding","NABBP2025","Sialia mexicana","s0105",15,3,TRUE
+"animal","spotless_starling","Sturnus unicolor","sire_3135978",15,1,TRUE
+"plant","Nascimento2026","Cu","2_5",16,17,FALSE
+"plant","Nascimento2026","Jm","2_5",16,4,FALSE
+"plant","MartinezBaroja2021","acorn","2016-2017_21",16,2,FALSE
+"extra","baltic_dunlin","Calidris alpina schinzii","2019",16,3,FALSE
+"animal","dark_eyed_junco","Junco hyemalis","23",16,1,FALSE
+"plant","Zhang2025","Lithocarpus_hancei","23",16,11,FALSE
+"plant","Zhang2025","Lithocarpus_pachyphyllus","23",16,53,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","A03185",16,1,FALSE
+"extra","little_owl","Athene noctua","family024",16,1,FALSE
+"animal","black_sparrowhawk","Accipiter melanoleucus","Newlands Picnic",16,2,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","RR327",16,1,FALSE
+"banding","NABBP2025","Sialia currucoides","s0032",16,3,FALSE
+"banding","NABBP2025","Sialia sialis","s0040",16,1,FALSE
+"animal","spotless_starling","Sturnus unicolor","sire_3135979",16,1,FALSE
+"animal","white_browed_sparrow_weaver","Plocepasser mahali","UBEND",16,2,FALSE
+"plant","Nascimento2026","Cu","2_6",17,5,TRUE
+"plant","Nascimento2026","Jm","2_6",17,5,TRUE
+"plant","MartinezBaroja2021","acorn","2016-2017_4",17,11,TRUE
+"extra","baltic_dunlin","Calidris alpina schinzii","2020",17,2,TRUE
+"animal","dark_eyed_junco","Junco hyemalis","24",17,1,TRUE
+"plant","Zhang2025","Lithocarpus_hancei","24",17,17,TRUE
+"plant","Zhang2025","Lithocarpus_pachyphyllus","24",17,36,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","A03217",17,1,TRUE
+"extra","little_owl","Athene noctua","family027",17,1,TRUE
+"animal","black_sparrowhawk","Accipiter melanoleucus","Perdekloof",17,1,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","RR336",17,1,TRUE
+"banding","NABBP2025","Sialia currucoides","s0033",17,1,TRUE
+"banding","NABBP2025","Sialia sialis","s0043",17,1,TRUE
+"animal","spotless_starling","Sturnus unicolor","sire_3135981",17,3,TRUE
+"animal","white_browed_sparrow_weaver","Plocepasser mahali","XMEN",17,2,TRUE
+"plant","Nascimento2026","Cu","2_7",18,13,FALSE
+"plant","Nascimento2026","Jm","2_7",18,6,FALSE
+"extra","baltic_dunlin","Calidris alpina schinzii","2021",18,6,FALSE
+"animal","dark_eyed_junco","Junco hyemalis","25",18,1,FALSE
+"plant","Zhang2025","Lithocarpus_hancei","25",18,24,FALSE
+"plant","Zhang2025","Lithocarpus_pachyphyllus","25",18,45,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","CC306",18,1,FALSE
+"extra","little_owl","Athene noctua","family031",18,4,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","RR340",18,1,FALSE
+"banding","NABBP2025","Sialia currucoides","s0039",18,2,FALSE
+"banding","NABBP2025","Sialia sialis","s0045",18,1,FALSE
+"animal","spotless_starling","Sturnus unicolor","sire_3135988",18,2,FALSE
+"animal","black_sparrowhawk","Accipiter melanoleucus","Southern Cross Drive",18,2,FALSE
+"animal","white_browed_sparrow_weaver","Plocepasser mahali","YIPPEE",18,1,FALSE
+"plant","Nascimento2026","Jm","2_8",19,5,TRUE
+"extra","baltic_dunlin","Calidris alpina schinzii","2022",19,3,TRUE
+"animal","dark_eyed_junco","Junco hyemalis","26",19,1,TRUE
+"plant","Zhang2025","Lithocarpus_hancei","26",19,28,TRUE
+"plant","Zhang2025","Lithocarpus_pachyphyllus","26",19,32,TRUE
+"extra","little_owl","Athene noctua","family035",19,3,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","RR342",19,1,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV1603",19,1,TRUE
+"banding","NABBP2025","Sialia currucoides","s0041",19,1,TRUE
+"banding","NABBP2025","Sialia sialis","s0049",19,1,TRUE
+"animal","spotless_starling","Sturnus unicolor","sire_3138099",19,1,TRUE
+"animal","black_sparrowhawk","Accipiter melanoleucus","Stone Church 1",19,2,TRUE
+"plant","Nascimento2026","Cu","2_9",20,11,FALSE
+"plant","Nascimento2026","Jm","2_9",20,9,FALSE
+"extra","baltic_dunlin","Calidris alpina schinzii","2023",20,2,FALSE
+"animal","dark_eyed_junco","Junco hyemalis","27",20,1,FALSE
+"plant","Zhang2025","Lithocarpus_hancei","27",20,28,FALSE
+"plant","Zhang2025","Lithocarpus_pachyphyllus","27",20,42,FALSE
+"extra","little_owl","Athene noctua","family039",20,4,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","RR5101",20,1,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV1609",20,1,FALSE
+"banding","NABBP2025","Sialia currucoides","s0044",20,2,FALSE
+"banding","NABBP2025","Sialia sialis","s0052",20,2,FALSE
+"animal","spotless_starling","Sturnus unicolor","sire_3138371",20,1,FALSE
+"animal","black_sparrowhawk","Accipiter melanoleucus","Sunnycroft",20,3,FALSE
+"animal","dark_eyed_junco","Junco hyemalis","28",21,1,TRUE
+"plant","Zhang2025","Lithocarpus_hancei","28",21,37,TRUE
+"plant","Zhang2025","Lithocarpus_pachyphyllus","28",21,40,TRUE
+"plant","Nascimento2026","Cu","3_1",21,20,TRUE
+"plant","Nascimento2026","Jm","3_1",21,1,TRUE
+"extra","little_owl","Athene noctua","family040",21,2,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","RR5103",21,1,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV1620",21,1,TRUE
+"banding","NABBP2025","Sialia currucoides","s0046",21,2,TRUE
+"banding","NABBP2025","Sialia sialis","s0059",21,1,TRUE
+"animal","spotless_starling","Sturnus unicolor","sire_3145448",21,1,TRUE
+"animal","black_sparrowhawk","Accipiter melanoleucus","Tokai Picnic",21,3,TRUE
+"plant","Zhang2025","Lithocarpus_hancei","29",22,28,FALSE
+"plant","Zhang2025","Lithocarpus_pachyphyllus","29",22,51,FALSE
+"animal","dark_eyed_junco","Junco hyemalis","3",22,2,FALSE
+"plant","Nascimento2026","Cu","3_10",22,7,FALSE
+"extra","little_owl","Athene noctua","family041",22,2,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","RR5104",22,1,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV1625",22,1,FALSE
+"banding","NABBP2025","Sialia currucoides","s0047",22,1,FALSE
+"banding","NABBP2025","Sialia sialis","s0067",22,5,FALSE
+"animal","spotless_starling","Sturnus unicolor","sire_3162638",22,2,FALSE
+"animal","black_sparrowhawk","Accipiter melanoleucus","Zonnestraal",22,1,FALSE
+"plant","Zhang2025","Lithocarpus_hancei","3",23,19,TRUE
+"plant","Zhang2025","Lithocarpus_pachyphyllus","3",23,46,TRUE
+"plant","Nascimento2026","Cu","3_2",23,9,TRUE
+"plant","Nascimento2026","Jm","3_2",23,2,TRUE
+"animal","dark_eyed_junco","Junco hyemalis","4",23,1,TRUE
+"extra","little_owl","Athene noctua","family042",23,2,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","RR5107",23,1,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV1627",23,1,TRUE
+"banding","NABBP2025","Sialia currucoides","s0048",23,1,TRUE
+"banding","NABBP2025","Sialia sialis","s0070",23,2,TRUE
+"animal","spotless_starling","Sturnus unicolor","sire_3205402",23,1,TRUE
+"animal","black_sparrowhawk","Accipiter melanoleucus","Zonnestraal 2",23,1,TRUE
+"plant","Nascimento2026","Cu","3_3",24,15,FALSE
+"plant","Nascimento2026","Jm","3_3",24,12,FALSE
+"plant","Zhang2025","Lithocarpus_hancei","30",24,22,FALSE
+"plant","Zhang2025","Lithocarpus_pachyphyllus","30",24,47,FALSE
+"animal","dark_eyed_junco","Junco hyemalis","5",24,2,FALSE
+"extra","little_owl","Athene noctua","family044",24,1,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","RR5108",24,1,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV1628",24,1,FALSE
+"banding","NABBP2025","Sialia currucoides","s0050",24,1,FALSE
+"banding","NABBP2025","Sialia sialis","s0071",24,1,FALSE
+"animal","spotless_starling","Sturnus unicolor","sire_3205438",24,2,FALSE
+"animal","black_sparrowhawk","Accipiter melanoleucus","Zonnestraal 3",24,1,FALSE
+"plant","Nascimento2026","Cu","3_4",25,5,TRUE
+"plant","Nascimento2026","Jm","3_4",25,2,TRUE
+"plant","Zhang2025","Lithocarpus_hancei","31",25,19,TRUE
+"plant","Zhang2025","Lithocarpus_pachyphyllus","31",25,49,TRUE
+"animal","dark_eyed_junco","Junco hyemalis","6",25,1,TRUE
+"extra","little_owl","Athene noctua","family045",25,3,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","RR5109",25,1,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV1638",25,1,TRUE
+"banding","NABBP2025","Sialia currucoides","s0051",25,2,TRUE
+"banding","NABBP2025","Sialia sialis","s0072",25,1,TRUE
+"animal","spotless_starling","Sturnus unicolor","sire_3205440",25,3,TRUE
+"animal","black_sparrowhawk","Accipiter melanoleucus","Zwaanswyk Rd",25,1,TRUE
+"plant","Nascimento2026","Cu","3_5",26,26,FALSE
+"plant","Nascimento2026","Jm","3_5",26,2,FALSE
+"plant","Zhang2025","Lithocarpus_hancei","32",26,30,FALSE
+"plant","Zhang2025","Lithocarpus_pachyphyllus","32",26,43,FALSE
+"animal","dark_eyed_junco","Junco hyemalis","7",26,1,FALSE
+"extra","little_owl","Athene noctua","family046",26,3,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","RR5185",26,1,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV2716",26,1,FALSE
+"banding","NABBP2025","Sialia currucoides","s0053",26,1,FALSE
+"banding","NABBP2025","Sialia sialis","s0077",26,2,FALSE
+"animal","spotless_starling","Sturnus unicolor","sire_3205446",26,1,FALSE
+"plant","Nascimento2026","Cu","3_6",27,7,TRUE
+"plant","Nascimento2026","Jm","3_6",27,5,TRUE
+"plant","Zhang2025","Lithocarpus_hancei","33",27,28,TRUE
+"plant","Zhang2025","Lithocarpus_pachyphyllus","33",27,46,TRUE
+"animal","dark_eyed_junco","Junco hyemalis","8",27,1,TRUE
+"extra","little_owl","Athene noctua","family048",27,1,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV2718",27,1,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","RV3218",27,1,TRUE
+"banding","NABBP2025","Sialia currucoides","s0055",27,3,TRUE
+"banding","NABBP2025","Sialia sialis","s0078",27,1,TRUE
+"animal","spotless_starling","Sturnus unicolor","sire_3205447",27,2,TRUE
+"plant","Nascimento2026","Cu","3_7",28,3,FALSE
+"plant","Nascimento2026","Jm","3_7",28,3,FALSE
+"plant","Zhang2025","Lithocarpus_hancei","34",28,33,FALSE
+"plant","Zhang2025","Lithocarpus_pachyphyllus","34",28,46,FALSE
+"animal","dark_eyed_junco","Junco hyemalis","9",28,1,FALSE
+"extra","little_owl","Athene noctua","family049",28,1,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV2720",28,1,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","RV3221",28,1,FALSE
+"banding","NABBP2025","Sialia currucoides","s0056",28,1,FALSE
+"banding","NABBP2025","Sialia sialis","s0081",28,1,FALSE
+"animal","spotless_starling","Sturnus unicolor","sire_3205452",28,2,FALSE
+"plant","Nascimento2026","Cu","3_8",29,19,TRUE
+"plant","Nascimento2026","Jm","3_8",29,3,TRUE
+"plant","Zhang2025","Lithocarpus_hancei","35",29,21,TRUE
+"plant","Zhang2025","Lithocarpus_pachyphyllus","35",29,48,TRUE
+"extra","little_owl","Athene noctua","family050",29,3,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV2730",29,1,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","RV3229",29,1,TRUE
+"banding","NABBP2025","Sialia currucoides","s0057",29,1,TRUE
+"banding","NABBP2025","Sialia sialis","s0082",29,1,TRUE
+"animal","spotless_starling","Sturnus unicolor","sire_3205458",29,1,TRUE
+"plant","Nascimento2026","Cu","3_9",30,17,FALSE
+"plant","Nascimento2026","Jm","3_9",30,4,FALSE
+"plant","Zhang2025","Lithocarpus_hancei","36",30,29,FALSE
+"plant","Zhang2025","Lithocarpus_pachyphyllus","36",30,47,FALSE
+"extra","little_owl","Athene noctua","family052",30,3,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV2731",30,1,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","RV3245",30,1,FALSE
+"banding","NABBP2025","Sialia currucoides","s0058",30,3,FALSE
+"banding","NABBP2025","Sialia sialis","s0088",30,1,FALSE
+"animal","spotless_starling","Sturnus unicolor","sire_3205464",30,1,FALSE
+"plant","Zhang2025","Lithocarpus_hancei","37",31,22,TRUE
+"plant","Zhang2025","Lithocarpus_pachyphyllus","37",31,46,TRUE
+"extra","little_owl","Athene noctua","family053",31,1,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV2740",31,1,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","RV3259",31,1,TRUE
+"banding","NABBP2025","Sialia currucoides","s0060",31,1,TRUE
+"banding","NABBP2025","Sialia sialis","s0091",31,1,TRUE
+"animal","spotless_starling","Sturnus unicolor","sire_3205467",31,3,TRUE
+"plant","Zhang2025","Lithocarpus_hancei","38",32,21,FALSE
+"plant","Zhang2025","Lithocarpus_pachyphyllus","38",32,37,FALSE
+"extra","little_owl","Athene noctua","family054",32,2,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV2746",32,1,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","RV3277",32,1,FALSE
+"banding","NABBP2025","Sialia currucoides","s0061",32,2,FALSE
+"banding","NABBP2025","Sialia sialis","s0092",32,1,FALSE
+"animal","spotless_starling","Sturnus unicolor","sire_3205478",32,3,FALSE
+"plant","Zhang2025","Lithocarpus_hancei","39",33,24,TRUE
+"plant","Zhang2025","Lithocarpus_pachyphyllus","39",33,47,TRUE
+"extra","little_owl","Athene noctua","family056",33,3,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV2749",33,1,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","RV3284",33,1,TRUE
+"banding","NABBP2025","Sialia currucoides","s0062",33,3,TRUE
+"banding","NABBP2025","Sialia sialis","s0094",33,1,TRUE
+"animal","spotless_starling","Sturnus unicolor","sire_3205479",33,2,TRUE
+"plant","Zhang2025","Lithocarpus_hancei","4",34,27,FALSE
+"plant","Zhang2025","Lithocarpus_pachyphyllus","4",34,37,FALSE
+"extra","little_owl","Athene noctua","family061",34,1,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV2752",34,1,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","RV3291",34,1,FALSE
+"banding","NABBP2025","Sialia currucoides","s0064",34,1,FALSE
+"banding","NABBP2025","Sialia sialis","s0095",34,2,FALSE
+"animal","spotless_starling","Sturnus unicolor","sire_3205493",34,1,FALSE
+"plant","Zhang2025","Lithocarpus_hancei","40",35,18,TRUE
+"plant","Zhang2025","Lithocarpus_pachyphyllus","40",35,53,TRUE
+"extra","little_owl","Athene noctua","family064",35,1,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV2759",35,1,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","RV3302",35,1,TRUE
+"banding","NABBP2025","Sialia currucoides","s0065",35,1,TRUE
+"banding","NABBP2025","Sialia sialis","s0097",35,1,TRUE
+"animal","spotless_starling","Sturnus unicolor","sire_3205498",35,1,TRUE
+"plant","Zhang2025","Lithocarpus_hancei","41",36,31,FALSE
+"plant","Zhang2025","Lithocarpus_pachyphyllus","41",36,43,FALSE
+"extra","little_owl","Athene noctua","family065",36,2,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV2760",36,1,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","RV3307",36,1,FALSE
+"banding","NABBP2025","Sialia currucoides","s0066",36,2,FALSE
+"banding","NABBP2025","Sialia sialis","s0099",36,1,FALSE
+"animal","spotless_starling","Sturnus unicolor","sire_3234024",36,4,FALSE
+"plant","Zhang2025","Lithocarpus_hancei","5",37,23,TRUE
+"plant","Zhang2025","Lithocarpus_pachyphyllus","5",37,42,TRUE
+"extra","little_owl","Athene noctua","family068",37,1,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV2771",37,1,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","RV3314",37,1,TRUE
+"banding","NABBP2025","Sialia currucoides","s0068",37,1,TRUE
+"banding","NABBP2025","Sialia sialis","s0106",37,289,TRUE
+"animal","spotless_starling","Sturnus unicolor","sire_3234114",37,1,TRUE
+"plant","Zhang2025","Lithocarpus_hancei","6",38,13,FALSE
+"plant","Zhang2025","Lithocarpus_pachyphyllus","6",38,51,FALSE
+"extra","little_owl","Athene noctua","family071",38,5,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV2774",38,1,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","RV3320",38,1,FALSE
+"banding","NABBP2025","Sialia currucoides","s0069",38,4,FALSE
+"banding","NABBP2025","Sialia sialis","s0107",38,1,FALSE
+"animal","spotless_starling","Sturnus unicolor","sire_3234174",38,4,FALSE
+"plant","Zhang2025","Lithocarpus_hancei","7",39,26,TRUE
+"plant","Zhang2025","Lithocarpus_pachyphyllus","7",39,48,TRUE
+"extra","little_owl","Athene noctua","family073",39,1,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV2782",39,1,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","RV3339",39,1,TRUE
+"banding","NABBP2025","Sialia currucoides","s0073",39,1,TRUE
+"banding","NABBP2025","Sialia sialis","s0108",39,8,TRUE
+"animal","spotless_starling","Sturnus unicolor","sire_3234285",39,4,TRUE
+"plant","Zhang2025","Lithocarpus_hancei","8",40,18,FALSE
+"plant","Zhang2025","Lithocarpus_pachyphyllus","8",40,48,FALSE
+"extra","little_owl","Athene noctua","family074",40,2,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV2783",40,1,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","RV3348",40,1,FALSE
+"banding","NABBP2025","Sialia currucoides","s0074",40,1,FALSE
+"banding","NABBP2025","Sialia sialis","s0114",40,2,FALSE
+"animal","spotless_starling","Sturnus unicolor","sire_3234286",40,1,FALSE
+"plant","Zhang2025","Lithocarpus_hancei","9",41,21,TRUE
+"plant","Zhang2025","Lithocarpus_pachyphyllus","9",41,50,TRUE
+"extra","little_owl","Athene noctua","family076",41,2,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV2789",41,1,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","RV3602",41,1,TRUE
+"banding","NABBP2025","Sialia currucoides","s0075",41,1,TRUE
+"banding","NABBP2025","Sialia sialis","s0116",41,1,TRUE
+"animal","spotless_starling","Sturnus unicolor","sire_3234287",41,1,TRUE
+"extra","little_owl","Athene noctua","family077",42,2,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV2791",42,1,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","RV3605",42,1,FALSE
+"banding","NABBP2025","Sialia currucoides","s0076",42,1,FALSE
+"animal","spotless_starling","Sturnus unicolor","sire_3234291",42,1,FALSE
+"extra","little_owl","Athene noctua","family078",43,1,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV2794",43,1,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","RV3609",43,1,TRUE
+"banding","NABBP2025","Sialia currucoides","s0079",43,1,TRUE
+"animal","spotless_starling","Sturnus unicolor","sire_3234296",43,1,TRUE
+"extra","little_owl","Athene noctua","family080",44,3,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV2795",44,1,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","RV3612",44,1,FALSE
+"banding","NABBP2025","Sialia currucoides","s0080",44,1,FALSE
+"animal","spotless_starling","Sturnus unicolor","sire_3234381",44,1,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV2800",45,1,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","RV3614",45,1,TRUE
+"banding","NABBP2025","Sialia currucoides","s0083",45,1,TRUE
+"animal","spotless_starling","Sturnus unicolor","sire_3251181",45,1,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","RV3615",46,1,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV3740",46,1,FALSE
+"banding","NABBP2025","Sialia currucoides","s0084",46,1,FALSE
+"animal","spotless_starling","Sturnus unicolor","sire_3251820",46,1,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","RV3617",47,1,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV3759",47,1,TRUE
+"banding","NABBP2025","Sialia currucoides","s0085",47,4,TRUE
+"animal","spotless_starling","Sturnus unicolor","sire_3251879",47,1,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","RV3620",48,1,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV3761",48,1,FALSE
+"banding","NABBP2025","Sialia currucoides","s0086",48,1,FALSE
+"animal","spotless_starling","Sturnus unicolor","sire_3252023",48,3,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","RV3675",49,1,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV3762",49,1,TRUE
+"banding","NABBP2025","Sialia currucoides","s0087",49,3,TRUE
+"animal","spotless_starling","Sturnus unicolor","sire_3252044",49,1,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV3766",50,1,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","RV4402",50,1,FALSE
+"banding","NABBP2025","Sialia currucoides","s0096",50,1,FALSE
+"animal","spotless_starling","Sturnus unicolor","sire_3278000",50,1,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV3781",51,1,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","RV4404",51,1,TRUE
+"banding","NABBP2025","Sialia currucoides","s0098",51,1,TRUE
+"animal","spotless_starling","Sturnus unicolor","sire_3278114",51,1,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV3792",52,1,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","RV4405",52,1,FALSE
+"banding","NABBP2025","Sialia currucoides","s0100",52,1,FALSE
+"animal","spotless_starling","Sturnus unicolor","sire_3278180",52,2,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV3807",53,1,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","RV4410",53,1,TRUE
+"banding","NABBP2025","Sialia currucoides","s0101",53,1,TRUE
+"animal","spotless_starling","Sturnus unicolor","sire_3278181",53,5,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV3820",54,1,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","RV4446",54,1,FALSE
+"banding","NABBP2025","Sialia currucoides","s0104",54,1,FALSE
+"animal","spotless_starling","Sturnus unicolor","sire_3278190",54,1,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV3825",55,1,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","RV4472",55,1,TRUE
+"banding","NABBP2025","Sialia currucoides","s0109",55,1,TRUE
+"animal","spotless_starling","Sturnus unicolor","sire_3278291",55,1,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV3826",56,1,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","RV4532",56,1,FALSE
+"banding","NABBP2025","Sialia currucoides","s0110",56,1,FALSE
+"animal","spotless_starling","Sturnus unicolor","sire_3296097",56,1,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV3827",57,1,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","RV4548",57,1,TRUE
+"banding","NABBP2025","Sialia currucoides","s0111",57,1,TRUE
+"animal","spotless_starling","Sturnus unicolor","sire_3297028",57,1,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV3829",58,1,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","RV4590",58,1,FALSE
+"banding","NABBP2025","Sialia currucoides","s0112",58,1,FALSE
+"animal","spotless_starling","Sturnus unicolor","sire_3297174",58,1,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV3835",59,1,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","RV4591",59,1,TRUE
+"banding","NABBP2025","Sialia currucoides","s0113",59,1,TRUE
+"animal","spotless_starling","Sturnus unicolor","sire_3297176",59,1,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV3846",60,1,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","RV4598",60,1,FALSE
+"banding","NABBP2025","Sialia currucoides","s0115",60,1,FALSE
+"animal","spotless_starling","Sturnus unicolor","sire_3297193",60,1,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV3847",61,1,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","RV5435",61,1,TRUE
+"banding","NABBP2025","Sialia currucoides","s0117",61,2,TRUE
+"animal","spotless_starling","Sturnus unicolor","sire_3297198",61,1,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV3860",62,1,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","RV5469",62,1,FALSE
+"banding","NABBP2025","Sialia currucoides","s0118",62,1,FALSE
+"animal","spotless_starling","Sturnus unicolor","unknown_2002",62,3,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV3861",63,1,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","RV5470",63,1,TRUE
+"banding","NABBP2025","Sialia currucoides","s0119",63,1,TRUE
+"animal","spotless_starling","Sturnus unicolor","unknown_2003",63,1,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV4167",64,1,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","RV5478",64,1,FALSE
+"banding","NABBP2025","Sialia currucoides","s0120",64,1,FALSE
+"animal","spotless_starling","Sturnus unicolor","unknown_2004",64,2,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV4168",65,1,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","RV5479",65,1,TRUE
+"banding","NABBP2025","Sialia currucoides","s0121",65,1,TRUE
+"animal","spotless_starling","Sturnus unicolor","unknown_2005",65,2,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV4176",66,1,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","RV5489",66,1,FALSE
+"animal","spotless_starling","Sturnus unicolor","unknown_2006",66,1,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV4196",67,1,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","RV5494",67,1,TRUE
+"animal","spotless_starling","Sturnus unicolor","unknown_2007",67,1,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV4200",68,1,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda Nav","RV5496",68,1,FALSE
+"animal","spotless_starling","Sturnus unicolor","unknown_2008",68,2,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV4363",69,1,TRUE
+"animal","spotless_starling","Sturnus unicolor","unknown_2009",69,2,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV4386",70,1,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV4388",71,1,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV6206",72,1,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV6406",73,1,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV6411",74,1,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV6412",75,1,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV6420",76,1,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV911",77,1,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV913",78,1,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV915",79,1,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV921",80,1,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV924",81,1,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV933",82,1,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV938",83,1,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV941",84,1,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV942",85,1,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV949",86,1,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV954",87,1,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV958",88,1,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV965",89,1,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV970",90,1,FALSE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV990",91,1,TRUE
+"animal","thorn_tailed_rayadito","Aphrastura spinicauda PNFJ","RV994",92,1,FALSE
