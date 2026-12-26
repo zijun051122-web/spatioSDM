@@ -1,0 +1,19 @@
+"batch","dataset","series","mode","fold"
+"cohort","PuenteRuiz2026","agrifolia","joint",1
+"cohort","Ma2026","Ca","joint",4
+"cohort","Ma2026","Ca","joint",5
+"cohort","Ma2026","Cf","joint",4
+"cohort","Ma2026","Cf","joint",5
+"cohort","Ma2026","Cg","joint",1
+"cohort","Ma2026","Cg","joint",2
+"cohort","Ma2026","Co","joint",5
+"cohort","PuenteRuiz2026","lobata","joint",1
+"cohort","irish_badger","Meles meles","joint",4
+"cohort","Ma2026","Qs","joint",4
+"cohort","Ma2026","Qv","joint",3
+"cohort","Ma2026","Qv","joint",4
+"cohort","NABBP2025","Sialia mexicana","joint",3
+"cohort","NABBP2025","Sialia mexicana","joint",4
+"cohort","NABBP2025","Sialia sialis","joint",5
+"block","golden_crowned_sparrow","Zonotrichia atricapilla","joint",1
+"block","golden_crowned_sparrow","Zonotrichia atricapilla","joint",5

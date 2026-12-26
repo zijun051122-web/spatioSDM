@@ -5,6 +5,14 @@
 
 扩散约束、多时间步的物种分布建模（Species Distribution Modelling）R 包。
 
+**未来年份与未见起源组的扩散预测**　[研究报告](docs/transferable-study.md) ·
+[交互图表](docs/transferable-report.html) · [有限样本证明与共同反例](docs/transferable-proof.md) ·
+[冻结方案](docs/transferable-design.md) · [复算](docs/transferable-run.R)
+
+`fit_stable_kernel()` 在共同均值与零值概率下限制跨组或年际评分的波动。
+5 项个体资料的跨年平均损失比匹配 Gamma 低 0.767%，4 项跨年跨组低 0.752%。
+两项任务的平均损失仍高于同均值单指数，未知总体优势未获证明，包默认方法维持不变。
+
 **中段局部平滑与跨年外推**　[研究报告](docs/shoulder-study.md) · [交互图表](docs/shoulder-report.html) ·
 [允许簇内相关的有限样本风险分析](docs/shoulder-proof.md) · [17 项研究失分定位](docs/shoulder-gap.md) ·
 [分析方案](docs/shoulder-design.md) · [复算](docs/shoulder-run.R)
