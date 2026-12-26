@@ -1,0 +1,24 @@
+dataset,series,group,year,distance
+NEON,HARV Peromyscus maniculatus,grid01,2015,0.0
+NEON,HARV Peromyscus maniculatus,grid01,2015,0.01
+NEON,HARV Peromyscus maniculatus,grid01,2016,0.0
+NEON,HARV Peromyscus maniculatus,grid02,2015,0.0
+NEON,HARV Peromyscus maniculatus,grid03,2015,0.01
+NEON,HARV Peromyscus maniculatus,grid03,2015,0.05
+NEON,HARV Peromyscus maniculatus,grid03,2016,0.01
+NEON,HARV Peromyscus maniculatus,grid04,2016,0.02
+NEON,HARV Peromyscus maniculatus,grid04,2016,0.028284271247461905
+NEON,HARV Peromyscus maniculatus,grid05,2016,0.03605551275463989
+NEON,ONAQ Perognathus parvus,grid06,2014,0.01
+NEON,ONAQ Perognathus parvus,grid06,2014,0.03605551275463989
+NEON,ONAQ Perognathus parvus,grid06,2015,0.01
+NEON,ONAQ Perognathus parvus,grid06,2016,0.02
+NEON,ONAQ Perognathus parvus,grid07,2014,0.014142135623730952
+NEON,ONAQ Perognathus parvus,grid07,2014,0.0316227766016838
+NEON,ONAQ Perognathus parvus,grid08,2014,0.028284271247461905
+NEON,ONAQ Perognathus parvus,grid09,2015,0.0806225774829855
+NEON,ONAQ Perognathus parvus,grid09,2016,0.0
+NEON,ONAQ Perognathus parvus,grid09,2016,0.022360679774997897
+NEON,ONAQ Perognathus parvus,grid09,2016,0.022360679774997897
+NEON,ONAQ Perognathus parvus,grid10,2015,0.028284271247461905
+NEON,ONAQ Perognathus parvus,grid10,2016,0.014142135623730952

@@ -5,6 +5,13 @@
 
 扩散约束、多时间步的物种分布建模（Species Distribution Modelling）R 包。
 
+**中段局部平滑与跨年外推**　[研究报告](docs/shoulder-study.md) · [交互图表](docs/shoulder-report.html) ·
+[允许簇内相关的有限样本风险分析](docs/shoulder-proof.md) · [17 项研究失分定位](docs/shoulder-gap.md) ·
+[分析方案](docs/shoulder-design.md) · [复算](docs/shoulder-run.R)
+
+`fit_shoulder_kernel()` 用双尺度近邻间距估计平滑宽度，重点处理训练 Gamma 正部第 50 至 90 百分位。
+模型保持均值和零点概率，可用 `transport_crps()` 与匹配 Gamma 比较。原默认方法保持不变。
+
 **多区间联合校准与研究等权检验**　[图文报告](docs/cohort-report.html) · [新增直接扩散资料](docs/cohort-study.md) ·
 [允许簇内相关的证明](docs/cohort-proof.md) · [谱核与峰值核失分](docs/cohort-gap.md) · [分析方案](docs/cohort-design.md)
 

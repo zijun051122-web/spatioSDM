@@ -1,6 +1,9 @@
 # spatioSDM 0.1.0
 
 * Initial development release.
+* `fit_shoulder_kernel()` uses two local rank neighbourhoods, a smoothed
+  CRPS projection, grouped or forward bandwidth selection and an analytic
+  limit on excess loss relative to the matched Gamma kernel.
 * `fit_envelope_kernel()` jointly adjusts multiple distance ranges using
   a convex, mean-preserving fit with a common bound on excess CRPS.
   Its scale, zero mass and Gamma comparator follow the existing estimators.
