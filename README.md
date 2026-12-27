@@ -5,6 +5,21 @@
 
 扩散约束、多时间步的物种分布建模（Species Distribution Modelling）R 包。
 
+**多年同站复访与连续扩散源**　[17 项实测结果](docs/relay-study.md) ·
+[交互图表](docs/relay-report.html) · [有限样本证明与反例](docs/relay-proof.md) ·
+[旧版误差来源](docs/relay-legacy.md) · [论文依据](docs/relay-literature.md) ·
+[复算](docs/relay-run.R)
+
+有多年同站检出与未检出记录时，可在 `run_sdm_batch()` 中为物种提供 `history`。
+`fit_range_dynamics()` 按训练期复访的预测误差选择传播曲线与权重，
+`range_dynamics_series()` 用连续状态推进后期预测。默认保留居民项，另可用
+`retention = "auto"` 在训练期比较开关。可离线运行 `example(fit_range_dynamics)`。
+
+新增 14 个项目同站复访的平均 MSE 比官方 megaSDM 低 32.594%。
+本包额外利用逐站历史。双方共用历史和官方适宜度图后，传播方案差距收窄至 0.812%。
+自动选核略逊于同样调权的窗口指数，新增检出召回下降。未知研究平均风险改善的
+95% 下界未支持严格优越性。请按使用场景查看[分组结果](docs/relay-study.md)。
+
 **多物种、多情景与官方 megaSDM 跨期验证**　[实测报告](docs/atlas-study.md) ·
 [交互图表](docs/atlas-report.html) · [数学保证与边界](docs/atlas-proof.md) ·
 [论文和功能差距](docs/atlas-literature.md) · [复算](docs/atlas-run.R)

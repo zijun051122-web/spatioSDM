@@ -40,11 +40,16 @@
 
 .batch_one <- function(job, env, paths, base_year, opt, folder) {
   allowed <- c("occ", "bg", "absence", "background", "variables", "source",
-               "rate_km", "kernel", "distances", "threshold", "maturity_years")
+               "rate_km", "kernel", "distances", "threshold", "maturity_years", "history",
+               "retention")
   .batch_names(job, "species job")
   if (!"occ" %in% names(job) || !all(names(job) %in% allowed))
     stop("Each species needs occ and only documented job fields.")
-  if (sum(c("rate_km", "kernel", "distances") %in% names(job)) != 1L)
+  dynamic <- "history" %in% names(job)
+  if (!dynamic && "retention" %in% names(job)) stop("retention requires history.")
+  if (dynamic && any(c("kernel","distances","maturity_years") %in% names(job)))
+    stop("history cannot be combined with kernel, distances or maturity_years.")
+  if (!dynamic && sum(c("rate_km", "kernel", "distances") %in% names(job)) != 1L)
     stop("Choose exactly one of rate_km, kernel or distances.")
   if (sum(c("bg", "absence", "background") %in% names(job)) > 1L)
     stop("Choose one of bg, absence and background.")
@@ -75,13 +80,25 @@
   neg <- points(job$absence)
   diagnostic <- NULL
   if (is.null(bg) && is.null(neg)) {
+    if (dynamic) stop("history requires surveyed contrast points.")
     options <- .batch_options(job$background %||% opt$background, c("occ","env","seed"))
     sampled <- do.call(sample_background, c(list(env = e, occ = pos, seed = opt$seed), options))
     bg <- .coords(sampled)
     diagnostic <- attr(sampled, "diagnostics")
   }
   selected <- NULL
-  if ("distances" %in% names(job)) {
+  if (dynamic) {
+    steps <- lapply(paths, function(s) diff(c(base_year, as.numeric(names(s)))))
+    if (!all(vapply(steps, function(x) identical(x, steps[[1]]), logical(1))))
+      stop("history requires matching time steps across scenarios.")
+    selected <- fit_range_dynamics(job$history, e, base_year, steps[[1]],
+                  method = opt$method, fit_args = opt$fit_args, rate_km = job$rate_km,
+                  retention = job$retention %||% "on")
+    if (!setequal(terra::cellFromXY(e, pos), selected$state$positive) ||
+        !setequal(terra::cellFromXY(e, bg %||% neg), selected$state$negative))
+      stop("history must agree with baseline survey points.")
+    spec <- list(kernel = selected$selected, annual_mean = selected$state$rate_km)
+  } else if ("distances" %in% names(job)) {
     dist <- job$distances
     if (is.data.frame(dist)) dist <- as.list(dist)
     .batch_names(dist, "distances")
@@ -99,6 +116,7 @@
   model <- do.call(fit_sdm, c(list(occ = pos, bg = bg, absence = neg, env = e,
                                    method = opt$method), opt$fit_args))
   thr <- job$threshold %||% opt$threshold
+  if (dynamic && identical(thr, "maxTSS")) thr <- 0.5
   if (identical(thr, "maxTSS"))
     thr <- evaluate_sdm(model, pos, bg = bg, absence = neg, env = e)$threshold
   .check_habitat_threshold(thr)
@@ -125,7 +143,9 @@
     yrs <- c(base_year, as.numeric(names(route)))
     suit <- terra::rast(lapply(c("base", unname(route)), predict_key))
     names(suit) <- paste0("y", yrs)
-    p <- dispersal_series(suit, yrs, source = job$source, threshold = thr, kernel = spec,
+    p <- if (dynamic) {
+      range_dynamics_series(suit, yrs, selected, source = job$source, threshold = thr)
+    } else dispersal_series(suit, yrs, source = job$source, threshold = thr, kernel = spec,
                           suitability_threshold = thr, binary_threshold = opt$reach,
                           maturity_years = job$maturity_years %||% 0)
     p$suitability <- suit
@@ -242,6 +262,10 @@ run_sdm_batch <- function(jobs, env, scenarios, baseline_year, method = "maxnet"
         data.frame(species = nm, species_id = match(nm, names(jobs)), scenario = sc,
                    scenario_id = match(sc, names(scenarios)), method = m$method,
                    kernel = m$selected, annual_km = m$kernel$annual_mean,
+                   spatial_weight = if (inherits(m$selection,"range_dynamics"))
+                     m$selection$weight else NA_real_,
+                   persistence = if (inherits(m$selection,"range_dynamics"))
+                     m$selection$persistence else NA,
                    threshold = m$threshold, n_occ = m$n_occ, n_contrast = m$n_contrast,
                    m$runs[[sc]]$stats, row.names = NULL)))
     }))

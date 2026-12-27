@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.11" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>spatioSDM · 14 项新增监测与官方 megaSDM 跨期对比</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+  :root{color-scheme:light;--ink:#172f3a;--teal:#006e68;--grey:#526b76;--line:#cfdddf}
+  *{box-sizing:border-box}html{background:#f6f8f7;color:var(--ink)}
+  body{margin:auto;padding:30px 5vw 120px;max-width:1160px;font:16px/1.85 "Segoe UI","Microsoft YaHei",sans-serif;background:white}
+  header{border-bottom:3px solid var(--teal);margin-bottom:1em}
+  .title{font-size:1rem;letter-spacing:.12em;margin:0;padding:0 0 .6em;border:0;color:var(--teal)}
+  nav>ul{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:0;font-size:.95em}
+  nav>ul>li{list-style:none;background:#f0f6f5;padding:10px 16px;border-radius:5px}nav ul ul{display:none}.summary{font-size:1.08em;color:var(--teal);padding-top:.6em}
+  a{color:var(--teal);text-underline-offset:.2em}a:hover{color:#a04425}nav a{text-decoration:none}
+  h1,h2,h3{line-height:1.45;break-after:avoid}h1{margin:2em 0 .6em;font-size:1.85rem;border-top:2px solid var(--teal);padding-top:1.2em}
+  #results{border:0;margin-top:.75em;padding-top:.3em}h2{margin:2em 0 .75em;font-size:1.4em}h3{font-size:1.05em;color:var(--teal)}li{margin-bottom:.5em}
+  body{overflow-wrap:anywhere}table{display:block;width:100%!important;overflow-x:auto;border-collapse:collapse;font-size:.94em;font-variant-numeric:tabular-nums;margin:1.2rem 0}
+  th,td{padding:7px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+  th{color:white;background:#204354}tr:nth-child(even){background:#f2f7f7}td strong{color:var(--teal)}
+  code{background:#f0f5f5;font-size:.92em;overflow-wrap:anywhere;padding:1px 3px}
+  pre{background:#f0f5f5;overflow:auto;padding:14px;line-height:1.6;font-size:.95rem}
+  math{font-family:"Cambria Math",math}math[display=block]{display:block;max-width:100%;padding:.7em 0;overflow-x:auto;overflow-y:hidden}
+  .forest{border:1px solid var(--line);padding:20px;border-radius:8px;break-inside:avoid}.label{font-weight:700;display:inline-block;margin:0 20px 8px 0}
+  .forest label{font-size:.94rem;cursor:pointer;padding-right:.76em;white-space:nowrap}.forest input:checked+label{font-weight:700;color:var(--teal)}.forest input{accent-color:var(--teal)}
+  .forest p{font-size:.9em;margin:.6em 0 0;color:var(--grey)}.panel{display:none;margin:.65em 0;font-size:.91em}
+  #h1:checked~.p1,#h2:checked~.p2,#h3:checked~.p3,#h4:checked~.p4,#h5:checked~.p5,#h6:checked~.p6{display:block}.row{display:grid;grid-template-columns:9em 1fr 6.5em;align-items:center;gap:12px;font-variant-numeric:tabular-nums}
+  .row>:last-child{text-align:right}.axis{color:var(--grey)}.axis>div{display:flex;justify-content:space-between}
+  .dual{border-left:1px solid var(--grey);background:#f2f6f6}.dual i{display:block;height:13px;margin:6px 0}.track{height:33px;position:relative;background:linear-gradient(90deg,#fbf3ec 50%,#eaf5f3 50%);border-bottom:1px solid white}
+  .track:before{content:"";position:absolute;left:50%;height:100%;border-left:1px dashed #47747c}
+  .track i,.track b{position:absolute;top:50%;background:#126969;height:13px;transform:translateY(-50%)}.track b{transform:translate(-50%,-50%);height:11px;width:11px;border-radius:50%;border:1px solid white}
+  .curves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.curves svg{width:100%}
+  @media(max-width:650px){.curves{grid-template-columns:1fr}body{font-size:15px;padding:16px}nav>ul{grid-template-columns:1fr}h1{font-size:1.45rem}.forest{padding:10px}.row{font-size:.86em;gap:5px;grid-template-columns:7.8em 1fr 6.2em}}
+  @media print{body{font-size:10pt;padding:0}h1:not(.title):not(#results){break-before:page}nav{display:none}tr{break-inside:avoid}th{background:white;color:black}math[display=block]{font-size:9pt}}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">spatioSDM · 14 项新增监测与官方 megaSDM 跨期对比</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#results"
+id="toc-results">多年复访能否改善第二期分布预测</a></li>
+<li><a href="#theory"
+id="toc-theory">连续源更新、前推选核与有限样本风险</a></li>
+<li><a href="#evidence"
+id="toc-evidence">同站跨期预测怎样检验扩散假设</a></li>
+<li><a href="#past" id="toc-past">旧三项监测的配对误差复核</a></li>
+<li><a href="#parity" id="toc-parity">同图年度卷积为何仍有分差</a></li>
+<li><a href="#plan" id="toc-plan">跨期动态方案与分析约定</a></li>
+</ul>
+</nav>
+<h1 id="results">多年复访能否改善第二期分布预测</h1>
+<p><strong>已调查站点的后期检出更容易预测了，但大部分收益来自逐站历史。</strong>
+在新增 14 项监测中，预定完整流程的平均 MSE 从官方 megaSDM 的 0.212691
+降至 0.143366，降幅
+32.594%。给两边配上相同的历史和官方环境图，只比较空间传播方案，降幅缩至
+0.812%。面对同样调权的窗口指数，自动选核的误差高
+0.028%。若目标是找出从未检出转为检出的地点，还要注意默认二值输出的低召回率。</p>
+<p><a href="#plan">冻结方案</a> · <a
+href="relay-project.csv">逐项目结果</a> · <a
+href="relay-scores.csv">全体评分</a> · <a
+href="relay-selection.csv">前推选核</a> · <a
+href="#theory">数学证明</a></p>
+<h2 id="跨期结果">跨期结果</h2>
+<div class="forest"><div class="label">与对照相比的均方误差降幅</div><br><input id="h1" name="split" type="radio" checked><label for="h1">官方对照¹</label><input id="h2" name="split" type="radio"><label for="h2">气温回放</label><input id="h3" name="split" type="radio"><label for="h3">同历史传播</label><input id="h4" name="split" type="radio"><label for="h4">固定源</label><input id="h5" name="split" type="radio"><label for="h5">调权窗口指数</label><input id="h6" name="split" type="radio"><label for="h6">自动持续项</label><div class="panel p1"><div class="row axis"><span>新增监测项目</span><div><span>−80%</span><span>0</span><span>+80% </span></div><span>改善</span></div><div class="row"><span>捷克繁殖鸟</span><div class="track"><i style="left:50.0000%;width:15.4274%;background:#057268"></i></div><strong>+24.684%</strong></div><div class="row"><span>英国繁殖鸟</span><div class="track"><i style="left:50.0000%;width:20.8368%;background:#057268"></i></div><strong>+33.339%</strong></div><div class="row"><span>芬兰冬鸟</span><div class="track"><i style="left:50.0000%;width:19.4628%;background:#057268"></i></div><strong>+31.140%</strong></div><div class="row"><span>科罗拉多鸟类</span><div class="track"><i style="left:50.0000%;width:22.0302%;background:#057268"></i></div><strong>+35.248%</strong></div><div class="row"><span>奥地利蚊类</span><div class="track"><i style="left:50.0000%;width:12.8560%;background:#057268"></i></div><strong>+20.570%</strong></div><div class="row"><span>南非水鸟</span><div class="track"><i style="left:50.0000%;width:26.0258%;background:#057268"></i></div><strong>+41.641%</strong></div><div class="row"><span>亚利桑那松林</span><div class="track"><i style="left:50.0000%;width:30.7612%;background:#057268"></i></div><strong>+49.218%</strong></div><div class="row"><span>瑞典繁殖鸟</span><div class="track"><i style="left:50.0000%;width:49.5695%;background:#057268"></i></div><strong>+79.311%</strong></div><div class="row"><span>多伦多底栖动物</span><div class="track"><i style="left:50.0000%;width:13.0042%;background:#057268"></i></div><strong>+20.807%</strong></div><div class="row"><span>洪都拉斯森林鸟</span><div class="track"><i style="left:50.0000%;width:7.0917%;background:#057268"></i></div><strong>+11.347%</strong></div><div class="row"><span>凤凰城鸟类</span><div class="track"><i style="left:50.0000%;width:14.2552%;background:#057268"></i></div><strong>+22.808%</strong></div><div class="row"><span>芬兰溪流鱼类</span><div class="track"><i style="left:50.0000%;width:24.5894%;background:#057268"></i></div><strong>+39.343%</strong></div><div class="row"><span>北海道鱼类</span><div class="track"><i style="left:50.0000%;width:14.9181%;background:#057268"></i></div><strong>+23.869%</strong></div><div class="row"><span>英格兰鱼类</span><div class="track"><i style="left:50.0000%;width:29.4701%;background:#057268"></i></div><strong>+47.152%</strong></div><hr><div class="row axis"><span>预测期</span><div><span>−35%</span><span>0</span><span>+35% </span></div><span>改善</span></div><div class="row"><span>第一期</span><div class="track"><i style="left:50.0000%;width:42.8288%;background:#057268"></i></div><strong>+29.980%</strong></div><div class="row"><span>第二期</span><div class="track"><i style="left:50.0000%;width:49.9520%;background:#057268"></i></div><strong>+34.966%</strong></div><div class="row summary"><strong>汇总改善</strong><span></span><strong>+32.594%</strong></div><p>参照 <code>mega</code>　候选 <code>relay</code></p></div><div class="panel p2"><div class="row axis"><span>新增监测项目</span><div><span>−80%</span><span>0</span><span>+80% </span></div><span>改善</span></div><div class="row"><span>捷克繁殖鸟</span><div class="track"><i style="left:50.0000%;width:24.5002%;background:#057268"></i></div><strong>+39.200%</strong></div><div class="row"><span>英国繁殖鸟</span><div class="track"><i style="left:50.0000%;width:20.6116%;background:#057268"></i></div><strong>+32.979%</strong></div><div class="row"><span>芬兰冬鸟</span><div class="track"><i style="left:50.0000%;width:21.5931%;background:#057268"></i></div><strong>+34.549%</strong></div><div class="row"><span>科罗拉多鸟类</span><div class="track"><i style="left:50.0000%;width:22.3295%;background:#057268"></i></div><strong>+35.727%</strong></div><div class="row"><span>奥地利蚊类</span><div class="track"><i style="left:50.0000%;width:12.8483%;background:#057268"></i></div><strong>+20.557%</strong></div><div class="row"><span>南非水鸟</span><div class="track"><i style="left:50.0000%;width:26.4445%;background:#057268"></i></div><strong>+42.311%</strong></div><div class="row"><span>亚利桑那松林</span><div class="track"><i style="left:50.0000%;width:30.6982%;background:#057268"></i></div><strong>+49.117%</strong></div><div class="row"><span>瑞典繁殖鸟</span><div class="track"><i style="left:50.0000%;width:49.7962%;background:#057268"></i></div><strong>+79.674%</strong></div><div class="row"><span>多伦多底栖动物</span><div class="track"><i style="left:50.0000%;width:16.2361%;background:#057268"></i></div><strong>+25.978%</strong></div><div class="row"><span>洪都拉斯森林鸟</span><div class="track"><i style="left:50.0000%;width:24.2580%;background:#057268"></i></div><strong>+38.813%</strong></div><div class="row"><span>凤凰城鸟类</span><div class="track"><i style="left:50.0000%;width:14.2552%;background:#057268"></i></div><strong>+22.808%</strong></div><div class="row"><span>芬兰溪流鱼类</span><div class="track"><i style="left:50.0000%;width:23.9645%;background:#057268"></i></div><strong>+38.343%</strong></div><div class="row"><span>北海道鱼类</span><div class="track"><i style="left:50.0000%;width:14.9242%;background:#057268"></i></div><strong>+23.879%</strong></div><div class="row"><span>英格兰鱼类</span><div class="track"><i style="left:50.0000%;width:29.4557%;background:#057268"></i></div><strong>+47.129%</strong></div><hr><div class="row axis"><span>预测期</span><div><span>−40%</span><span>0</span><span>+40% </span></div><span>改善</span></div><div class="row"><span>第一期</span><div class="track"><i style="left:50.0000%;width:42.0753%;background:#057268"></i></div><strong>+33.660%</strong></div><div class="row"><span>第二期</span><div class="track"><i style="left:50.0000%;width:49.5603%;background:#057268"></i></div><strong>+39.648%</strong></div><div class="row summary"><strong>汇总改善</strong><span></span><strong>+36.815%</strong></div><p>参照 <code>mega</code>　候选 <code>relay</code></p></div><div class="panel p3"><div class="row axis"><span>新增监测项目</span><div><span>−6%</span><span>0</span><span>+6% </span></div><span>改善</span></div><div class="row"><span>捷克繁殖鸟</span><div class="track"><i style="left:50.0000%;width:4.6039%;background:#057268"></i></div><strong>+0.552%</strong></div><div class="row"><span>英国繁殖鸟</span><div class="track"><i style="left:50.0000%;width:18.4182%;background:#057268"></i></div><strong>+2.210%</strong></div><div class="row"><span>芬兰冬鸟</span><div class="track"><i style="left:50.0000%;width:6.2040%;background:#057268"></i></div><strong>+0.744%</strong></div><div class="row"><span>科罗拉多鸟类</span><div class="track"><i style="left:50.0000%;width:7.6124%;background:#057268"></i></div><strong>+0.913%</strong></div><div class="row"><span>奥地利蚊类</span><div class="track"><i style="left:50.0000%;width:2.8582%;background:#057268"></i></div><strong>+0.343%</strong></div><div class="row"><span>南非水鸟</span><div class="track"><i style="left:48.4344%;width:1.5656%;background:#b45829"></i></div><strong>-0.188%</strong></div><div class="row"><span>亚利桑那松林</span><div class="track"><i style="left:50.0000%;width:46.1414%;background:#057268"></i></div><strong>+5.537%</strong></div><div class="row"><span>瑞典繁殖鸟</span><div class="track"><i style="left:50.0000%;width:3.0986%;background:#057268"></i></div><strong>+0.372%</strong></div><div class="row"><span>多伦多底栖动物</span><div class="track"><i style="left:50.0000%;width:0.0000%;background:#b45829"></i></div><strong>+0.000%</strong></div><div class="row"><span>洪都拉斯森林鸟</span><div class="track"><i style="left:50.0000%;width:0.7360%;background:#057268"></i></div><strong>+0.088%</strong></div><div class="row"><span>凤凰城鸟类</span><div class="track"><i style="left:50.0000%;width:23.6097%;background:#057268"></i></div><strong>+2.833%</strong></div><div class="row"><span>芬兰溪流鱼类</span><div class="track"><i style="left:13.2614%;width:36.7386%;background:#b45829"></i></div><strong>-4.409%</strong></div><div class="row"><span>北海道鱼类</span><div class="track"><i style="left:50.0000%;width:0.1850%;background:#057268"></i></div><strong>+0.022%</strong></div><div class="row"><span>英格兰鱼类</span><div class="track"><i style="left:50.0000%;width:1.7345%;background:#057268"></i></div><strong>+0.208%</strong></div><hr><div class="row axis"><span>预测期</span><div><span>−2%</span><span>0</span><span>+2% </span></div><span>改善</span></div><div class="row"><span>第一期</span><div class="track"><i style="left:50.0000%;width:14.4344%;background:#057268"></i></div><strong>+0.577%</strong></div><div class="row"><span>第二期</span><div class="track"><i style="left:50.0000%;width:26.0291%;background:#057268"></i></div><strong>+1.041%</strong></div><div class="row summary"><strong>汇总改善</strong><span></span><strong>+0.812%</strong></div><p>参照 <code>mega_history</code>　候选 <code>common_relay</code></p></div><div class="panel p4"><div class="row axis"><span>新增监测项目</span><div><span>−4%</span><span>0</span><span>+4% </span></div><span>改善</span></div><div class="row"><span>捷克繁殖鸟</span><div class="track"><i style="left:50.0000%;width:5.4651%;background:#057268"></i></div><strong>+0.437%</strong></div><div class="row"><span>英国繁殖鸟</span><div class="track"><i style="left:48.6204%;width:1.3796%;background:#b45829"></i></div><strong>-0.110%</strong></div><div class="row"><span>芬兰冬鸟</span><div class="track"><i style="left:49.6962%;width:0.3038%;background:#b45829"></i></div><strong>-0.024%</strong></div><div class="row"><span>科罗拉多鸟类</span><div class="track"><i style="left:50.0000%;width:11.1304%;background:#057268"></i></div><strong>+0.890%</strong></div><div class="row"><span>奥地利蚊类</span><div class="track"><i style="left:50.0000%;width:2.4010%;background:#057268"></i></div><strong>+0.192%</strong></div><div class="row"><span>南非水鸟</span><div class="track"><i style="left:48.7668%;width:1.2332%;background:#b45829"></i></div><strong>-0.099%</strong></div><div class="row"><span>亚利桑那松林</span><div class="track"><i style="left:50.0000%;width:45.0762%;background:#057268"></i></div><strong>+3.606%</strong></div><div class="row"><span>瑞典繁殖鸟</span><div class="track"><i style="left:50.0000%;width:3.6174%;background:#057268"></i></div><strong>+0.289%</strong></div><div class="row"><span>多伦多底栖动物</span><div class="track"><i style="left:50.0000%;width:0.0000%;background:#b45829"></i></div><strong>+0.000%</strong></div><div class="row"><span>洪都拉斯森林鸟</span><div class="track"><i style="left:50.0000%;width:2.4285%;background:#057268"></i></div><strong>+0.194%</strong></div><div class="row"><span>凤凰城鸟类</span><div class="track"><i style="left:44.8627%;width:5.1373%;background:#b45829"></i></div><strong>-0.411%</strong></div><div class="row"><span>芬兰溪流鱼类</span><div class="track"><i style="left:49.6755%;width:0.3245%;background:#b45829"></i></div><strong>-0.026%</strong></div><div class="row"><span>北海道鱼类</span><div class="track"><i style="left:49.7796%;width:0.2204%;background:#b45829"></i></div><strong>-0.018%</strong></div><div class="row"><span>英格兰鱼类</span><div class="track"><i style="left:50.0000%;width:0.9420%;background:#057268"></i></div><strong>+0.075%</strong></div><hr><div class="row axis"><span>预测期</span><div><span>−1%</span><span>0</span><span>+1% </span></div><span>改善</span></div><div class="row"><span>第一期</span><div class="track"><i style="left:50.0000%;width:0.0000%;background:#b45829"></i></div><strong>+0.000%</strong></div><div class="row"><span>第二期</span><div class="track"><i style="left:50.0000%;width:32.7299%;background:#057268"></i></div><strong>+0.655%</strong></div><div class="row summary"><strong>汇总改善</strong><span></span><strong>+0.332%</strong></div><p>参照 <code>fixed</code>　候选 <code>relay</code></p></div><div class="panel p5"><div class="row axis"><span>新增监测项目</span><div><span>−3%</span><span>0</span><span>+3% </span></div><span>改善</span></div><div class="row"><span>捷克繁殖鸟</span><div class="track"><i style="left:44.8467%;width:5.1533%;background:#b45829"></i></div><strong>-0.309%</strong></div><div class="row"><span>英国繁殖鸟</span><div class="track"><i style="left:50.0000%;width:7.5235%;background:#057268"></i></div><strong>+0.451%</strong></div><div class="row"><span>芬兰冬鸟</span><div class="track"><i style="left:50.0000%;width:2.7667%;background:#057268"></i></div><strong>+0.166%</strong></div><div class="row"><span>科罗拉多鸟类</span><div class="track"><i style="left:32.5497%;width:17.4503%;background:#b45829"></i></div><strong>-1.047%</strong></div><div class="row"><span>奥地利蚊类</span><div class="track"><i style="left:50.0000%;width:0.0000%;background:#b45829"></i></div><strong>+0.000%</strong></div><div class="row"><span>南非水鸟</span><div class="track"><i style="left:47.6689%;width:2.3311%;background:#b45829"></i></div><strong>-0.140%</strong></div><div class="row"><span>亚利桑那松林</span><div class="track"><i style="left:50.0000%;width:18.6407%;background:#057268"></i></div><strong>+1.118%</strong></div><div class="row"><span>瑞典繁殖鸟</span><div class="track"><i style="left:50.0000%;width:8.9008%;background:#057268"></i></div><strong>+0.534%</strong></div><div class="row"><span>多伦多底栖动物</span><div class="track"><i style="left:50.0000%;width:0.0000%;background:#b45829"></i></div><strong>+0.000%</strong></div><div class="row"><span>洪都拉斯森林鸟</span><div class="track"><i style="left:48.7891%;width:1.2109%;background:#b45829"></i></div><strong>-0.073%</strong></div><div class="row"><span>凤凰城鸟类</span><div class="track"><i style="left:50.0000%;width:15.5174%;background:#057268"></i></div><strong>+0.931%</strong></div><div class="row"><span>芬兰溪流鱼类</span><div class="track"><i style="left:13.3147%;width:36.6853%;background:#b45829"></i></div><strong>-2.201%</strong></div><div class="row"><span>北海道鱼类</span><div class="track"><i style="left:50.0000%;width:0.8138%;background:#057268"></i></div><strong>+0.049%</strong></div><div class="row"><span>英格兰鱼类</span><div class="track"><i style="left:43.2226%;width:6.7774%;background:#b45829"></i></div><strong>-0.407%</strong></div><hr><div class="row axis"><span>预测期</span><div><span>−1%</span><span>0</span><span>+1% </span></div><span>改善</span></div><div class="row"><span>第一期</span><div class="track"><i style="left:47.8427%;width:2.1573%;background:#b45829"></i></div><strong>-0.043%</strong></div><div class="row"><span>第二期</span><div class="track"><i style="left:49.3399%;width:0.6601%;background:#b45829"></i></div><strong>-0.013%</strong></div><div class="row summary"><strong>汇总改善</strong><span></span><strong>-0.028%</strong></div><p>参照 <code>window_tuned</code>　候选 <code>relay</code></p></div><div class="panel p6"><div class="row axis"><span>新增监测项目</span><div><span>−12%</span><span>0</span><span>+12% </span></div><span>改善</span></div><div class="row"><span>捷克繁殖鸟</span><div class="track"><i style="left:49.2614%;width:0.7386%;background:#b45829"></i></div><strong>-0.177%</strong></div><div class="row"><span>英国繁殖鸟</span><div class="track"><i style="left:50.0000%;width:5.2422%;background:#057268"></i></div><strong>+1.258%</strong></div><div class="row"><span>芬兰冬鸟</span><div class="track"><i style="left:46.6721%;width:3.3279%;background:#b45829"></i></div><strong>-0.799%</strong></div><div class="row"><span>科罗拉多鸟类</span><div class="track"><i style="left:50.0000%;width:14.1654%;background:#057268"></i></div><strong>+3.400%</strong></div><div class="row"><span>奥地利蚊类</span><div class="track"><i style="left:50.0000%;width:46.9219%;background:#057268"></i></div><strong>+11.261%</strong></div><div class="row"><span>南非水鸟</span><div class="track"><i style="left:50.0000%;width:11.0744%;background:#057268"></i></div><strong>+2.658%</strong></div><div class="row"><span>亚利桑那松林</span><div class="track"><i style="left:50.0000%;width:27.1102%;background:#057268"></i></div><strong>+6.506%</strong></div><div class="row"><span>瑞典繁殖鸟</span><div class="track"><i style="left:50.0000%;width:0.0000%;background:#b45829"></i></div><strong>+0.000%</strong></div><div class="row"><span>多伦多底栖动物</span><div class="track"><i style="left:50.0000%;width:11.7621%;background:#057268"></i></div><strong>+2.823%</strong></div><div class="row"><span>洪都拉斯森林鸟</span><div class="track"><i style="left:50.0000%;width:2.4867%;background:#057268"></i></div><strong>+0.597%</strong></div><div class="row"><span>凤凰城鸟类</span><div class="track"><i style="left:49.9994%;width:0.0006%;background:#b45829"></i></div><strong>-0.000%</strong></div><div class="row"><span>芬兰溪流鱼类</span><div class="track"><i style="left:34.4894%;width:15.5106%;background:#b45829"></i></div><strong>-3.723%</strong></div><div class="row"><span>北海道鱼类</span><div class="track"><i style="left:50.0000%;width:0.0000%;background:#b45829"></i></div><strong>+0.000%</strong></div><div class="row"><span>英格兰鱼类</span><div class="track"><i style="left:46.7993%;width:3.2007%;background:#b45829"></i></div><strong>-0.768%</strong></div><hr><div class="row axis"><span>预测期</span><div><span>−3%</span><span>0</span><span>+3% </span></div><span>改善</span></div><div class="row"><span>第一期</span><div class="track"><i style="left:50.0000%;width:37.9006%;background:#057268"></i></div><strong>+2.274%</strong></div><div class="row"><span>第二期</span><div class="track"><i style="left:50.0000%;width:24.0813%;background:#057268"></i></div><strong>+1.445%</strong></div><div class="row summary"><strong>汇总改善</strong><span></span><strong>+1.855%</strong></div><p>参照 <code>relay</code>　候选 <code>adaptive</code></p></div><p>¹ 共同实测起点。绿色向右表示候选误差更低，橙色向左表示参照误差更低。各图横轴随选项调整。汇总按后期、物种和项目逐层等权。除气温回放外，均使用基期环境。同历史传播与自动持续项是补充分析。</p></div>
+<p>正数表示降误差。每个物种在每期内按同站复访求平均，然后等权平均两期、各项目内的物种、各项目。相对改善为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mover><mi>R</mi><mo accent="true">‾</mo></mover><mtext mathvariant="normal">候选</mtext></msub><mi>/</mi><msub><mover><mi>R</mi><mo accent="true">‾</mo></mover><mtext mathvariant="normal">参照</mtext></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">100(1-\bar R_{\text{候选}}/\bar R_{\text{参照}})</annotation></semantics></math>。各期单列时省略跨期平均。旧三项按原来的各
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">1/3</annotation></semantics></math>
+权重单报。17 项汇总只作补充。</p>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr>
+<th>监测范围与环境</th>
+<th style="text-align: right;">复访记录</th>
+<th style="text-align: right;">官方 MSE</th>
+<th style="text-align: right;">本包主流程 MSE</th>
+<th style="text-align: right;">降幅</th>
+<th style="text-align: right;">改善项目</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>新增 14 项，第一期</td>
+<td style="text-align: right;">8,367</td>
+<td style="text-align: right;">0.202363</td>
+<td style="text-align: right;">0.141694</td>
+<td style="text-align: right;">29.980%</td>
+<td style="text-align: right;">14/14</td>
+</tr>
+<tr>
+<td>新增 14 项，第二期</td>
+<td style="text-align: right;">7,378</td>
+<td style="text-align: right;">0.223019</td>
+<td style="text-align: right;">0.145037</td>
+<td style="text-align: right;">34.966%</td>
+<td style="text-align: right;">14/14</td>
+</tr>
+<tr>
+<td><strong>新增 14 项，两期静态</strong></td>
+<td style="text-align: right;"><strong>15,745</strong></td>
+<td style="text-align: right;"><strong>0.212691</strong></td>
+<td style="text-align: right;"><strong>0.143366</strong></td>
+<td style="text-align: right;"><strong>32.594%</strong></td>
+<td style="text-align: right;"><strong>14/14</strong></td>
+</tr>
+<tr>
+<td>新增 14 项，气温回放</td>
+<td style="text-align: right;">15,745</td>
+<td style="text-align: right;">0.226626</td>
+<td style="text-align: right;">0.143194</td>
+<td style="text-align: right;">36.815%</td>
+<td style="text-align: right;">14/14</td>
+</tr>
+<tr>
+<td>旧三项，第一期</td>
+<td style="text-align: right;">4,004</td>
+<td style="text-align: right;">0.207592</td>
+<td style="text-align: right;">0.147298</td>
+<td style="text-align: right;">29.044%</td>
+<td style="text-align: right;">3/3</td>
+</tr>
+<tr>
+<td>旧三项，第二期</td>
+<td style="text-align: right;">3,276</td>
+<td style="text-align: right;">0.210878</td>
+<td style="text-align: right;">0.156095</td>
+<td style="text-align: right;">25.979%</td>
+<td style="text-align: right;">3/3</td>
+</tr>
+<tr>
+<td>旧三项，两期静态</td>
+<td style="text-align: right;">7,280</td>
+<td style="text-align: right;">0.209235</td>
+<td style="text-align: right;">0.151697</td>
+<td style="text-align: right;">27.499%</td>
+<td style="text-align: right;">3/3</td>
+</tr>
+<tr>
+<td>全部 17 项，两期静态</td>
+<td style="text-align: right;">23,025</td>
+<td style="text-align: right;">0.212081</td>
+<td style="text-align: right;">0.144836</td>
+<td style="text-align: right;">31.707%</td>
+<td style="text-align: right;">17/17</td>
+</tr>
+</tbody>
+</table>
+<p>新增项目中 31/34
+条物种序列两期平均改善。逐一删除任意一个项目，剩余项目改善 30.285% 至
+34.536%。每项目复访量从 72 到 9,399，相差 130 倍。英国 BBS 占新增复访的
+59.7%，在主分析中仍只占
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>14</mn></mrow><annotation encoding="application/x-tex">1/14</annotation></semantics></math>。气温回放与静态使用同一批记录，只计算一次样本量。逐期、原生起点、回放和各对照的精确数值均在<a
+href="relay-overall.csv">汇总表</a>，<code>horizon=0</code>
+表示两期平均。</p>
+<h2 id="旧版为何在第二期落后">旧版为何在第二期落后</h2>
+<p>旧三项原流程 MSE 为 0.214928，较官方高 2.721%。第一期少
+0.005096，第二期却多 0.016481，较官方高 7.815%。<a
+href="#past">旧档案复核</a>把两个问题分开。</p>
+<ol type="1">
+<li><strong>阈值反馈改变了下一期的源。</strong>
+第一期连续分数来自共同观测源。把它切成一张二值图再更新，门限的细微差别就会改变下一期的最近源。固定官方图和门限改用旧自动核，第二期
+MSE 降低 0.002055。随后只在投影分数上重定门限，MSE 增加
+0.019282。第二期整包额外损失的 83.0% 来自基期已检出组。两端都检出的
+1,024 条记录中，官方二值图命中 976 条，旧流程 816 条，新流程 927
+条。连续误差与二值命中并不同步。</li>
+<li><strong>距离拟合没有直接优化未来地图。</strong> 旧自动核在 12
+条序列的内部距离 CRPS 都更小，平均下降 5.62%，外部静态地图只在 4
+条上胜过窗口指数。相同官方图与门限下，多出的 0.006343 MSE 有 98.6%
+来自基期未检出站。第一期已检出站的源距离为零，各核的尾概率都等于
+1。拟合新检出站的正距离，没有计入大批继续未检出的站。</li>
+</ol>
+<h2 id="新流程的三个改动">新流程的三个改动</h2>
+<ul>
+<li><strong>连续源更新。</strong>
+保留上一期的空间分数，取八个等间距中点水平的源集合，平均各水平下到最近源的可达率。第二期沿预测推进，不读取第一期复访标签。比较二值源、保持原源、连续源三种路径。</li>
+<li><strong>居民与到达分开。</strong>
+由同站相邻年状态转移估计持续系数。基期站用历次检出及两次环境伪观测估计局地倾向，未调查格只用环境项。居民可以保留，新到达需经过空间可达项。无空间限制分支仍保留历史和时间变化。这里的一次调查未检出可能只是漏检，不能分辨持续占据和反复检出。</li>
+<li><strong>地图误差直接选核。</strong>
+在训练期内最多取三个前推起点，每折重拟合环境模型、表观年率和转移率，尽量按外层的两个间隔向前预测。同均值下比较年度累加、窗口指数和宽、窄两种
+Gamma 窗口。以同站复访 MSE
+同时选形状和空间分支权重。保留旧距离接口，未提供 <code>history</code>
+的标准任务不改变逻辑。</li>
+</ul>
+<p>这些选择分别借鉴了 <a
+href="https://doi.org/10.1111/2041-210X.70232">Shepta
+等关于重复调查与状态转移的研究</a>、<a
+href="https://doi.org/10.1111/ecog.06985">Solà
+等对生境与连通性的分离检验</a>以及<a
+href="https://doi.org/10.1002/eap.70004">多时长生态预报的基线对照</a>。本包公式及其有限样本结论在此独立推导。参见<a
+href="#evidence">论文与适用范围</a>、<a
+href="../R/range_dynamics.R">算法实现</a>和<a
+href="#theory">推导</a>。</p>
+<p>新增 34 条序列合计 11,939 个基期物种格、129,656 个相邻年转移和 11,167
+个正距离代理。有 92 个有效前推起点，其中 87 个覆盖两步，82
+个第一步年距与主预测一致。奥地利和亚利桑那松林共 5
+个起点未能完成拟合，均保留在跳过计数内。没有整个物种回退。固定基期环境用于全部内折，折间会重用站点和年份。详见<a
+href="relay-kernels.csv">训练档案摘要</a>、<a
+href="relay-folds.csv">折表</a>。</p>
+<h2 id="对照怎样分离信息和算法">对照怎样分离信息和算法</h2>
+<p>官方 <a
+href="https://github.com/brshipley/megaSDM/tree/ff0bf9a9c5a807b391e5492f551a98c8df6828aa">megaSDM
+2.0.0</a> 与随包 Java MaxEnt 在独立工作目录依次运行
+<code>MaxEntModel</code>、<code>MaxEntProj</code>、<code>createTimeMaps</code>、<code>dispersalRate</code>。先完整保留原生起点，再复制所需地图并仅替换基期二值图为共同实测源，重新执行后两步。未改官方代码或
+JAR。新增 34 条全部完成。部分 Java
+并行作业内存不足，降并发重跑后无缺项。旧 12
+条沿用原官方输出，原模型与官方各 48 个评分均与旧表逐行一致。<a
+href="atlas-official.R">官方调用</a> · <a href="relay-model.R">建模</a>
+· <a href="relay-evaluation.R">评分</a> · <a
+href="relay-audit.csv">一致性审计</a></p>
+<p>两边使用同一基期正负站、同格心坐标和预测变量、线性与二次特征、正则倍数
+1、相同表观年率、同年距及复访行。以未检出站作背景。原生入口的拟合引擎、阈值及历史用法不同。官方只经年率利用早期资料，本包还能访问逐站历史。故主比较衡量实际整条流程，不能将
+32.594% 归因于核。两边各从各自的模型二值图起步时，MSE 为 0.226116 与
+0.160909，下降 28.838%，本包仍可读取站点历史。</p>
+<p><strong>补充同信息比较。</strong>
+为排除历史信息差异，取官方带扩散得分除以其未经扩散的适宜度，恢复官方传播所给的可达率。复访处分母均非零。把这组可达率放入与新方法完全相同的居民更新中，双方共用官方图、同一历史、初态、转移、同一折选出的空间权重。只替换可达率来源。权重为本包所选，两边未分别优化。这是事后构造的机制对照，官方未修改的原始流程仍单列。</p>
+<table>
+<thead>
+<tr>
+<th>共用官方环境图</th>
+<th style="text-align: right;">第一期 MSE</th>
+<th style="text-align: right;">第二期 MSE</th>
+<th style="text-align: right;">两期 MSE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>官方原输出</td>
+<td style="text-align: right;">0.202363</td>
+<td style="text-align: right;">0.223019</td>
+<td style="text-align: right;">0.212691</td>
+</tr>
+<tr>
+<td>官方可达率加同一历史模型</td>
+<td style="text-align: right;">0.142531</td>
+<td style="text-align: right;">0.146536</td>
+<td style="text-align: right;">0.144534</td>
+</tr>
+<tr>
+<td>新可达率加同一历史模型</td>
+<td style="text-align: right;">0.141708</td>
+<td style="text-align: right;">0.145010</td>
+<td style="text-align: right;">0.143359</td>
+</tr>
+</tbody>
+</table>
+<p>后两者相差 0.812%，新方法 11 胜、2 负、1 平。第一期改善
+0.577%，第二期改善 1.041%。芬兰鱼类反而退步
+4.409%。去掉官方框外距离处理差异最大的北海道后，两期改善
+0.875%。相同年率与核形状也可能因栅格距离算法出现连续分差，详见<a
+href="#parity">官方距离复核</a>。<a href="relay-equal.R">同历史代码</a>
+· <a href="relay-equal.csv">结果</a> · <a
+href="relay-equal-summary.csv">汇总</a></p>
+<h2 id="哪个部件真正带来收益">哪个部件真正带来收益</h2>
+<p>下表每行以所列方法为参照，比较预定主流程（0.143366）。对照之间有交互，降幅不可相加。删除单个部件时保留原来拟合的其余参数，重新调权另列。</p>
+<table>
+<thead>
+<tr>
+<th>参照方法</th>
+<th style="text-align: right;">MSE</th>
+<th style="text-align: right;">主流程相对改善</th>
+<th style="text-align: right;">主流程胜 / 平 / 负</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>上一版距离 CRPS 选择</td>
+<td style="text-align: right;">0.212298</td>
+<td style="text-align: right;">32.470%</td>
+<td style="text-align: right;">14 / 0 / 0</td>
+</tr>
+<tr>
+<td>沿用基期二值状态</td>
+<td style="text-align: right;">0.222245</td>
+<td style="text-align: right;">35.492%</td>
+<td style="text-align: right;">14 / 0 / 0</td>
+</tr>
+<tr>
+<td>全站共同转移矩阵</td>
+<td style="text-align: right;">0.188055</td>
+<td style="text-align: right;">23.764%</td>
+<td style="text-align: right;">12 / 0 / 2</td>
+</tr>
+<tr>
+<td>删除逐站检出次数</td>
+<td style="text-align: right;">0.169321</td>
+<td style="text-align: right;">15.329%</td>
+<td style="text-align: right;">12 / 0 / 2</td>
+</tr>
+<tr>
+<td>逐站历史均值加两次总体伪观测</td>
+<td style="text-align: right;">0.146425</td>
+<td style="text-align: right;">2.089%</td>
+<td style="text-align: right;">11 / 0 / 3</td>
+</tr>
+<tr>
+<td>不限制空间到达</td>
+<td style="text-align: right;">0.144670</td>
+<td style="text-align: right;">0.902%</td>
+<td style="text-align: right;">10 / 1 / 3</td>
+</tr>
+<tr>
+<td>空间权重固定为 1</td>
+<td style="text-align: right;">0.144886</td>
+<td style="text-align: right;">1.050%</td>
+<td style="text-align: right;">8 / 1 / 5</td>
+</tr>
+<tr>
+<td>后续保持基期源集合</td>
+<td style="text-align: right;">0.143843</td>
+<td style="text-align: right;">0.332%</td>
+<td style="text-align: right;">7 / 1 / 6</td>
+</tr>
+<tr>
+<td>按 0.5 更新二值源</td>
+<td style="text-align: right;">0.143631</td>
+<td style="text-align: right;">0.185%</td>
+<td style="text-align: right;">8 / 1 / 5</td>
+</tr>
+<tr>
+<td>关闭居民项和时间惯性</td>
+<td style="text-align: right;">0.142039</td>
+<td style="text-align: right;">−0.934%</td>
+<td style="text-align: right;">7 / 0 / 7</td>
+</tr>
+<tr>
+<td>年度卷积单独调权</td>
+<td style="text-align: right;">0.143953</td>
+<td style="text-align: right;">0.408%</td>
+<td style="text-align: right;">7 / 4 / 3</td>
+</tr>
+<tr>
+<td>窗口指数沿用主模型权重</td>
+<td style="text-align: right;">0.143379</td>
+<td style="text-align: right;">0.010%</td>
+<td style="text-align: right;">7 / 2 / 5</td>
+</tr>
+<tr>
+<td>窗口指数单独调权</td>
+<td style="text-align: right;">0.143325</td>
+<td style="text-align: right;">−0.028%</td>
+<td style="text-align: right;">6 / 2 / 6</td>
+</tr>
+</tbody>
+</table>
+<p><strong>源更新的效果只从第二步开始。</strong>
+同一基期初态下三种更新第一步完全一致。第二步比固定源低
+0.655%，比二值源低 0.364%。主流程相对官方的 0.069325 MSE
+改善中，0.043955 来自基期未检出组，0.025370 来自已检出组。前者占
+63.4%。基期未检出还包括后期仍未检出的站点。</p>
+<p><strong>持续性有时被重复计算。</strong>
+历史次数已经反映站点差异，再加入居民项会进一步抬高基期阳性、压低基期阴性。对第一期，居民项使
+MSE 比关掉它高 2.451%，第二期则低
+0.506%。奥地利是典型短历史项目，关闭该项从 0.183586 降至
+0.158109。芬兰鱼类则由 0.116230 升到
+0.124784。这与站点差异被共同转移率重复解释的机制相符，但不能据此识别真实存活概率。</p>
+<p><strong>形状贡献很小。</strong> 34 条序列中，窗口指数 17 条、年度累加
+4 条、宽 Gamma 8 条、窄 Gamma 5 条。16
+条的空间权重为零，形状对最终输出不起作用，按并列规则记为窗口指数。年距 1
+或 2
+时还有数学上相同的候选。可达率相近、历史预测接近上限或没有空间贡献时，内折的微小差距容易随样本而变。即便前推优化正确，也没有稳定胜过同样调权的窗口指数。旧三项中空间权重置零反而降低平均误差，不能把新样本中的空间收益推广到所有项目。</p>
+<h2 id="自动判断何时使用持续机制">自动判断何时使用持续机制</h2>
+<p>这是检查主结果后增加的探索性功能。<code>retention="auto"</code>
+对四种核分别比较启用和关闭持续机制，八个候选共用内折和环境拟合，各自估计空间权重。默认仍是预先锁定的
+<code>"on"</code>。另提供
+<code>"off"</code>。后期标签没有参与每条序列的拟合，然而这次增加候选的决定已受外部结果影响，必须另用未见项目验证。</p>
+<table>
+<thead>
+<tr>
+<th>新增项目静态</th>
+<th style="text-align: right;">第一期</th>
+<th style="text-align: right;">第二期</th>
+<th style="text-align: right;">两期</th>
+<th style="text-align: right;">比官方降低</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主流程，始终启用持续项</td>
+<td style="text-align: right;">0.141694</td>
+<td style="text-align: right;">0.145037</td>
+<td style="text-align: right;">0.143366</td>
+<td style="text-align: right;">32.594%</td>
+</tr>
+<tr>
+<td>关闭并重选核与权重</td>
+<td style="text-align: right;">0.138449</td>
+<td style="text-align: right;">0.145577</td>
+<td style="text-align: right;">0.142013</td>
+<td style="text-align: right;">33.230%</td>
+</tr>
+<tr>
+<td>窗口指数自动选持续项</td>
+<td style="text-align: right;">0.138644</td>
+<td style="text-align: right;">0.142868</td>
+<td style="text-align: right;">0.140756</td>
+<td style="text-align: right;">33.821%</td>
+</tr>
+<tr>
+<td>四核自动选持续项</td>
+<td style="text-align: right;">0.138472</td>
+<td style="text-align: right;">0.142941</td>
+<td style="text-align: right;">0.140707</td>
+<td style="text-align: right;">33.844%</td>
+</tr>
+</tbody>
+</table>
+<p>新增序列 13 条启用、21 条关闭。比主流程降低 1.855%（7 胜、2 平、5
+负），但对同样可切换的窗口指数仅改善
+0.035%，第二期还略高。回放中也略高。主收益来自何时保留居民的决策。见<a
+href="relay-retention.R">动态选择复算</a>、<a
+href="relay-retention.csv">552 行结果</a>、<a
+href="relay-retention-summary.csv">探索性汇总</a>。</p>
+<h2 id="新增检出仍是明显短板">新增检出仍是明显短板</h2>
+<table>
+<thead>
+<tr>
+<th>新增两期，静态</th>
+<th style="text-align: right;">二值错误率</th>
+<th style="text-align: right;">AUC</th>
+<th style="text-align: right;">TSS</th>
+<th style="text-align: right;">新增检出召回</th>
+<th style="text-align: right;">消失召回</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>官方原判定</td>
+<td style="text-align: right;">35.434%</td>
+<td style="text-align: right;">0.7186</td>
+<td style="text-align: right;">0.2531</td>
+<td style="text-align: right;">79.702%</td>
+<td style="text-align: right;">9.689%</td>
+</tr>
+<tr>
+<td>主流程</td>
+<td style="text-align: right;">20.284%</td>
+<td style="text-align: right;">0.8443</td>
+<td style="text-align: right;">0.5438</td>
+<td style="text-align: right;">24.629%</td>
+<td style="text-align: right;">17.900%</td>
+</tr>
+<tr>
+<td>自动持续模式</td>
+<td style="text-align: right;">20.165%</td>
+<td style="text-align: right;">0.8439</td>
+<td style="text-align: right;">0.5334</td>
+<td style="text-align: right;">28.008%</td>
+<td style="text-align: right;">23.633%</td>
+</tr>
+</tbody>
+</table>
+<p>新增两期 7,161 条基期未检出记录中 1,412 条转为检出，8,584
+条基期检出记录中 2,057 条转为未检出。召回率逐层等权，3
+个物种期没有新增，单项召回留空，其他指标仍保留这些单元。官方使用原判定规则，本包主流程以
+0.5 二值化。两边都直接按连续分数 0.5 切分时，官方新增召回仍为
+66.510%。仅在基期未检出组评价连续排序，主流程 AUC 为 0.7295，官方为
+0.6227。排序改善与固定阈值的低召回可以同时发生。若用于入侵预警，应基于漏报代价和可巡查面积另在训练期选取报警规则，不能从平均
+MSE 直接推断预警能力。</p>
+<h2 id="新增面板与适用范围">新增面板与适用范围</h2>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 18%" />
+<col style="width: 18%" />
+<col style="width: 18%" />
+<col style="width: 18%" />
+</colgroup>
+<thead>
+<tr>
+<th>监测项目</th>
+<th>基期 / 第一期 / 第二期</th>
+<th style="text-align: right;">序列数</th>
+<th style="text-align: right;">两期复访</th>
+<th style="text-align: right;">官方 MSE</th>
+<th style="text-align: right;">本包 MSE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>捷克繁殖鸟 · CzechJPSP</td>
+<td>2010 / 2015 / 2020</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">375</td>
+<td style="text-align: right;">0.255943</td>
+<td style="text-align: right;">0.192766</td>
+</tr>
+<tr>
+<td>英国繁殖鸟 · UKBBS</td>
+<td>2014 / 2019 / 2024</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">9,399</td>
+<td style="text-align: right;">0.252976</td>
+<td style="text-align: right;">0.168636</td>
+</tr>
+<tr>
+<td>芬兰冬鸟 · FinnWBC</td>
+<td>2014 / 2017 / 2020</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1,554</td>
+<td style="text-align: right;">0.220473</td>
+<td style="text-align: right;">0.151816</td>
+</tr>
+<tr>
+<td>科罗拉多鸟类 · BBS_CO</td>
+<td>2011 / 2015 / 2019</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">632</td>
+<td style="text-align: right;">0.189811</td>
+<td style="text-align: right;">0.122906</td>
+</tr>
+<tr>
+<td>奥地利蚊类 · Austria</td>
+<td>2023 / 2024 / 2025</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">273</td>
+<td style="text-align: right;">0.231128</td>
+<td style="text-align: right;">0.183586</td>
+</tr>
+<tr>
+<td>南非水鸟 · CWAC</td>
+<td>2000 / 2002 / 2004</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">252</td>
+<td style="text-align: right;">0.150661</td>
+<td style="text-align: right;">0.087924</td>
+</tr>
+<tr>
+<td>亚利桑那松林 · Ponderosa</td>
+<td>2014 / 2017 / 2020</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">94</td>
+<td style="text-align: right;">0.259437</td>
+<td style="text-align: right;">0.131748</td>
+</tr>
+<tr>
+<td>瑞典繁殖鸟 · Sweden</td>
+<td>2011 / 2015 / 2019</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1,444</td>
+<td style="text-align: right;">0.140274</td>
+<td style="text-align: right;">0.029021</td>
+</tr>
+<tr>
+<td>多伦多底栖动物 · Toronto</td>
+<td>2016 / 2018 / 2020</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">458</td>
+<td style="text-align: right;">0.208920</td>
+<td style="text-align: right;">0.165451</td>
+</tr>
+<tr>
+<td>洪都拉斯森林鸟 · Cusuco</td>
+<td>2013 / 2016 / 2019</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">372</td>
+<td style="text-align: right;">0.249319</td>
+<td style="text-align: right;">0.221029</td>
+</tr>
+<tr>
+<td>凤凰城鸟类 · Phoenix</td>
+<td>2015 / 2019 / 2023</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">72</td>
+<td style="text-align: right;">0.242759</td>
+<td style="text-align: right;">0.187390</td>
+</tr>
+<tr>
+<td>芬兰溪流鱼类 · Hertta</td>
+<td>2011 / 2014 / 2017</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">252</td>
+<td style="text-align: right;">0.191618</td>
+<td style="text-align: right;">0.116230</td>
+</tr>
+<tr>
+<td>北海道鱼类 · Hokkaido</td>
+<td>2008 / 2010 / 2012</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">156</td>
+<td style="text-align: right;">0.195395</td>
+<td style="text-align: right;">0.148756</td>
+</tr>
+<tr>
+<td>英格兰鱼类 · NFPD</td>
+<td>2011 / 2015 / 2019</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">412</td>
+<td style="text-align: right;">0.188956</td>
+<td style="text-align: right;">0.099859</td>
+</tr>
+</tbody>
+</table>
+<p>共有 34 条项目内物种序列。鱼种和鸟种存在跨项目重复，不能视为 34
+个独立物种。来源、许可、样本界定和复算脚本分见<a
+href="relay-europe.md">欧洲三项鸟类</a>、<a
+href="relay-bbs.md">美国科罗拉多 BBS</a>、<a
+href="relay-field.md">奥地利蚊类</a>和 <a
+href="relay-biotime.md">BioTIME
+九项</a>。英国与奥地利数据有非商业使用条件。只提交代码和汇总，原始调查档案保留在仓库外。</p>
+<p>网格为基期站点中心确定的等距方位投影，气候为 <a
+href="https://www.worldclim.org/data/worldclim21.html">WorldClim 2.1</a>
+的 BIO1、4、12、15，年均温叠加相对于 1970–2000 年的 <a
+href="https://data.giss.nasa.gov/gistemp/">GISTEMP</a>
+区域异常。小网格重采样不能恢复细尺度气候信息。主情景固定基期图，实测后期异常仅作条件回放。历史地理数据与气候产品可能在调查结束后发布，因此这是按年份截断的历史验证。每格固定代表站，测试只取基期站的真实复访，未访问不补零。BioTIME
+等清单类项目的未检出受样本完整性限制。</p>
+<p>这些结果只对应已调查站在相近协议下的记录。没有未调查区域的空间外推检验，也没有把站点检出概率等同于真实占据率、个体扩散或实际定殖。项目具有不同来源，同时可能共享地理区、物种、数据平台或观测偏差。<a
+href="#theory">风险推导</a>保留每项原权重，另作 11 簇和 8
+簇敏感性检验。项目独立时，14 项全胜给出平均胜率单侧 95% 下界
+80.736%。对未知总体平均误差改善的相应下界为
+−0.136917。一个总体平均改善恰为零的独立簇模型，至少有 10.343%
+的概率产生实测整份后期档案。不能据现有样本证明平均风险必然更低。</p>
+<h2 id="运行与核查">运行与核查</h2>
+<p>安装包后可用 <code>example(fit_range_dynamics)</code> 和
+<code>example(range_dynamics_series)</code>
+运行离线示例。多情景复访的最小调用如下。<code>history</code> 含
+<code>site</code>、<code>cell</code>、<code>year</code>、<code>detected</code>，后者为数值
+0 或
+1。基期出现和未检出点须与历史对应，不能用随机背景伪装访问记录。<code>habitat</code>
+为投影环境栅格。</p>
+<pre class="r"><code>job &lt;- list(occ = observed, bg = surveyed_zero, history = history,
+            retention = &quot;auto&quot;)
+res &lt;- run_sdm_batch(list(bird = job), list(base = habitat, warm = warmer),
+  list(stable = c(&quot;2015&quot; = &quot;base&quot;, &quot;2020&quot; = &quot;base&quot;),
+       warming = c(&quot;2015&quot; = &quot;warm&quot;, &quot;2020&quot; = &quot;warm&quot;)),
+  baseline_year = 2010, method = &quot;maxnet&quot;, fit_args = list(classes = &quot;lq&quot;, regmult = 1))
+res$species$bird$selection$scores
+res$manifest</code></pre>
+<p>只核对表格时，从仓库根目录运行
+<code>python docs/relay-verify.py</code>，需要 Python
+3、pandas、NumPy。程序核对共同复访、混淆矩阵、分组损失、时间截止、选核、旧分数和独立簇界，并重写汇总表。交互页面使用
+Pandoc 3 和 <code>Rscript docs/render-relay.R</code> 离线生成。</p>
+<p>全量重跑依赖 R、Java 17、官方 megaSDM 2.0.0
+及其依赖、terra、FNN、maxnet、pkgload、jsonlite、data.table
+和旧三项所需数据。参照<a
+href="atlas-study.md">上次安装和复算说明</a>。<code>ATLAS_MEGA</code>
+可指向官方源，<code>ATLAS_WC</code> 可指向 WorldClim TIFF
+目录。默认使用已保存的年度区域异常。下列 PowerShell
+命令从仓库根目录执行。若已有完整旧缓存，可省去第一行并将两个路径中的旧缓存名替换为实际路径。新目录需为空。并行数按内存调整。</p>
+<pre class="powershell"><code>Rscript --vanilla docs/atlas-run.R ../atlas-rerun 2
+$env:ATLAS_CACHE = (Resolve-Path ../atlas-rerun).Path
+Rscript --vanilla docs/relay-run.R ../relay-rerun $env:ATLAS_CACHE 2
+Rscript --vanilla docs/relay-equal.R ../relay-rerun
+Rscript --vanilla docs/relay-retention.R ../relay-rerun 2
+Rscript --vanilla docs/relay-legacy.R
+python docs/relay-verify.py
+Rscript --vanilla docs/render-relay.R</code></pre>
+<p>本机分阶段执行<a href="relay-input.R">输入准备</a>、<a
+href="atlas-official.R">官方批处理</a>、<a
+href="relay-model.R">动态模型</a>和<a
+href="relay-evaluation.R">配对评分</a>。<a
+href="relay-run.R">一键入口</a>另做了参数、缓存和调度检查，未从空目录再下载全部原始档案。</p>
+<h1 id="theory">连续源更新、前推选核与有限样本风险</h1>
+<p><strong>可证明的结论有三层。</strong>
+精确积分的源更新对输入扰动连续。给定验证折，选出的空间权重全局最优。在项目相互独立的前提下，新增
+14 项全胜给出平均胜率的单侧 95% 下界
+80.736%。第三项的目标是胜率。对未知总体的平均 MSE
+差，数据仍容许反例。</p>
+<h2 id="从居民状态到下一期检出分数">从居民状态到下一期检出分数</h2>
+<p>在每个物种的投影网格上，令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mi>i</mi></msub><mo>∈</mo><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">q_i\in[0,1]</annotation></semantics></math>
+表示上一期空间分支的检出状态，初始取观测检出格指示量。对间隔
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+和训练估计的年均尺度
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>，四个候选共用均值
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">dv</annotation></semantics></math>，使用尾函数</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">Pr</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">{</mo><mrow><mi mathvariant="normal">G</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">a</mi></mrow><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">e</mi></mrow><mo>=</mo><mi>k</mi><mo>,</mo><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi></mrow><mo>=</mo><mi>k</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mi>x</mi><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mspace width="2.0em"></mspace><mi>k</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mi>d</mi><mo>,</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+S_k(x)=\Pr\{\mathrm{Gamma}(\mathrm{shape}=k,\mathrm{rate}=k/(dv))\ge x\},
+\qquad k\in\{1,d,1/2,2\}.
+</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">d=1</annotation></semantics></math>
+时前两者相同，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">d=2</annotation></semantics></math>
+时第二与第四相同。年率取同站相邻年从未检出转为检出的格，到上年最近检出格的正距离均值。它混合了监测间距与检出变化，不能解释为个体速度。</p>
+<p>令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">D_{ij}</annotation></semantics></math>
+为格心距离，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>
+为全图共同的均匀随机水平。用
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mi>j</mi></msub><mo>≥</mo><mi>U</mi></mrow><annotation encoding="application/x-tex">q_j\ge U</annotation></semantics></math>
+的格作可能源，空集的可达率取 0。积分形式为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><munder><mi mathvariant="normal">max</mi><mrow><mi>j</mi><mo>:</mo><msub><mi>q</mi><mi>j</mi></msub><mo>≥</mo><mi>u</mi></mrow></munder><msub><mi>S</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>D</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>u</mi><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><munder><mi mathvariant="normal">max</mi><mrow><mi>j</mi><mo>:</mo><msub><mi>S</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>D</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mi>t</mi></mrow></munder><msub><mi>q</mi><mi>j</mi></msub><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+R_i(q)=\int_0^1 \max_{j:q_j\ge u}S_k(D_{ij})\,du
+      =\int_0^1 \max_{j:S_k(D_{ij})\ge t} q_j\,dt .
+</annotation></semantics></math></p>
+<p><strong>证明。</strong> 在单位正方形内取所有矩形
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><msub><mi>q</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">]</mo><mo>×</mo><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><msub><mi>S</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>D</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,q_j]\times[0,S_k(D_{ij})]</annotation></semantics></math>
+的并。分别沿两轴切片计算同一面积即得。于是
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mi>i</mi></msub><annotation encoding="application/x-tex">R_i</annotation></semantics></math>
+单调、界于 0 和 1
+之间，对二值源严格退化为最近源尾概率。它假定各格是否成为源由共同水平决定，不能解释为多个独立种群到达的并概率。第二个积分还给出</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>R</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>R</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mover><mi>q</mi><mo accent="true">̃</mo></mover><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">|</mo><mo>≤</mo><msub><mrow><mo stretchy="true" form="prefix">‖</mo><mi>q</mi><mo>−</mo><mover><mi>q</mi><mo accent="true">̃</mo></mover><mo stretchy="true" form="postfix">‖</mo></mrow><mi>∞</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+|R_i(q)-R_i(\tilde q)|\le\lVert q-\tilde q\rVert_\infty .
+</annotation></semantics></math></p>
+<p>第一式的被积函数单调。每个宽
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>L</mi></mrow><annotation encoding="application/x-tex">1/L</annotation></semantics></math>
+的小区间中点积分误差至多为区间振幅乘
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>L</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">1/(2L)</annotation></semantics></math>，各振幅之和不超过
+1。故
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msub><mover><mi>R</mi><mo accent="true">̂</mo></mover><mi>i</mi></msub><mo>−</mo><msub><mi>R</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">|</mo><mo>≤</mo><mn>1</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>L</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">|\widehat R_i-R_i|\le 1/(2L)</annotation></semantics></math>。实现用
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">L=8</annotation></semantics></math>，最坏单步上界
+0.0625。二值初态积分精确，有相同源集合的水平只需查询一次。有限分层仍有小台阶，不能把连续性定理直接套在离散实现上。单阈值更新只需一个孤立源从阈值略上移到略下，就可令自身可达率从
+1 跳到 0。</p>
+<p>记
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><annotation encoding="application/x-tex">H_{it}</annotation></semantics></math>
+为当期适宜度，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>H</mi><mo accent="true">‾</mo></mover><mn>0</mn></msub><annotation encoding="application/x-tex">\bar H_0</annotation></semantics></math>
+为基期调查格的均值，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math>
+为基期检出比例，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mi>i</mi></msub><mo>,</mo><msub><mi>n</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">m_i,n_i</annotation></semantics></math>
+为基期代表站历年检出和访问次数。令</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>m</mi><mi>i</mi></msub><mo>+</mo><mn>2</mn><mo stretchy="false" form="prefix">[</mo><mi>π</mi><mo>+</mo><msub><mi>H</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>−</mo><msub><mover><mi>H</mi><mo accent="true">‾</mo></mover><mn>0</mn></msub><msub><mo stretchy="false" form="postfix">]</mo><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow></msub></mrow><mrow><msub><mi>n</mi><mi>i</mi></msub><mo>+</mo><mn>2</mn></mrow></mfrac><mo>,</mo><mspace width="1.0em"></mspace><mi>ρ</mi><mo>=</mo><msub><mrow><mo stretchy="true" form="prefix">[</mo><mn>1</mn><mo>−</mo><mfrac><mrow><msub><mi>N</mi><mn>01</mn></msub><mo>+</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><mrow><msub><mi>N</mi><mn>0</mn></msub><mo>+</mo><mn>1</mn></mrow></mfrac><mo>−</mo><mfrac><mrow><msub><mi>N</mi><mn>10</mn></msub><mo>+</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><mrow><msub><mi>N</mi><mn>1</mn></msub><mo>+</mo><mn>1</mn></mrow></mfrac><mo stretchy="true" form="postfix">]</mo></mrow><mo>+</mo></msub><mo>,</mo><mspace width="1.0em"></mspace><mi>r</mi><mo>=</mo><msup><mi>ρ</mi><mi>d</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+g_{it}=\frac{m_i+2[\pi+H_{it}-\bar H_0]_{[0,1]}}{n_i+2},
+\quad
+\rho=\left[1-\frac{N_{01}+1/2}{N_0+1}-\frac{N_{10}+1/2}{N_1+1}\right]_+,\quad r=\rho^d .
+</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>N</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><annotation encoding="application/x-tex">N_{ab}</annotation></semantics></math>
+只计同站相邻年份的状态转移，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mi>a</mi></msub><mo>=</mo><msub><mo>∑</mo><mi>b</mi></msub><msub><mi>N</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub></mrow><annotation encoding="application/x-tex">N_a=\sum_bN_{ab}</annotation></semantics></math>。无基期代表站的格取
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mi>i</mi></msub><mo>=</mo><msub><mi>n</mi><mi>i</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">m_i=n_i=0</annotation></semantics></math>。两条路径从同一初态出发，各自向后推进。省略位置与时间下标后有</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>q</mi><mo>′</mo></msup><mo>=</mo><mi>r</mi><mi>q</mi><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo><mi>g</mi><mo stretchy="false" form="prefix">{</mo><mi>q</mi><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mi>R</mi><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mspace width="2.0em"></mspace><msup><mi>f</mi><mo>′</mo></msup><mo>=</mo><mi>r</mi><mi>f</mi><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo><mi>g</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>p</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><msup><mi>f</mi><mo>′</mo></msup><mo>+</mo><mi>λ</mi><msup><mi>q</mi><mo>′</mo></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+q&#39;=rq+(1-r)g\{q+(1-q)R\},\qquad
+f&#39;=rf+(1-r)g,\qquad
+p=(1-\lambda)f&#39;+\lambda q&#39;.
+</annotation></semantics></math></p>
+<p>其中
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>
+表示不限制到达的分支，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+仅用于输出。占据的延续路径不要求发生新迁入。当
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">q=0</annotation></semantics></math>
+时空间分支为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo><mi>g</mi><mi>R</mi></mrow><annotation encoding="application/x-tex">(1-r)gR</annotation></semantics></math>，当
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">q=1</annotation></semantics></math>
+时为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo><mi>g</mi></mrow><annotation encoding="application/x-tex">r+(1-r)g</annotation></semantics></math>。逐步归纳得到
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>q</mi><mo>≤</mo><mi>f</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0\le q\le f\le1</annotation></semantics></math>。无持续项时用
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>q</mi><mo>′</mo></msup><mo>=</mo><mi>g</mi><mi>R</mi><mo>,</mo><msup><mi>f</mi><mo>′</mo></msup><mo>=</mo><mi>g</mi></mrow><annotation encoding="application/x-tex">q&#39;=gR,f&#39;=g</annotation></semantics></math>。这两种更新都是检出分数模型。两端均检出不能识别期间是否曾消失又迁入。</p>
+<p><strong>误差传播。</strong> 固定
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>,</mo><mi>g</mi></mrow><annotation encoding="application/x-tex">r,g</annotation></semantics></math>，记旧状态的最大误差为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math>。用
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mi>R</mi><mo>=</mo><mn>1</mn><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>R</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">q+(1-q)R=1-(1-q)(1-R)</annotation></semantics></math>，逐项相减并代入上界，可得下一步空间分支误差</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mo>′</mo></msup><mo>≤</mo><mo stretchy="false" form="prefix">[</mo><mi>r</mi><mo>+</mo><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">∥</mo><mi>g</mi><msub><mo stretchy="false" form="postfix">∥</mo><mi>∞</mi></msub><mo stretchy="false" form="postfix">]</mo><mi>e</mi><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">∥</mo><mi>g</mi><msub><mo stretchy="false" form="postfix">∥</mo><mi>∞</mi></msub><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>L</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+e&#39;\le [r+2(1-r)\|g\|_\infty]e+(1-r)\|g\|_\infty/(2L).
+</annotation></semantics></math></p>
+<p>两期从同一二值源出发，第一期积分误差为零，故第二期输出的误差至多
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">∥</mo><mi>g</mi><msub><mo stretchy="false" form="postfix">∥</mo><mi>∞</mi></msub><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>L</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\lambda(1-r)\|g\|_\infty/(2L)</annotation></semantics></math>。这是数值误差界。多步系数可能大于
+1，没有无限期收缩保证。</p>
+<h2 id="前推选核优化了什么">前推选核优化了什么</h2>
+<p>每个起点只用截至该年的检出档案，重估类别转移、年率和环境模型。内层环境采用固定外层基期图，故其解读是给定该套协变量的时间验证，不复原每个历史起点当时可得的气候图。站点在每个起点的每期内等权，再等权平均各期和各起点。用
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>⋅</mi><mo stretchy="false" form="postfix">⟩</mo></mrow><annotation encoding="application/x-tex">\langle\cdot\rangle</annotation></semantics></math>
+表示这一加权操作，记
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mi>f</mi><mo>−</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">A=f-Y</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mi>q</mi><mo>−</mo><mi>f</mi></mrow><annotation encoding="application/x-tex">D=q-f</annotation></semantics></math>，则</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>R</mi><mo accent="true">̂</mo></mover><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><msup><mi>A</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">⟩</mo><mo>+</mo><mn>2</mn><mi>λ</mi><mo stretchy="false" form="prefix">⟨</mo><mi>A</mi><mi>D</mi><mo stretchy="false" form="postfix">⟩</mo><mo>+</mo><msup><mi>λ</mi><mn>2</mn></msup><mo stretchy="false" form="prefix">⟨</mo><msup><mi>D</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">⟩</mo><mo>,</mo><mspace width="2.0em"></mspace><msubsup><mi>λ</mi><mi>k</mi><mo>*</mo></msubsup><mo>=</mo><msub><mrow><mo stretchy="true" form="prefix">[</mo><mi>−</mi><mfrac><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>A</mi><mi>D</mi><mo stretchy="false" form="postfix">⟩</mo></mrow><mrow><mo stretchy="false" form="prefix">⟨</mo><msup><mi>D</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">⟩</mo></mrow></mfrac><mo stretchy="true" form="postfix">]</mo></mrow><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\widehat R_k(\lambda)=\langle A^2\rangle+2\lambda\langle AD\rangle+
+\lambda^2\langle D^2\rangle,\qquad
+\lambda_k^*=\left[-\frac{\langle AD\rangle}{\langle D^2\rangle}\right]_{[0,1]}.
+</annotation></semantics></math></p>
+<p>二次项非负，配方后投影到闭区间即为全局最小点。分母为零时所有权重等价，取
+0。逐核比较最小值，附加 <code>retention="auto"</code>
+时再比较两种持续模式。因此在可用的相同验证折上，候选最小值不高于调权窗口指数、单独空间分支或无空间分支。无折时不作此承诺。对每核有
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>f</mi><mo>−</mo><mi>q</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0\le f-q\le1</annotation></semantics></math>，空间分支只能降低分数。若
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>A</mi><mi>D</mi><mo stretchy="false" form="postfix">⟩</mo><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\langle AD\rangle\ge0</annotation></semantics></math>，空间限制在该折集合没有带来收益，权重即为
+0。</p>
+<p>对任意真实条件检出概率
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>η</mi><annotation encoding="application/x-tex">\eta</annotation></semantics></math>，平方损失期望为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>η</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>−</mo><mi>η</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\eta(1-\eta)+(p-\eta)^2</annotation></semantics></math>。因此未来预测的优劣取决于全体站点上的偏差平方，训练期正距离样本的
+CRPS 和上述内部最小值均不能代替外部证明。全部折的矩见<a
+href="relay-folds.csv">折表</a>，独立复算见<a
+href="relay-verify.py">校验脚本</a>。</p>
+<h2
+id="允许簇内任意相关的总体平均风险">允许簇内任意相关的总体平均风险</h2>
+<p>设
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mi>j</mi></msub><annotation encoding="application/x-tex">G_j</annotation></semantics></math>
+为项目
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>
+的官方 MSE 减本包 MSE，每期物种内复访等权，两期、物种依次等权。原权重
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>w</mi><mi>j</mi></msub><annotation encoding="application/x-tex">w_j</annotation></semantics></math>
+固定且和为 1。若将项目并成
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math>
+个簇，令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mi>c</mi></msub><mo>=</mo><msub><mo>∑</mo><mrow><mi>j</mi><mo>∈</mo><mi>c</mi></mrow></msub><msub><mi>w</mi><mi>j</mi></msub><msub><mi>G</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">Z_c=\sum_{j\in c}w_jG_j</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mi>c</mi></msub><mo>=</mo><msub><mo>∑</mo><mrow><mi>j</mi><mo>∈</mo><mi>c</mi></mrow></msub><msub><mi>w</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">W_c=\sum_{j\in c}w_j</annotation></semantics></math>。目标</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mo>=</mo><munder><mo>∑</mo><mi>c</mi></munder><mi>E</mi><msub><mi>Z</mi><mi>c</mi></msub></mrow><annotation encoding="application/x-tex">
+\Delta=\sum_c E Z_c
+</annotation></semantics></math></p>
+<p>包括未知年份、项目和整套训练与验证资料的随机性。前提是独立簇来自所指的研究总体或预先定义的不同研究分层。不同簇的分布、均值、方差和样本数可以不同。簇内站点、年份、物种、训练折之间均允许任意相关。相同代码和既定权重固定。便利样本的代表性及项目间独立性仍需实质论证。</p>
+<p><strong>有限样本下界。</strong> 对预先确定的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>c</mi></msub><mo>≤</mo><msub><mi>Z</mi><mi>c</mi></msub></mrow><annotation encoding="application/x-tex">A_c\le Z_c</annotation></semantics></math>，置
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>c</mi></msub><mo>=</mo><msub><mi>Z</mi><mi>c</mi></msub><mo>−</mo><msub><mi>A</mi><mi>c</mi></msub></mrow><annotation encoding="application/x-tex">X_c=Z_c-A_c</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><msub><mo>∑</mo><mi>c</mi></msub><msub><mi>A</mi><mi>c</mi></msub></mrow><annotation encoding="application/x-tex">A=\sum_c A_c</annotation></semantics></math>。独立性、非负性和算术几何均值不等式给出</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><munder><mo>∏</mo><mi>c</mi></munder><msub><mi>X</mi><mi>c</mi></msub><mo>=</mo><munder><mo>∏</mo><mi>c</mi></munder><mi>E</mi><msub><mi>X</mi><mi>c</mi></msub><mo>≤</mo><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Δ</mi><mo>−</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>J</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>J</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+E\prod_c X_c=\prod_c E X_c\le ((\Delta-A)/J)^J .
+</annotation></semantics></math></p>
+<p>当
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mo>=</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">\Delta=A</annotation></semantics></math>
+时全部
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>c</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">X_c=0</annotation></semantics></math>
+几乎处处。否则应用 Markov 不等式，得到单侧置信度至少
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">1-\alpha</annotation></semantics></math>
+的下界</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>α</mi></msub><mo>=</mo><mi>A</mi><mo>+</mo><mi>J</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><munder><mo>∏</mo><mi>c</mi></munder><msub><mi>X</mi><mi>c</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mn>1</mn><mi>/</mi><mi>J</mi></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+L_\alpha=A+J\left(\alpha\prod_c X_c\right)^{1/J}.
+</annotation></semantics></math></p>
+<p>对未知研究只用
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>c</mi></msub><mo>=</mo><mi>−</mi><msub><mi>W</mi><mi>c</mi></msub></mrow><annotation encoding="application/x-tex">A_c=-W_c</annotation></semantics></math>
+即可。若固定训练档案、环境、复访设计和预测，只把后期标签当作随机量，则对官方和本包分数
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>,</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">b,p</annotation></semantics></math>
+有</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>−</mo><mi>Y</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>−</mo><mi>Y</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>−</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>+</mo><mi>p</mi><mo>−</mo><mn>2</mn><mi>Y</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+(b-Y)^2-(p-Y)^2=(b-p)(b+p-2Y).
+</annotation></semantics></math></p>
+<p>逐行取
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>Y</mi><mo>*</mo></msup><mo>=</mo><mn mathvariant="bold">𝟏</mn><mo stretchy="false" form="prefix">{</mo><mi>b</mi><mo>&gt;</mo><mi>p</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">Y^*=\mathbf 1\{b&gt;p\}</annotation></semantics></math>
+使该量最小，按原权重汇总给出更紧的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>A</mi><mi>c</mi><mo>*</mo></msubsup><annotation encoding="application/x-tex">A_c^*</annotation></semantics></math>。该计算不要求逐行独立，仅用于固定输出的条件问题。它不能替代新研究的无条件下界。</p>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr>
+<th>新项目分簇</th>
+<th style="text-align: right;">簇数</th>
+<th style="text-align: right;">观测收益</th>
+<th style="text-align: right;">未知研究 95% 下界</th>
+<th style="text-align: right;">固定输出 95% 下界</th>
+<th style="text-align: right;">反例中观察到整份档案的概率下限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原项目</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">0.069325</td>
+<td style="text-align: right;">−0.136917</td>
+<td style="text-align: right;">−0.020520</td>
+<td style="text-align: right;">10.343%</td>
+</tr>
+<tr>
+<td>合并同地区</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">0.069325</td>
+<td style="text-align: right;">−0.229925</td>
+<td style="text-align: right;">−0.059380</td>
+<td style="text-align: right;">24.564%</td>
+</tr>
+<tr>
+<td>再合并共享物种的项目</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0.069325</td>
+<td style="text-align: right;">−0.413583</td>
+<td style="text-align: right;">−0.124886</td>
+<td style="text-align: right;">53.172%</td>
+</tr>
+</tbody>
+</table>
+<p>同地区指美国亚利桑那的两个项目、英国的两个项目和芬兰的两个项目分别合并。进一步按共享鱼种将英国、芬兰与北海道连在一起，按哀鸽（BBS
+代码 MODO，<em>Zenaida
+macroura</em>）将科罗拉多和亚利桑那连在一起。以上合并仅作敏感性分析，各原项目仍占
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>14</mn></mrow><annotation encoding="application/x-tex">1/14</annotation></semantics></math>。仅原项目的主比较是预定主要推断，其余界均为逐项结果，未作多重检验校正。</p>
+<h2 id="为什么更精巧的检验也未必够用">为什么更精巧的检验也未必够用</h2>
+<p>负下界本身不能证明检验不可能成功。下面给出更强的实样本反例。条件于本次训练和图层，令每簇以概率
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mi>c</mi></msub><annotation encoding="application/x-tex">u_c</annotation></semantics></math>
+产生实测的整套后期档案，余下概率产生逐行最不利档案。簇间独立。该模型也嵌在允许未知研究分布的异质总体中，只需让每个研究层的训练和环境取这次的值。记
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>c</mi></msub><mo>=</mo><msubsup><mi>Z</mi><mi>c</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msubsup><mo>−</mo><msubsup><mi>A</mi><mi>c</mi><mo>*</mo></msubsup><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">d_c=Z_c^{\mathrm{obs}}-A_c^*\ge0</annotation></semantics></math>。其总体收益为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mo>∑</mo><mi>c</mi></munder><msubsup><mi>A</mi><mi>c</mi><mo>*</mo></msubsup><mo>+</mo><munder><mo>∑</mo><mi>c</mi></munder><msub><mi>u</mi><mi>c</mi></msub><msub><mi>d</mi><mi>c</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\Delta(u)=\sum_c A_c^*+\sum_c u_c d_c .
+</annotation></semantics></math></p>
+<p>本次主分析中
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mo>*</mo></msup><mo>=</mo><mi>−</mi><mn>0.324857</mn></mrow><annotation encoding="application/x-tex">A^*=-0.324857</annotation></semantics></math>，实测收益为
+0.069325。令各簇
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mi>−</mi><msup><mi>A</mi><mo>*</mo></msup><mi>/</mi><mo stretchy="false" form="prefix">(</mo><msub><mo>∑</mo><mi>c</mi></msub><msub><mi>d</mi><mi>c</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0.824129</mn></mrow><annotation encoding="application/x-tex">u=-A^*/(\sum_c d_c)=0.824129</annotation></semantics></math>，即有
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\Delta=0</annotation></semantics></math>，而重现整份后期档案的概率至少
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>u</mi><mn>14</mn></msup><mo>=</mo><mn>0.066671</mn></mrow><annotation encoding="application/x-tex">u^{14}=0.066671</annotation></semantics></math>。</p>
+<p>还可在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\Delta(u)\le0</annotation></semantics></math>
+下最大化
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∏</mo><mi>c</mi></msub><msub><mi>u</mi><mi>c</mi></msub></mrow><annotation encoding="application/x-tex">\prod_c u_c</annotation></semantics></math>。若观测收益已非正，取全
+1。否则最大化严格凹的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><msub><mi>u</mi><mi>c</mi></msub></mrow><annotation encoding="application/x-tex">\sum\log u_c</annotation></semantics></math>，对未触及边界的项有
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msub><mi>u</mi><mi>c</mi></msub><mo>=</mo><mi>ν</mi><msub><mi>d</mi><mi>c</mi></msub></mrow><annotation encoding="application/x-tex">1/u_c=\nu d_c</annotation></semantics></math>。结合上限
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>c</mi></msub><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">u_c\le1</annotation></semantics></math>
+得</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>c</mi></msub><mo>=</mo><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mi>t</mi><mi>/</mi><msub><mi>d</mi><mi>c</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><munder><mo>∑</mo><mi>c</mi></munder><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>d</mi><mi>c</mi></msub><mo>,</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><msup><mi>A</mi><mo>*</mo></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+u_c=\min(1,t/d_c),\qquad
+\sum_c\min(d_c,t)=-A^* .
+</annotation></semantics></math></p>
+<p>当
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>c</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">d_c=0</annotation></semantics></math>
+时取
+1。左端是非减连续分段线性函数，二分即可复算。最不利界为零的退化情形按极限取值。这一两点构造在新增
+14 项给出 <strong>0.103428</strong>。把已见过的旧三项也算入且全部 17
+项等权时，简单公共概率的结果为 0.040173，优化后仍有
+<strong>0.066047</strong>。旧项目参与方法诊断，混合样本只能作为描述性扩展。</p>
+<p>因此，任何在这份档案上必然宣告优越的确定性检验，都有一个允许的零假设分布使其第一类错误超过
+5%。这里的概率是反例构造，不能当作真实错误率或观测数据的常规 p
+值。该结论针对允许任意项目分布和簇内依赖的模型类。若加入可外部验证的条件，结论可以改变。</p>
+<h2 id="现在能成立的正面结论">现在能成立的正面结论</h2>
+<p><strong>平均胜率。</strong> 设
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>π</mi><mi>j</mi></msub><mo>=</mo><mrow><mi mathvariant="normal">Pr</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>G</mi><mi>j</mi></msub><mo>&gt;</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\pi_j=\Pr(G_j&gt;0)</annotation></semantics></math>，项目独立且等权。14
+项全胜的概率
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∏</mo><msub><mi>π</mi><mi>j</mi></msub><mo>≤</mo><mo stretchy="false" form="prefix">(</mo><mo>∑</mo><msub><mi>π</mi><mi>j</mi></msub><mi>/</mi><mn>14</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>14</mn></msup></mrow><annotation encoding="application/x-tex">\prod\pi_j\le(\sum\pi_j/14)^{14}</annotation></semantics></math>。只在全部胜出时报告下界
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>0.05</mn><mrow><mn>1</mn><mi>/</mi><mn>14</mn></mrow></msup><mo>=</mo><mn>0.807364</mn></mrow><annotation encoding="application/x-tex">0.05^{1/14}=0.807364</annotation></semantics></math>，否则报告
+0，覆盖率至少
+95%。这给出跨项目平均胜率的保证，允许各项目收益幅度不对称。极少数严重失利仍可能使平均收益为负。</p>
+<p><strong>未知研究平均收益的条件保证。</strong>
+为说明需要多强的额外信息，作一项探索性敏感性分析。设
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>j</mi></msub><mo>=</mo><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>G</mi><mi>j</mi></msub><mo>,</mo><mi>−</mi><mn>1</mn><mi>/</mi><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">C_j=\max(G_j,-1/4)</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>=</mo><mo>∑</mo><msub><mi>w</mi><mi>j</mi></msub><mi>E</mi><mo stretchy="false" form="prefix">[</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><mi>/</mi><mn>4</mn><mo>−</mo><msub><mi>G</mi><mi>j</mi></msub><msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo></msub><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\tau=\sum w_j E[(-1/4-G_j)_+]</annotation></semantics></math>。原始目标严格等于
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><msub><mi>w</mi><mi>j</mi></msub><mi>E</mi><msub><mi>C</mi><mi>j</mi></msub><mo>−</mo><mi>τ</mi></mrow><annotation encoding="application/x-tex">\sum w_j EC_j-\tau</annotation></semantics></math>，权重完全不变。将上式有限样本界用于
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>j</mi></msub><annotation encoding="application/x-tex">C_j</annotation></semantics></math>，新增
+14 项得到 0.006985。若能通过外部知识预先保证
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>≤</mo><msub><mi>τ</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">\tau\le\tau_0</annotation></semantics></math>，对应的原始平均收益下界为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.006985</mn><mo>−</mo><msub><mi>τ</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">0.006985-\tau_0</annotation></semantics></math>。例如
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>τ</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\tau_0=0</annotation></semantics></math>
+要求不存在超过 0.25 MSE
+的项目级净损失。没有资料证明这个尾部条件。截点是看过结果后作的敏感性示范，未校正探索性选择，不能据此宣布已通过主检验。同地区合并后连截断目标的界也降至
+−0.022533。</p>
+<p>各情景、后期、窗口指数、无空间限制和历史对照的数值见<a
+href="relay-risk.csv">风险表</a>。表中 <code>null_common</code> 与
+<code>null_optimized</code> 对应两种反例，<code>clipped_L95</code>
+仅服务于上述敏感性分析。所有主推断只对应事先写入<a
+href="#plan">方案</a>的完整流程。未给事后附加的自动持续模式复用该保证。</p>
+<h1 id="evidence">同站跨期预测怎样检验扩散假设</h1>
+<p><strong>先分清持续出现与新增检出。</strong> Shepta
+等在分层重复调查中分别估计持续占据、定殖与检出，并通过模拟考察罕见状态转移带来的估计困难。<a
+href="https://doi.org/10.1111/2041-210X.70232">A dynamic multi-scale
+occupancy model to estimate trends in habitat use in spatially and
+temporally complex systems，Methods in Ecology and
+Evolution，2026</a></p>
+<p>在每年只有一次调查的站点，可按基期是否检出分组，分别报告复访数、转变数和概率误差。较少的新增记录可能被大量稳定站点掩盖。若缺少独立检出率信息，基期漏检也会造成表观新增，此时只能解释为检出状态变化。多年度间隔的两端都检出，也不能证明中间持续占据。</p>
+<p><strong>分开检验环境、时间惯性和空间传播。</strong> Solà
+等用两期繁殖鸟类图集，分别比较局地生境、邻域连通性及两者共同解释定殖与消失的能力。<a
+href="https://doi.org/10.1111/ecog.06985">Evaluating the influence of
+neighborhood connectivity and habitat effects in dynamic occupancy
+species distribution models，Ecography，2024</a> Olsson
+等在淡水生态预报中同时使用季节基线与延续最近观测的朴素对照，并按预测时长比较。<a
+href="https://doi.org/10.1002/eap.70004">What can we learn from 100,000
+freshwater forecasts? A synthesis from the NEON Ecological Forecasting
+Challenge，Ecological Applications，2025</a></p>
+<p>据此可先比较沿用基期状态、仅用环境和加入空间传播的预测，再固定环境、初始源、筛选门槛与距离尺度，单独替换指数核。若改善只来自基期已检出站，就不足以证明对新增检出的预测更好。</p>
+<p><strong>验证范围要与用途一致。</strong> Wilson
+等用南大洋追踪数据分别检验跨时间和跨空间预测。<a
+href="https://doi.org/10.1016/j.ecolmodel.2026.111702">Temporal and
+spatial transferability in telemetry-based dynamic species distribution
+models: The effects of algorithms and pseudo-absence
+techniques，Ecological Modelling，2026</a>
+同站未来预测宜在截止年冻结模型和调参规则，按预测年距报告误差。外推到新站还需整站或整片区域留出。使用后期实测环境得到的是历史回放。</p>
+<p><strong>另行检验机制。</strong> Song 与 Levine
+从生态模型推出可由时间序列检验的协方差必要条件。<a
+href="https://doi.org/10.1038/s41559-025-02864-8">Rigorous validation of
+ecological models against empirical time series，Nature Ecology &amp;
+Evolution，2025</a>
+将这种思路用于扩散时，需要从具体传播与观测假设重新推导可检验条件。站点预测误差下降本身无法确定个体扩散核的真实形状。</p>
+<h1 id="past">旧三项监测的配对误差复核</h1>
+<p><strong>整条流程的差距主要出现在第二步。固定同一张适宜度图后，自动选核的主要短板却在第一步。</strong>
+这两项比较的参照不同。前者比较本包与官方
+megaSDM，后者比较自动核与同年率的窗口指数核。把两者合并会误判原因。</p>
+<p>在仓库根目录运行 <code>Rscript docs/relay-legacy.R</code>，重建<a
+href="relay-legacy.csv">逐项分解表</a>。<a
+href="relay-legacy.R">脚本</a>只读取 <a
+href="atlas-scores.csv">atlas-scores.csv</a>、<a
+href="atlas-audit.csv">atlas-audit.csv</a>、<a
+href="atlas-kernels.csv">atlas-kernels.csv</a>，无须重新拟合、读取新样本或调整参数。各比较的模型定义见<a
+href="atlas-evaluation.R">评分代码</a>。复核包括 3 个项目、每项目 4
+个物种、2 个后期、2 个情景，共 48 个配对单元。各情景用同一批 7,280
+条复访，不能合并当成两次独立试验。</p>
+<h2 id="两步误差从何而来">两步误差从何而来</h2>
+<p>下文差值统一为候选 MSE 减参照
+MSE，<strong>正值表示候选更差</strong>，与旧表 <code>gain</code>
+符号相反。每个单元先按站点求平均，再等权汇总物种、后期和项目。各方法在同一单元的可用行、基期分组及转变计数完全一致。每行核对了
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>n</mi><mn>0</mn></msub><msub><mi>D</mi><mn>0</mn></msub><mo>+</mo><msub><mi>n</mi><mn>1</mn></msub><msub><mi>D</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">D=(n_0D_0+n_1D_1)/n</annotation></semantics></math>，其中
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mi>b</mi></msub><annotation encoding="application/x-tex">D_b</annotation></semantics></math>
+是基期状态为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+的组内 MSE 差，表中两项贡献已经乘以相应样本占比。</p>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr>
+<th>情景与后期</th>
+<th style="text-align: right;">官方 MSE</th>
+<th style="text-align: right;">本包 MSE</th>
+<th style="text-align: right;">整体差</th>
+<th style="text-align: right;">基期未检出贡献</th>
+<th style="text-align: right;">基期检出贡献</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>静态第一步</td>
+<td style="text-align: right;">0.207592</td>
+<td style="text-align: right;">0.202496</td>
+<td style="text-align: right;">−0.005096</td>
+<td style="text-align: right;">−0.005073</td>
+<td style="text-align: right;">−0.000023</td>
+</tr>
+<tr>
+<td>静态第二步</td>
+<td style="text-align: right;">0.210878</td>
+<td style="text-align: right;">0.227359</td>
+<td style="text-align: right;">+0.016481</td>
+<td style="text-align: right;">+0.002799</td>
+<td style="text-align: right;">+0.013682</td>
+</tr>
+<tr>
+<td>气温回放第一步</td>
+<td style="text-align: right;">0.224254</td>
+<td style="text-align: right;">0.217790</td>
+<td style="text-align: right;">−0.006463</td>
+<td style="text-align: right;">−0.005782</td>
+<td style="text-align: right;">−0.000681</td>
+</tr>
+<tr>
+<td>气温回放第二步</td>
+<td style="text-align: right;">0.228420</td>
+<td style="text-align: right;">0.282628</td>
+<td style="text-align: right;">+0.054208</td>
+<td style="text-align: right;">+0.014755</td>
+<td style="text-align: right;">+0.039453</td>
+</tr>
+</tbody>
+</table>
+<p>两步分别相隔 5 年（法国）、3 年（Hubbard Brook）和 2
+年（明尼苏达）。第二步使用相同长度的一段时间，从第一步预测源图继续推进，未把第一步真实复访结果送回模型。两种情景下，基期检出组分别占第二步净失分的
+83.0% 和
+72.8%。该组同时包含后期仍检出和不再检出的站，无法用这个数直接推断持续占据。</p>
+<h3 id="固定年率后逐项换图核和门限">固定年率后逐项换图、核和门限</h3>
+<p>对每一物种，两边共用训练期表观位移均值
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>，共
+3,739 条位移。年度指数独立累加给出
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">G</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">a</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>,</mo><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">e</mi></mrow><mo>=</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathrm{Gamma}(t,\mathrm{scale}=r)</annotation></semantics></math>，整段窗口指数给出
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">x</mi><mi mathvariant="normal">p</mi></mrow><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">n</mi></mrow><mo>=</mo><mi>t</mi><mi>r</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathrm{Exp}(\mathrm{mean}=tr)</annotation></semantics></math>。两者均值均为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">tr</annotation></semantics></math>，方差分别为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><msup><mi>r</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">tr^2</annotation></semantics></math>
+和
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>t</mi><mn>2</mn></msup><msup><mi>r</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">t^2r^2</annotation></semantics></math>。自动核也保持同一窗口均值，另使用训练距离的分布信息。</p>
+<p>先保持年度卷积，比较 <code>ours_annual</code> 和
+<code>common_annual</code>。静态第一步换成自有后端及其门限后，MSE 增加
+0.000022，第二步增加 0.016690。接着在自有图上换成自动核，分别降低
+0.005118 和 0.000209。年度卷积在同引擎复算与官方原值之间的平均差不足
+0.000001。</p>
+<p>另一路径把门限单独拆开。每列为本步与上一步之差，四项相加恰为整包差，显示值有舍入。</p>
+<table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr>
+<th>情景与后期</th>
+<th style="text-align: right;">官方换到同引擎复算</th>
+<th style="text-align: right;">固定官方图与门限换核</th>
+<th style="text-align: right;">固定官方图与自动核重定门限</th>
+<th style="text-align: right;">换成本包图及配套门限的剩余差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>静态第一步</td>
+<td style="text-align: right;">0.000000</td>
+<td style="text-align: right;">−0.005088</td>
+<td style="text-align: right;">0.000000</td>
+<td style="text-align: right;">−0.000007</td>
+</tr>
+<tr>
+<td>静态第二步</td>
+<td style="text-align: right;">+0.00000008</td>
+<td style="text-align: right;">−0.002055</td>
+<td style="text-align: right;">+0.019282</td>
+<td style="text-align: right;">−0.000746</td>
+</tr>
+<tr>
+<td>气温回放第一步</td>
+<td style="text-align: right;">0.000000</td>
+<td style="text-align: right;">−0.005611</td>
+<td style="text-align: right;">0.000000</td>
+<td style="text-align: right;">−0.000852</td>
+</tr>
+<tr>
+<td>气温回放第二步</td>
+<td style="text-align: right;">−0.00000050</td>
+<td style="text-align: right;">−0.001922</td>
+<td style="text-align: right;">+0.058136</td>
+<td style="text-align: right;">−0.002006</td>
+</tr>
+</tbody>
+</table>
+<p>路径依次为
+<code>mega → common_annual → common_selector → aligned_selector → ours</code>。重定门限在官方投影分数上按训练点重新最大化
+TSS。交换换核和重定门限的顺序，在年度核下先重定门限，第二步的增量仍有
++0.017492、+0.058677。分配给单个步骤的数值依赖顺序。这里只在归档的固定预测中定位差异，不能从中得出某一种门限对新项目更优的结论。</p>
+<h2 id="上一步源图和持续检出">上一步源图和持续检出</h2>
+<p>连续评分使用适宜度乘以最近源可达率。第一步直接使用共同的实测检出格，适宜度门限只影响二值图。进入第二步，第一步二值图决定最近源距离。下表汇总第二步复访位置在第一步预测图中属于源格的次数，分母为该项目四个物种的第二步站点记录。同一地理格可在不同物种中分别出现。</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th style="text-align: right;">第二步记录</th>
+<th style="text-align: right;">静态官方 / 本包</th>
+<th style="text-align: right;">气温回放官方 / 本包</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>法国</td>
+<td style="text-align: right;">572</td>
+<td style="text-align: right;">352 / 309</td>
+<td style="text-align: right;">368 / 328</td>
+</tr>
+<tr>
+<td>Hubbard Brook</td>
+<td style="text-align: right;">740</td>
+<td style="text-align: right;">681 / 448</td>
+<td style="text-align: right;">545 / 279</td>
+</tr>
+<tr>
+<td>明尼苏达</td>
+<td style="text-align: right;">1,964</td>
+<td style="text-align: right;">1,347 / 959</td>
+<td style="text-align: right;">1,489 / 880</td>
+</tr>
+</tbody>
+</table>
+<p>静态美国蟾蜍的第一步全图源格从官方 24,885 降到本包 6,070，第二步 491
+个复访位置的源格覆盖从 469 降到 240，第二步 MSE 高
+0.142215。但同一项目的 <code>Lithobatespipiens</code> 全图源格也从
+35,333 降到 8,537，第二步 MSE 反而低
+0.013127。只看源格总数不能判断方向。</p>
+<p>按 12 个物种描述性排序，全图源格减幅
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><msub><mi>N</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">s</mi></mrow></msub><mi>/</mi><msub><mi>N</mi><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">a</mi></mrow></msub></mrow><annotation encoding="application/x-tex">1-N_{\mathrm{ours}}/N_{\mathrm{mega}}</annotation></semantics></math>
+与第二步整包损失差的 Spearman 相关在两个情景均为
+0.203。复访位置覆盖缺口与基期检出组的组内 MSE 差相关为
+0.641、0.860。逐一去掉一个项目后范围为
+0.310–0.946、0.810–0.905。覆盖缺口按官方与本包覆盖数之差除以复访数计算。三个项目共享各自的空间条件和调查设计，相关不能识别因果。</p>
+<p><strong>连续分数的分组和二值命中应分开核对。</strong>
+对基期与第二步都检出的记录，二值命中数可由
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi>P</mi><mo>−</mo><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">d</mi></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>n</mi><mn>01</mn></msub><mo>×</mo><mrow><mi mathvariant="normal">g</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mspace width="0.222em"></mspace><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">l</mi></mrow><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">TP-\mathrm{round}(n_{01}\times\mathrm{gain\ recall})</annotation></semantics></math>
+精确恢复。对两次都未检出的记录，用
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi>N</mi><mo>−</mo><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">d</mi></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>n</mi><mn>10</mn></msub><mo>×</mo><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">s</mi><mspace width="0.222em"></mspace><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">l</mi></mrow><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">TN-\mathrm{round}(n_{10}\times\mathrm{loss\ recall})</annotation></semantics></math>。脚本逐行检查恢复的计数与二值错误率一致。这里用站点记录直接计数，未按项目等权。</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 26%" />
+<col style="width: 26%" />
+<col style="width: 26%" />
+</colgroup>
+<thead>
+<tr>
+<th>基期至第二步</th>
+<th style="text-align: right;">记录数</th>
+<th style="text-align: right;">静态官方 / 本包命中</th>
+<th style="text-align: right;">气温回放官方 / 本包命中</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 → 0</td>
+<td style="text-align: right;">1,379</td>
+<td style="text-align: right;">654 / 966</td>
+<td style="text-align: right;">714 / 993</td>
+</tr>
+<tr>
+<td>0 → 1</td>
+<td style="text-align: right;">423</td>
+<td style="text-align: right;">374 / 205</td>
+<td style="text-align: right;">341 / 150</td>
+</tr>
+<tr>
+<td>1 → 0</td>
+<td style="text-align: right;">450</td>
+<td style="text-align: right;">48 / 142</td>
+<td style="text-align: right;">79 / 260</td>
+</tr>
+<tr>
+<td>1 → 1</td>
+<td style="text-align: right;">1,024</td>
+<td style="text-align: right;">976 / 816</td>
+<td style="text-align: right;">902 / 585</td>
+</tr>
+</tbody>
+</table>
+<p>本包更能识别未检出，但漏掉了更多新增及持续检出。固定官方图与门限后，三个核的
+1 → 1
+命中数在每个单元都相同。仅调整核形状很难解释整包在这组记录上的差异。两端均检出也不能证明中间各年连续占据。原表没有单列
+1 → 1 的连续 MSE，本文没有把二值命中换算成这项 MSE。</p>
+<h2 id="距离-crps-的改进为何没有转化为地图优势">距离 CRPS
+的改进为何没有转化为地图优势</h2>
+<p>12 个物种中，所选核的训练期前推归一化 CRPS 均低于同年率指数，平均从
+0.516666 降到 0.487630，降幅
+5.62%。这组折也用于选择，含选择偏差。静态两期地图 MSE 仅 4
+个物种优于窗口指数，回放为 6
+个。训练距离得分改善与后期地图得分改善的秩相关分别为 −0.105 和
+0.035。</p>
+<table>
+<thead>
+<tr>
+<th>共同官方图和门限</th>
+<th style="text-align: right;">年度卷积</th>
+<th style="text-align: right;">自动核</th>
+<th style="text-align: right;">窗口指数</th>
+<th style="text-align: right;">自动核减窗口指数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>静态第一步</td>
+<td style="text-align: right;">0.207592</td>
+<td style="text-align: right;">0.202504</td>
+<td style="text-align: right;">0.190661</td>
+<td style="text-align: right;">+0.011842</td>
+</tr>
+<tr>
+<td>静态第二步</td>
+<td style="text-align: right;">0.210879</td>
+<td style="text-align: right;">0.208824</td>
+<td style="text-align: right;">0.207981</td>
+<td style="text-align: right;">+0.000843</td>
+</tr>
+<tr>
+<td>气温回放第一步</td>
+<td style="text-align: right;">0.224254</td>
+<td style="text-align: right;">0.218642</td>
+<td style="text-align: right;">0.204810</td>
+<td style="text-align: right;">+0.013832</td>
+</tr>
+<tr>
+<td>气温回放第二步</td>
+<td style="text-align: right;">0.228419</td>
+<td style="text-align: right;">0.226497</td>
+<td style="text-align: right;">0.228013</td>
+<td style="text-align: right;">−0.001516</td>
+</tr>
+</tbody>
+</table>
+<p>设
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>j</mi></msub><annotation encoding="application/x-tex">S_j</annotation></semantics></math>
+为可达率，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>j</mi></msub><mo>=</mo><mi>H</mi><msub><mi>S</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p_j=H S_j(d)</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>
+为适宜度，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+为最近源距离。设
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+为给定预测信息下的实际检出概率。对固定预测分数，展开平方即可得</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false" form="prefix">[</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>p</mi><mi>s</mi></msub><mo>−</mo><mi>Y</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>−</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>p</mi><mi>w</mi></msub><mo>−</mo><mi>Y</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>∣</mo><mi mathvariant="script">ℐ</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>p</mi><mi>s</mi></msub><mo>−</mo><msub><mi>p</mi><mi>w</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>p</mi><mi>s</mi></msub><mo>+</mo><msub><mi>p</mi><mi>w</mi></msub><mo>−</mo><mn>2</mn><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+E[(p_s-Y)^2-(p_w-Y)^2\mid\mathcal I]=(p_s-p_w)(p_s+p_w-2q).
+</annotation></semantics></math></p>
+<p>在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>s</mi></msub><mo>&gt;</mo><msub><mi>p</mi><mi>w</mi></msub></mrow><annotation encoding="application/x-tex">p_s&gt;p_w</annotation></semantics></math>
+的位置，只有当
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>&gt;</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>p</mi><mi>s</mi></msub><mo>+</mo><msub><mi>p</mi><mi>w</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">q&gt;(p_s+p_w)/2</annotation></semantics></math>，较高分数才能降低条件风险。相邻年新检出站的表观距离
+CRPS 衡量的是这部分正距离样本的分布拟合。它不提供所有复访站的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>，也没有计入未检出站的数量和适宜度乘子。即使改进训练距离分布，也不能推出上式为负。</p>
+<p>第一步中基期阳性站的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">d=0</annotation></semantics></math>，各核都给出
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">S_j(0)=1</annotation></semantics></math>，所以自动核相对窗口指数的第一步失分全部来自基期未检出站。由两模型总体均分差乘
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>/</mi><msub><mi>n</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">n/n_0</annotation></semantics></math>
+还原该组的均分差，静态和回放分别为 +0.04338、+0.04162。静态两步的净差
++0.006343 中，基期未检出组贡献 +0.006254，即
+98.6%。该现象有项目差异，静态自动核在法国、Hubbard Brook 分别高
+0.012348、0.009671，在明尼苏达低 0.002992。</p>
+<p>逐单元对误差
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>=</mo><mi>p</mi><mo>−</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">e=p-Y</annotation></semantics></math>
+使用
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">E</mi></mrow><mo>=</mo><msup><mover><mi>e</mi><mo accent="true">‾</mo></mover><mn>2</mn></msup><mo>+</mo><mover><mrow><mo stretchy="false" form="prefix">(</mo><mi>e</mi><mo>−</mo><mover><mi>e</mi><mo accent="true">‾</mo></mover><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><mo accent="true">¯</mo></mover></mrow><annotation encoding="application/x-tex">\mathrm{MSE}=\bar e^2+\overline{(e-\bar e)^2}</annotation></semantics></math>，静态两步差值中，平均误差平方项贡献
++0.003304，去均值后的误差项贡献 +0.003039。回放分别为
++0.003736、+0.002422。窗口指数在这些样本上的平均偏差较小，只解释了部分优势。该分解没有对后期标签重新拟合校准器。</p>
+<h2 id="汇总权重与适用边界">汇总权重与适用边界</h2>
+<p>静态整包误差按原方案等权增加 2.721%，直接合并复访记录则增加
+4.333%。按记录合并会给法国、Hubbard Brook、明尼苏达分别
+16.15%、29.62%、54.23% 的权重，也改变两步权重。回放下分别增加 10.547% 和
+9.152%。逐一去掉法国、Hubbard Brook、明尼苏达后，静态等权增幅分别为
+4.709%、3.263%、0.080%。原方案和替代权重都未显示整包平均胜出。</p>
+<p>保留基期二值状态的等权 MSE 为 0.240950。用训练期同站转移频率得到的
+Markov 分数为 0.191036，低于静态窗口指数的
+0.199321。转移频率可帮助预测有基期调查的站点，在未调查地图位置没有该初态。后续验证应分别保留同年率窗口指数和已调查站转移概率两个参照，按真实目标检验多步损失，并把后期结果留给独立评价。</p>
+<h1 id="parity">同图年度卷积为何仍有分差</h1>
+<p><a href="relay-audit.csv">逐组审计</a>的 <code>annual_diff</code>
+是共同复访行上 <code>common_annual</code> 和官方 <code>mega</code>
+<strong>连续分数之差的绝对值均值</strong>，<code>binary_diff</code>
+是二值判定不同的行数。184 组中，157 组的前者不超过
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>6</mn></mrow></msup><annotation encoding="application/x-tex">10^{-6}</annotation></semantics></math>，全部组的后者均为
+0。最大均差 0.05497726 主要来自官方裁剪后对框外距离的填充。</p>
+<p><a
+href="relay-evaluation.R">对照脚本</a>让两者共享初始观测源、官方适宜度图、阈值、年均距离
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+和步长
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>。两者都用年度指数增量卷积后的尾概率
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>D</mi><mo>≥</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(D\ge d)</annotation></semantics></math>，其中
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>∼</mo><mrow><mi mathvariant="normal">G</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">a</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>,</mo><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi></mrow><mo>=</mo><mn>1</mn><mi>/</mi><mi>r</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">D\sim\mathrm{Gamma}(t,\mathrm{rate}=1/r)</annotation></semantics></math>。连续分数是此概率乘连续适宜度，二值判定则要求适宜度过门槛且可达概率至少为
+0.5。两条计算路径可能得到相同的二值判定和不同的连续分数。</p>
+<h2 id="复核超过-10-6-的-27-组">复核超过
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>6</mn></mrow></msup><annotation encoding="application/x-tex">10^{-6}</annotation></semantics></math>
+的 27 组</h2>
+<p>逐组读取 <code>matched</code> 的上一步源图、当前适宜度和
+<code>TimeMapRasters</code>，核对前一步全图源格集合均相同。按官方流程重算距离和连续分数，与官方输出的最大逐行绝对差小于
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>8</mn></mrow></msup></mrow><annotation encoding="application/x-tex">3\times10^{-8}</annotation></semantics></math>。另以全图源格中心的最近欧氏距离重算，与<a
+href="../R/dispersal.R">本包年度卷积</a>的最大逐行绝对差小于
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>16</mn></mrow></msup></mrow><annotation encoding="application/x-tex">2\times10^{-16}</annotation></semantics></math>。两处距离处理解释了较大的差异。</p>
+<ul>
+<li><strong>18 组以框外填充为主。</strong> megaSDM 2.0.0
+依据非零时间图的外接矩形裁剪，算距离后扩回原图。此处投影单位为米，<a
+href="https://github.com/brshipley/megaSDM/blob/ff0bf9a9c5a807b391e5492f551a98c8df6828aa/R/dispersalRate.R#L125-L151">首步</a>将框外距离填为框内最大距离加
+1 米，<a
+href="https://github.com/brshipley/megaSDM/blob/ff0bf9a9c5a807b391e5492f551a98c8df6828aa/R/dispersalRate.R#L302-L336">后续步</a>先换算成公里再加
+1 公里。本包在全图计算最近源距离。这 18 组的框内行对各组均差的贡献均小于
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>8</mn></mrow></msup><annotation encoding="application/x-tex">10^{-8}</annotation></semantics></math>。</li>
+<li><strong>另 9 组各有一个框内复访格主导差异。</strong> 本机 terra
+1.9.46 的单栅格 <code>distance()</code>
+和源点坐标最近欧氏距离在这些格上有差异。例如英国 UKBBS 的 <em>Sturnus
+vulgaris</em>，2019 年静态情景格 22839，完整栅格与裁剪框相同。最近源格
+23107 横纵各相距 10 公里，直接计算和点矢量距离均为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">10\sqrt{2}</annotation></semantics></math>
+公里，单栅格距离为 15 公里。两者的可达概率分别为 0.96850 和
+0.96109，二值均为 1。</li>
+</ul>
+<h2 id="最大差异的单格复算">最大差异的单格复算</h2>
+<p>北海道 <em>Barbatula barbatula</em>，2008 至 2010 年静态情景。40
+个复访格中 9 个在框外，对组均差贡献 0.05497725，另 31 个合计贡献约
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>9</mn></mrow></msup></mrow><annotation encoding="application/x-tex">5.0\times10^{-9}</annotation></semantics></math>。以格
+6681
+为例，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>48.812756</mn></mrow><annotation encoding="application/x-tex">r=48.812756</annotation></semantics></math>
+公里/年，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">t=2</annotation></semantics></math>，适宜度
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mn>0.317792</mn></mrow><annotation encoding="application/x-tex">s=0.317792</annotation></semantics></math>。连续分数可直接代入
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mrow><mi mathvariant="normal">exp</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>d</mi><mi>/</mi><mi>r</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>d</mi><mi>/</mi><mi>r</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">s\exp(-d/r)(1+d/r)</annotation></semantics></math>。</p>
+<table>
+<thead>
+<tr>
+<th>距离计算</th>
+<th style="text-align: right;">距离（公里）</th>
+<th style="text-align: right;">可达概率</th>
+<th style="text-align: right;">连续分数</th>
+<th style="text-align: right;">二值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全图最近源</td>
+<td style="text-align: right;">7.071068</td>
+<td style="text-align: right;">0.990468</td>
+<td style="text-align: right;">0.314763</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>官方框外填充</td>
+<td style="text-align: right;">223.272141</td>
+<td style="text-align: right;">0.057502</td>
+<td style="text-align: right;">0.018274</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>该格适宜度低于官方阈值
+0.4865。这里的二值一致只能说明这批复访行的分类相同。主比较保留<a
+href="atlas-official.R">官方原始输出</a>，同图年度卷积作为实现对照，两者的分差不能归为新扩散核的优势。</p>
+<h1 id="plan">跨期动态方案与分析约定</h1>
+<p>本内部计划写在计算本轮外部测试分数前。已经看过旧版三项结果、新数据的调查覆盖与训练期计数，官方基线已开始运行。没有依据新项目后期得分筛物种或改候选。这不是外部预注册。</p>
+<h2 id="样本和信息">样本和信息</h2>
+<ul>
+<li>既有法国鱼类、Hubbard Brook、明州 NAAMP
+保留基期、两期复访、官方输出与全部原权重，单列为已知诊断。新增项目单独验证。每项目内同站配对，先平均物种每期内的行，再等权平均两期、预先确定的物种和项目。另报全部项目等权结果。不能把站、物种、年份或两个气温情景当成独立重复。</li>
+<li>新项目采用捷克 JPSP（2010/15/20，5 km）、美科罗拉多
+BBS（2011/15/19，10 km）、英国 BBS（2014/19/24，5
+km）、芬兰冬鸟（2014/17/20，10 km）、奥地利诱捕器（2023/24/25，2 km）和
+<a href="relay-biotime.R">BioTIME 清单</a>九项。南非冬季调查原拟
+2000/03/06，末年仅 3 个同站复访，按覆盖缩为
+2000/02/04。目标物种据训练期计数固定。小项目保留原权重。仅从有调查记录的事件定义未检出，不推断真实缺失。有格内冲突时按固定站号选择。无共同复访或无法拟合须报告，不以结果挑选。</li>
+<li>主分析保持基期环境，次分析以实际后期温度异常回放，所有流程均在基期冻结。共用训练样点、初始观测源、有效环境图层、特征类别、正则、均值年率和预测年份。官方按
+<code>atlas-official.R</code>
+不改源码独立完成四步，另保留其模型初始源。新方法显式读取基期以前的逐站状态，官方仅通过历史年率使用这些资料。因此同时检验只用共同标量的控制、同图同历史的动态对照、历史转移模型、历史站点均值和无空间传播对照。</li>
+<li>主量为新增研究中共同观测源下官方 MSE 减新批处理流程
+MSE，正为改善。另报两期、年度卷积、窗口指数、上一版选择、二值错误、AUC、TSS、基期两组与净新增和净消失召回。所有指标描述后期检出，非占据真值。地理检验范围限同站复访。</li>
+</ul>
+<h2 id="冻结规则">冻结规则</h2>
+<ul>
+<li>用基期及历史同站转移估计一步持续性，直接对连续状态递推，传播项由前期整图状态的等高集可达性平均给出。固定
+8 层，基期二值。站点正负历史与居中环境适宜度按 2
+条先验记录合并，不使用未来标签。未见格只用环境项。保留居民和新到达分开计算。</li>
+<li>同年均尺度比较年度指数累加、整段窗口指数及窗口 Gamma 形状 0.5 和
+2。仅训练期滚动起点，优先覆盖实际预测间隔和两步递推，历史不足时缩短，最多三个起点。每折重新拟合历史环境图与年率，按同站后期
+MSE
+选核。对每候选用有限区间最小二乘确定与无扩散限制分支的混合比例。无可用折则保留窗口指数，权重
+0.5，明确报告。各外部后期的标签始终不参与源更新。</li>
+<li>主对照采用固定原权重及项目独立、簇内任意相关的单侧 95%
+有限样本下界。补充固定预测下的可行最坏标签界、同源地区合并与逐项目删除。项目是方便样本，独立性假设需讨论。不给未通过下界的主张贴上已证明标签。</li>
+</ul>
+</body>
+</html>

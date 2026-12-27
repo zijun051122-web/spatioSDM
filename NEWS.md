@@ -1,6 +1,12 @@
 # spatioSDM 0.1.0
 
 * Initial development release.
+* Repeated-survey jobs in `run_sdm_batch()` now accept `history`.
+  `fit_range_dynamics()` compares four reach curves using forward
+  detection error. `range_dynamics_series()` advances continuous
+  sources with station history, turnover and optional resident retention.
+  Set `retention = "auto"` to validate both retention modes on the same folds.
+  Existing jobs without survey histories keep their original dynamics.
 * `run_sdm_batch()` fits once per species, reuses environmental projections
   across scenarios, and writes maps, range statistics and failure records.
 * `sample_background()` samples distinct eligible cells with optional effort

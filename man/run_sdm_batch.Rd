@@ -63,8 +63,9 @@ table, omitting richness if any species failed. Invalid catalogue or scenario
 definitions stop the batch in either mode.}
 }
 \details{
-Each job must supply \code{occ} and exactly one of \code{rate_km},
-\code{kernel} and \code{distances}. The available fields are as follows.
+Each job must supply \code{occ}. Standard jobs take exactly one of
+\code{rate_km}, \code{kernel} and \code{distances}. Repeated-survey jobs
+instead take \code{history} and optionally \code{rate_km}.
 \describe{
 \item{\code{occ}}{Presence locations as a point \code{SpatVector} in
 the baseline CRS, or a numeric matrix or data frame with x and y as its
@@ -77,13 +78,31 @@ replace the batch's \code{background} list for this job. If all three
 fields are absent, the batch's sampling defaults apply.}
 \item{\code{variables}}{Optional character vector of predictor names.
 By default all baseline layers are used.}
+\item{\code{history}}{Optional training surveys, as in
+\code{\link{fit_range_dynamics}}. Requires projected predictors and
+identical years across paths. Supply the baseline detection and contrast
+locations as \code{occ} and \code{bg} or \code{absence}, matching the
+cells of the selected baseline surveys. No automatic background is used.
+The model refits the habitat model in forward validation. It then
+uses \code{\link{range_dynamics_series}} with baseline detections by
+default, a continuous update and an output cutoff of 0.5 if
+\code{"maxTSS"} was requested. A numeric cutoff applies to the final
+scores only. The standard \code{reach} gate is not used. Do not combine
+this field with \code{kernel}, \code{distances} or \code{maturity_years}.
+The returned \code{selection} stores the dynamics fit and \code{kernel}
+summarises the selected shape and annual mean. The manifest column
+\code{spatial_weight} reports the weight on the spatial branch.}
+\item{\code{retention}}{For a job with \code{history}, pass \code{"on"}
+(default), \code{"auto"} or \code{"off"} to \code{\link{fit_range_dynamics}}.
+Automatic mode selects whether to use resident retention inside the
+training period. The manifest records the choice as \code{persistence}.}
 \item{\code{source}}{Optional initial occupied cells as a raster with
 positive values for occupied cells, or initial points accepted by
-\code{\link{dispersal_series}}. If omitted, baseline suitability is
+\code{\link{dispersal_series}}. If omitted for a standard job, baseline suitability is
 thresholded. Points outside the grid are dropped with a warning. If
 all source points lie outside, or any requested environmental surface
 has no complete cell, the job fails. Training points alone do not
-define the initial map.}
+define the initial map in a standard job.}
 \item{\code{rate_km}}{Positive annual mean distance in kilometres. Uses
 an annual exponential kernel. Over a whole number of years the sum of
 independent annual distances follows a gamma distribution.}

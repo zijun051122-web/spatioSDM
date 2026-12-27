@@ -83,9 +83,8 @@ at_read <- function(root,variant,id,scenario,y,type="ensembled",spread=TRUE) {
   suffix <- if(spread)"_dispersalRate"else ""
   rast(file.path(root,variant,id,scenario,paste0(y,"_",scenario,"_",type,suffix,".grd")))
 }
-at_dispatch <- function(root,workers=4L) {
+at_dispatch <- function(root,workers=4L,sets=c("france","HubbardBrook","NAAMP_MN")) {
   root <- normalizePath(root,winslash="/",mustWork=TRUE)
-  sets <- c("france","HubbardBrook","NAAMP_MN")
   jobs <- do.call(rbind,lapply(sets,function(id)
     data.frame(project=id,species=names(at_load(id,root)$panel))))
   cl <- parallel::makePSOCKcluster(workers,port=sample(21000:31000,1),
