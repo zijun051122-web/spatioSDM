@@ -1,6 +1,11 @@
 # spatioSDM 0.1.0
 
 * Initial development release.
+* `survey_diffusion()` forecasts visited and unvisited cells from a survey
+  network. Options include a two-scale kernel, forward validation with an
+  internal geographic holdout and a bound on excess loss versus a reference.
+* `survey_alerts()` allocates a fixed visit budget with fractional ties.
+* `survey_turnover()` ranks new detections using historical survey pairs.
 * Repeated-survey jobs in `run_sdm_batch()` now accept `history`.
   `fit_range_dynamics()` compares four reach curves using forward
   detection error. `range_dynamics_series()` advances continuous

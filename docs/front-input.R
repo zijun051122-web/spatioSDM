@@ -12,10 +12,14 @@ fr_split <- function(d,env,years) {
   g <- g[complete.cases(values(env))[g$cell],]
   list(data=g,cut=cut)
 }
-fr_prepare <- function(root,d,env,years,cohort) {
+fr_prepare <- function(root,d,env,years,cohort,original_cut=NULL) {
   id <- unique(d$project)
   stopifnot(length(id)==1L)
   e <- fr_split(d,env,years)
+  if (!is.null(original_cut)) {
+    e$cut <- original_cut
+    e$data$east <- e$data$x>=original_cut
+  }
   g <- e$data
   # Only the western archive is passed to at_panel for source and rate estimation.
   w <- g[!g$east,]

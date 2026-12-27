@@ -5,6 +5,19 @@
 
 扩散约束、多时间步的物种分布建模（Species Distribution Modelling）R 包。
 
+**跨年份与整片未调查区域的预测**　[32 项对照](docs/front-study.md) ·
+[交互报告](docs/front-report.html) · [风险界](docs/front-proof.md) ·
+[旧指标复核](docs/front-legacy.md) · [论文依据](docs/front-literature.md) ·
+[复算入口](docs/front-run.R)
+
+`survey_diffusion()` 让周边检出站和未检出站共同决定下一期分数。
+默认使用双尺度核。`kernel = "auto"` 在历史年份内部再次划出整片区域，
+比较六种传播规则与窗口指数的组合。提供 `reference` 可限制相对该参考分数的
+逐格额外平方损失。独立核和组合预测分别报告。
+`survey_alerts()` 按可访问站数分配预警名额，同分站按剩余名额分摊。
+`survey_turnover()` 直接平滑历史上从未检出到检出的事件频率，提供两种核的探索性排序。
+运行 `example(survey_diffusion)` 可查看离线示例。
+
 **多年同站复访与连续扩散源**　[17 项实测结果](docs/relay-study.md) ·
 [交互图表](docs/relay-report.html) · [有限样本证明与反例](docs/relay-proof.md) ·
 [旧版误差来源](docs/relay-legacy.md) · [论文依据](docs/relay-literature.md) ·
