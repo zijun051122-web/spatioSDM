@@ -168,7 +168,7 @@ fit_patch_dynamics <- function(hits, network, visits = NULL, count = NULL,
 predict.spatioSDM_patch <- function(object, steps = 1L, habitat = object$habitat,
                                     visits = 1, establishment = object$establishment,
                                     external = object$external, survival_factor = 1,
-                                    capacity = 1, ...) {
+                                    capacity = 1, reference_visits = 1, ...) {
   if (length(list(...))) stop("Unused prediction arguments.")
   steps <- .range_count(steps, "steps")
   state <- object$state
@@ -180,15 +180,22 @@ predict.spatioSDM_patch <- function(object, steps = 1L, habitat = object$habitat
   S <- field(survival_factor, "survival_factor")
   K <- field(capacity, "capacity", Inf)
   V <- field(visits, "visits", Inf, 1)
-  if (any(V != floor(V))) stop("visits must be positive integers.")
+  R <- .patch_field(reference_visits, n, 1, "reference_visits", Inf, 1)[, 1]
+  if (any(V != floor(V)) || any(R != floor(R)))
+    stop("visits and reference_visits must be positive integers.")
   w <- object$grid$weight
   average <- function(x) drop(x %*% w)
   keys <- c("occupancy", "detection", "colonisation", "persistence", "gain", "loss",
-            "new_since_start", "pressure", "occupancy_sd")
+            "new_since_start", "new_detection", "pressure", "occupancy_sd")
   if (object$counts) keys <- c(keys, "abundance_index", "expected_count")
   out <- setNames(lapply(keys, function(x)
     matrix(0, n, steps, dimnames = list(object$site, paste0("t+", seq_len(steps))))), keys)
   empty_start <- 1 - state$q
+  # Joint event for a hypothetical independent survey at the origin and
+  # a survey at the target. For an observed baseline use detection conditional
+  # on the actual history and exclude all known positive sites instead.
+  missed <- state$q * (1 - state$p)^R
+  negative <- empty_start + missed
   new <- empty_start * 0
   for (i in seq_len(steps)) {
     a <- .patch_advance(state, H[, i], E[, i], X[, i], S[, i], K[, i])
@@ -207,7 +214,10 @@ predict.spatioSDM_patch <- function(object, steps = 1L, habitat = object$habitat
     state$m <- a$m
     q <- average(a$q)
     out$occupancy[, i] <- q
-    out$detection[, i] <- average(a$q * (1 - (1 - state$p)^V[, i]))
+    survey <- 1 - (1 - state$p)^V[, i]
+    out$detection[, i] <- average(a$q * survey)
+    missed <- negative * a$colonisation + missed * state$s * S[, i] * (1 - a$colonisation)
+    out$new_detection[, i] <- average(missed * survey)
     out$occupancy_sd[, i] <- sqrt(average((a$q - q)^2))
     if (object$counts) {
       out$abundance_index[, i] <- average(a$q * a$m)
