@@ -1,0 +1,154 @@
+# Linked censuses with irregular durations. Existing records undergo
+# exponential survival. New records enter at a site-specific Poisson rate
+# and experience the same hazard until the next census.
+
+.census_years <- function(x,n,k,label) {
+  .patch_check(x,label)
+  if (any(x<=0)) stop("All durations in ",label," must be positive.")
+  if (is.null(dim(x)) && length(x) %in% c(1L,k))
+    return(matrix(rep(x,each=n),n,k))
+  if (!is.matrix(x) || nrow(x)!=n || ncol(x)!=k)
+    stop("Supply one ",label," duration per interval or per site and interval.")
+  x
+}
+
+.census_hazard <- function(y,s,d) {
+  # Maximise in dimensionless hazard units. A single reference interval
+  # with half a success and half a loss gives a finite interior solution.
+  if (sum(y)<=0) stop("No records at risk in the historical links.")
+  ref <- stats::median(d)
+  gap <- c(d/ref,1)
+  retained <- c(s,.5)
+  lost <- c(y-s,.5)
+  score <- function(rate) {
+    u <- rate*gap
+    sum(gap*(lost*(exp(-u)/(-expm1(-u)))-retained))
+  }
+  hi <- 1
+  while (score(hi)>0 && hi<1e10) hi <- hi*2
+  stats::uniroot(score,c(1e-14,hi),tol=1e-12)$root/ref
+}
+
+.census_signal <- function(y,scale,network) {
+  local <- 2*(y/(y+scale))
+  flow <- drop(patch_pressure(network,local)) + 1-network$diagnostics$incoming
+  cbind(local=local,inflow=pmax(0,flow))
+}
+
+#' Forecast irregular linked censuses with separate retention and arrivals
+#' @export
+forecast_linked_census <- function(counts, survivors, network, elapsed = 1,
+                                   intervals = 1, weights = NULL, precision = 3,
+                                   penalty = 2, establishment = 1, mortality = 1) {
+  if (!is.matrix(counts) || !is.numeric(counts) || any(is.nan(counts)) ||
+      !nrow(counts) || ncol(counts)<2L || all(is.na(counts)))
+    stop("Use a count matrix with at least two censuses.")
+  n <- nrow(counts)
+  k <- ncol(counts)-1L
+  .patch_net(network,n)
+  known <- rowSums(!is.na(counts))>0
+  check <- function(x) all(is.finite(x) & x>=0 & x==floor(x))
+  if (!check(counts[known,])) stop("Use complete integer censuses or fully masked rows.")
+  if (!is.matrix(survivors) || !is.numeric(survivors) || any(is.nan(survivors)) ||
+      nrow(survivors)!=n || ncol(survivors)!=k ||
+      any(!is.na(survivors[!known,])) || !check(survivors[known,]))
+    stop("survivors must match the observed rows and consecutive pairs.")
+  if (!.positive_scalar(precision) || !.positive_scalar(penalty))
+    stop("Use positive precision and penalty.")
+  elapsed <- .census_years(elapsed,n,k,"elapsed")
+  steps <- if (is.matrix(intervals)) ncol(intervals) else length(intervals)
+  intervals <- .census_years(intervals,n,steps,"intervals")
+  E <- .patch_field(establishment,n,steps,"establishment")
+  M <- .patch_field(mortality,n,steps,"mortality",Inf)
+  previous <- counts[known,seq_len(k),drop=FALSE]
+  next_y <- counts[known,seq_len(k)+1L,drop=FALSE]
+  s <- survivors[known,,drop=FALSE]
+  if (any(s>pmin(previous,next_y))) stop("More survivors than observed records.")
+  additions <- next_y-s
+  gaps <- elapsed[known,,drop=FALSE]
+  hazard <- .census_hazard(previous,s,gaps)
+  exposure <- -expm1(-hazard*gaps)/hazard
+  # The pseudo-count and pseudo-exposure keep a finite baseline in
+  # assemblages with no arrivals during training.
+  base <- (sum(additions)+.5)/(sum(exposure)+stats::median(exposure))
+  scale <- (sum(previous)+.5)/(length(previous)+1)
+  stocks <- counts
+  stocks[!known,] <- scale
+  signals <- lapply(seq_len(k),function(j)
+    .census_signal(stocks[,j],scale,network)[known,,drop=FALSE])
+  X <- do.call(rbind,signals)
+  if (is.null(weights)) {
+    # Penalised least squares for additions per unit exposure.
+    denom <- sqrt(as.vector(exposure))
+    Z <- (X-1)*denom*base
+    y <- as.vector(additions)/denom-base*denom
+    reg <- penalty*base
+    A <- crossprod(Z)+diag(reg,2)
+    b <- drop(crossprod(Z,y))+reg*c(1/3,1/3)
+    u <- .patch_triangle(A,b)
+    weights <- c(max(0,1-sum(u)),u)
+  }
+  .patch_check(weights,"weights",1)
+  if (length(weights)!=3 || !is.null(dim(weights)) || abs(sum(weights)-1)>1e-10)
+    stop("weights must give three non-negative fractions summing to one.")
+  weights <- setNames(as.numeric(weights),c("background","local","inflow"))
+  rate <- function(x) base*(weights[1]+drop(x %*% weights[2:3]))
+  mu <- matrix(rate(X),sum(known))*exposure
+  if (any(additions>0 & mu==0)) stop("Zero intensity for known additions.")
+  alpha <- beta <- rep(precision,n)
+  alpha[known] <- precision+rowSums(additions)
+  beta[known] <- precision+rowSums(mu)
+  # The shared site effect G has a Gamma(alpha,beta) mixing law.
+  # A stock is Bin(size,prob) plus Pois(G*pool) given G. Incoming rates
+  # depend on predicted means. No simulated future neighbours are used.
+  mean_effect <- alpha/beta
+  size <- ifelse(known,counts[,k+1L],0)
+  prob <- as.numeric(known)
+  pool <- numeric(n)
+  pool[!known] <- rate(.census_signal(stocks[,k+1L],scale,network))[!known]/hazard
+  zero_log <- function() {
+    keep <- size>0
+    logp <- -alpha*log1p(pool/beta)
+    logp[keep] <- logp[keep]+size[keep]*log1p(-prob[keep])
+    logp
+  }
+  origin_zero <- zero_log()
+  origin_pool <- pool
+  after <- numeric(n)
+  keys <- c("retained","recruitment","expected_count","variance","occupancy",
+            "colonisation","persistence","new_since_start")
+  result <- setNames(lapply(keys,function(key) matrix(0,n,steps,
+        dimnames=list(rownames(counts),paste0("t+",seq_len(steps))))),keys)
+  for (j in seq_len(steps)) {
+    y0 <- size*prob+pool*mean_effect
+    empty <- zero_log()
+    h <- hazard*M[,j]
+    keep <- exp(-h*intervals[,j])
+    duration <- intervals[,j]
+    pos <- h>0
+    duration[pos] <- -expm1(-h[pos]*duration[pos])/h[pos]
+    input <- duration*E[,j]*rate(.census_signal(y0,scale,network))
+    colonise <- -expm1(-alpha*log1p(input/(beta+pool)))
+    prob <- prob*keep
+    pool <- pool*keep+input
+    after <- after*keep+input
+    q <- -expm1(zero_log())
+    previous_q <- -expm1(empty)
+    if (any(!is.finite(pool+q+alpha+beta))) stop("Non-finite linked projection.")
+    result$retained[,j] <- y0*keep
+    result$recruitment[,j] <- input*mean_effect
+    result$expected_count[,j] <- size*prob+pool*mean_effect
+    result$variance[,j] <- size*prob*(1-prob)+pool*mean_effect*(1+pool/beta)
+    result$occupancy[,j] <- q
+    result$colonisation[,j] <- colonise
+    result$persistence[,j] <- ifelse(previous_q>0,
+      pmax(0,pmin(1,(q-exp(empty)*colonise)/previous_q)),NA_real_)
+    result$new_since_start[,j] <- exp(origin_zero)*(-expm1(-alpha*log1p(
+      after/(beta+origin_pool))))
+  }
+  result$hazard <- hazard
+  result$baseline_rate <- base
+  result$weights <- weights
+  result$effect <- data.frame(shape=alpha,rate=beta)
+  result
+}
