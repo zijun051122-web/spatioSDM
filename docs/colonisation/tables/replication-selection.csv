@@ -1,0 +1,20 @@
+id,project,cluster,reason,taxa,eligible,first,b,h,axis,training,region,side
+367,JapanTidal,JapanSurvey,more than 40 grid spacings,0,0,2008,2010,1,lon,14,6,
+373,Satoyama,JapanSurvey,more than 40 grid spacings,0,0,2005,2010,1,lon,17,7,
+375,JapanBeetle,JapanSurvey,more than 40 grid spacings,0,0,2005,2011,1,lat,19,7,
+377,JapanBird,JapanSurvey,more than 40 grid spacings,0,0,2008,2010,1,lat,14,6,
+466,Rockall,Rockall,retained,2,5,1989,1995,1,lon,9,4,17
+516,AmazonBat,AmazonBat,fewer than two training taxa,0,0,2005,2011,1,lon,8,4,20
+550,GeorgiaShell,GeorgiaShell,more than 40 grid spacings,0,0,2000,2006,1,lat,23,9,
+595,ChannelFish,ChannelFish,more than 40 grid spacings,0,0,2011,2017,1,lon,22,10,
+596,ECNButterfly,ECN,retained,2,6,2002,2008,1,lat,8,3,7
+597,ECNMoth,ECN,retained,2,2,1993,1999,1,lat,7,3,7
+611,StreamJapan,StreamJapan,retained,2,3,2009,2015,1,lon,7,3,16
+640,UtilaFish,OpWall,more than 40 grid spacings,0,0,2012,2017,1,lon,8,3,
+679,MexicoFrog,OpWall,more than 40 grid spacings,0,0,2014,2016,1,lat,12,5,
+681,MexicoMammal,OpWall,more than 40 grid spacings,0,0,2014,2016,1,lat,14,6,
+697,FrenchRiver,FrenchRiver,retained,2,20,1998,2004,1,lon,11,5,14
+731,ECNBat,ECN,fewer than two training taxa,0,0,1993,1999,1,lat,7,3,7
+778,TrinidadFish,TrinidadFish,retained,2,8,2011,2013,1,lon,11,5,30
+818,IowaStream,IowaStream,retained,2,25,2010,2016,2,lon,13,5,25
+917,JapanInfauna,JapanSurvey,more than 40 grid spacings,0,0,2008,2010,1,lon,17,6,

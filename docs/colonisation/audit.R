@@ -26,6 +26,8 @@ train_check <- function(x) {
 programmes <- list(main=readRDS(file.path(work,"main.rds"))$cases,
       first=readRDS(file.path(work,"first.rds"))$cases,
       neon=readRDS(file.path(work,"neonCases.rds"))$cases,
+      replication=readRDS(file.path(work,"replication.rds")),
+      points=readRDS(file.path(work,"points.rds")),
       other=readRDS(file.path(work,"other.rds")))
 for (tag in names(programmes)) {
   cases <- programmes[[tag]]
@@ -35,16 +37,19 @@ verify("same tasks under first-list sensitivity",
   identical(lapply(programmes$main,cc_identity),lapply(programmes$first,cc_identity)),111)
 old <- c(67,569,634,642,676,702,784,785,846,214,217,229,242,300,321,372,374,428,555,682,683,781,821)
 verify("no overlap with earlier BioTIME lists",!any(cc_manifest()$id %in% old),length(old))
+extra <- read("replication-selection")
+verify("disjoint count replication",nrow(extra)==19L && sum(extra$taxa)==14L &&
+       !any(extra$id %in% c(old,cc_manifest()$id)),nrow(extra))
 
 # Compute the two Brier risks independently from stored programme objects.
 # Every patch fit is rebuilt without any official fits or held labels.
-for (tag in c("main","neon")) {
+for (tag in c("main","neon","replication","points")) {
   cases <- programmes[[tag]]
   original <- score(tag)[model=="patch"]
   max_balance <- max_repeat <- 0
   for (i in seq_along(cases)) {
     u <- cases[[i]]
-    z <- if(tag=="neon") cc_grid(u$train) else cc_prepare(u$train)
+    z <- if(tag %in% c("main","points")) cc_prepare(u$train) else cc_grid(u$train)
     stopifnot(!any(z$a$hidden[z$net$from]),all(z$net$diagnostics$incoming<=1+1e-10))
     f <- cc_fit(z)
     p <- predict(f,max(z$a$steps))
@@ -90,6 +95,11 @@ prob <- apply(g,1,function(x) prod(ifelse(x==1,p,1-p)))
 pvals <- apply(g,1,function(x)cc_bound(x,1:7,w)$p)
 verify("asymmetric heterogeneous null tail",abs(sum(prob)-1)<1e-12 &&
        sum(prob[pvals<=.05])<=.05,sum(prob[pvals<=.05]))
+cs <- read("cluster-sensitivity")
+verify("null atom lower limit is compatible with the test",
+       all(cs$null_atom<=cs$p+1e-12 & cs$null_atom>=cs$equal_probability-1e-12) &&
+       same(cc_null_atom(c(.1,.1),1:2)$null_atom,1/1.1^2) &&
+       same(cc_null_atom(c(-1,.2),1:2)$null_atom,1),nrow(cs))
 diag <- read("official-diagnostics")
 final <- diag[branch=="drmr"&retained==TRUE]
 dr <- diag[branch=="drmr"]
@@ -103,7 +113,28 @@ loaded <- cc_load_official(programmes$neon,runs)
 verify("official forecasts, both target years for each task",
   all(vapply(loaded$pred,function(x)length(x)==8L && all(vapply(x,function(b)
     ncol(b$p)==2L && all(is.finite(b$p)) && all(b$p>=0 & b$p<=1),logical(1))),logical(1))),64)
+repeated <- cc_load_official(programmes$replication,file.path(root,"replication"))
+pt <- cc_load_official(programmes$points,file.path(root,"points"),"drmr")
+verify("original points, all drmr projections",
+       length(pt$pred)==18L && all(vapply(pt$pred,function(p)
+       all(is.finite(p$drmr$p)) && ncol(p$drmr$p)==2L,logical(1))),length(pt$pred))
+selected <- read("points-selection")
+verify("original points have no shared study ID with gridded comparison",
+       nrow(selected)==10L && sum(selected$taxa)==18L &&
+       !any(selected[taxa>0,id] %in% extra[taxa>0,id]),sum(selected$taxa))
+ra <- read("replication-diagnostics")
+verify("all three packages in replication",
+  nrow(ra[branch=="drmr"&retained==TRUE])==14L && nrow(ra[branch=="geo"])==14L &&
+  nrow(ra[branch=="mrangr"])==7L && length(repeated$pred)==14L &&
+  all(vapply(repeated$pred,function(x)length(x)==8L && all(vapply(x,function(b)
+    ncol(b$p)==2L && all(is.finite(b$p)) && all(b$p>=0 & b$p<=1),logical(1))),logical(1))),14)
 z <- read("scores")
+w <- read("turnover")
+verify("four observed transitions and calibration reproduce paired Brier changes",
+       same(w$gain,w$calibration+w$centred) &&
+       same(w$gain,w$zero_zero+w$zero_one+w$one_zero+w$one_one) &&
+       same(w$share_zero_zero+w$share_zero_one+w$share_one_zero+w$share_one_one,
+            rep(1,nrow(w))),nrow(w))
 stopifnot(all(z$recall[is.finite(z$recall)]>=0),all(z$recall[is.finite(z$recall)]<=1))
 for (tag in c("fia","south","midwest")) {
   panel <- score(tag)

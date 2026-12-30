@@ -32,6 +32,31 @@ cc_bound <- function(gain,cluster,w=rep(1/length(gain),length(gain)),alpha=.05) 
     lower=left,p=if(is.finite(log_product))exp(min(0,log_max(0)-log_product)) else 1)
 }
 
+# Probability of exactly the observed gain vector under an explicit null.
+# A lower limit on any valid (non-randomised) p-value using only bounded
+# cluster scores, NOT a valid p-value to use for testing.
+cc_null_atom <- function(gain,cluster,w=rep(1/length(gain),length(gain))) {
+  stopifnot(length(gain)==length(cluster),length(gain)==length(w),length(gain)>0,
+            all(is.finite(gain)),all(abs(gain)<=1),!anyNA(cluster),
+            all(is.finite(w)),all(w>0),abs(sum(w)-1)<1e-10)
+  x <- drop(rowsum(matrix(w*(1+gain)),cluster))
+  improvement <- sum(w*gain)
+  if (improvement<=0) return(data.frame(equal_probability=1,null_atom=1))
+  lo <- 0
+  hi <- max(x)
+  for (i in 1:70) {
+    mid <- (lo+hi)/2
+    if (sum(pmin(x,mid))<=1) lo <- mid else hi <- mid
+  }
+  # With probability s_g the whole cluster takes its observed vector.
+  # Otherwise all its elements equal -1. The expected gain is nonpositive.
+  keep <- rep(1,length(x))
+  keep[x>0] <- pmin(1,lo/x[x>0])
+  stopifnot(sum(keep*x)<=1+1e-14)
+  data.frame(equal_probability=exp(-length(x)*log1p(improvement)),
+             null_atom=prod(keep))
+}
+
 cc_summary <- function(d) {
   # Each fold contributes equally to the species, and each species equally
   # to a study. No project receives extra weight from repeated years.

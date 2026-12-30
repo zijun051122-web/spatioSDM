@@ -26,7 +26,7 @@
 
 ### 多项目主档案
 
-采用 Dornelas 等的 [BioTIME 2.0 论文](https://doi.org/10.1111/geb.70003)及 [2025 年 4 月 15 日固定归档](https://doi.org/10.5281/zenodo.15222193)。按同一坐标和年份汇总正丰度记录并生成检出清单。原始汇编项目、数据提供方、各项目授权和引用编号见[逐项署名](tables/biotime-sources.csv)，配套字段来自[该版本的 52 条文献记录](tables/biotime.bib)。档案未给出研究 438 和 678 的单独 BibTeX 条目，分别按 Andrew Hoey 的 Aceh WCS 调查和 Peter R. Long 的马达加斯加爬行动物调查署名。候选 221 和 551 未达训练期物种标准，也在表内。755 的数据另见 [Mushet 等的 USGS 数据集](https://doi.org/10.5066/P9G8TM2S)。本地必须从提供方取得原始数据，引用结果时请一并引用所使用的原调查。
+采用 Dornelas 等的 [BioTIME 2.0 论文](https://doi.org/10.1111/geb.70003)及 [2025 年 4 月 15 日固定归档](https://doi.org/10.5281/zenodo.15222193)。按同一坐标和年份汇总正丰度记录并生成检出清单。原始汇编项目、数据提供方、各项目授权和引用编号见[逐项署名](tables/biotime-sources.csv)，从 59 个候选项目提取引用，按档案引用编号去重后保留 [76 条文献记录](tables/biotime.bib)。档案未提供独立 BibTeX 条目的 6 项按元数据署名，438 为 Andrew Hoey，678 为 Peter R. Long，595 为 National Park Data Portal，640 为 Dan Exton，679 与 681 为 Kathy Slater。候选表也列出未达标的调查。596 与 597 为 UK Environmental Change Network 的蝴蝶和蛾类调查。Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). 755 的数据另见 [Mushet 等的 USGS 数据集](https://doi.org/10.5066/P9G8TM2S)。本地必须从提供方取得原始数据，引用结果时请一并引用所使用的原调查。
 
 ### 繁殖鸟与重复访问
 

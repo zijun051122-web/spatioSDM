@@ -1,9 +1,41 @@
 # spatioSDM
 
-<!-- badges: shown on the GitHub repo page (private repos still render these) -->
 [![R-CMD-check](https://github.com/zijun051122-web/spatioSDM/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/zijun051122-web/spatioSDM/actions/workflows/R-CMD-check.yaml)
 
 扩散约束、多时间步的物种分布建模（Species Distribution Modelling）R 包。
+
+## 0.2.0　扩散后的定殖、持续占据和种群数量
+
+[实测比较与结论](docs/colonisation/README.md) · [离线交互报告](docs/colonisation/report.html) ·
+[方法推导和有限样本检验](docs/colonisation/proof.md) · [试验复算](docs/colonisation/reproduce.md) ·
+[论文和数据署名](docs/colonisation/sources.md) · [R 使用示例](vignettes/patch-dynamics.Rmd)
+
+在 38 个新增调查项目上，与原双尺度传播相比，新状态模型的平均 Brier 在原站未来降低 0.796%，
+在整片未调查区未来降低 8.374%。主要改善来自减少对未检出地点的高估。
+固定调查预算下的新增检出召回仍有损失。公开结果包括与 drmr、mrangr、geohabnet
+和 TreeMig 的适用任务对照、未胜出的项目及所有评估脚本。跨研究总体优势尚未确立。
+
+下面的三行数据代表两个已调查地点和一个未调查地点，每列为一期。
+`NA` 代表没有调查。筛掉未知来源后，第三个地点仍可接收扩散输入。
+
+```r
+library(spatioSDM)
+xy <- cbind(0:2, 0)
+hits <- rbind(c(0, 1, 1), c(0, 0, 1), c(NA, NA, NA))
+g <- patch_network(xy, 1, donors = c(TRUE, TRUE, FALSE))
+h <- patch_habitat(hits, network = g)
+fit <- fit_patch_dynamics(hits, g, habitat = h$habitat)
+pred <- predict(fit, steps = 2)
+pred$occupancy
+pred$colonisation
+pred$persistence
+```
+
+有多次访查时提供 `visits`。有总数或可匹配个体时分别参考
+`forecast_patch_counts()` 和 `forecast_linked_census()`。用 `project_patch_community()`
+比较休眠、幼体成熟和物种竞争情景。上述接口均需显式调用，原有建模流程默认值保持不变。
+
+## 此前研究与其他用法
 
 **跨年份与整片未调查区域的预测**　[32 项对照](docs/front-study.md) ·
 [交互报告](docs/front-report.html) · [风险界](docs/front-proof.md) ·
@@ -234,14 +266,16 @@ species distribution models*（Shipley et al. 2022, Ecography 2022: e05450）的
 ## 安装与加载
 
 ```r
-# 依赖已在 E:\megaSDM_study\R_runtime 内自包含安装
-# 从源码加载（开发模式）
-setwd("E:/megaSDM_study/spatioSDM")
-pkgload::load_all(".")
-
-# 或构建/安装
-# install.packages("E:/megaSDM_study/spatioSDM", repos = NULL, type = "source")
+# 首次使用 remotes 时先安装
+# install.packages("remotes")
+remotes::install_github("zijun051122-web/spatioSDM", upgrade = "never")
+library(spatioSDM)
+packageVersion("spatioSDM")
 ```
+
+从本地仓库开发时，在项目根目录运行 `pkgload::load_all(".")`。
+如需阅读安装后的教程，可在安装时设置 `build_vignettes = TRUE`，
+然后运行 `vignette("patch-dynamics", package = "spatioSDM")`。
 
 ## 快速示例
 

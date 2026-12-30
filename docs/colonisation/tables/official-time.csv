@@ -1,0 +1,4 @@
+branch,fits,attempts,summed_seconds,median_seconds
+drmr,64,75,4380.85,36.4950000000001
+mrangr,32,32,5615.56,171.745
+geo,64,64,38.1,0.560000000000001

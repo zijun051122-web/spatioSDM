@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>跨年与跨区域预测 · spatioSDM</title>
+<style>
+:root{--paper:#f4f5ef;--ink:#182e2b;--quiet:#4b625d;--rule:#c8d5cc;--box:#fff;--teal:#006950;--rust:#a13a22;--mint:#e0eee7;--minor:#edeee7;--focus:#006a9e}
+@media(prefers-color-scheme:dark){:root{--paper:#112421;--ink:#eaf3eb;--quiet:#b2c5bd;--rule:#425d57;--box:#172e2b;--teal:#70e1b2;--rust:#ffa086;--mint:#214438;--minor:#233c39;--focus:#74d1ff}}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+header,main,footer{width:min(1136px,94vw);margin:auto}
+nav,.legend,.topline,.result,.footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{padding:18px 0;border-bottom:1px solid var(--rule)}
+a{color:var(--teal);text-underline-offset:4px}nav a{font-size:14px;margin-left:14px}
+.logo{font-size:19px;letter-spacing:-.8px;font-weight:700}
+.logo svg{width:44px;height:24px;vertical-align:middle;margin-right:8px;fill:var(--teal)}
+small,.hint,.legend,footer,label{color:var(--quiet);font-size:13px}
+h1{font-size:clamp(25px,4vw,40px);line-height:1.3;margin:27px 0 10px;letter-spacing:-.03em}
+h2{font-size:18px;margin:0}
+p{margin:0}header>p{max-width:860px;color:var(--quiet);margin-bottom:21px}
+.fieldset{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:12px 18px;background:var(--box);border:1px solid var(--rule);border-radius:14px;padding:18px}
+label{display:grid;gap:5px;min-width:0}
+select,button{background:var(--box);color:var(--ink);border:1px solid var(--rule);padding:9px 10px;border-radius:8px;min-height:44px;max-width:100%;width:100%;font:inherit;font-size:14px;cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.areas{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:17px 0 0}
+.areas button{border-radius:10px;font-size:15px;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}
+.areas [aria-pressed=true]{background:var(--mint);border-color:var(--teal);box-shadow:inset 0 -3px var(--teal);font-weight:600}
+.areas b{font-variant-numeric:tabular-nums;font-size:17px}
+.note{grid-column:1/-1;padding-top:3px;font-size:13px;color:var(--quiet)}
+.result{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;padding:18px 0 20px;font-variant-numeric:tabular-nums}
+.result>div{padding-left:17px;border-left:1px solid var(--rule)}
+.result strong{display:block;font-size:clamp(21px,3.2vw,32px);font-weight:600;line-height:1.45;letter-spacing:-.03em;overflow-wrap:anywhere}
+.result small{display:block}
+.hint{margin:0 0 12px;max-width:1020px}
+.sheet{padding:19px;background:var(--box);border-radius:14px;border:1px solid var(--rule)}
+.legend{justify-content:flex-start;gap:7px 18px;margin:8px 0 14px}
+.pos{color:var(--teal)}.neg{color:var(--rust)}
+.row{display:grid;grid-template-columns:minmax(145px,1.2fr) minmax(150px,3fr) minmax(92px,.75fr) minmax(92px,.75fr) minmax(92px,.75fr);gap:10px;align-items:center;min-height:36px;padding:6px 0;border-top:1px solid var(--minor);font-size:14px;font-variant-numeric:tabular-nums}
+.row span{overflow-wrap:anywhere}
+.head{font-size:12.5px;color:var(--quiet);border-top:0}
+.num{text-align:right}
+.scale{display:flex;justify-content:space-between;color:var(--quiet);font-size:12px}
+.track{position:relative;height:14px;background:var(--minor)}
+.track:before{content:"";position:absolute;inset:-3px auto -3px 50%;width:1px;background:var(--quiet)}
+.bar{position:absolute;height:100%;background:currentColor}
+summary{cursor:pointer;font-weight:600}
+details{margin:18px 0;font-size:14px}
+details p{max-width:900px;margin:8px 0}
+footer{border-top:1px solid var(--rule);padding:15px 0 26px}
+#alert{color:var(--rust);font-weight:600;margin:8px 0}
+@media(max-width:830px){.fieldset{grid-template-columns:1fr 1fr}.row{grid-template-columns:1.4fr 1.8fr 1fr 1fr 1fr;font-size:13px;gap:6px}.result{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){header,main,footer{width:92vw}.fieldset{grid-template-columns:1fr;gap:8px;padding:12px}.row{grid-template-columns:repeat(3,1fr);row-gap:4px;padding:9px 0}.row .name{grid-column:1/-1;font-weight:600}.row .track,.row .scale{grid-column:1/-1;margin:3px 0}.num{text-align:left}.num:before{content:attr(data-label);font-size:11px;color:var(--quiet);display:block}.head .name,.head .num{display:none}.sheet{padding:13px}.areas button{font-size:14px;gap:2px 8px}.result>div{padding-left:8px}.result{gap:12px 6px}.result strong{font-size:22px}nav a{margin:0 12px 0 0}select{font-size:16px}.logo{font-size:17px}.areas b{font-size:16px}.legend{font-size:12px;gap:4px 9px}}
+@media print{body{font-size:12px}.row{break-inside:avoid;min-height:26px}.sheet{padding:6px}nav a{display:none}*{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header>
+<nav>
+<div class="logo"><svg viewBox="0 0 52 28" aria-hidden="true"><circle cx="6" cy="20" r="4"/><circle cx="23" cy="7" r="5"/><circle cx="28" cy="23" r="3"/><circle cx="46" cy="13" r="6"/><path d="M6 20L23 7L46 13L28 23L6 20M23 7L28 23" stroke="currentColor" fill="none" stroke-width="1.4"/></svg>spatioSDM <small>0.2.0</small></div>
+<div><a href="https://github.com/zijun051122-web/spatioSDM/tree/main/docs/colonisation">研究报告</a>
+<a href="https://github.com/zijun051122-web/spatioSDM/blob/main/docs/colonisation/proof.md">数学推导</a>
+<a href="https://github.com/zijun051122-web/spatioSDM/blob/main/docs/colonisation/reproduce.md">复算方法</a></div></nav>
+<h1>跨期预测的误差改善在哪里？</h1>
+<p>在同一组调查上比较两个预测。原站允许使用过去的记录，空间留出区则遮蔽全部历史。两种任务都向未来预测，第一期实测结果不会传给第二期。</p>
+</header>
+<main>
+<noscript>请启用 JavaScript 或查看仓库中的 paired.csv。</noscript>
+<p id="alert" role="alert"></p>
+<div id="app" hidden>
+<div class="fieldset">
+<label>调查资料<select id="study"></select></label>
+<label>预测方法<select id="mine"></select></label>
+<label>比较对象<select id="other"></select></label>
+<label>评价指标<select id="metric"></select></label>
+<label>目标期<select id="period"></select></label>
+<label>敏感性分析<select id="drop"></select></label>
+<p class="note" id="basis"></p>
+</div>
+<div class="areas" aria-label="查看任务">
+<button type="button" id="time" aria-pressed="false">原站跨期 <b></b></button>
+<button type="button" id="region" aria-pressed="true">留出区跨期 <b></b></button>
+</div>
+<div class="result" aria-live="polite" aria-atomic="true">
+<div><small>相对误差改善</small><strong id="relative"></strong></div>
+<div><small>预测方法的误差</small><strong id="score"></strong></div>
+<div><small>比较对象的误差</small><strong id="base"></strong></div>
+<div><small id="wintext">胜出项目数</small><strong id="wins"></strong></div>
+</div>
+<p class="hint" id="summary"></p>
+<section class="sheet">
+<div class="topline"><h2 id="title">每项研究的误差变化</h2><span class="hint" id="tasks"></span></div>
+<div class="legend"><span class="neg">← 误差升高</span><span class="pos">误差降低 →</span><span>差值 = 对照误差 − 预测误差</span></div>
+<div class="row head"><span id="unit" class="name">项目</span><span class="scale"><span id="min"></span><span>0</span><span id="max"></span></span><span class="num">差值</span><span class="num">预测</span><span class="num">对照</span></div>
+<div id="chart"></div>
+</section>
+<details open><summary>如何解读这些数字</summary>
+<p id="caution"></p>
+<p>每行只比较双方都给出预测的同一物种、站组、区域和时期。先对站点与时期平均，再依次对折、物种、项目平均。只有一个项目时展示各物种。剔除操作只作敏感性分析，每个区域分别移除使均值增加最多的正贡献单位。</p>
+<p>绿色表示预测误差降低，橙红色表示误差升高。调查没有检出某种生物，仍有可能是漏检。计数是各项目原始调查口径内的数量指标。实际定殖、生存和死亡率需要额外观测。</p>
+<p>只有 38 项主试验预先指定了跨研究推断。在 36 个工作簇独立的条件下，对硬延续基线的整片留出改善通过八项同时检验。两区域联合检验未通过。其他图中胜数和百分比都是样本描述。</p>
+</details>
+</div>
+</main>
+<footer class="footer"><span>spatioSDM · 定殖、持续占据与种群动态</span><a href="https://github.com/zijun051122-web/spatioSDM/blob/main/docs/colonisation/sources.md">论文、数据与版本</a></footer>
+<script type="application/octet-stream" id="embedded">%%DATA%%</script>
+<script>
+"use strict";
+const byId=k=>document.getElementById(k);
+const studies={
+main:"主试验 · 38 项多物种调查",first:"主试验 · 首份清单敏感性",
+neon:"美国 NEON · 32 个野外站",neon_converged:"NEON · drmr 通过诊断",
+replication:"外部复核 · 7 项动物计数",replication_distinct:"外部复核 · 4 项无重合地点",
+replication_converged:"外部复核 · drmr 通过诊断",points:"原始坐标 · 9 项动物计数",points_converged:"原始坐标 · drmr 通过诊断",points_distinct:"原始坐标 · 3 项无重合地点",
+Zurich_min1:"苏黎世 · 维管植物记录",Zurich_min100:"苏黎世 · ≥100 条其他记录",
+fia:"FIA · 北部 13 州",south:"FIA · 南部 13 州",midwest:"FIA · 中西部 11 州",
+SwissTits:"瑞士 · 山雀",AlpineLynx:"阿尔卑斯 · 欧亚猞猁",FrenchJura:"法国汝拉 · 游隼",Aargau:"瑞士阿尔高 · 两栖动物",
+SAFE:"马来西亚 · SAFE",BunceUK:"英国 · 阔叶林",SCBI:"美国 · SCBI 树木复测"};
+const methods={
+patch:"占据动态",no_abundance:"占据动态 · 仅出现",panel:"历史校准组合",dual:"旧版双尺度",window:"窗口指数",history:"历史收缩",
+filled:"补未覆盖的来源",open:"补来源并向参考值收缩",
+habitat:"静态适宜性",carry:"硬延续",drmr:"drmr",mrangr:"mrangr · 无种间作用",mrangr_competition:"mrangr · 双种竞争",
+geo_calibrated:"geohabnet · 节点强度校准",geo_exp_patch:"geohabnet 指数图 + 占据动态",geo_power_patch:"geohabnet 幂律图 + 占据动态",
+no_flow:"关闭邻域输入",no_spatial:"关闭全部空间项",no_survival:"关闭原地留存",no_colonisation:"禁止新定殖",fixed_p:"固定检出率",
+exponential:"占据动态 · 单指数图",empirical:"调查频率平滑",renewal:"计数留存与补充",linked:"个体匹配 · 等间隔",
+stages:"阶段情景 · 接收压力",stages_no_competition:"阶段情景 · 无种间竞争",transport:"阶段情景 · 守恒迁移",transport_no_bank:"守恒迁移 · 无休眠",transport_no_competition:"守恒迁移 · 无种间竞争",
+census:"不等间隔 · 平衡起点",census_background:"不等间隔 · 背景补充",census_wave:"分离留存和补充 · 按轮次",census_no_flow:"不等间隔 · 无邻域",
+census_empirical:"混合起点 · 逐个进入",census_grouped:"混合起点 · 分批进入",census_global:"混合起点 · 等权",empirical_no_flow:"混合起点 · 等权无邻域",empirical_static:"冻结混合起点"};
+for(const [k,v] of Object.entries({flow:"主动",passive:"被动",no_bank:"无种子库"})){
+  for(const [s,t] of Object.entries({patch:"占据动态",history:"历史收缩",calibrated:"仅校准"}))methods[k+"_"+s]="TreeMig "+v+" · "+t;
+}
+const metrics=["检出概率误差 · Brier","数量均方误差","对数数量均方误差","留存数量均方误差","新增数量均方误差"];
+const put=(name,value)=>{byId(name).textContent=value};
+const val=k=>byId(k).value;
+let db,zone="region";
+function choose(k,items,target){
+  const el=byId(k); el.replaceChildren();
+  for(const [v,name] of items){const o=document.createElement("option");o.value=v;o.textContent=name;el.append(o)}
+  if(items.some(r=>String(r[0])===String(target)))el.value=target;
+}
+const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
+const unique=a=>Array.from(new Set(a));
+const cls=x=>x>1e-12?"pos":x< -1e-12?"neg":"";
+function fmt(x,sign=false){
+  if(!Number.isFinite(x))return "—";
+  const z=Math.abs(x);
+  if(z<1e-12)return "0";
+  return (x<0?"−":sign?"+":"")+(z<0.00001||z>=100000?z.toExponential(2):z.toFixed(z<1?5:z<100?4:2));
+}
+function rel(x){
+  if(!Number.isFinite(x))return "—";
+  return (x>1e-9?"+":x< -1e-9?"−":"")+Math.abs(x).toFixed(3)+"%";
+}
+function defaults(st){
+  if(st.startsWith("points"))return ["open","patch"];
+  if(st.startsWith("neon")||st.startsWith("replication"))return ["patch","drmr"];
+  if(st.startsWith("Zurich"))return ["flow_patch","flow_calibrated"];
+  if(st==="south"||st==="fia")return ["census_empirical","census"];
+  if(st==="midwest")return ["census_grouped","census_empirical"];
+  if(st==="main"||st==="first")return ["patch","dual"];
+  return ["patch","history"];
+}
+function rebuild(reset=false,keepOther=false){
+  const name=val("study"),rows=db[name],init=defaults(name);
+  const methodsHere=Object.keys(methods).filter(m=>rows.some(r=>m in r[5]));
+  const a=reset?init[0]:val("mine"),b=reset?init[1]:val("other");
+  if(reset)choose("mine",methodsHere.map(m=>[m,methods[m]]),a);
+  if(!keepOther)choose("other",methodsHere.filter(m=>m!==a).map(m=>[m,methods[m]]),b);
+  const x=val("mine"),y=val("other");
+  const options=metrics.map((t,i)=>[i,t]).filter(([i])=>rows.some(r=>
+    Number.isFinite(r[5][x]?.[i])&&Number.isFinite(r[5][y]?.[i])));
+  choose("metric",options,reset?0:val("metric"));
+  const times=unique(rows.map(r=>r[3])).sort((a,b)=>a-b);
+  choose("period",[[0,"所有目标期"],...times.map(i=>[i,"第 "+i+" 期"])],reset?0:val("period"));
+  if(reset)byId("drop").replaceChildren();
+  show();
+}
+function summarise(area){
+  const st=val("study"),period=Number(val("period")),i=Number(val("metric"));
+  const a=val("mine"),b=val("other");
+  const rows=db[st].filter(r=>r[4]===area&&(!period||r[3]===period)
+    &&Number.isFinite(r[5][a]?.[i])&&Number.isFinite(r[5][b]?.[i]));
+  const hierarchy=new Map();
+  function child(map,key,make){if(!map.has(key))map.set(key,make());return map.get(key)}
+  for(const [project,taxon,fold,,,scores] of rows){
+    const v=child(child(child(hierarchy,project,()=>new Map()),taxon,()=>new Map()),fold,()=>[]);
+    v.push({a:scores[a][i],b:scores[b][i]});
+  }
+  const means=entries=>({a:avg(entries.map(x=>x.a)),b:avg(entries.map(x=>x.b))});
+  const multi=hierarchy.size>1;
+  const unit=multi?(st.startsWith("neon")?"野外站":["midwest","south","fia"].includes(st)?"州":"项目"):"物种";
+  let items=[];
+  for(const [project,taxa] of hierarchy){
+    const terms=[];
+    for(const [taxon,folds] of taxa){
+      const v=means(Array.from(folds.values(),means));
+      terms.push({name:taxon,n:1,...v});
+    }
+    if(multi)items.push({name:project,n:terms.length,...means(terms)});
+    else items=terms;
+  }
+  items.forEach(t=>t.g=t.b-t.a);
+  items.sort((x,y)=>y.g-x.g||x.name.localeCompare(y.name));
+  const cap=Math.max(0,Math.min(items.length-1,items.filter(r=>r.g>1e-12).length,2));
+  const removed=items.splice(0,Math.min(cap,Number(val("drop"))));
+  const v=means(items),change=v.b-v.a;
+  return {items,removed,unit,cap,change,...v,relative:v.b>0?100*change/v.b:NaN,
+    wins:items.filter(x=>x.g>1e-12).length,ties:items.filter(x=>Math.abs(x.g)<=1e-12).length,
+    tasks:items.reduce((s,x)=>s+x.n,0)};
+}
+function describe(){
+  const st=val("study"),m=val("mine"),r=val("other");
+  let basis="",caution="";
+  if(st==="main"||st==="first"){
+    basis="同一二值调查史，按项目等权。"+(st==="main"?"年度合并清单，111 个项目与物种组合。":"仅用各站年首份清单。部分旧方法无法输出，仅对共同任务计分。");
+    caution="完整方法的差距还包含时间推进、持续和定殖。要考察图的形状，请比较占据动态和单指数图。";
+  }else if(st.startsWith("neon")||st.startsWith("replication")||st.startsWith("points")){
+    basis=st.startsWith("neon")?"2016–2022 年训练，预测 2023 年和 2024 年。不同野外站属于同一个监测计划。":"各项目按首份清单计数，最多用七个日历年训练。不同调查的数量单位有差异。";
+    if(st.endsWith("converged"))basis+=" 此处仅用 drmr 通过诊断的任务。";
+    if(st.endsWith("distinct"))basis+=" 已移除与旧项目或同批项目有完全相同坐标的项目。";
+    caution="drmr 使用官方概率拟合。mrangr 是给定参数的群落情景。geohabnet 输出连通性，节点强度已用训练记录校准，图替换则沿用同一个占据模型。这些配置不代表各软件的最佳性能。";
+    if(st.startsWith("points"))caution="因相邻位置在统一栅格中发生冲突，这一批保持原始坐标。唯一外部软件对照为 drmr。同一监测计划中的多项调查可能相关。";
+  }else if(st.startsWith("Zurich")){
+    basis="1996–2015 年训练，测试 2016–2020 与 2021–2025。仅评价另有植物报告的网格。";
+    caution="TreeMig 提供树木、种子和生物量情景，用训练档案映射为记录概率。物种报告量跨期变化较大，图上差距不能解释为生长模拟精度。";
+  }else if(["fia","south","midwest"].includes(st)){
+    basis="四轮相连的森林普查，前两轮训练，后两轮向前推算。按整县遮蔽。同属一个监测体系。";
+    caution="只有匹配模型另用历史个体链接，不等间隔模型也使用调查日程。匹配与新增只描述达到测量标准的树。分批进入与逐个进入的比较固定预测总数。";
+  }else{
+    basis="同一项目内比较，先平均折和目标期，再对物种等权。地点和年份不计作独立研究。";
+    caution="重复访问时评价单访检出，不用同年是否至少检出一次替代。缺访没有作为零记录计分。";
+    if(["SAFE","BunceUK","SCBI"].includes(st))caution="树干数、实测记录数和阳性样方数使用不同单位。SCBI 的个体匹配额外使用历史编号。";
+  }
+  if([m,r].includes("no_abundance")&&Number(val("metric"))>0)basis+=" 仅出现分支的数量换算另用了训练阳性计数均值。";
+  if([m,r].some(x=>x==="dual"||x==="window")&&![m,r].includes("no_abundance")&&
+     (st.startsWith("replication")||st.startsWith("points")||st.startsWith("neon")||["midwest","south","fia","SCBI","SAFE","BunceUK"].includes(st)))
+    basis+=" 旧传播只使用二值历史。可用时请选择仅出现分支做同信息比较。";
+  put("basis",basis);put("caution",caution);
+}
+function show(){
+  const before=val("drop");
+  let a=summarise("time"),b=summarise("region");
+  const cap=Math.min(a.cap,b.cap);
+  choose("drop",[[0,"保留全部"],[1,"去除最大正贡献 1 项"],[2,"去除最大正贡献 2 项"]].slice(0,cap+1),before);
+  if(before!==val("drop")){a=summarise("time");b=summarise("region")}
+  for(const [key,value] of [["time",a],["region",b]]){
+    const btn=byId(key),text=btn.querySelector("b");
+    btn.setAttribute("aria-pressed",String(key===zone));text.textContent=rel(value.relative);text.className=cls(value.change);
+  }
+  const t=zone==="time"?a:b;
+  put("score",fmt(t.a));put("base",fmt(t.b));put("relative",rel(t.relative));byId("relative").className=cls(t.change);
+  put("wins",t.wins+" / "+t.items.length);put("wintext","胜出"+t.unit+"数");
+  put("title",methods[val("mine")]+" 与 "+methods[val("other")]);
+  put("unit",t.unit);
+  put("summary",(zone==="time"?"原站":"整片留出区")+" · "+metrics[Number(val("metric"))]+"的平均差为 "+fmt(t.change,true)+
+      "。"+(t.ties?"其中 "+t.ties+" 项持平。":"")+(t.removed.length?"已去除 "+t.removed.map(x=>x.name).join("、")+"。":""));
+  put("tasks",t.tasks+" 个项目与物种组合");
+  describe();
+  const max=Math.max(0,...t.items.map(x=>Math.abs(x.g)));
+  put("min",fmt(-max));put("max",fmt(max,true));
+  const chart=byId("chart");chart.replaceChildren();
+  const span=(text,c,label)=>{const e=document.createElement("span");e.textContent=text;e.className=c;if(label)e.dataset.label=label;return e};
+  for(const row of t.items){
+    const line=document.createElement("div");line.className="row";
+    const track=span("","track"),bar=span("","bar "+cls(row.g));track.setAttribute("aria-hidden","true");
+    const w=max?Math.abs(row.g)/max*50:0;
+    bar.style.width=w+"%";bar.style.left=(row.g>=0?50:50-w)+"%";track.append(bar);
+    line.append(span(row.name,"name"),track,span(fmt(row.g,true),"num "+cls(row.g),"差值"),span(fmt(row.a),"num","预测"),span(fmt(row.b),"num","对照"));
+    chart.append(line);
+  }
+}
+async function start(){
+  const bytes=Uint8Array.from(atob(byId("embedded").textContent.trim()),v=>v.charCodeAt(0));
+  const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+  const [blocks,subsets]=await new Response(stream).json();
+  db=blocks;
+  for(const [tag,tasks] of Object.entries(subsets)){
+    const valid=new Set(tasks.map(pair=>JSON.stringify(pair)));
+    db[tag]=blocks[tag.split("_")[0]].filter(row=>valid.has(JSON.stringify(row.slice(0,2))));
+  }
+  choose("study",Object.entries(studies).filter(([k])=>db[k]),"main");
+  byId("study").onchange=()=>rebuild(true);
+  byId("mine").onchange=()=>rebuild();
+  byId("other").onchange=()=>rebuild(false,true);
+  for(const k of ["period","metric","drop"])byId(k).onchange=show;
+  for(const k of ["time","region"])byId(k).onclick=()=>{zone=k;show()};
+  rebuild(true);byId("app").hidden=false;
+}
+start().catch(err=>{put("alert","无法解压数据。请在新版浏览器中打开，或查看仓库中的 paired.csv。");console.error(err)});
+</script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+id,project,title,attribution,permissions,source,archive_citation_ids
+78,BalticIOW,IOW Macrozoobenthos monitoring Baltic Sea (1980-2005) (EurOBIS),Michael Zettler,CC-by,http://www.iobis.org/mapper/?dataset=254,37
+121,PacificCRED,CRED Rapid Ecological Assessments of Fish Belt Transect Surveys and Fish Stationary Point Count Surveys in the Pacific Ocean 2000-2010 (OBIS-USA),Coral Ecologist Team Lead (NOAA),CC-by,http://www.iobis.org/mapper/?dataset=1581,57
+125,MARMAP,MARMAP Chevron Trap Survey 1990-2009 (OBIS-USA),Tracy Smart,CC-by,http://www.iobis.org/mapper/?dataset=1504,60
+128,GeorgesMOC,Zooplankton Sampled with 10m2MOCNESS Net in Georges Bank 1995-1999 (OBIS-USA),Laurence Madin,CC-by,http://www.iobis.org/mapper/?dataset=2339,751
+176,AZMP,Atlantic Zone Monitoring Program Maritimes Region (AZMP) plankton datasets. In Fisheries and Oceans Canada - BioChem archive (OBIS Canada),Jeff Spry,CC-by,http://www.iobis.org/mapper/?dataset=2328,85
+196,SullomVoe,SOTEAG Rocky Shore Survey (Sullom Voe),Rebecca Kinnear,CC-by,http://www.soteag.org.uk/,99
+200,NEFSCbenthos,NEFSC Benthic Database (OBIS-USA) - Smith McIntyre grabs,Steven Fromm,CC-by,https://obis.org/dataset/e7c86904-aac7-4a17-a895-99a54c430d80,95
+221,BonanzaVeg,Vegetation Plots of the Bonanza Creek LTER Control Plots Species Count (1975 - 2004),Teresa Hollingsworth,CC-by,https://portal.lternet.edu/nis/mapbrowse?packageid=knb-lter-bnz.175.20,118
+271,SantaBarbara,"Santa Barbara Coastal LTER Reef: Kelp Forest Community Dynamics: Abundance and size of Giant Kelp (Macrocystis Pyrifera), ongoing since 2000",Dan Reed,CC-by,http://sbc.lternet.edu//index.html,142
+275,PerthFire,Response of an urban remnant reptile community to summer wildfire,Dr Rob A. Davis,ODbL,http://journals.plos.org/plosone/article?id=10.1371/journal.pone.0127925,686
+295,ReefLife,Systematic global assessment of reef fish communities by the Reef Life Survey program,Graham Edgar,CC-by,http://reeflifesurvey.imas.utas.edu.au/portal/home,766
+301,Konza,Konza Prarie grasshoppers -  CGR022,Ellen Welti,CC-BY,http://lter.konza.ksu.edu/content/cgr022,162 163 164 165
+356,QueenslandTrees,Long-term stem inventory data from tropical rain forest plots in Australia,Matt Bradford,CC-by,http://esapubs.org/archive/ecol/E095/209/metadata.php,217 218
+430,NZRiver,The New Zealand Freshwater Fish Database - Electric fishing - Backpack,Freshwater Fish Database administrator,CC-by,https://www.niwa.co.nz/our-services/online-services/freshwater-fish-database,260
+433,Toolik,Zooplankton density for lake samples collected near Toolik Lake Arctic LTER in the summers (1983-1992 & 1993-2002),Phaedra Budy,ODbL,http://arc-lter.ecosystems.mbl.edu/1993-2002arcticlterzoops,261 262
+438,Aceh,Aceh WCS fish surveys,Andrew Hoey,CC-by,https://doi.org/10.5281/zenodo.15222193,
+464,BavariaMoss,Mosses (soil) from the Bavarian Forest,Simon Thorn,CC-by,https://doi.org/10.5281/zenodo.15222193,270 271 272
+500,BelgianBenthos,Macrobenthos monitoring at long-term monitoring stations in the Belgian part of the North Sea from 2001 on,Gert Van Hoey,ODC-by,https://doi.org/10.5281/zenodo.15222193,299
+505,MedIsrael,"Fish and marine invertebrates from the Israeli Eastern Mediterranean sea  1990-4, 2000, 2008-2012",Jonathan Belmaker,ODC-by,https://doi.org/10.5281/zenodo.15222193,301
+551,GeorgiaMarsh,Long-term Mollusc Population Abundance and Size Data from the Georgia Coastal Ecosystems LTER 0.5sqm quadrat,GCE-LTER Information Manager,CC-BY 4,https://doi.org/10.6073/pasta/651d603e2930d7ff608d7325230418e8,805
+570,UKGround,UK Environmental Change Network (ECN) carabid beetle data: 1992-2015,UK Environmental Change Network,"Open Government Licence v3 (OGL) You must always use the following attribution statement to acknowledge the source of the information: ""Contains data supplied by UK Centre for Ecology & Hydrology.""",https://doi.org/10.5285/8385f864-dd41-410f-b248-028f923cb281,337
+593,Bogota,Christmas Bird Count - Bogota (1989-2015),Loreta Rosselli,ODC-BY,https://doi.org/10.5281/zenodo.15222193,808 809
+604,FinMoth,LTER Finland Moths 1993-2016,Juha Poyry,ODC-by,http://doi.org/10.23728/b2share.c9399a3ccb61450aaf58042b88a142fd,364
+645,BonanzaTrees,"Bonanza Creek LTER: Tree Inventory Data from 1989 to present at Core research sites in Interior Alaska, Bonanza Creek LTER",Data Manager (not named),CC-BY,http://www.lter.uaf.edu/data/data-detail/id/320,391
+678,Madagascar,Operation Wallacea: Madagascan Reptiles,Peter R. Long,Attribution and share-alike ODbL,https://doi.org/10.5281/zenodo.15222193,
+686,Aqaba,Reef fish in the Israeli Gulf of Aqaba,Tal Gavriel,CC-BY,https://doi.org/10.5281/zenodo.15222193,420
+689,SEMICE,"SEMICE, Common small mammals monitoring in Spain",Ignasi Torre,CC-BY,http://www.sciencedirect.com/science/article/abs/pii/S1616504717300897,422
+692,Seychelles,Seychelles reef fish,Nick Graham,ODC-By,https://doi.org/10.5281/zenodo.15222193,423 424
+696,NorthSea,Long-term environmental monitoring for assessment of change: measurement inconsistencies over time and potential solutions,Kari E. Ellingsen,"CC0 1.0 Universal (CC0 1.0)
+Public Domain Dedication",https://datadryad.org/stash/dataset/doi:10.5061/dryad.2v7m4,428
+733,Savanna,"Three Parks Savanna Fire-effects Plot Network: Plot-based Vegetation Sampling Data, Northern Territory, Australia, 1994-2016 Shrubs",Jeremy Russell-Smith,CC-BY,https://datacommons.anu.edu.au,522
+755,Cottonwood,Cottonwood Lake Study Area - Amphibians (ver. 2.0),David M Mushet,Citation required,https://doi.org/10.5066/P9G8TM2S,583
+756,PortugalBird,Data from: Using beta diversity to inform agricultural policies and conservation actions on Mediterranean farmland,Joana Santana,CC0,http://datadryad.org/stash/dataset/doi:10.5061/dryad.kp3fv,584
+768,FarmGermany,Farmland bird monitoring data in North-east Germany 1999-2002 and 2013-2015,Michael Glemnitz,Creative Commons Attribution 4.0,https://open-research-data.zalf.de/default.aspx,596 597 599
+775,Jari,Jari Dung Beetles,Wallace Beiroz,CC BY 4.0 DEED Attribution 4.0 International,https://doi.org/10.5281/zenodo.15222193,635
+783,Tordera,Long-term fish monitoring of the Tordera stream,Emili Garcia-Berthou,Attribution and share-alike ODbL,https://doi.org/10.5281/zenodo.15222193,648 649 650
+786,NLGround,"Netherlands ground beetles, Insect Change study 1102",Roel van Klink,CC-by,https://doi.org/10.5281/zenodo.15222193,653
+837,LightShade,Light and Shadow,Simon Thorn,CC-by,https://besjournals.onlinelibrary.wiley.com/doi/epdf/10.1111/1365-2664.13648,688
+870,Wisconsin,North Temperate Lakes LTER Fish Abundance - Fyke nets,Emily Stanley,CC-by,https://ntl.limnology.wisc.edu/dataset/north-temperate-lakes-lter-fish-abundance-1981-current,22
+883,PhytoAU,The Australian Phytoplankton Database (1844 - ongoing): Project 1065 EPA Victoria long term monitoring,Claire Davies,CC-BY,https://doi.org/10.1038/sdata.2016.43,214
+902,PrawnAU,The Australian Zooplankton Database (Project ID 595): Prawn larvae from Gulf of Carpentaria,Claire Davies,CC BY 4.0 Attribution 4.0 International,http://esapubs.org/archive/ecol/E095/278/,706 715
+367,JapanTidal,Monitoring site 1000 Coastal zone research - Tidal flat survey (Epibenthic fauna),Nature Conservation Bureau Ministry of the Environment Centre for Biodiversity,CC-by,http://www.biodic.go.jp/moni1000/findings/data/index.html,231
+373,Satoyama,Village survey Medium and large mammal survey data,Shinichi Takagawa Nana Goto - Mayuko Fukuda,CC-by,http://www.biodic.go.jp/moni1000/findings/data/index.html,236
+375,JapanBeetle,Surface of the earth wandering beetles survey data,Niwa Ci,CC-by,http://www.biodic.go.jp/moni1000/findings/data/index.html,238
+377,JapanBird,Monitoring site 1000 forest and grassland research - Bird survey data -2nd phase,Foundation Wild Bird Society of Japan nature protection room charge : Hayama politics,CC-by,http://www.biodic.go.jp/moni1000/findings/data/index.html,239
+466,Rockall,Trawl Survey Data from Rockall Scotland (1986 - 2008),Francis Neat,CC-by,http://www.gov.scot/Topics/marine/science/Researchers/FrancisNeat,273
+516,AmazonBat,A large-scale fragmentation experiment for Neotropical bats,Ricardo Rocha,CC-by,https://doi.org/10.5281/zenodo.15222193,312 313 314 315 316
+550,GeorgiaShell,Long-term Mollusc Population Abundance and Size Data from the Georgia Coastal Ecosystems LTER 0.25sqm quadrat,GCE-LTER Information Manager,CC-BY 4,https://doi.org/10.6073/pasta/651d603e2930d7ff608d7325230418e8,805
+595,ChannelFish,Channel Islands National Park Kelp Forest Monitoring Program - Roving Diver Fish Counts 2003-2019,National Park Data Portal,CC0,https://irma.nps.gov/DataStore/,
+596,ECNButterfly,UK Environmental Change Network (ECN) butterfly data: 1993-2015,UK Environmental Change Network,OGL (https://eidc.ceh.ac.uk/licences/OGL/plain),https://catalogue.ceh.ac.uk/documents/5aeda581-b4f2-4e51-b1a6-890b6b3403a3,358 359
+597,ECNMoth,UK Environmental Change Network (ECN) moth data: 1992-2015,UK Environmental Change Network,OGL (https://eidc.ceh.ac.uk/licences/OGL/plain),https://catalogue.ceh.ac.uk/documents/a2a49f47-49b3-46da-a434-bb22e524c5d2,358 360
+611,StreamJapan,"Long-term observation of fish community in streams inside and outside road construction of Teshio River system, northern Hokkaido, Japan",Masahiro Nakamura,CC-By-NC,https://doi.org/10.5281/zenodo.15222193,372
+640,UtilaFish,"Operation Wallacea reef fish surveys at Utila, Honduras",Dan Exton,PDDL,https://doi.org/10.5281/zenodo.15222193,
+679,MexicoFrog,Operation Wallacea: Mexico Amphibians,Kathy Slater,Attribution and share-alike ODbL,https://doi.org/10.5281/zenodo.15222193,
+681,MexicoMammal,Operation Wallacea: Mexico Large Mammal Transects,Kathy Slater,Attribution and share-alike ODbL,https://doi.org/10.5281/zenodo.15222193,
+697,FrenchRiver,Disentangling the latitudinal and altitudinal shifts in in community composition induced by climate change: The case of riparian birds,Elie Gaget,CC0 1.0 Universal (CC0 1.0),https://datadryad.org/stash/dataset/doi:10.5061/dryad.1rn8pk0rx,429
+731,ECNBat,UK Environmental Change Network (ECN) bat data: 1993-2015,"Rennie, S.",Open Government Licence v3 (OGL),https://doi.org/10.5285/2588ee91-6cbd-4888-86fc-81858d1bf085,358 519
+778,TrinidadFish,Trinidad's Northern Range Freshwater Fish Survey (2011-2015),Amy E. Deacon,CC BY-NC 4.0 Attribution-NonCommercial 4.0 International,https://doi.org/10.5281/zenodo.15222193,633 634 638 639 640 641
+818,IowaStream,BioNet Biological Assessment Database - Macroinvertebrate Survey (Hess Samples),Jamie Mootz (database manager),Public Domain Attribution Required,https://data.iowa.gov/Environmental-Monitoring/BioNet/e7yf-f5fs,682 683
+917,JapanInfauna,Monitoring site 1000 Coastal zone research - Tidal flat survey (Infaunal animals),Nature Conservation Bureau Ministry of the Environment Centre for Biodiversity,CC-by,http://www.biodic.go.jp/moni1000/findings/data/index.html,231

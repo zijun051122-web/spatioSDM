@@ -1,0 +1,40 @@
+test,value,pass
+blocked labels main,111,TRUE
+blocked labels first,111,TRUE
+blocked labels neon,64,TRUE
+blocked labels replication,14,TRUE
+blocked labels points,18,TRUE
+blocked labels other,71,TRUE
+same tasks under first-list sensitivity,111,TRUE
+no overlap with earlier BioTIME lists,23,TRUE
+disjoint count replication,19,TRUE
+transition balance main,4.718e-16,TRUE
+independent Brier recomputation main,5.274e-16,TRUE
+transition balance neon,4.718e-16,TRUE
+independent Brier recomputation neon,5.551e-16,TRUE
+transition balance replication,3.331e-16,TRUE
+independent Brier recomputation replication,5.551e-16,TRUE
+transition balance points,6.106e-16,TRUE
+independent Brier recomputation points,4.996e-16,TRUE
+fixed gates,0.082017,TRUE
+equal caps reproduce closed form,8,TRUE
+all losses at lower support,1,TRUE
+asymmetric heterogeneous null tail,0.003738735,TRUE
+null atom lower limit is compatible with the test,32,TRUE
+official drmr tasks,64,TRUE
+official mrangr pairs,32,TRUE
+official geohabnet tasks,64,TRUE
+"official forecasts, both target years for each task",64,TRUE
+"original points, all drmr projections",18,TRUE
+original points have no shared study ID with gridded comparison,18,TRUE
+all three packages in replication,14,TRUE
+four observed transitions and calibration reproduce paired Brier changes,92,TRUE
+full panel fia,5646,TRUE
+full panel south,22969,TRUE
+full panel midwest,11073,TRUE
+grouped entry preserves population predictions,264,TRUE
+zero and positive contributions reproduce Brier gain,7.15573433840433e-16,TRUE
+weights main,444,TRUE
+weights other,296,TRUE
+weights neon,384,TRUE
+TreeMig official cells per date,531,TRUE

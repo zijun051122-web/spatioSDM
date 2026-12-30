@@ -1,0 +1,11 @@
+id,project,cluster,reason,taxa,eligible,first,b,h,axis,training,region,side
+367,JapanTidal,JapanSurvey,retained,2,10,2008,2010,1,lon,14,6,
+373,Satoyama,JapanSurvey,retained,2,9,2005,2010,1,lon,17,7,
+375,JapanBeetle,JapanSurvey,retained,2,16,2005,2011,1,lat,19,7,
+377,JapanBird,JapanSurvey,retained,2,19,2008,2010,1,lat,14,6,
+550,GeorgiaShell,GeorgiaShell,fewer than two training taxa,0,0,2000,2006,1,lat,23,9,
+595,ChannelFish,ChannelFish,retained,2,44,2011,2017,1,lon,22,10,
+640,UtilaFish,OpWall,retained,2,21,2012,2017,1,lon,8,3,
+679,MexicoFrog,OpWall,retained,2,2,2014,2016,1,lat,12,5,
+681,MexicoMammal,OpWall,retained,2,12,2014,2016,1,lat,14,6,
+917,JapanInfauna,JapanSurvey,retained,2,8,2008,2010,1,lon,17,6,

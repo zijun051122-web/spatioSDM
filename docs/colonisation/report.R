@@ -20,6 +20,11 @@ equal_fields <- function(x,y,fields) {
 }
 load_set <- function(tag) {
   x <- raw_scores(paste0(tag,"-scores"))
+  if (tag %in% c("main","neon","replication","points")) {
+    cov <- raw_scores(paste0(tag,"-open"))
+    equal_fields(x,cov[model=="patch"],c("brier","count_mse","mean_p","found","gains"))
+    x <- rbindlist(list(x,cov[model!="patch"]),fill=TRUE)
+  }
   if (tag %in% c("main","other","neon")) {
     y <- raw_scores(paste0(tag,"-extension"))
     common <- c("patch","history")
@@ -63,11 +68,33 @@ csv(cc_test(core),"primary-inference")
 audit <- fread(file.path(out,"official-audit.csv"))
 dr <- audit[branch=="drmr" & retained==TRUE]
 stopifnot(nrow(dr)==64,!anyDuplicated(dr[,.(project,taxon)]))
-allsets <- rbindlist(c(list(core),lapply(c("first","other","wood","zurich","neon","fia","south","midwest"),load_set)),
+rep_audit <- fread(file.path(out,"replication-audit.csv"))
+dr_rep <- rep_audit[branch=="drmr" & retained==TRUE]
+stopifnot(nrow(dr_rep)==14,!anyDuplicated(dr_rep[,.(project,taxon)]))
+pts_audit <- fread(file.path(out,"points-audit.csv"))
+dr_pts <- pts_audit[branch=="drmr" & retained==TRUE]
+stopifnot(nrow(dr_pts)==18,!anyDuplicated(dr_pts[,.(project,taxon)]))
+allsets <- rbindlist(c(list(core),lapply(c("first","other","wood","zurich","neon","fia","south","midwest",
+                                          "replication","points"),load_set)),
                      use.names=TRUE,fill=TRUE)
 checked <- merge(allsets[study=="neon"],dr[reliable==TRUE,.(project,taxon)],by=c("project","taxon"))
 checked[,study:="neon_converged"]
-d <- rbindlist(list(allsets,checked),use.names=TRUE,fill=TRUE)
+rep_checked <- merge(allsets[study=="replication"],dr_rep[reliable==TRUE,.(project,taxon)],
+                     by=c("project","taxon"))
+rep_checked[,study:="replication_converged"]
+pts_checked <- merge(allsets[study=="points"],dr_pts[reliable==TRUE,.(project,taxon)],
+                     by=c("project","taxon"))
+pts_checked[,study:="points_converged"]
+overlap <- fread(file.path(out,"overlap.csv"))
+csv(overlap,"overlap")
+distinct <- allsets[study=="replication" & !(id %in% overlap[other_source!="points",id])]
+stopifnot(setequal(unique(distinct$id),c(466,611,697,778)))
+distinct[,study:="replication_distinct"]
+pts_distinct <- allsets[study=="points" & !(id %in% overlap$id)]
+stopifnot(setequal(unique(pts_distinct$id),c(373,595,640)))
+pts_distinct[,study:="points_distinct"]
+d <- rbindlist(list(allsets,checked,rep_checked,pts_checked,distinct,pts_distinct),
+               use.names=TRUE,fill=TRUE)
 # Only these are archived, already pooled across evaluation sites.
 # Never save any raw location, individual ID, posterior draw or input archive.
 fwrite(allsets,file.path(tables,"fold-scores.csv.gz"),compress="gzip")
@@ -132,12 +159,16 @@ pair <- function(x,challenger) {
   }))
   summary
 }
-duels <- rbindlist(lapply(c("patch","panel","renewal","flow_patch","transport","linked",
+duels <- rbindlist(lapply(c("patch","panel","open","renewal","flow_patch","transport","linked",
                            "census","census_wave","census_empirical","census_grouped","no_abundance"),
                          function(m)pair(d,m)))
 setcolorder(duels,c("study","zone","metric","challenger","model","risk","reference",
                   "improvement","relative_pct"))
 csv(duels,"paired")
+attribution <- fread(file.path(out,"turnover.csv"))
+p <- merge(attribution,duels[metric=="brier" & challenger=="patch"],by=c("study","zone","model"))
+stopifnot(nrow(p)==nrow(attribution),max(abs(p$improvement-p$gain))<1e-10)
+csv(attribution,"turnover")
 
 # Coarser dependence groupings never change original study weights.
 groups <- as.data.table(cc_manifest())
@@ -159,7 +190,7 @@ for (zone_name in c("time","region")) for(b in c("carry","history","dual","windo
   for (by in c("cluster","broad","stress","realm")) {
     cluster <- groups[[by]][match(pa$project,groups$project)]
     sensitive[[length(sensitive)+1L]] <- data.frame(comparison=b,zone=zone_name,
-      grouping=by,cc_bound(pa$gain,cluster))
+      grouping=by,cc_bound(pa$gain,cluster),cc_null_atom(pa$gain,cluster))
   }
 }
 csv(rbindlist(sensitive),"cluster-sensitivity")
@@ -169,15 +200,21 @@ v <- dcast(u[model %in% c("patch","history","carry","window","dual")],
 v[,c("gain_dual","gain_window","gain_carry","gain_history"):=
       list(dual-patch,window-patch,carry-patch,history-patch)]
 csv(v,"gains")
-diag <- copy(audit)
-diag[branch=="mrangr",taxon:="paired simulation"]
-csv(diag,"official-diagnostics")
-delivery <- audit[,.(fits=uniqueN(seed),attempts=.N,summed_seconds=sum(elapsed[!duplicated(seed)]),
-   median_seconds=median(elapsed[!duplicated(seed)])),by=branch]
-csv(delivery,"official-time")
+export_diag <- function(audit,prefix) {
+  diag <- copy(audit)
+  diag[branch=="mrangr",taxon:="paired simulation"]
+  csv(diag,paste0(prefix,"-diagnostics"))
+  delivery <- audit[,.(fits=uniqueN(seed),attempts=.N,summed_seconds=sum(elapsed[!duplicated(seed)]),
+     median_seconds=median(elapsed[!duplicated(seed)])),by=branch]
+  csv(delivery,paste0(prefix,"-time"))
+}
+export_diag(audit,"official")
+export_diag(rep_audit,"replication")
+export_diag(pts_audit,"points")
 for (nm in c("selection","neon-selection","treemig-process","stem-components",
              "zurich-effort","fia-selection","fia-fits","south-selection","south-fits",
-             "midwest-selection","midwest-fits"))
+             "midwest-selection","midwest-fits","replication-selection","points-selection",
+             "open-diagnostics","turnover-by-project","turnover-by-period"))
   csv(fread(file.path(out,paste0(nm,".csv"))),nm)
 weights <- rbindlist(lapply(c("main","other","neon"),function(nm) {
   z <- fread(file.path(out,paste0(nm,"-weights.csv")),colClasses=list(character="fold"))

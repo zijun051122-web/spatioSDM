@@ -1,0 +1,15 @@
+id,other,locations,site_years,source,other_source
+367,917,370,556,points,points
+375,377,1,4,points,points
+377,372,16,24,points,older
+377,375,1,4,points,points
+570,596,8,142,main,replication
+570,597,7,74,main,replication
+596,570,8,142,replication,main
+596,597,10,110,replication,replication
+597,570,7,74,replication,main
+597,596,10,110,replication,replication
+679,681,20,88,points,points
+681,679,20,88,points,points
+818,821,143,523,replication,older
+917,367,370,556,points,points
