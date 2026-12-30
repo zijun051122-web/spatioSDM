@@ -24,6 +24,7 @@ Imports:
     stats,
     methods
 Suggests:
+    Matrix,
     testthat (>= 3.0.0),
     MASS,
     maxnet,
