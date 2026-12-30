@@ -41,10 +41,16 @@ load_set <- function(tag) {
     equal_fields(x,extra[model %in% x$model],c("brier","count_mse","recruit_mse","retained_mse"))
     x <- rbindlist(list(x,extra[!model %in% x$model]),fill=TRUE)
   }
-  if (tag %in% c("fia","south")) {
+  if (tag %in% c("fia","south","midwest")) {
     a <- x[model=="census_empirical" & zone=="time"]
     a[,model:="census"]
     equal_fields(x,a,c("brier","count_mse","recruit_mse","retained_mse"))
+  }
+  if (tag=="midwest") {
+    a <- x[model=="census_grouped"]
+    a[,model:="census_empirical"]
+    equal_fields(x,a,c("count_mse","log_count_mse","recruit_mse","retained_mse",
+                       "added_pred","retained_pred"))
   }
   if (!"found_event" %in% names(x)) x[,found_event:=NA_real_]
   x[,study:=tag]
@@ -57,7 +63,7 @@ csv(cc_test(core),"primary-inference")
 audit <- fread(file.path(out,"official-audit.csv"))
 dr <- audit[branch=="drmr" & retained==TRUE]
 stopifnot(nrow(dr)==64,!anyDuplicated(dr[,.(project,taxon)]))
-allsets <- rbindlist(c(list(core),lapply(c("first","other","wood","zurich","neon","fia","south"),load_set)),
+allsets <- rbindlist(c(list(core),lapply(c("first","other","wood","zurich","neon","fia","south","midwest"),load_set)),
                      use.names=TRUE,fill=TRUE)
 checked <- merge(allsets[study=="neon"],dr[reliable==TRUE,.(project,taxon)],by=c("project","taxon"))
 checked[,study:="neon_converged"]
@@ -87,6 +93,10 @@ base <- macro(d,fields)
 csv(base$summary,"scores")
 csv(macro(d,fields,TRUE)$summary,"by-period")
 csv(base$project,"by-project")
+ct <- allsets[study=="midwest" & model=="census_grouped"]
+part <- macro(ct,c("gain_empty","gain_positive","shift_squared"),TRUE)$summary
+csv(part[,.(zone,horizon,gain_empty,gain_positive,shift_squared,
+           improvement=gain_empty+gain_positive)],"midwest-attribution")
 # A missing legacy forecast never changes just one side of a pair.
 # Every head-to-head comparison starts again from the individual rows.
 metric <- c("brier","count_mse","log_count_mse","retained_mse","recruit_mse")
@@ -122,7 +132,8 @@ pair <- function(x,challenger) {
   }))
   summary
 }
-duels <- rbindlist(lapply(c("patch","panel","renewal","flow_patch","transport","linked","census","census_wave","census_empirical"),
+duels <- rbindlist(lapply(c("patch","panel","renewal","flow_patch","transport","linked",
+                           "census","census_wave","census_empirical","census_grouped","no_abundance"),
                          function(m)pair(d,m)))
 setcolorder(duels,c("study","zone","metric","challenger","model","risk","reference",
                   "improvement","relative_pct"))
@@ -165,7 +176,8 @@ delivery <- audit[,.(fits=uniqueN(seed),attempts=.N,summed_seconds=sum(elapsed[!
    median_seconds=median(elapsed[!duplicated(seed)])),by=branch]
 csv(delivery,"official-time")
 for (nm in c("selection","neon-selection","treemig-process","stem-components",
-             "zurich-effort","fia-selection","fia-fits","south-selection","south-fits"))
+             "zurich-effort","fia-selection","fia-fits","south-selection","south-fits",
+             "midwest-selection","midwest-fits"))
   csv(fread(file.path(out,paste0(nm,".csv"))),nm)
 weights <- rbindlist(lapply(c("main","other","neon"),function(nm) {
   z <- fread(file.path(out,paste0(nm,"-weights.csv")),colClasses=list(character="fold"))

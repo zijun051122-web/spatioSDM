@@ -14,7 +14,10 @@ for path in (raw, work):
     path.mkdir(exist_ok=True, parents=True)
 base = "https://apps.fs.usda.gov/fia/datamart/CSV/"
 southern = {"AL", "AR", "FL", "GA", "KY", "LA", "MS", "NC", "OK", "SC", "TN", "TX", "VA"}
-batch = "south" if "--south" in sys.argv else "north"
+midwest = {"IA", "IL", "IN", "KS", "MI", "MN", "MO", "ND", "NE", "SD", "WI"}
+if "--south" in sys.argv and "--midwest" in sys.argv:
+    raise ValueError("Run one batch at a time.")
+batch = "midwest" if "--midwest" in sys.argv else "south" if "--south" in sys.argv else "north"
 hashes = {}
 with Path(__file__).with_name("fia-sha256.csv").open(encoding="utf-8-sig") as f:
     files = dict(csv.reader(f.read().splitlines()[1:]))
@@ -115,7 +118,8 @@ ref = pd.read_csv(require("REF_SPECIES.csv"), encoding="latin1", usecols=["SPCD"
 ref = ref.rename(columns={"SCIENTIFIC_NAME": "taxon"})
 ref = ref[ref.taxon.str.fullmatch("[A-Z][a-z]+ [a-z]+", na=False)]
 for st in sorted(k[:2] for k in files if k.endswith("_PLOT.zip")):
-    if (st in southern) == (batch == "south"):
+    region = "midwest" if st in midwest else "south" if st in southern else "north"
+    if region == batch:
         make(st, ref)
 with (work / f"{batch}-manifest.csv").open("w", newline="", encoding="utf-8") as f:
     writer = csv.writer(f)

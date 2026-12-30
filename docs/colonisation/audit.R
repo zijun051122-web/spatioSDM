@@ -105,14 +105,25 @@ verify("official forecasts, both target years for each task",
     ncol(b$p)==2L && all(is.finite(b$p)) && all(b$p>=0 & b$p<=1),logical(1))),logical(1))),64)
 z <- read("scores")
 stopifnot(all(z$recall[is.finite(z$recall)]>=0),all(z$recall[is.finite(z$recall)]<=1))
-for (tag in c("fia","south")) {
+for (tag in c("fia","south","midwest")) {
   panel <- score(tag)
   s <- read(paste0(tag,"-selection"))
-  verify(paste("full panel",tag),nrow(s)==13L &&
+  verify(paste("full panel",tag),nrow(s)==ifelse(tag=="midwest",11L,13L) &&
     sum(s$taxa)==uniqueN(panel[,.(project,taxon)]) &&
     all(s$sites==s$held+s$calibration) && all(s$min_gap>0),sum(s$sites))
   stopifnot(all(panel[is.finite(added_pred),retained_pred+added_pred]>=-1e-8))
 }
+mid <- score("midwest")
+m <- merge(mid[model=="census_grouped"],mid[model=="census_empirical"],
+           by=c("project","taxon","horizon","zone"))
+verify("grouped entry preserves population predictions",
+  nrow(m)==4L*sum(read("midwest-selection")$taxa) && all(m$mean_p.x<=m$mean_p.y+1e-12) &&
+  same(m$count_mse.x,m$count_mse.y) && same(m$retained_mse.x,m$retained_mse.y) &&
+  same(m$recruit_mse.x,m$recruit_mse.y),nrow(m))
+contribution <- m$gain_empty.x+m$gain_positive.x
+verify("zero and positive contributions reproduce Brier gain",
+       same(m$brier.y-m$brier.x,contribution) && all(m$gain_empty.x>=-1e-10) &&
+       all(m$gain_positive.x<=1e-10),max(abs(m$brier.y-m$brier.x-contribution)))
 for (tag in c("main","other","neon")) {
   a <- fread(file.path(out,paste0(tag,"-weights.csv")))
   t <- a[,.(total=sum(weight)),by=.(project,taxon,fold,zone,outcome)]

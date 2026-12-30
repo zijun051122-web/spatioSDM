@@ -11,7 +11,7 @@ forecast_linked_census(counts, survivors, network, elapsed = 1,
                        intervals = 1, weights = NULL, precision = 3,
                        penalty = 2, establishment = 1, mortality = 1,
                        initial = c("equilibrium", "empirical"),
-                       proximity = .5)
+                       proximity = .5, group_size = 1)
 }
 \arguments{
 \item{counts}{Numeric site-by-census matrix with at least two columns.
@@ -43,6 +43,9 @@ or a mixture of observed terminal cohorts and their fitted site effects.
 The empirical option requires a network excluding unobserved donors.}
 \item{proximity}{Fraction in [0, 1] of incoming pressure used to weight
 the empirical mixture. Remaining mass is shared across all observed sites.}
+\item{group_size}{Mean number entering together per Poisson event, at
+least one. Use \code{"estimate"} to match the number of historical
+site-intervals with at least one addition. The default is one.}
 }
 \details{
 The probability of retention over duration \eqn{d} is
@@ -53,16 +56,29 @@ An entry intensity \eqn{r} gives expected surviving entries
 background input and saturating local and neighbouring stocks from
 the preceding wave. The graph operates on predicted means. For
 asynchronous surveys it describes exchange between survey rounds.
-By default unknown sites start from an equilibrium Poisson mean conditional
+By default unknown sites start from an equilibrium stock conditional
 on the site effect and estimated reference pressure. This assumption can
 overstate abundance and occupancy in a heterogeneous landscape. The
 empirical option instead advances each possible initial cohort using the
 target's durations, intervention and inflow, then averages the conditional
 predictions. Its variance includes between-cohort differences.
 
-Conditional on each site multiplier, the count is a sum of binomial
+Conditional on each site multiplier, the default count is a sum of binomial
 survivors and a Poisson stock of entrants. The multiplier is integrated
 over all future steps, including the conditioning on previous absence.
+With a group mean \eqn{m>1}, entries arrive as positive geometric batches at
+one m-th of the individual rate. Each member experiences independent
+attrition. The count mean is unchanged, the variance increases, and
+occupancy can decrease. The zero probability is integrated over entry
+times within each interval. The algorithm tracks all prior intervals,
+so the time cost is quadratic in the number of steps for grouped entry.
+
+Group calibration uses the mean-one gamma prior for historical entry
+probabilities. It returns one if no additions were observed or there were
+at least as many positive intervals as expected under singleton entry.
+Site effects retain their original singleton working distribution.
+This is a plug-in forecasting rule, not a posterior fit of a compound
+Poisson model.
 The variance omits uncertainty in fitted coefficients and graph choice.
 Interpret a match as staying in the measured class. Changes in size,
 taxonomic identification, coverage or record linkage may affect both
@@ -74,7 +90,7 @@ census, \code{recruitment} still present at the next census,
 \code{expected_count}, \code{variance}, \code{occupancy},
 \code{colonisation}, \code{persistence} (missing after certain absence)
 and \code{new_since_start}. Also includes \code{hazard},
-\code{baseline_rate}, \code{weights}, and sitewise \code{effect} shape
+\code{baseline_rate}, \code{group_size}, \code{weights}, and sitewise \code{effect} shape
 and rate parameters. These are missing at empirical mixture sites, which
 have no single site effect. \code{initial} records the initialisation used.
 }

@@ -1,6 +1,6 @@
 # Linked censuses with irregular durations. Existing records undergo
-# exponential survival. New records enter at a site-specific Poisson rate
-# and experience the same hazard until the next census.
+# exponential survival. Individuals or groups of new records enter at a
+# site-specific Poisson rate and experience the same hazard.
 
 .census_years <- function(x,n,k,label) {
   .patch_check(x,label)
@@ -35,16 +35,72 @@
   cbind(local=local,inflow=pmax(0,flow))
 }
 
+# Log empty-mass exponent per expected entry, after independent thinning.
+# keep is survival over the entry interval, later is survival from its
+# end to the forecast date. Conditional on the site multiplier, events
+# form a Poisson process and each adds a positive geometric group.
+.census_fraction <- function(keep,group_size,later=1) {
+  if (group_size==1) return(1)
+  r <- (group_size-1)*later
+  width <- r*(1-keep)
+  base <- 1+r*keep
+  f <- 1/base
+  k <- width>0
+  f[k] <- log1p(width[k]/base[k])/width[k]
+  f
+}
+
+.census_group_size <- function(mu,keep,added,precision) {
+  positive <- sum(added>0)
+  if (!positive) return(1)
+  residual <- function(m) {
+    z <- mu*.census_fraction(keep,m)
+    sum(-expm1(-precision*log1p(z/precision)))-positive
+  }
+  if (residual(1)<=0) return(1)
+  hi <- 2
+  while (residual(hi)>0) {
+    hi <- hi*2
+    if (!is.finite(hi)) stop("Could not bracket group size.")
+  }
+  stats::uniroot(residual,c(1,hi),tol=1e-10)$root
+}
+
+# Advance each cohort's zero probability and second factorial cumulant.
+# Initial equilibrium represents a constant-rate interval from -Inf.
+# The singleton model requires only a running first moment.
+.census_batches <- function(group_size) {
+  cohorts <- list()
+  extra <- 0
+  function(input,keep) {
+    z <- 0
+    for (k in seq_along(cohorts)) {
+      a <- cohorts[[k]]
+      a$later <- a$later*keep
+      z <- z+a$mean*a$later*.census_fraction(a$keep,group_size,a$later)
+      cohorts[[k]] <<- a
+    }
+    cohorts[[length(cohorts)+1L]] <<- list(mean=input,keep=keep,later=1)
+    entry <- input*.census_fraction(keep,group_size)
+    extra <<- extra*keep^2+(group_size-1)*input*(1+keep)
+    list(entry=entry,zero=z+entry,extra=extra)
+  }
+}
+
 #' Forecast irregular linked censuses with separate retention and arrivals
 #' @export
 forecast_linked_census <- function(counts, survivors, network, elapsed = 1,
                                    intervals = 1, weights = NULL, precision = 3,
                                    penalty = 2, establishment = 1, mortality = 1,
                                    initial = c("equilibrium", "empirical"),
-                                   proximity = .5) {
+                                   proximity = .5, group_size = 1) {
   initial <- match.arg(initial)
   .patch_check(proximity,"proximity",1)
   if (length(proximity)!=1L) stop("Use a single proximity fraction.")
+  estimate <- identical(group_size,"estimate")
+  if (!estimate && (!.positive_scalar(group_size) || group_size<1 ||
+                    !is.null(dim(group_size))))
+    stop("group_size must be at least one or 'estimate'.")
   if (!is.matrix(counts) || !is.numeric(counts) || any(is.nan(counts)) ||
       !nrow(counts) || ncol(counts)<2L || all(is.na(counts)))
     stop("Use a count matrix with at least two censuses.")
@@ -108,25 +164,32 @@ forecast_linked_census <- function(counts, survivors, network, elapsed = 1,
   rate <- function(x) base*(weights[1]+drop(x %*% weights[2:3]))
   mu <- matrix(rate(X),sum(known))*exposure
   if (any(additions>0 & mu==0)) stop("Zero intensity for known additions.")
+  if (estimate)
+    group_size <- .census_group_size(mu,exp(-hazard*gaps),additions,precision)
+  grouped <- group_size>1
   alpha <- beta <- rep(precision,n)
   alpha[known] <- precision+rowSums(additions)
   beta[known] <- precision+rowSums(mu)
-  # The shared site effect G has a Gamma(alpha,beta) mixing law.
-  # A stock is Bin(size,prob) plus Pois(G*pool) given G. Incoming rates
-  # depend on predicted means. No simulated future neighbours are used.
+  # The Gamma(alpha,beta) law is exact for the working singleton history,
+  # conditional on fitted rates. At larger group sizes we keep those same
+  # historical weights. Incoming rates depend only on predicted means.
   mean_effect <- alpha/beta
   size <- ifelse(known,counts[,k+1L],0)
   prob <- as.numeric(known)
   pool <- numeric(n)
   pool[!known] <- rate(.census_signal(stocks[,k+1L],scale,network))[!known]/hazard
+  zero <- pool*.census_fraction(0,group_size)
+  if (grouped) batches <- .census_batches(group_size)
   zero_log <- function() {
     keep <- size>0
-    logp <- -alpha*log1p(pool/beta)
+    logp <- -alpha*log1p(zero/beta)
     logp[keep] <- logp[keep]+size[keep]*log1p(-prob[keep])
     logp
   }
   origin_zero <- zero_log()
   origin_pool <- pool
+  origin_mass <- zero
+  origin_keep <- 1
   after <- numeric(n)
   keys <- c("retained","recruitment","expected_count","variance","occupancy",
             "colonisation","persistence","new_since_start")
@@ -146,23 +209,37 @@ forecast_linked_census <- function(counts, survivors, network, elapsed = 1,
     flow[,j] <- signal[,2]
     duration_keep[,j] <- keep
     input <- duration*E[,j]*rate(signal)
-    colonise <- -expm1(-alpha*log1p(input/(beta+pool)))
+    old_zero <- zero
     prob <- prob*keep
     pool <- pool*keep+input
-    after <- after*keep+input
+    if (grouped) {
+      b <- batches(input,keep)
+      origin_keep <- origin_keep*keep
+      after <- b$zero
+      zero <- after+origin_pool*origin_keep*.census_fraction(0,group_size,origin_keep)
+      extra <- b$extra+(group_size-1)*origin_pool*origin_keep^2
+      entry <- b$entry
+    } else {
+      zero <- pool
+      after <- after*keep+input
+      extra <- 0
+      entry <- input
+    }
+    colonise <- -expm1(-alpha*log1p(entry/(beta+old_zero)))
     q <- -expm1(zero_log())
     previous_q <- -expm1(empty)
     if (any(!is.finite(pool+q+alpha+beta))) stop("Non-finite linked projection.")
     result$retained[,j] <- y0*keep
     result$recruitment[,j] <- input*mean_effect
     result$expected_count[,j] <- size*prob+pool*mean_effect
-    result$variance[,j] <- size*prob*(1-prob)+pool*mean_effect*(1+pool/beta)
+    result$variance[,j] <- size*prob*(1-prob)+pool*mean_effect*(1+pool/beta)+extra*mean_effect
+    if (any(!is.finite(result$variance[,j]))) stop("Non-finite linked variance.")
     result$occupancy[,j] <- q
     result$colonisation[,j] <- colonise
     result$persistence[,j] <- ifelse(previous_q>0,
       pmax(0,pmin(1,(q-exp(empty)*colonise)/previous_q)),NA_real_)
     result$new_since_start[,j] <- exp(origin_zero)*(-expm1(-alpha*log1p(
-      after/(beta+origin_pool))))
+      after/(beta+origin_mass))))
   }
   if (transfer) {
     # Preserve the empirical atom at zero, the size of each resident
@@ -170,9 +247,10 @@ forecast_linked_census <- function(counts, survivors, network, elapsed = 1,
     # starting state is advanced on the target's calendar. Graph inflow
     # comes only from surveyed donors, so their paths are unchanged.
     result <- .census_transfer(result,network,known,size,alpha,beta,
-      intervals,E,M,scale,weights,base,hazard,flow,duration_keep,proximity)
+      intervals,E,M,scale,weights,base,hazard,flow,duration_keep,proximity,group_size)
   }
   result$initial <- initial
+  result$group_size <- group_size
   result$hazard <- hazard
   result$baseline_rate <- base
   result$weights <- weights
@@ -183,7 +261,8 @@ forecast_linked_census <- function(counts, survivors, network, elapsed = 1,
 
 
 .census_transfer <- function(result,network,known,size,alpha,beta,intervals,
-                             E,M,scale,weights,base,hazard,flow,retention,proximity) {
+                             E,M,scale,weights,base,hazard,flow,retention,proximity,
+                             group_size) {
   values <- size[known]
   shape <- alpha[known]
   rate <- beta[known]
@@ -199,7 +278,8 @@ forecast_linked_census <- function(counts, survivors, network, elapsed = 1,
     w <- pmax(0,w)/sum(pmax(0,w))
     avg <- function(x) sum(w*x)
     prob <- 1
-    pool <- 0
+    pool <- zero <- extra <- 0
+    if (group_size>1) batches <- .census_batches(group_size)
     q <- as.numeric(values>0)
     stock <- values
     for (t in seq_len(ncol(intervals))) {
@@ -212,18 +292,28 @@ forecast_linked_census <- function(counts, survivors, network, elapsed = 1,
                                       weights[3]*flow[i,t])
       result$retained[i,t] <- avg(stock)*keep
       result$recruitment[i,t] <- avg(input*multiplier)
-      entry <- -expm1(-shape*log1p(input/(rate+pool)))
+      old_zero <- zero
+      pool <- pool*keep+input
+      if (group_size>1) {
+        b <- batches(input,keep)
+        z <- b$entry
+        zero <- b$zero
+        extra <- b$extra
+      } else {
+        z <- input
+        zero <- pool
+      }
+      entry <- -expm1(-shape*log1p(z/(rate+old_zero)))
       absent <- avg(1-q)
       old <- avg(q)
       gain <- avg((1-q)*entry)
       prob <- prob*keep
-      pool <- pool*keep+input
-      log_empty <- -shape*log1p(pool/rate)
+      log_empty <- -shape*log1p(zero/rate)
       present <- values>0
       log_empty[present] <- log_empty[present]+values[present]*log1p(-prob)
       q <- -expm1(log_empty)
       stock <- values*prob+multiplier*pool
-      variance <- values*prob*(1-prob)+multiplier*pool*(1+pool/rate)
+      variance <- values*prob*(1-prob)+multiplier*pool*(1+pool/rate)+multiplier*extra
       if (any(!is.finite(variance+stock+q))) stop("Non-finite empirical projection.")
       result$expected_count[i,t] <- avg(stock)
       result$variance[i,t] <- avg(variance+(stock-avg(stock))^2)

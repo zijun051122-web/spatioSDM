@@ -89,6 +89,18 @@ stopifnot(isTRUE(all.equal(linked$expected_count,
 
 `forecast_patch_counts()` 适用于等间隔总数，也可选填匹配数。这里其两次预测是两个等长间隔。`forecast_linked_census()` 用实测间隔和匹配数，预测未来第 4 年和第 11 年。其时间参数是相邻间隔。若记录的是超过某个胸径的树，新增记录可以来自长过门槛的幼树。没有个体匹配时不应根据总数变化直接认定死亡率。
 
+若同一批新增集中在少数样地，逐个独立进入的模型可能高估有记录的样地数。下例让未调查点从训练样地的末次普查状态中取加权混合。把每批平均进入数从 1 调整到 3，改变每批到达的频率，期望计数保持不变。用 `group_size = "estimate"` 可从训练中有新增的样地与时期组合数确定该均值。样本很少时建议同时报告分批与逐个进入的结果。
+
+```{r clustered}
+advance <- function(m) forecast_linked_census(y, s, g, elapsed = 5,
+  intervals = c(4, 7), initial = "empirical", group_size = m)
+single <- advance(1)
+batches <- advance(3)
+stopifnot(identical(single$expected_count, batches$expected_count),
+          all(batches$occupancy <= single$occupancy + 1e-12))
+round(cbind(single = single$occupancy[, 2], batches = batches$occupancy[, 2]), 3)
+```
+
 ## 多物种和阶段情景
 
 ```{r community}

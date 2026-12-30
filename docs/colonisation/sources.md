@@ -13,11 +13,12 @@
 
 两篇软件预印本引用的是 EcoEvoRxiv 版本。软件版本号、上线日期、文章发表是三种不同信息。TreeMig 的论文框架版本、R 接口版本和可执行程序版本也不可互换。
 
-三篇 2026 年研究进一步决定了验证方式。
+以下 2026 年研究进一步影响了验证方式。
 
 - Fredston 等在西北大西洋夏鲆的历史回报试验中，将动态范围模型和统计分布模型、持续基线放在同一预测任务上比较。这里保留原地延续、历史收缩和完整过程三种对照，并把数量与检出误差拆开。[The American Naturalist](https://doi.org/10.1086/743270)
 - Shepta 等用多尺度复访模型把不完全检出与跨期占据分开。这里区分真缺访、已访问零检出与正检出，只对同一时间步内的复访使用封闭状态假设。我们没有实现论文完整的三级层次模型。[Methods in Ecology and Evolution](https://doi.org/10.1111/2041-210X.70232)
 - Feng 等在 74 个树种的长期调查中考察了招募对海拔分布变化的作用。这里分开核对原有记录留存和新增记录，避免把总数相近当成两个机制都准确。不同地区、物种或尺度的招募作用不能从该文直接外推。[Forest Ecology and Management](https://doi.org/10.1016/j.foreco.2026.123887)
+- Schubert 等比较了哥斯达黎加恢复林中幼苗与幼树的空间异质性，发现某些处理下没有补充的样方较常见。我们据此单独检验相同期望补充量下的成批进入，几何批量是假设，文献没有为 FIA 估计该分布。[Applied Vegetation Science](https://doi.org/10.1111/avsc.70058)
 
 ## 真实调查与模拟输入
 
@@ -38,7 +39,7 @@
 - 马来西亚沙巴 SAFE，Svátek 等的[树木普查](https://doi.org/10.5281/zenodo.14882506)和 Orme 等的[地点名录](https://doi.org/10.5281/zenodo.3906082)，CC BY 4.0。2011 至 2019 年主年度实测列，按统一直径下限过滤。
 - 英国 EIDC，Kirby 等的[1971 与 2000 年代初调查](https://doi.org/10.5285/4d93f9ac-68e3-49cf-8a41-4d02a7ead81a)和 Smart 等的[2020 至 2022 年阔叶林调查](https://doi.org/10.5285/42c203c8-44de-40e2-a694-b1e8cbd4c8e1)。Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). 按每处八个共同样方计算检出样方数。
 - 美国 Smithsonian Conservation Biology Institute 与 ForestGEO，[前三轮团队数据及使用说明](https://github.com/SCBI-ForestGEO/SCBI-ForestGEO-Data/tree/9c6437afed3da292741840ab5ce327a4b54eff98/tree_main_census)，[Bourg 等 2013 年方法](https://doi.org/10.1890/13-0010.1)，2008、2013、2018 年。第四轮为 Valentine Herrmann、Iris Kennedy、Kristina Anderson-Teixeira、Krystal Bagnaschi、Rachel Hoffman、Erin MacMonigle、Caroline Troy、Jessica Shue、Christopher Pate、Lukas Magee、David Mitre、William McShea，2024，[SCBI-ForestGEO 2023 普查数据](https://doi.org/10.5281/zenodo.11192302)，[固定文件](https://github.com/SCBI-ForestGEO/2023census/tree/705d5b63b2aeafd48f82b412a755492b39366053)。用活树干汇总，前三轮匹配树干编号，第四轮只用总数。**正式发表前**请按项目组的数据使用说明填写[使用登记表](http://ctfs.si.edu/datarequest/index.php/request/form/9)并确认主数据库修订。此次未替作者提交表格。
-- 美国林务局 [FIA DataMart](https://research.fs.usda.gov/products/dataandtools/fia-datamart) 2026 年 12 月快照，[用户手册 9.4](https://research.fs.usda.gov/sites/default/files/2025-08/wo-v9-4_Aug2025_UG_FIADB_database_description_NFI.pdf) 第 1、2、3 章。[53 个文件的 SHA-256](fia-sha256.csv)固定 26 州 PLOT、TREE 和 REF_SPECIES。官方在线文件会更新，代码区分复算与新快照重做。分析不代表林务局的全州资源量估计。均为公开号和抽样记录，不提供任何原始位置。
+- 美国林务局 [FIA DataMart](https://research.fs.usda.gov/products/dataandtools/fia-datamart) 2026 年 12 月快照，[用户手册 9.4](https://research.fs.usda.gov/sites/default/files/2025-08/wo-v9-4_Aug2025_UG_FIADB_database_description_NFI.pdf) 第 1、2、3 章。[75 个文件的 SHA-256](fia-sha256.csv)固定 37 州 PLOT、TREE 和 REF_SPECIES。官方在线文件会更新，代码区分复算与新快照重做。分析不代表林务局的全州资源量估计。均为公开号和抽样记录，不提供任何原始位置。
 
 ### 苏黎世的机制情景与真实报告
 

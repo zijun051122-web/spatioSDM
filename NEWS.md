@@ -10,6 +10,9 @@
   optionally conditioning retention estimates on linked census records.
   `forecast_linked_census()` estimates a separate continuous-time loss
   hazard and entry rate from linked surveys with unequal intervals.
+  Empirical initial states allow transfer to unsurveyed sites.
+  Optional geometric groups model clustered entry at an unchanged
+  expected count.
   `forecast_patch_panel()` learns separate forecast weights for detection,
   newly detected sites and counts with time and spatial holdouts.
 * `project_patch_community()` simulates a propagule bank, juvenile and
