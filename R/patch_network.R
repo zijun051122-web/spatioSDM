@@ -72,9 +72,17 @@ patch_network <- function(xy = NULL, scale = NULL, kernel = "dual",
     denom <- rowSums(w)
     if (any(!is.finite(denom))) stop("Non-finite total link weights.")
     # Normalize before applying barriers. A severed route is a real loss.
-    if (!is.null(permeability)) w <- w * permeability[i, , drop = FALSE]
+    raw_donors <- NULL
+    if (!is.null(permeability)) {
+      # Keep sampling support separate from permeability. Computing this
+      # before applying a barrier prevents it being counted as missing data.
+      frac2 <- rowSums((w/ifelse(denom>0,denom,1))^2)
+      raw_donors <- ifelse(frac2>0,1/frac2,0)
+      w <- w * permeability[i, , drop = FALSE]
+    }
     k <- which(w > 0, arr.ind = TRUE)
-    list(to = i[k[, 1]], from = k[, 2], value = w[k], denom = denom)
+    list(to = i[k[, 1]], from = k[, 2], value = w[k], denom = denom,
+         raw_donors = raw_donors)
   })
   combine <- function(key) unlist(lapply(parts, `[[`, key), use.names = FALSE)
   to <- as.integer(combine("to"))
@@ -100,10 +108,12 @@ patch_network <- function(xy = NULL, scale = NULL, kernel = "dual",
     released[as.integer(rownames(rest))] <- rest[, 1]
   }
   effective <- ifelse(sq > 0, total^2/sq, 0)
+  raw <- if (is.null(permeability)) effective else combine("raw_donors")
   structure(list(n = n, to = to, from = from, weight = w, dense = dense, sparse = sparse,
                  source_scale = source_scale, receiver_scale = receiver_scale,
                  diagnostics = data.frame(incoming = total,
                     effective_donors = effective, isolated = total == 0,
+                    coverage = pmin(1,combine("denom")), potential_donors = raw,
                     transferred_fraction = pmin(1, released))),
             class = "spatioSDM_network")
 }

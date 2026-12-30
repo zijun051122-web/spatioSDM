@@ -194,8 +194,10 @@ cc_community <- function(zs, interaction=.1, mode="pressure", dormancy=.5) {
   })
 }
 
-cc_official <- function(cases, out, branch=c("drmr","mrangr","geo"), ids=NULL) {
+cc_official <- function(cases, out, branch=c("drmr","mrangr","geo"), ids=NULL,
+                        gridded=TRUE) {
   branch <- match.arg(branch)
+  if (!gridded && branch!="drmr") stop("Only drmr can use original points here.")
   dir.create(out,recursive=TRUE,showWarnings=FALSE)
   if (is.null(ids)) ids <- if(branch=="mrangr") seq(1L,length(cases),2L) else seq_along(cases)
   for (i in ids) {
@@ -203,7 +205,12 @@ cc_official <- function(cases, out, branch=c("drmr","mrangr","geo"), ids=NULL) {
     if (file.exists(path)) next
     message(Sys.time()," ",branch," ",i," ",cases[[i]]$key$project," ",cases[[i]]$taxon)
     keys <- if (branch=="mrangr") c(i,i+1L) else i
-    zs <- lapply(cases[keys],function(x)cc_grid(x$train))
+    zs <- lapply(cases[keys],function(x){
+      if (gridded) return(cc_grid(x$train))
+      z <- cc_prepare(x$train)
+      z$history <- cc_static(z)$history
+      z
+    })
     seed <- 410000L+100L*i
     set.seed(seed)
     diagnostics <- NULL
@@ -238,10 +245,10 @@ cc_official <- function(cases, out, branch=c("drmr","mrangr","geo"), ids=NULL) {
   }
 }
 
-cc_load_official <- function(cases,out) {
+cc_load_official <- function(cases,out,branches=c("drmr","mrangr","geo")) {
   preds <- vector("list",length(cases))
   audit <- list()
-  for (branch in c("drmr","mrangr","geo")) {
+  for (branch in branches) {
     ids <- if(branch=="mrangr") seq(1L,length(cases),2L) else seq_along(cases)
     for (i in ids) {
       result <- readRDS(file.path(out,sprintf("%s_%03d.rds",branch,i)))

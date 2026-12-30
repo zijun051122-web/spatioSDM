@@ -11,7 +11,7 @@ fit_patch_dynamics(hits, network, visits = NULL, count = NULL,
                    habitat = 0.5, establishment = 1, external = 1,
                    detection = NULL, survival = c(0, .25, .55, .8, .95),
                    dispersal = c(0, .35, .7), strength = 3,
-                   growth = 1.5, founder = .5)
+                   growth = 1.5, founder = .5, source_prior = NULL)
 
 \method{predict}{spatioSDM_patch}(object, steps = 1L, habitat = object$habitat,
         visits = 1, establishment = object$establishment,
@@ -48,6 +48,11 @@ the directed graph. The remaining share is background pressure.}
 positive count above one.}
 \item{founder}{Fraction in [0, 1] of reference excess assigned to new
 colonists.}
+\item{source_prior}{Optional non-negative weight in effective donor
+units. The default \code{NULL} leaves unsupported graph pressure at zero.
+Zero supplies the unmonitored fraction from \code{external}. Positive
+values also shrink observed source pressure towards that reference.
+Use only when weak coverage reflects sparse sampling.}
 \item{object}{A fitted \code{spatioSDM_patch} object.}
 \item{steps}{Positive integer number of forward steps.}
 \item{survival_factor}{Field in [0, 1] multiplying survival. It leaves the
@@ -76,6 +81,16 @@ references use training data only. They must be refitted within each fold.
 Without repeated visits, the default target is apparent occupancy.
 Positive counts supply a smoothed index of source strength. The observation
 model assumes no false positives and independent visits given occupancy.
+
+With a numeric \code{source_prior} of \eqn{k}, let \eqn{C_0} and
+\eqn{n} be the network's pre-barrier coverage and effective donor count,
+and let \eqn{C} be incoming mass after permeability. A graph pressure
+\eqn{F} relative to its reference occupancy is replaced by
+\eqn{a F + [1-C_0+(1-a)C]X}, where \eqn{X} is external pressure and
+\eqn{a=n/(n+k)} (zero if no donors). This does not compensate mass
+removed by permeability. True isolation, an explicitly forbidden donor
+or a biological distance cut-off cannot be distinguished from poor
+survey coverage by geometry alone. Retain the default for closed systems.
 }
 \value{
 A fit holds the terminal \code{occupancy}, \code{state}, weighted

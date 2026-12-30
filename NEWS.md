@@ -6,6 +6,8 @@
 * `patch_habitat()`, `fit_patch_dynamics()` and `predict()` separate arrival,
   establishment, persistence, detection and a conditional abundance index.
   A missed visit, a surveyed zero and an unvisited site have different roles.
+  Optional `source_prior` distinguishes uncovered graph mass from
+  explicit barriers under a sparse-survey assumption.
 * `forecast_patch_counts()` projects a binomial plus Poisson count law,
   optionally conditioning retention estimates on linked census records.
   `forecast_linked_census()` estimates a separate continuous-time loss

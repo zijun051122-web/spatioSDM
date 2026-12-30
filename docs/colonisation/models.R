@@ -22,10 +22,12 @@ cc_prepare <- function(a) {
 
 cc_fit <- function(z, network=z$net, survival=c(0,.25,.55,.8,.95),
                    dispersal=if (is.null(z$a$xy)) 0 else c(0,.35,.7),
-                   count=z$a$count, H=z$H, detection=NULL, strength=3) {
+                   count=z$a$count, H=z$H, detection=NULL, strength=3,
+                   source_prior=NULL) {
   a <- z$a
   fit_patch_dynamics(a$hits,network,a$visits,count,H,detection=detection,
-                     survival=survival,dispersal=dispersal,strength=strength)
+                     survival=survival,dispersal=dispersal,strength=strength,
+                     source_prior=source_prior)
 }
 
 cc_bundle <- function(p,m=NULL,sd=NULL) {

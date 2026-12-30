@@ -6,13 +6,16 @@ pkgload::load_all(".",quiet=TRUE)
 for (x in c("archive","panels","models","official"))
   source(file.path("docs/colonisation",paste0(x,".R")),encoding="UTF-8")
 args <- commandArgs(trailingOnly=TRUE)
+points <- "--points" %in% args
+args <- args[args!="--points"]
 root <- normalizePath(args[1],winslash="/",mustWork=TRUE)
 phase <- match.arg(args[2],c("prepare","drmr","mrangr","geo","score"))
 work <- file.path(root,"work")
 out <- file.path(root,"results")
-runs <- file.path(root,"replication")
+tag <- if(points) "points" else "replication"
+runs <- file.path(root,tag)
 dir.create(runs,showWarnings=FALSE)
-file <- file.path(work,"replication.rds")
+file <- file.path(work,paste0(tag,".rds"))
 set.seed(20261230)
 manifest <- data.frame(
   id=c(367,373,375,377,466,516,550,595,596,597,611,640,679,681,697,731,778,818,917),
@@ -25,6 +28,12 @@ manifest[manifest$id %in% c(367,373,375,377,917),"cluster"] <- "JapanSurvey"
 manifest[manifest$id %in% c(596,597,731),"cluster"] <- "ECN"
 manifest[manifest$id %in% c(640,679,681),"cluster"] <- "OpWall"
 stopifnot(!any(manifest$id %in% cc_manifest()$id))
+if (points) {
+  prev <- fread(file.path(out,"replication-selection.csv"))
+  ids <- prev[reason=="more than 40 grid spacings",id]
+  stopifnot(setequal(ids,c(367,373,375,377,550,595,640,679,681,917)))
+  manifest <- manifest[manifest$id %in% ids,]
+}
 build <- function(key,bt) {
   v <- bt$visits[id==key$id]
   plan <- cc_dates(v)
@@ -53,13 +62,15 @@ build <- function(key,bt) {
     grid <- round(shifted/step)
     if (!anyDuplicated(as.data.frame(grid))) break
   }
-  if (anyDuplicated(as.data.frame(grid))) return(result("more than 40 grid spacings"))
-  status$side <- side
+  collision <- anyDuplicated(as.data.frame(grid))>0L
+  if (collision && !points) return(result("more than 40 grid spacings"))
+  if (points) stopifnot(collision)
+  if (!points) status$side <- side
   center <- attr(xy,"center")
   unit <- 111.195*c(cos(center[2]*pi/180),1)
   res <- round(step/unit,5)
   left <- round(center+apply(xy,2,min)/unit,5)-res/2
-  if (any(res<=0) || any(left< -c(180,90)) || any(left+res*(side+1)>c(180,90)))
+  if (!points && (any(res<=0) || any(left< -c(180,90)) || any(left+res*(side+1)>c(180,90))))
     return(result("unsupported grid extent"))
   u <- v[sid %in% plan$sid & year %in% years]
   sub <- function(x) cbind(match(x$sid,plan$sid),match(x$year,years))
@@ -80,7 +91,7 @@ build <- function(key,bt) {
     hits[obs==0] <- NA_real_
     split <- cc_split(key,sp,years,b,b+(1:2)*plan$h,mask,hits,obs,xy,count)
     stopifnot(all(is.na(split$train$count[mask,])),all(is.na(split$train$hits[mask,])),
-              cc_grid(split$train)$width==side+1L)
+              points || cc_grid(split$train)$width==side+1L)
     split
   })
   result("retained",cases)
@@ -91,22 +102,22 @@ if (phase=="prepare") {
   panels <- lapply(seq_len(nrow(manifest)),function(i)build(manifest[i,],bt))
   summary <- rbindlist(lapply(panels,`[[`,"summary"))
   cases <- do.call(c,lapply(panels,`[[`,"cases"))
-  stopifnot(nrow(summary)==19L,length(cases)==sum(summary$taxa))
-  fwrite(summary,file.path(out,"replication-selection.csv"))
+  stopifnot(nrow(summary)==nrow(manifest),length(cases)==sum(summary$taxa))
+  fwrite(summary,file.path(out,paste0(tag,"-selection.csv")))
   saveRDS(cases,file)
 } else {
   cases <- readRDS(file)
   if (phase=="score") {
-    ext <- cc_load_official(cases,runs)
-    fwrite(ext$audit,file.path(out,"replication-audit.csv"))
+    ext <- if(points) cc_load_official(cases,runs,"drmr") else cc_load_official(cases,runs)
+    fwrite(ext$audit,file.path(out,paste0(tag,"-audit.csv")))
     scores <- lapply(seq_along(cases),function(i) {
       u <- cases[[i]]
-      pred <- cc_models(cc_grid(u$train))
+      pred <- cc_models(if(points) cc_prepare(u$train) else cc_grid(u$train))
       cc_score(u,c(pred,ext$pred[[i]]))
     })
-    fwrite(rbindlist(scores),file.path(out,"replication-scores.csv"))
+    fwrite(rbindlist(scores),file.path(out,paste0(tag,"-scores.csv")))
   } else {
     ids <- if(length(args)>2L) as.integer(args[-(1:2)]) else NULL
-    cc_official(cases,runs,phase,ids)
+    cc_official(cases,runs,phase,ids,gridded=!points)
   }
 }

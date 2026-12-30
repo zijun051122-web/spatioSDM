@@ -40,6 +40,19 @@
   pmin(pmax(pi, 1e-7), 1 - 1e-7)
 }
 
+.patch_open <- function(network, source_prior) {
+  if (is.null(source_prior)) return(NULL)
+  .patch_check(source_prior,"source_prior")
+  if (length(source_prior)!=1L || !is.null(dim(source_prior)))
+    stop("source_prior must be a single non-negative number.")
+  d <- network$diagnostics
+  if (is.null(d$coverage) || is.null(d$potential_donors))
+    stop("Rebuild the patch_network to use source_prior.")
+  n <- d$potential_donors
+  trust <- ifelse(n>0,n/(n+source_prior),0)
+  list(trust=trust,reference=(1-d$coverage)+(1-trust)*d$incoming)
+}
+
 .patch_advance <- function(state, habitat, establishment, external, survival_factor, capacity) {
   pi <- .patch_prior(state, habitat)
   s <- state$s * survival_factor
@@ -47,7 +60,13 @@
   flux <- if (any(state$d > 0)) {
     patch_pressure(state$network, state$q * (state$m/state$reference_count))
   } else 0
-  pressure <- (1 - state$d) * external + state$d * flux/state$reference_occupancy
+  if (is.null(state$open)) {
+    pressure <- (1 - state$d) * external + state$d * flux/state$reference_occupancy
+  } else {
+    signal <- state$open$trust*flux/state$reference_occupancy+
+      state$open$reference*external
+    pressure <- (1-state$d)*external+state$d*signal
+  }
   # Equilibrium at the fitted survival. A mortality intervention must
   # not change the same-step probability of establishment on an empty site.
   rate <- log1p((1 - state$s) * pi/(1 - pi)) * establishment
@@ -110,7 +129,7 @@ fit_patch_dynamics <- function(hits, network, visits = NULL, count = NULL,
                                habitat = 0.5, establishment = 1, external = 1,
                                detection = NULL, survival = c(0, .25, .55, .8, .95),
                                dispersal = c(0, .35, .7), strength = 3,
-                               growth = 1.5, founder = .5) {
+                               growth = 1.5, founder = .5, source_prior = NULL) {
   data <- .patch_data(hits, visits, count)
   h <- data$hits
   v <- data$visits
@@ -144,6 +163,7 @@ fit_patch_dynamics <- function(hits, network, visits = NULL, count = NULL,
                 reference_occupancy = expand(pmin(1, baseline)), reference_count = ref,
                 positive = matrix(0, n, g), effort = numeric(n), strength = strength,
                 growth = growth, founder = founder, excess = excess,
+                open = .patch_open(network,source_prior), source_prior = source_prior,
                 m = matrix(1 + excess, n, g))
   state$q <- .patch_prior(state, H[, 1])
   for (t in seq_len(times)) {

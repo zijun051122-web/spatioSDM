@@ -61,6 +61,17 @@ round(cbind(normal = p$occupancy[, 3], closed = closed$occupancy[, 3]), 3)
 
 若目标是调查预算，在已调查且基年为阴性的区域使用未来检出概率。对基年未知的 F，目标为基年未检出和未来检出的联合事件，可用 `p$new_detection`。它允许基年已经有种群但未被发现。
 
+### 未调查来源与真实屏障
+
+如果网络稀疏是调查覆盖造成的，可以用 `source_prior = 0` 给未覆盖的部分补上外部参考输入，或用 `source_prior = 1` 让少数来源的强度向一个参考来源收缩。通透率造成的损失不会得到补偿。研究区真正孤立、距离截断有明确生物学意义或来源禁用代表真实移除时，使用默认设置。
+
+```{r source-coverage}
+fit_open <- fit_patch_dynamics(hits, net, visits, habitat = env$habitat,
+                               source_prior = 1)
+round(cbind(net$diagnostics[, c("coverage", "incoming")],
+            original = p$pressure[, 1], open = predict(fit_open)$pressure[, 1]), 3)
+```
+
 ## 使用历史内部验证校准
 
 ```{r panel}

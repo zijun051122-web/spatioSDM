@@ -74,6 +74,9 @@ survey design. Recompute it inside each validation split.
 source and receiver scaling factors, matrix caches and \code{diagnostics}.
 Diagnostics give incoming pressure for unit sources, effective donor
 count, isolation and the fraction transferred from each donor.
+The fields \code{coverage} and \code{potential_donors} are the
+receiver mass and effective source count before permeability.
+These are geometry summaries, not observed sampling probabilities.
 \code{patch_pressure} returns a site-by-field matrix, including for a
 single source field. \code{patch_habitat} returns \code{habitat},
 \code{detection}, the non-spatial \code{baseline} and per-site
