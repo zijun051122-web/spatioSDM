@@ -18,13 +18,12 @@ cc_manifest <- function() {
   x
 }
 
-cc_biotime <- function(cache) {
+cc_biotime <- function(cache,take=cc_manifest()$id) {
   # Same archived release as relay, but a disjoint list of study IDs.
   f <- file.path(cache, "biotime_v2_query_15April25.rds")
   stopifnot(file.exists(f), unname(tools::md5sum(f)) == "2fed9f6c8028d4c44d80769c594be056")
   x <- readRDS(f)
   data.table::setDT(x)
-  take <- cc_manifest()$id
   x <- x[STUDY_ID %in% take & is.finite(ABUNDANCE) & ABUNDANCE > 0 &
            is.finite(LATITUDE) & is.finite(LONGITUDE) & is.finite(YEAR),
          .(id=as.integer(STUDY_ID), year=as.integer(YEAR),
