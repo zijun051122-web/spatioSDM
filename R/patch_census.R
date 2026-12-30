@@ -85,7 +85,12 @@ forecast_linked_census <- function(counts, survivors, network, elapsed = 1,
     reg <- penalty*base
     A <- crossprod(Z)+diag(reg,2)
     b <- drop(crossprod(Z,y))+reg*c(1/3,1/3)
-    u <- .patch_triangle(A,b)
+    # A zero baseline would give impossible positive arrivals at a site
+    # without resident or neighbouring sources. Reserve half a record
+    # relative to the historical number of entrants. Re-solve on the
+    # smaller triangle, rather than clipping after optimisation.
+    limit <- 1-.5/(sum(additions)+1)
+    u <- limit*.patch_triangle(A*limit^2,b*limit)
     weights <- c(max(0,1-sum(u)),u)
   }
   .patch_check(weights,"weights",1)

@@ -74,7 +74,7 @@ forecast <- function(a,empty_net) {
 evaluate <- function(u,results) {
   scores <- cc_score(u,results$pred)
   truth <- u$test
-  n <- truth$matched
+  observed_links <- truth$matched
   y <- ifelse(truth$hits>0,truth$count,0)
   for (nm in names(results$details)) {
     p <- results$details[[nm]]
@@ -85,8 +85,8 @@ evaluate <- function(u,results) {
       scores[model==nm & horizon==h & zone==zone_name,
              c("retained_mse","recruit_mse","retained_obs","added_obs",
                "retained_pred","added_pred"):=list(
-        mean((n[k,h]-p$retained[k,h])^2),mean((y[k,h]-n[k,h]-p$recruitment[k,h])^2),
-        sum(n[k,h]),sum(y[k,h]-n[k,h]),sum(p$retained[k,h]),sum(p$recruitment[k,h]))]
+        mean((observed_links[k,h]-p$retained[k,h])^2),mean((y[k,h]-observed_links[k,h]-p$recruitment[k,h])^2),
+        sum(observed_links[k,h]),sum(y[k,h]-observed_links[k,h]),sum(p$retained[k,h]),sum(p$recruitment[k,h]))]
     }
   }
   fit <- results$details$census
