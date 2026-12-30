@@ -3,6 +3,7 @@ import csv
 from hashlib import sha256
 from pathlib import Path
 import sys
+import time
 
 import pandas as pd
 import requests
@@ -12,6 +13,9 @@ raw, work = root / "raw", root / "work/fia"
 for path in (raw, work):
     path.mkdir(exist_ok=True, parents=True)
 base = "https://apps.fs.usda.gov/fia/datamart/CSV/"
+southern = {"AL", "AR", "FL", "GA", "KY", "LA", "MS", "NC", "OK", "SC", "TN", "TX", "VA"}
+batch = "south" if "--south" in sys.argv else "north"
+hashes = {}
 with Path(__file__).with_name("fia-sha256.csv").open(encoding="utf-8-sig") as f:
     files = dict(csv.reader(f.read().splitlines()[1:]))
 
@@ -19,18 +23,26 @@ with Path(__file__).with_name("fia-sha256.csv").open(encoding="utf-8-sig") as f:
 def require(filename):
     path = raw / filename
     if not path.exists():
-        with requests.get(base + filename, stream=True, timeout=240) as response:
-            response.raise_for_status()
-            tmp = path.with_suffix(".part")
-            with tmp.open("wb") as dest:
-                for block in response.iter_content(2**20):
-                    dest.write(block)
-            tmp.replace(path)
+        for attempt in range(4):
+            try:
+                with requests.get(base + filename, stream=True, timeout=240) as response:
+                    response.raise_for_status()
+                    tmp = path.with_suffix(".part")
+                    with tmp.open("wb") as dest:
+                        for block in response.iter_content(2**20):
+                            dest.write(block)
+                    tmp.replace(path)
+                break
+            except requests.RequestException:
+                if attempt == 3:
+                    raise
+                time.sleep(2**attempt)
     checksum = sha256()
     with path.open("rb") as data:
         for block in iter(lambda: data.read(2**20), b""):
             checksum.update(block)
-    if checksum.hexdigest() != files[filename]:
+    hashes[filename] = checksum.hexdigest()
+    if hashes[filename] != files[filename] and "--fresh" not in sys.argv:
         raise ValueError(f"Updated FIA archive {filename}. Use the pinned snapshot "
                          "or start a separate, explicitly dated replication.")
     return path
@@ -103,4 +115,10 @@ ref = pd.read_csv(require("REF_SPECIES.csv"), encoding="latin1", usecols=["SPCD"
 ref = ref.rename(columns={"SCIENTIFIC_NAME": "taxon"})
 ref = ref[ref.taxon.str.fullmatch("[A-Z][a-z]+ [a-z]+", na=False)]
 for st in sorted(k[:2] for k in files if k.endswith("_PLOT.zip")):
-    make(st, ref)
+    if (st in southern) == (batch == "south"):
+        make(st, ref)
+with (work / f"{batch}-manifest.csv").open("w", newline="", encoding="utf-8") as f:
+    writer = csv.writer(f)
+    writer.writerow(["file", "sha256", "matches_archive"])
+    for key, value in hashes.items():
+        writer.writerow([key, value, value == files[key]])

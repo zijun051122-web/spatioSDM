@@ -64,6 +64,7 @@ cc_static <- function(z) {
     if (!length(src)) return(ans)
     d <- as.matrix(stats::dist(a$xy))[,src,drop=FALSE]
     best <- src[max.col(-d,ties.method="first")]
+    best[src] <- src # retain the observed plot even if public locations tie
     prev <- a$hits[best,b]
     ans$carry <- cc_bundle(base(prev), if (!is.null(ref))
       base(ifelse(prev>0,a$count[best,b],0)))

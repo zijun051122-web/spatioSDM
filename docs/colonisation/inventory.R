@@ -19,7 +19,9 @@ design <- function(st) {
   h <- which.min(abs(cumsum(counties$n)[-nrow(counties)]/nrow(p)-.25))
   hidden <- p$county %in% counties$county[seq_len(h)]
   xy <- cc_xy(p$lon,p$lat)
-  stopifnot(!anyDuplicated(as.data.frame(xy)))
+  # Distinct plots can share a public (fuzzed) position. They keep their
+  # individual identities, and same-county collocations stay on one side.
+  stopifnot(all(p[,uniqueN(county),by=.(lon,lat)]$V1==1L))
   gap <- as.matrix(p[,.(year2-year1,year3-year2,year4-year3)])
   stopifnot(all(gap>0))
   base <- z[wave==2 & site %in% p$site[!hidden],.(positive=.N),by=taxon]
