@@ -4,10 +4,13 @@ setDTthreads(1L)
 pkgload::load_all(".",quiet=TRUE)
 for (x in c("archive","panels","models"))
   source(file.path("docs/colonisation",paste0(x,".R")),encoding="UTF-8")
-root <- normalizePath(commandArgs(trailingOnly=TRUE)[1],winslash="/",mustWork=TRUE)
+args <- commandArgs(trailingOnly=TRUE)
+run <- if (length(args)>1L) match.arg(args[2],c("fia","south","replay")) else "fia"
+root <- normalizePath(args[1],winslash="/",mustWork=TRUE)
 fd <- file.path(root,"work","fia")
 out <- file.path(root,"results")
 states <- c("CT","DE","MA","MD","ME","NH","NJ","NY","OH","PA","RI","VT","WV")
+if (run=="south") states <- c("AL","AR","FL","GA","KY","LA","MS","NC","OK","SC","TN","TX","VA")
 design <- function(st) {
   p <- fread(file.path(fd,paste0(st,"_sites.csv")))
   z <- fread(file.path(fd,paste0(st,"_counts.csv")))
@@ -31,7 +34,7 @@ design <- function(st) {
     stopifnot(all(links<=pmin(y[,1:3],y[,2:4])))
     pos <- y
     pos[y==0] <- NA_real_
-    u <- cc_split(cc_key(1400+match(st,states),st,"FIA"),sp,1:4,2,3:4,
+    u <- cc_split(cc_key((if(run=="south") 1500 else 1400)+match(st,states),st,"FIA"),sp,1:4,2,3:4,
                   hidden,1*(y>0),matrix(1,nrow(y),4),xy,pos)
     matches <- links[,1,drop=FALSE]
     matches[hidden,] <- NA_real_
@@ -50,7 +53,7 @@ design <- function(st) {
 
 forecast <- function(a,empty_net) {
   z <- cc_prepare(a)
-  p <- cc_models(z,ablate=FALSE)
+  p <- if (run=="replay") list() else cc_models(z,ablate=FALSE)
   y <- ifelse(a$hits==0,0,a$count)
   s <- a$matches
   stopifnot(all(is.na(s[a$hidden,])),all(is.na(y[a$hidden,])))
@@ -62,6 +65,23 @@ forecast <- function(a,empty_net) {
             census_wave=forecast_linked_census(y,s,z$net,intervals=c(1,1)),
             census_background=annual(w=c(1,0,0)),census_no_flow=annual(empty_net),
             census=annual())
+  if (run!="fia") {
+    empirical <- function(net=z$net,proximity=.5)
+      forecast_linked_census(y,s,net,a$elapsed,a$intervals,
+                             initial="empirical",proximity=proximity)
+    q$census_empirical <- empirical()
+    q$census_global <- empirical(proximity=0)
+    q$empirical_no_flow <- empirical(empty_net,0)
+    # Same prior over donor plots as census_empirical, frozen at wave 2.
+    # No thinning, immigration, germination or test feedback.
+    source <- ifelse(a$hidden,0,y[,2])
+    prior <- function(x) {
+      w <- z$net$diagnostics$incoming
+      m <- .5*drop(patch_pressure(z$net,x))+(1-.5*w)*mean(x[!a$hidden])
+      matrix(ifelse(a$hidden,m,x),length(x),2)
+    }
+    p$empirical_static <- cc_bundle(prior(1*(source>0)),prior(source))
+  }
   for (nm in names(q)) {
     if (is.null(q[[nm]]$retained)) {
       q[[nm]]$retained <- q[[nm]]$expected_count-q[[nm]]$recruitment
@@ -96,8 +116,10 @@ evaluate <- function(u,results) {
 
 inventory <- lapply(states,design)
 summary <- rbindlist(lapply(inventory,`[[`,"summary"))
-stopifnot(nrow(summary)==13L,sum(summary$taxa)==77L)
-fwrite(summary,file.path(out,"fia-selection.csv"))
+stopifnot(nrow(summary)==13L,all(summary$taxa>0L))
+if (run!="south") stopifnot(sum(summary$taxa)==77L)
+path <- function(x) file.path(out,paste0(run,"-",x,".csv"))
+fwrite(summary,path("selection"))
 results <- list()
 for (state in inventory) {
   n <- state$summary$sites
@@ -108,5 +130,5 @@ for (state in inventory) {
   }
   gc(FALSE)
 }
-fwrite(rbindlist(lapply(results,`[[`,"scores")),file.path(out,"fia-scores.csv"))
-fwrite(rbindlist(lapply(results,`[[`,"params")),file.path(out,"fia-fits.csv"))
+fwrite(rbindlist(lapply(results,`[[`,"scores")),path("scores"))
+fwrite(rbindlist(lapply(results,`[[`,"params")),path("fits"))

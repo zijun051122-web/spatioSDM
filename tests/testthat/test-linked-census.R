@@ -64,3 +64,32 @@ test_that("duration-aware linked inputs preserve time units and intervention lim
   y[1,2] <- NA_real_
   expect_error(forecast_linked_census(y,s,net),"complete")
 })
+
+test_that("unknown stock mixtures retain empty mass and covariance over time", {
+  y <- rbind(c(2,1),c(0,0),c(5,4),c(NA,NA))
+  s <- matrix(c(1,0,3,NA_real_),4)
+  net <- patch_network(links=matrix(0,4,4))
+  f <- forecast_linked_census(y,s,net,elapsed=4,intervals=c(3,7),
+                              initial="empirical",weights=c(1,0,0))
+  for (item in c("occupancy","expected_count","retained","recruitment","new_since_start"))
+    expect_equal(f[[item]][4,],colMeans(f[[item]][1:3,]))
+  for (t in 1:2) {
+    q <- f$expected_count[1:3,t]
+    expect_equal(unname(f$variance[4,t]),mean(f$variance[1:3,t]+(q-mean(q))^2))
+  }
+  prob <- c(2/3,unname(f$occupancy[4,1]))
+  expect_equal(unname(f$occupancy[4,]),
+    unname(prob*f$persistence[4,]+(1-prob)*f$colonisation[4,]))
+  expect_true(is.na(f$effect$shape[4]))
+  gate <- matrix(0,4,4)
+  gate[4,2] <- 1
+  near <- forecast_linked_census(y,s,patch_network(links=gate),initial="empirical",
+                                 proximity=1,establishment=0)
+  expect_equal(unname(near$expected_count[4,1]),0)
+  freeze <- forecast_linked_census(y,s,net,initial="empirical",mortality=0,
+                                   establishment=0)
+  expect_equal(unname(freeze$occupancy[4,1]),2/3)
+  expect_error(forecast_linked_census(y,s,patch_network(cbind(1:4,0),1),
+               initial="empirical"),"mask")
+  expect_error(forecast_linked_census(y,s,net,proximity=1.5),"proximity")
+})

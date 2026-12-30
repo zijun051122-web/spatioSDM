@@ -8,6 +8,8 @@
   A missed visit, a surveyed zero and an unvisited site have different roles.
 * `forecast_patch_counts()` projects a binomial plus Poisson count law,
   optionally conditioning retention estimates on linked census records.
+  `forecast_linked_census()` estimates a separate continuous-time loss
+  hazard and entry rate from linked surveys with unequal intervals.
   `forecast_patch_panel()` learns separate forecast weights for detection,
   newly detected sites and counts with time and spatial holdouts.
 * `project_patch_community()` simulates a propagule bank, juvenile and

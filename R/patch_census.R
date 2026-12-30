@@ -39,7 +39,12 @@
 #' @export
 forecast_linked_census <- function(counts, survivors, network, elapsed = 1,
                                    intervals = 1, weights = NULL, precision = 3,
-                                   penalty = 2, establishment = 1, mortality = 1) {
+                                   penalty = 2, establishment = 1, mortality = 1,
+                                   initial = c("equilibrium", "empirical"),
+                                   proximity = .5) {
+  initial <- match.arg(initial)
+  .patch_check(proximity,"proximity",1)
+  if (length(proximity)!=1L) stop("Use a single proximity fraction.")
   if (!is.matrix(counts) || !is.numeric(counts) || any(is.nan(counts)) ||
       !nrow(counts) || ncol(counts)<2L || all(is.na(counts)))
     stop("Use a count matrix with at least two censuses.")
@@ -47,6 +52,9 @@ forecast_linked_census <- function(counts, survivors, network, elapsed = 1,
   k <- ncol(counts)-1L
   .patch_net(network,n)
   known <- rowSums(!is.na(counts))>0
+  transfer <- initial=="empirical" && any(!known)
+  if (transfer && any(!known[network$from]))
+    stop("For empirical initial states, mask unsurveyed donors in patch_network().")
   check <- function(x) all(is.finite(x) & x>=0 & x==floor(x))
   if (!check(counts[known,])) stop("Use complete integer censuses or fully masked rows.")
   if (!is.matrix(survivors) || !is.numeric(survivors) || any(is.nan(survivors)) ||
@@ -124,6 +132,8 @@ forecast_linked_census <- function(counts, survivors, network, elapsed = 1,
             "colonisation","persistence","new_since_start")
   result <- setNames(lapply(keys,function(key) matrix(0,n,steps,
         dimnames=list(rownames(counts),paste0("t+",seq_len(steps))))),keys)
+  flow <- matrix(0,n,steps)
+  duration_keep <- matrix(0,n,steps)
   for (j in seq_len(steps)) {
     y0 <- size*prob+pool*mean_effect
     empty <- zero_log()
@@ -132,7 +142,10 @@ forecast_linked_census <- function(counts, survivors, network, elapsed = 1,
     duration <- intervals[,j]
     pos <- h>0
     duration[pos] <- -expm1(-h[pos]*duration[pos])/h[pos]
-    input <- duration*E[,j]*rate(.census_signal(y0,scale,network))
+    signal <- .census_signal(y0,scale,network)
+    flow[,j] <- signal[,2]
+    duration_keep[,j] <- keep
+    input <- duration*E[,j]*rate(signal)
     colonise <- -expm1(-alpha*log1p(input/(beta+pool)))
     prob <- prob*keep
     pool <- pool*keep+input
@@ -151,9 +164,74 @@ forecast_linked_census <- function(counts, survivors, network, elapsed = 1,
     result$new_since_start[,j] <- exp(origin_zero)*(-expm1(-alpha*log1p(
       after/(beta+origin_pool))))
   }
+  if (transfer) {
+    # Preserve the empirical atom at zero, the size of each resident
+    # cohort, and the associated posterior site effect. Each possible
+    # starting state is advanced on the target's calendar. Graph inflow
+    # comes only from surveyed donors, so their paths are unchanged.
+    result <- .census_transfer(result,network,known,size,alpha,beta,
+      intervals,E,M,scale,weights,base,hazard,flow,duration_keep,proximity)
+  }
+  result$initial <- initial
   result$hazard <- hazard
   result$baseline_rate <- base
   result$weights <- weights
+  if (transfer) alpha[!known] <- beta[!known] <- NA_real_
   result$effect <- data.frame(shape=alpha,rate=beta)
+  result
+}
+
+
+.census_transfer <- function(result,network,known,size,alpha,beta,intervals,
+                             E,M,scale,weights,base,hazard,flow,retention,proximity) {
+  values <- size[known]
+  shape <- alpha[known]
+  rate <- beta[known]
+  multiplier <- shape/rate
+  m <- length(values)
+  map <- cumsum(known)
+  edges <- split(seq_along(network$to),network$to)
+  for (i in which(!known)) {
+    edge <- edges[[as.character(i)]]
+    w <- rep((1-proximity*network$diagnostics$incoming[i])/m,m)
+    donor <- map[network$from[edge]]
+    w[donor] <- w[donor]+proximity*network$weight[edge]
+    w <- pmax(0,w)/sum(pmax(0,w))
+    avg <- function(x) sum(w*x)
+    prob <- 1
+    pool <- 0
+    q <- as.numeric(values>0)
+    stock <- values
+    for (t in seq_len(ncol(intervals))) {
+      h <- hazard*M[i,t]
+      keep <- retention[i,t]
+      dt <- intervals[i,t]
+      duration <- if (h>0) -expm1(-h*dt)/h else dt
+      local <- 2*(stock/(stock+scale))
+      input <- base*duration*E[i,t]*(weights[1]+weights[2]*local+
+                                      weights[3]*flow[i,t])
+      result$retained[i,t] <- avg(stock)*keep
+      result$recruitment[i,t] <- avg(input*multiplier)
+      entry <- -expm1(-shape*log1p(input/(rate+pool)))
+      absent <- avg(1-q)
+      old <- avg(q)
+      gain <- avg((1-q)*entry)
+      prob <- prob*keep
+      pool <- pool*keep+input
+      log_empty <- -shape*log1p(pool/rate)
+      present <- values>0
+      log_empty[present] <- log_empty[present]+values[present]*log1p(-prob)
+      q <- -expm1(log_empty)
+      stock <- values*prob+multiplier*pool
+      variance <- values*prob*(1-prob)+multiplier*pool*(1+pool/rate)
+      if (any(!is.finite(variance+stock+q))) stop("Non-finite empirical projection.")
+      result$expected_count[i,t] <- avg(stock)
+      result$variance[i,t] <- avg(variance+(stock-avg(stock))^2)
+      result$occupancy[i,t] <- avg(q)
+      result$colonisation[i,t] <- if (absent>0) gain/absent else avg(entry)
+      result$persistence[i,t] <- if (old>0) min(1,max(0,(avg(q)-gain)/old)) else NA_real_
+      result$new_since_start[i,t] <- avg((values==0)*q)
+    }
+  }
   result
 }

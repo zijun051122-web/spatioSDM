@@ -1,0 +1,107 @@
+---
+title: "扩散以后，物种能留下来吗？从复访记录到种群预测"
+output:
+  rmarkdown::html_vignette:
+    math_method: mathml
+vignette: >
+  %\VignetteIndexEntry{扩散以后，物种能留下来吗？从复访记录到种群预测}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", message = FALSE, digits = 3)
+library(spatioSDM)
+```
+
+从一个有人记录的样地，到另一个尚未调查的样地，至少有三个不同的问题。繁殖体能到达吗？到达后能建立种群吗？如果已占据，下期还能留存并被观察到吗？本例用六个假想样地演示，所有数据都在本地生成。
+
+## 先定义调查单位
+
+矩阵每行一个样地，每列一个等长时间步。访次为正却没有检出记作 0，未调查写作 `NA`。没有调查的年份也要留一列。下面把最后一个样地的所有历史遮蔽，预测时只知道其位置及地形。
+
+```{r data}
+xy <- cbind(x = 1:6, y = c(0, 0, 1, 1, 1, 0))
+hits <- rbind(A = c(2, 2, 1, 2), B = c(1, 1, 0, 1),
+              C = c(0, 0, 1, 0), D = c(0, NA, 0, 0),
+              E = c(1, 0, 2, 1), F = rep(NA_real_, 4))
+visits <- 2 * (!is.na(hits))
+known <- rowSums(visits) > 0
+gate <- matrix(1, 6, 6)
+gate[6, 5] <- .2
+net <- patch_network(xy, scale = 2, permeability = gate, donors = known)
+net$diagnostics
+```
+
+第六行第五列表示从 E 到 F 的通透性。屏蔽来源和屏蔽观测是两件事。当前严格外推方案让 F 只接收输入，全程不向其他站点传播。若做前沿情景，允许后续新种群成为来源，可以把 `donors` 设为全部允许。预测目的决定这项选择。
+
+## 分离定殖、持续和检出
+
+```{r occupancy}
+altitude <- matrix(c(610, 620, 590, 510, 590, 540), ncol = 1)
+env <- patch_habitat(hits, visits, net, altitude)
+fit <- fit_patch_dynamics(hits, net, visits, habitat = env$habitat)
+p <- predict(fit, steps = 3, visits = 2)
+round(cbind(before = fit$occupancy, arrival = p$pressure[, 1],
+            colonisation = p$colonisation[, 1], persistence = p$persistence[, 1],
+            occupancy = p$occupancy[, 1], detected = p$detection[, 1]), 3)
+prev <- cbind(fit$occupancy, p$occupancy[, 1:2])
+stopifnot(max(abs(p$occupancy - prev - p$gain + p$loss)) < 1e-10)
+```
+
+`pressure` 是相对输入强度，可以超过 1。`colonisation` 以此前空缺为条件，`persistence` 以此前已占据为条件，允许消失后在同一步重新定殖。若条件事件概率为零，软件给出该状态下假设干预的平均概率。`detection` 是计划访次内至少一次检出的概率。只有单次访问且没有外部检出率资料时，默认只能研究表观占据。不同网格参数间的离散程度也不能覆盖所有预测误差。
+
+下例只禁止新定殖。即使没有新定殖，也能通过原种群留存而继续占据。
+
+```{r counterfactual}
+closed <- predict(fit, steps = 3, establishment = 0)
+stopifnot(all(closed$gain == 0))
+round(cbind(normal = p$occupancy[, 3], closed = closed$occupancy[, 3]), 3)
+```
+
+若目标是调查预算，在已调查且基年为阴性的区域使用未来检出概率。对基年未知的 F，目标为基年未检出和未来检出的联合事件，可用 `p$new_detection`。它允许基年已经有种群但未被发现。
+
+## 使用历史内部验证校准
+
+```{r panel}
+cal <- forecast_patch_panel(hits, xy, 2, visits, covariates = altitude,
+                            region = c(FALSE, FALSE, FALSE, TRUE, TRUE, FALSE))
+subset(cal$weights, outcome == "detection")
+```
+
+`region` 指定的是训练侧内部留出的 D 和 E。外部测试区 F 已预先全史遮蔽。校准接口按自己的默认图重建所有内层模型，不能继承前面的自定义通透性矩阵。检出目标为下次单访。缺少内部验证对的目标会返回等权重。比较不同方案时也要给对手相同的坐标、历史和未来调查日程。
+
+## 数量普查与个体复测
+
+假设三处研究点的普查相隔 5 年，第四处未调查。前两次普查中有编号的个体可以逐个匹配。印证留存的个体数不能超过前后任何一次普查总数。
+
+```{r census}
+y <- rbind(c(12, 9), c(2, 6), c(0, 1), c(NA, NA))
+s <- matrix(c(8, 2, 0, NA_real_), 4)
+g <- patch_network(xy[1:4, ], 2, donors = c(TRUE, TRUE, TRUE, FALSE))
+equal <- forecast_patch_counts(y, g, steps = 2)
+linked <- forecast_linked_census(y, s, g, elapsed = 5, intervals = c(4, 7))
+round(cbind(retained = linked$retained[, 1], added = linked$recruitment[, 1],
+            total = linked$expected_count[, 1], occupancy = linked$occupancy[, 1]), 3)
+stopifnot(isTRUE(all.equal(linked$expected_count,
+                          linked$retained + linked$recruitment)))
+```
+
+`forecast_patch_counts()` 适用于等间隔总数，也可选填匹配数。这里其两次预测是两个等长间隔。`forecast_linked_census()` 用实测间隔和匹配数，预测未来第 4 年和第 11 年。其时间参数是相邻间隔。若记录的是超过某个胸径的树，新增记录可以来自长过门槛的幼树。没有个体匹配时不应根据总数变化直接认定死亡率。
+
+## 多物种和阶段情景
+
+```{r community}
+adults <- cbind(a = c(10, 3, 0, 0), b = c(1, 2, 8, 0))
+community <- project_patch_community(g, adults, 4,
+  competition = matrix(c(1, .3, .1, 1), 2), dormancy = c(.8, .2))
+stopifnot(sum(community$arrival) <= sum(community$emigrants) + 1e-9)
+round(community$juveniles[, , 4], 2)
+set.seed(21)
+obs <- sample_patch_surveys(community$adults[, 1, ], visits = 3, detection = .6)
+obs$hits
+```
+
+默认按来源分配有限繁殖体，通透性降低会损失一部分。例中没有区外输入，因此总到达量不超过总迁出量。竞争矩阵的行是受影响物种，列是影响来源。不同阶段的存活率、休眠率和竞争强度都由研究者提供。用生成的观测可以测试代码，但不能替代真实独立调查。
+
+真实多项目试验、四个软件包的适配方式和统计边界见[公开研究目录](https://github.com/zijun051122-web/spatioSDM/tree/main/docs/colonisation)。
