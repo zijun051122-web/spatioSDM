@@ -1,6 +1,6 @@
 Package: spatioSDM
 Title: Dispersal-Constrained, Multi-Time-Step Species Distribution Modelling
-Version: 0.1.0
+Version: 0.2.0
 Authors@R:
     person(given = "zijun051122-web",
            role = c("aut", "cre"),
@@ -11,9 +11,12 @@ Description: An R package for building species distribution models that integrat
     (Shipley et al. 2022, Ecography 2022: e05450) by replacing its single exponential
     dispersal model with a family of user-selectable kernels, adding spatial block
     cross-validation and uncertainty-friendly environmental subsampling, and providing
-    continuous 'invadable suitability' and species-richness stacking tools. Core
-    functionality is built on the 'terra' package and has no hard dependency on the
-    MaxEnt Java program.
+    continuous 'invadable suitability' and species-richness stacking tools.
+    Patch networks connect dispersal with establishment, persistence, repeat-survey
+    detection, count recruitment, dormancy and stage-structured competition.
+    Calibration by forward validation separates surveyed sites from previously
+    unobserved regions. Core functionality is built on the 'terra' package and
+    has no hard dependency on the MaxEnt Java program.
 License: MIT + file LICENSE
 URL: https://github.com/zijun051122-web/spatioSDM
 BugReports: https://github.com/zijun051122-web/spatioSDM/issues

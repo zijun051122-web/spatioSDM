@@ -175,7 +175,7 @@ cc_mrangr <- function(zs, seed, reps=128, interaction=0) {
 }
 # An explicitly parameterised mechanistic scenario, separate from the
 # observation filter. Initialise unsurveyed plots with their training prior.
-cc_community <- function(zs, interaction=.1) {
+cc_community <- function(zs, interaction=.1, mode="pressure", dormancy=.5) {
   z <- zs[[1]]
   capacity <- do.call(cbind,lapply(zs,function(q) pmax(1,q$history$m[,1])))
   adults <- do.call(cbind,lapply(zs,function(q) {
@@ -187,7 +187,7 @@ cc_community <- function(zs, interaction=.1) {
   # The same 2x2 interaction coefficients across all stations.
   a <- matrix(c(1,interaction,interaction,1),2)
   sim <- project_patch_community(z$net,adults,2,habitat=H,competition=a,
-    capacity=capacity,external=capacity,juveniles=.5*capacity*H)
+    capacity=capacity,external=capacity,juveniles=.5*capacity*H,mode=mode,dormancy=dormancy)
   lapply(1:2,function(j) {
     m <- sim$adults[,j,]+sim$juveniles[,j,]
     cc_bundle(-expm1(-m),m)

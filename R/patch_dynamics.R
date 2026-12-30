@@ -48,8 +48,9 @@
     patch_pressure(state$network, state$q * (state$m/state$reference_count))
   } else 0
   pressure <- (1 - state$d) * external + state$d * flux/state$reference_occupancy
-  # L(pi,s) is the intensity giving equilibrium pi at unit pressure.
-  rate <- log1p((1 - s) * pi/(1 - pi)) * establishment
+  # Equilibrium at the fitted survival. A mortality intervention must
+  # not change the same-step probability of establishment on an empty site.
+  rate <- log1p((1 - state$s) * pi/(1 - pi)) * establishment
   colonise <- -expm1(-pressure * rate)
   q <- old + (1 - old) * colonise
   out <- list(pressure = pressure, colonisation = colonise,

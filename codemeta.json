@@ -2,12 +2,12 @@
   "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
   "@type": "SoftwareSourceCode",
   "identifier": "spatioSDM",
-  "description": "An R package for building species distribution models that integrate pluggable dispersal kernels, landscape resistance, time-step range dynamics and spatial block cross-validation. It extends the ideas in the 'megaSDM' package (Shipley et al. 2022, Ecography 2022: e05450) by replacing its single exponential dispersal model with a family of user-selectable kernels, adding spatial block cross-validation and uncertainty-friendly environmental subsampling, and providing continuous 'invadable suitability' and species-richness stacking tools. Core functionality is built on the 'terra' package and has no hard dependency on the MaxEnt Java program.",
+  "description": "An R package for building species distribution models that integrate pluggable dispersal kernels, landscape resistance, time-step range dynamics and spatial block cross-validation. It extends the ideas in the 'megaSDM' package (Shipley et al. 2022, Ecography 2022: e05450) by replacing its single exponential dispersal model with a family of user-selectable kernels, adding spatial block cross-validation and uncertainty-friendly environmental subsampling, and providing continuous 'invadable suitability' and species-richness stacking tools. Patch networks connect dispersal with establishment, persistence, repeat-survey detection, count recruitment, dormancy and stage-structured competition. Calibration by forward validation separates surveyed sites from previously unobserved regions. Core functionality is built on the 'terra' package and has no hard dependency on the MaxEnt Java program.",
   "name": "spatioSDM: Dispersal-Constrained, Multi-Time-Step Species Distribution Modelling",
   "codeRepository": "https://github.com/zijun051122-web/spatioSDM",
   "issueTracker": "https://github.com/zijun051122-web/spatioSDM/issues",
   "license": "https://spdx.org/licenses/MIT",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "programmingLanguage": {
     "@type": "ComputerLanguage",
     "name": "R",
@@ -29,6 +29,18 @@
     }
   ],
   "softwareSuggestions": [
+    {
+      "@type": "SoftwareApplication",
+      "identifier": "Matrix",
+      "name": "Matrix",
+      "provider": {
+        "@id": "https://cran.r-project.org",
+        "@type": "Organization",
+        "name": "Comprehensive R Archive Network (CRAN)",
+        "url": "https://cran.r-project.org"
+      },
+      "sameAs": "https://CRAN.R-project.org/package=Matrix"
+    },
     {
       "@type": "SoftwareApplication",
       "identifier": "testthat",
@@ -221,7 +233,7 @@
       ],
       "name": "spatioSDM: Dispersal-Constrained, Multi-Time-Step Species Distribution Modelling",
       "url": "https://github.com/zijun051122-web/spatioSDM",
-      "description": "R package version 0.1.0"
+      "description": "R package version 0.2.0"
     }
   ],
   "releaseNotes": "https://github.com/zijun051122-web/spatioSDM/blob/main/NEWS.md",

@@ -18,7 +18,9 @@ project_patch_community <- function(network, adults, steps, juveniles = 0, bank 
                                     fecundity = 1, dispersal = .3, germination = .5,
                                     dormancy = .5, establishment = .5,
                                     maturation = .5, juvenile_survival = .7,
-                                    adult_survival = .8, external = 0) {
+                                    adult_survival = .8, external = 0,
+                                    mode = c("transport", "pressure")) {
+  mode <- match.arg(mode)
   if (!is.matrix(adults)) stop("adults must be a site-by-species matrix.")
   .patch_check(adults, "adults")
   steps <- .range_count(steps, "steps")
@@ -46,7 +48,8 @@ project_patch_community <- function(network, adults, steps, juveniles = 0, bank 
   A <- adults
   J <- matrix(.patch_cube(juveniles, n, k, 1, "juveniles", Inf), n, k)
   L <- matrix(.patch_cube(bank, n, k, 1, "bank", Inf), n, k)
-  fields <- c("arrival", "bank", "recruits", "establishment", "juveniles", "adults")
+  fields <- c("arrival", "bank", "recruits", "establishment", "juveniles", "adults",
+              "emigrants")
   out <- setNames(lapply(fields, function(z)
     array(0, c(n, k, steps), dimnames = list(rownames(A), colnames(A),
                                               paste0("t+", seq_len(steps))))), fields)
@@ -56,7 +59,7 @@ project_patch_community <- function(network, adults, steps, juveniles = 0, bank 
     emigrants <- at(D) * seed
     arrival <- at(X)
     for (s in seq_len(k)) {
-      arrival[, s] <- arrival[, s] + patch_pressure(network[[s]], emigrants[, s])[, 1]
+      arrival[, s] <- arrival[, s] + patch_pressure(network[[s]], emigrants[, s], mode)[, 1]
     }
     pool <- L + (seed - emigrants) + arrival
     # Competition[i,j] is the effect of species j on recruitment of i.
@@ -70,6 +73,7 @@ project_patch_community <- function(network, adults, steps, juveniles = 0, bank 
     J <- survivors * (1 - at(M)) + recruits
     if (any(!is.finite(A + J + L))) stop("Population overflow at step ", t, ".")
     out$arrival[, , t] <- arrival
+    out$emigrants[, , t] <- emigrants
     out$bank[, , t] <- L
     out$recruits[, , t] <- recruits
     out$establishment[, , t] <- -expm1(-recruits)

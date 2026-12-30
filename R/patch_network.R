@@ -51,6 +51,7 @@ patch_network <- function(xy = NULL, scale = NULL, kernel = "dual",
       stop("permeability must be a square site-by-site matrix.")
   }
   step <- min(.range_count(block_size, "block_size"), max(1L, floor(1e6/n)))
+  outgoing <- numeric(n)
   parts <- lapply(seq.int(1L, n, by = step), function(a) {
     i <- a:min(n, a + step - 1L)
     if (is.null(links)) {
@@ -67,6 +68,7 @@ patch_network <- function(xy = NULL, scale = NULL, kernel = "dual",
       w[cbind(seq_along(i), i)] <- 0
     } else w <- links[i, , drop = FALSE]
     w[, !donors] <- 0
+    outgoing <<- outgoing + colSums(w)
     denom <- rowSums(w)
     if (any(!is.finite(denom))) stop("Non-finite total link weights.")
     # Normalize before applying barriers. A severed route is a real loss.
@@ -77,7 +79,10 @@ patch_network <- function(xy = NULL, scale = NULL, kernel = "dual",
   combine <- function(key) unlist(lapply(parts, `[[`, key), use.names = FALSE)
   to <- as.integer(combine("to"))
   from <- as.integer(combine("from"))
-  w <- as.numeric(combine("value"))/pmax(1, combine("denom")[to])
+  if (any(!is.finite(outgoing))) stop("Non-finite total source weights.")
+  receiver_scale <- pmax(1, combine("denom"))
+  source_scale <- pmax(1, outgoing)
+  w <- as.numeric(combine("value"))/receiver_scale[to]
   # Use BLAS for small matrices, grouped edge sums for large sparse networks.
   dense <- sparse <- NULL
   if (n <= 512L) {
@@ -86,16 +91,20 @@ patch_network <- function(xy = NULL, scale = NULL, kernel = "dual",
   } else if (length(w) && requireNamespace("Matrix", quietly = TRUE)) {
     sparse <- Matrix::sparseMatrix(i = to, j = from, x = w, dims = c(n, n))
   }
-  total <- sq <- numeric(n)
+  total <- sq <- released <- numeric(n)
   if (length(w)) {
     totals <- rowsum(cbind(w, w^2), to)
     total[as.integer(rownames(totals))] <- totals[, 1]
     sq[as.integer(rownames(totals))] <- totals[, 2]
+    rest <- rowsum(as.numeric(combine("value"))/source_scale[from], from)
+    released[as.integer(rownames(rest))] <- rest[, 1]
   }
   effective <- ifelse(sq > 0, total^2/sq, 0)
   structure(list(n = n, to = to, from = from, weight = w, dense = dense, sparse = sparse,
+                 source_scale = source_scale, receiver_scale = receiver_scale,
                  diagnostics = data.frame(incoming = total,
-                    effective_donors = effective, isolated = total == 0)),
+                    effective_donors = effective, isolated = total == 0,
+                    transferred_fraction = pmin(1, released))),
             class = "spatioSDM_network")
 }
 
@@ -106,11 +115,18 @@ patch_network <- function(xy = NULL, scale = NULL, kernel = "dual",
 
 #' Apply a patch network to one or several non-negative source fields
 #' @export
-patch_pressure <- function(network, source) {
+patch_pressure <- function(network, source, mode = c("pressure", "transport")) {
   if (is.null(dim(source))) source <- as.matrix(source)
   if (!is.matrix(source)) stop("Use a vector or a site-by-field matrix.")
   .patch_check(source, "source")
   .patch_net(network, nrow(source))
+  mode <- match.arg(mode)
+  if (mode == "transport") {
+    # Undo receiver normalisation and normalise by each donor's outbound
+    # links before barriers. Reuse the same sparse matrix for both maps.
+    if (is.null(network$source_scale)) stop("Rebuild the network for transport.")
+    return(network$receiver_scale * patch_pressure(network, source / network$source_scale))
+  }
   if (!is.null(network$dense)) return(network$dense %*% source)
   if (!is.null(network$sparse) && requireNamespace("Matrix", quietly = TRUE))
     return(as.matrix(network$sparse %*% source))

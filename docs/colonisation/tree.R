@@ -17,7 +17,7 @@ cc_tree <- function(raw,work,out) {
   if (platform=="windows")
     stopifnot(unname(tools::md5sum(binary))=="b8a28598f3dbde6e84cff910eae49677")
   stopifnot(file.copy(binary,file.path(wd,exe),overwrite=TRUE))
-  run <- function(sim,active) {
+  run <- function(sim,active,bank=TRUE) {
     ctr <- TreeMig::newConfig(wd)
     ctr$loadConfig("C/ZH_LU.txt")
     set <- function(k,x) ctr$setOption(k,x)
@@ -31,6 +31,7 @@ cc_tree <- function(raw,work,out) {
     set("disturbances",FALSE)
     set("mastSeeding",FALSE)
     set("activeSeedDisp",active)
+    set("seedBank",bank)
     set("writeNumbers",TRUE)
     set("writeSeeds",TRUE)
     set("writeSpecIngrowth",TRUE)
@@ -62,7 +63,10 @@ cc_tree <- function(raw,work,out) {
     rbindlist(summary)
   }
   a <- run("ZHFlow",TRUE)
-  b <- run("ZHLocal",FALSE)
-  fwrite(rbind(a,b),file.path(out,"treemig-process.csv"))
+  # The second setting is passive dispersal, not absence of dispersal.
+  b <- run("ZHPassive",FALSE)
+  # Post hoc mechanism diagnostic. Keep both original settings above.
+  c <- run("ZHNoBank",TRUE,bank=FALSE)
+  fwrite(rbind(a,b,c),file.path(out,"treemig-process.csv"))
 }
 cc_tree(raw,work,out)

@@ -1,3 +1,22 @@
+# spatioSDM 0.2.0
+
+* `patch_network()` and `patch_pressure()` support directed barriers,
+  donor masks, relative pressure and conservative transport. Optional
+  Matrix acceleration is available for large sparse graphs.
+* `patch_habitat()`, `fit_patch_dynamics()` and `predict()` separate arrival,
+  establishment, persistence, detection and a conditional abundance index.
+  A missed visit, a surveyed zero and an unvisited site have different roles.
+* `forecast_patch_counts()` projects a binomial plus Poisson count law,
+  optionally conditioning retention estimates on linked census records.
+  `forecast_patch_panel()` learns separate forecast weights for detection,
+  newly detected sites and counts with time and spatial holdouts.
+* `project_patch_community()` simulates a propagule bank, juvenile and
+  adult cohorts, density limitation and competition. `sample_patch_surveys()`
+  creates repeat surveys with known latent occupancy for validation.
+* See `docs/colonisation/` for the test protocols, cross-year and geographic
+  comparisons, finite-sample bounds, data sources and scripts. The new
+  interfaces are opt-in. Existing range and batch defaults are unchanged.
+
 # spatioSDM 0.1.0
 
 * Initial development release.
