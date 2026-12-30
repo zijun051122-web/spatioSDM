@@ -60,6 +60,7 @@ r("report", "run", "report")
 r("audit", "run", "audit")
 py("credit", "credit", root, archive)
 py("check", "check_tables", tables)
+py("limits", "joint_limits", tables)
 py("explore", "explore", tables, root / "report.html")
 
 names = list(jobs)

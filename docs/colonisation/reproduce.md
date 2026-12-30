@@ -4,10 +4,11 @@
 
 ## 不下载原始记录，先核对数字
 
-从仓库根目录运行。以下操作只需要 Python 3.10 以上的标准库。第一条命令独立重算表中全部方法对的误差、相对变化、任务数和去掉最大贡献项目后的平均增益。第二条重建可离线浏览的报告。审计从研究、物种、折、时间和区域的汇总层开始。原始样地是否真的被屏蔽，只能通过完整复算确认。
+从仓库根目录运行。以下操作只需要 Python 3.10 以上的标准库。第一条命令独立重算表中全部方法对的误差、相对变化、任务数和去掉最大贡献项目后的平均增益。第二条复算命题 7 的联合约束和逐簇概率。第三条重建可离线浏览的报告。审计从研究、物种、折、时间和区域的汇总层开始。原始样地是否真的被屏蔽，只能通过完整复算确认。
 
 ```sh
 python docs/colonisation/check_tables.py
+python docs/colonisation/joint_limits.py
 python docs/colonisation/explore.py
 ```
 
@@ -52,7 +53,7 @@ drmr 的 [v1.1.3 安装说明](https://github.com/pinskylab/drmr/blob/v1.1.3/REA
 | `rep-prepare rep-geo rep-mrangr rep-drmr rep-score` | 第二批动物计数按[复核设计](replication.md)拟合。7 项研究，14 个任务 |
 | `points-prepare points-drmr points-score` | 对前一步因栅格冲突的项目保留原坐标，9 项研究，18 个任务。只在双方都能接受相同点坐标时比较 |
 | `open overlap turnover` | [调查覆盖](open.md)的额外选项和事后回放。用归档正记录的地点交集检查 77 个已评分研究编号（此前 23 项与本次 38、7、9 项），不导出位置。按基年与未来检出拆分误差 |
-| `report audit credit check explore` | 重新汇总并检查计分范围和概率守恒，导出引用，独立核对配对结果，在工作目录生成报告和 tables |
+| `report audit credit check limits explore` | 重新汇总并检查计分范围和概率守恒，导出引用，独立核对配对结果，复算官方对照的证据边界，在工作目录生成报告和 tables |
 
 若分批，`run.R ROOT drmr 1 2` 仅算 NEON 第 1、2 个任务，`replicate.R ROOT drmr 1 2` 仅算第二批相应任务。geohabnet 同样按单任务编号。mrangr 两个物种成对运行，任务编号只传入每对中的奇数。原坐标调查用 `replicate.R ROOT drmr --points 1 2`。NEON 有 64 个任务，栅格复核有 14 个，原坐标复核有 18 个。三批缓存分别放在 `predictions`、`replication` 与 `points`。已有拟合自动跳过，读入评分时核对任务标识。改变软件版本、输入、分支或种子后应使用新目录，不能依靠标识核对发现所有配置变化。每组随机种子从 $410000+100i$ 开始，$i$ 为批次中的任务序号，mrangr 同种子比较有无竞争。预测用样地自身历史或训练区先验，未调查区不回填标签。
 
@@ -78,6 +79,7 @@ drmr 的 [v1.1.3 安装说明](https://github.com/pinskylab/drmr/blob/v1.1.3/REA
 | [treemig-process](tables/treemig-process.csv) · [zurich-effort](tables/zurich-effort.csv) · [zurich-prevalence](tables/zurich-prevalence.csv) | 苏黎世模拟指标与档案记录分别统计。模拟没有充当调查真值 |
 | [stem-components](tables/stem-components.csv) · [stem-sensitivity](tables/stem-sensitivity.csv) | SCBI 个体链接和补充分解，及最高丰度树种影响 |
 | [北部](tables/fia-selection.csv) · [南部](tables/south-selection.csv) · [中西部](tables/midwest-selection.csv) | 各州样地数、遮蔽县数和调查时间间隔。对应的 fits 表为估计参数。[中西部分解](tables/midwest-attribution.csv)保留有记录与无记录地块的带符号贡献 |
+| [joint-limits](tables/joint-limits.csv) · [joint-witnesses](tables/joint-witnesses.csv) | 追加分析。对每个方法对同时使用两区分差，计算在两区均不优时产生同一分差表的最大概率。见[命题 7](proof.md)。分组为 source 时保留来源簇，individual 时分开所有项目或野外站。该值不可当作实际检验 p 值 |
 | [audit.csv](tables/audit.csv) | R 端独立计算、屏蔽、样本、权重、情景和公式核查。脚本不使用任何原始文件之外的外部服务来计算误差 |
 
 `brier` 是预测单次检出或一次普查有记录的概率平方误差。`count_mse` 比较期望计数，`log_count_mse` 比较 log(1+计数) 与 log(1+期望计数)。`retained_mse` 和 `recruit_mse` 分别对相邻轮次的匹配与新增记录计分。`absent_start` 和 `present_start` 只按基年实测状态分层，在未知区只作事后评分。某层没有记录时保留缺失。`mean_p` 与 `prevalence` 分别为平均概率和检出比例。
