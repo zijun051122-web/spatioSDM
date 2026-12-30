@@ -39,7 +39,7 @@
   unname(candidates[which.min(objective),])
 }
 
-.patch_train_counts <- function(y, e, network, penalty) {
+.patch_train_counts <- function(y, e, network, penalty, survivors) {
   # Historical one-step forecasts. All scale, stock and abundance inputs
   # for a pair end at the earlier survey, including the regional scale.
   A <- diag(penalty, 2)
@@ -58,7 +58,16 @@
     b <- b + drop(crossprod(X,target))
     pairs <- pairs + length(use)
   }
-  list(coef=.patch_triangle(A,b), pairs=pairs)
+  if (is.null(survivors)) return(list(coef=.patch_triangle(A,b),pairs=pairs))
+  # With individually linked histories, estimate retention from matches
+  # rather than inferring it from lagged counts. Half a success and a failure
+  # are the two shape parameters of a Jeffreys beta prior.
+  use <- is.finite(survivors)
+  at_risk <- sum(y[,-ncol(y),drop=FALSE][use])
+  if (at_risk<=0) stop("No individuals at risk in the linked censuses.")
+  s <- (sum(survivors[use])+.5)/(at_risk+1)
+  inflow <- min(1-s, max(0, (b[2]-A[2,1]*s)/A[2,2]))
+  list(coef=c(s,inflow),pairs=pairs,at_risk=at_risk)
 }
 
 #' Predict counts with thinning, recruitment and density-dependent dispersal
@@ -66,7 +75,7 @@
 forecast_patch_counts <- function(counts, network, steps = 1L, effort = NULL,
                                   coefficients = NULL, penalty = 2,
                                   establishment = 1, external = 1,
-                                  survival_factor = 1) {
+                                  survival_factor = 1, survivors = NULL) {
   if (!is.numeric(counts) || !is.matrix(counts) || !length(counts) ||
       all(is.na(counts)) || any(is.nan(counts)) ||
       any(!is.na(counts) & (!is.finite(counts) | counts < 0)))
@@ -85,9 +94,23 @@ forecast_patch_counts <- function(counts, network, steps = 1L, effort = NULL,
   E <- .patch_field(establishment,n,steps,"establishment")
   S <- .patch_field(survival_factor,n,steps,"survival_factor")
   X <- .patch_field(external,n,steps,"external",Inf)
+  if (!is.null(survivors)) {
+    if (!is.null(coefficients)) stop("Use either survivors or coefficients.")
+    if (!is.numeric(survivors) || !is.matrix(survivors) || any(is.nan(survivors)) ||
+        nrow(survivors)!=n || ncol(survivors)!=ncol(counts)-1L)
+      stop("survivors needs one column per consecutive pair of censuses.")
+    j <- seq_len(ncol(survivors))
+    limit <- pmin(counts[,j,drop=FALSE],counts[,j+1L,drop=FALSE])
+    eligible <- effort[,j,drop=FALSE]==1 & effort[,j+1L,drop=FALSE]==1
+    if (any(!is.na(survivors) & (!is.finite(survivors) | survivors<0 |
+          survivors!=floor(survivors) | !eligible | survivors>limit)))
+      stop("survivors must be valid matches between two single censuses.")
+  }
   pairs <- NA_integer_
+  at_risk <- NULL
   if (is.null(coefficients)) {
-    fit <- .patch_train_counts(counts,effort,network,penalty)
+    fit <- .patch_train_counts(counts,effort,network,penalty,survivors)
+    at_risk <- fit$at_risk
     coefficients <- fit$coef
     pairs <- fit$pairs
   }
@@ -146,6 +169,7 @@ forecast_patch_counts <- function(counts, network, steps = 1L, effort = NULL,
   }
   out$coefficients <- setNames(c(a,b,local),c("retention","inflow","local"))
   out$training_pairs <- pairs
+  out$matched_at_risk <- at_risk
   out$reference <- k
   out
 }
