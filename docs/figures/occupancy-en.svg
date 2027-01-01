@@ -1,0 +1,375 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="648" viewBox="0 0 1080 648" xml:lang="en" role="img" aria-labelledby="title desc">
+<title id="title">How did the occupancy model change detection error?</title>
+<desc id="desc">Brier scores fell in 19 of 38 projects at monitored sites and 25 of 38 in held-out regions.</desc>
+<rect x="0" y="0" width="1080" height="648" rx="14" fill="#F3F7F6" stroke="none" stroke-width="1"/>
+<g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="23" y="42" text-anchor="start" font-size="27" fill="#102E39" font-weight="700">How did the occupancy model change detection error?</text>
+<text x="1055" y="40" text-anchor="end" font-size="19" fill="#405967" font-weight="400">38 projects · one dot each</text>
+<text x="284.8" y="86" text-anchor="middle" font-size="24" fill="#102E39" font-weight="700">Monitored sites</text>
+<text x="284.8" y="116" text-anchor="middle" font-size="19" fill="#00675F" font-weight="600">19 / 38 improved   ·   0.80% lower mean error</text>
+<rect x="99" y="142.4" width="371.6" height="371.6" rx="0" fill="white" stroke="none" stroke-width="1"/>
+<line x1="99" y1="514" x2="99" y2="142.4" stroke="#CAD8D9" stroke-width="1" stroke-dasharray="none"/>
+<line x1="191.9" y1="514" x2="191.9" y2="142.4" stroke="#CAD8D9" stroke-width="1" stroke-dasharray="none"/>
+<line x1="284.8" y1="514" x2="284.8" y2="142.4" stroke="#CAD8D9" stroke-width="1" stroke-dasharray="none"/>
+<line x1="377.7" y1="514" x2="377.7" y2="142.4" stroke="#CAD8D9" stroke-width="1" stroke-dasharray="none"/>
+<line x1="470.6" y1="514" x2="470.6" y2="142.4" stroke="#CAD8D9" stroke-width="1" stroke-dasharray="none"/>
+<line x1="99" y1="514" x2="470.6" y2="514" stroke="#CAD8D9" stroke-width="1" stroke-dasharray="none"/>
+<line x1="99" y1="421.1" x2="470.6" y2="421.1" stroke="#CAD8D9" stroke-width="1" stroke-dasharray="none"/>
+<line x1="99" y1="328.2" x2="470.6" y2="328.2" stroke="#CAD8D9" stroke-width="1" stroke-dasharray="none"/>
+<line x1="99" y1="235.3" x2="470.6" y2="235.3" stroke="#CAD8D9" stroke-width="1" stroke-dasharray="none"/>
+<line x1="99" y1="142.4" x2="470.6" y2="142.4" stroke="#CAD8D9" stroke-width="1" stroke-dasharray="none"/>
+<text x="99" y="540" text-anchor="middle" font-size="17" fill="#405967" font-weight="400">0.0</text>
+<text x="191.9" y="540" text-anchor="middle" font-size="17" fill="#405967" font-weight="400">0.1</text>
+<text x="284.8" y="540" text-anchor="middle" font-size="17" fill="#405967" font-weight="400">0.2</text>
+<text x="377.7" y="540" text-anchor="middle" font-size="17" fill="#405967" font-weight="400">0.3</text>
+<text x="470.6" y="540" text-anchor="middle" font-size="17" fill="#405967" font-weight="400">0.4</text>
+<text x="88" y="520" text-anchor="end" font-size="17" fill="#405967" font-weight="400">0.0</text>
+<text x="88" y="427.1" text-anchor="end" font-size="17" fill="#405967" font-weight="400">0.1</text>
+<text x="88" y="334.2" text-anchor="end" font-size="17" fill="#405967" font-weight="400">0.2</text>
+<text x="88" y="241.3" text-anchor="end" font-size="17" fill="#405967" font-weight="400">0.3</text>
+<text x="88" y="148.4" text-anchor="end" font-size="17" fill="#405967" font-weight="400">0.4</text>
+<line x1="99" y1="514" x2="470.6" y2="142.4" stroke="#57696D" stroke-width="2" stroke-dasharray="6 5"/>
+<g transform="translate(39 328) rotate(-90)">
+<text x="0" y="0" text-anchor="middle" font-size="19" fill="#102E39" font-weight="500">Occupancy model · Brier</text>
+</g>
+<text x="284.8" y="573" text-anchor="middle" font-size="19" fill="#102E39" font-weight="500">Earlier dual model · Brier</text>
+<g>
+<title>AZMP</title>
+<rect x="322.372" y="280.803" width="9.4" height="9.4" rx="0" fill="white" stroke="#A3421C" stroke-width="2.3"/>
+</g>
+<g>
+<title>Aceh</title>
+<circle cx="337.378" cy="280.718" r="5.4" fill="#00675F" stroke="white" stroke-width="1"/>
+</g>
+<g>
+<title>Aqaba</title>
+<circle cx="281.165" cy="333.915" r="5.4" fill="#00675F" stroke="white" stroke-width="1"/>
+</g>
+<g>
+<title>BalticIOW</title>
+<rect x="251.382" y="347.601" width="9.4" height="9.4" rx="0" fill="white" stroke="#A3421C" stroke-width="2.3"/>
+</g>
+<g>
+<title>BavariaMoss</title>
+<circle cx="266.17" cy="350.531" r="5.4" fill="#00675F" stroke="white" stroke-width="1"/>
+</g>
+<g>
+<title>BelgianBenthos</title>
+<rect x="283.239" y="314.222" width="9.4" height="9.4" rx="0" fill="white" stroke="#A3421C" stroke-width="2.3"/>
+</g>
+<g>
+<title>Bogota</title>
+<circle cx="216.614" cy="406.229" r="5.4" fill="#00675F" stroke="white" stroke-width="1"/>
+</g>
+<g>
+<title>BonanzaTrees</title>
+<circle cx="131.547" cy="498.373" r="5.4" fill="#00675F" stroke="white" stroke-width="1"/>
+</g>
+<g>
+<title>Cottonwood</title>
+<rect x="175.124" y="416.886" width="9.4" height="9.4" rx="0" fill="white" stroke="#A3421C" stroke-width="2.3"/>
+</g>
+<g>
+<title>FarmGermany</title>
+<circle cx="306.627" cy="309.141" r="5.4" fill="#00675F" stroke="white" stroke-width="1"/>
+</g>
+<g>
+<title>FinMoth</title>
+<circle cx="256.566" cy="358.835" r="5.4" fill="#00675F" stroke="white" stroke-width="1"/>
+</g>
+<g>
+<title>GeorgesMOC</title>
+<rect x="250.05" y="344.796" width="9.4" height="9.4" rx="0" fill="white" stroke="#A3421C" stroke-width="2.3"/>
+</g>
+<g>
+<title>Jari</title>
+<rect x="261.602" y="340.042" width="9.4" height="9.4" rx="0" fill="white" stroke="#A3421C" stroke-width="2.3"/>
+</g>
+<g>
+<title>Konza</title>
+<circle cx="293.014" cy="320.667" r="5.4" fill="#00675F" stroke="white" stroke-width="1"/>
+</g>
+<g>
+<title>LightShade</title>
+<rect x="358.894" y="216.126" width="9.4" height="9.4" rx="0" fill="white" stroke="#A3421C" stroke-width="2.3"/>
+</g>
+<g>
+<title>MARMAP</title>
+<circle cx="236.085" cy="384.56" r="5.4" fill="#00675F" stroke="white" stroke-width="1"/>
+</g>
+<g>
+<title>Madagascar</title>
+<circle cx="329.107" cy="291.025" r="5.4" fill="#00675F" stroke="white" stroke-width="1"/>
+</g>
+<g>
+<title>MedIsrael</title>
+<rect x="300.411" y="301.726" width="9.4" height="9.4" rx="0" fill="white" stroke="#A3421C" stroke-width="2.3"/>
+</g>
+<g>
+<title>NEFSCbenthos</title>
+<rect x="266.576" y="335.669" width="9.4" height="9.4" rx="0" fill="white" stroke="#A3421C" stroke-width="2.3"/>
+</g>
+<g>
+<title>NLGround</title>
+<circle cx="263.747" cy="361.032" r="5.4" fill="#00675F" stroke="white" stroke-width="1"/>
+</g>
+<g>
+<title>NZRiver</title>
+<circle cx="130.511" cy="493.459" r="5.4" fill="#00675F" stroke="white" stroke-width="1"/>
+</g>
+<g>
+<title>NorthSea</title>
+<circle cx="345.746" cy="276.766" r="5.4" fill="#00675F" stroke="white" stroke-width="1"/>
+</g>
+<g>
+<title>PacificCRED</title>
+<rect x="220.282" y="380.805" width="9.4" height="9.4" rx="0" fill="white" stroke="#A3421C" stroke-width="2.3"/>
+</g>
+<g>
+<title>PerthFire</title>
+<circle cx="271.37" cy="351.727" r="5.4" fill="#00675F" stroke="white" stroke-width="1"/>
+</g>
+<g>
+<title>PhytoAU</title>
+<rect x="297.444" y="305.098" width="9.4" height="9.4" rx="0" fill="white" stroke="#A3421C" stroke-width="2.3"/>
+</g>
+<g>
+<title>PortugalBird</title>
+<rect x="272.097" y="330.741" width="9.4" height="9.4" rx="0" fill="white" stroke="#A3421C" stroke-width="2.3"/>
+</g>
+<g>
+<title>PrawnAU</title>
+<rect x="215.604" y="378.795" width="9.4" height="9.4" rx="0" fill="white" stroke="#A3421C" stroke-width="2.3"/>
+</g>
+<g>
+<title>QueenslandTrees</title>
+<circle cx="116.699" cy="497.406" r="5.4" fill="#00675F" stroke="white" stroke-width="1"/>
+</g>
+<g>
+<title>ReefLife</title>
+<rect x="262.13" y="339.786" width="9.4" height="9.4" rx="0" fill="white" stroke="#A3421C" stroke-width="2.3"/>
+</g>
+<g>
+<title>SEMICE</title>
+<rect x="405.499" y="191.026" width="9.4" height="9.4" rx="0" fill="white" stroke="#A3421C" stroke-width="2.3"/>
+</g>
+<g>
+<title>SantaBarbara</title>
+<rect x="251.264" y="351.483" width="9.4" height="9.4" rx="0" fill="white" stroke="#A3421C" stroke-width="2.3"/>
+</g>
+<g>
+<title>Savanna</title>
+<circle cx="192.943" cy="430.45" r="5.4" fill="#00675F" stroke="white" stroke-width="1"/>
+</g>
+<g>
+<title>Seychelles</title>
+<circle cx="281.356" cy="342.348" r="5.4" fill="#00675F" stroke="white" stroke-width="1"/>
+</g>
+<g>
+<title>SullomVoe</title>
+<circle cx="195.643" cy="439.402" r="5.4" fill="#00675F" stroke="white" stroke-width="1"/>
+</g>
+<g>
+<title>Toolik</title>
+<rect x="248.289" y="353.528" width="9.4" height="9.4" rx="0" fill="white" stroke="#A3421C" stroke-width="2.3"/>
+</g>
+<g>
+<title>Tordera</title>
+<circle cx="240.964" cy="387.469" r="5.4" fill="#00675F" stroke="white" stroke-width="1"/>
+</g>
+<g>
+<title>UKGround</title>
+<rect x="182.891" y="399.07" width="9.4" height="9.4" rx="0" fill="white" stroke="#A3421C" stroke-width="2.3"/>
+</g>
+<g>
+<title>Wisconsin</title>
+<rect x="266.411" y="336.972" width="9.4" height="9.4" rx="0" fill="white" stroke="#A3421C" stroke-width="2.3"/>
+</g>
+<text x="811.8" y="86" text-anchor="middle" font-size="24" fill="#102E39" font-weight="700">Withheld region</text>
+<text x="811.8" y="116" text-anchor="middle" font-size="19" fill="#00675F" font-weight="600">25 / 38 improved   ·   8.37% lower mean error</text>
+<rect x="626" y="142.4" width="371.6" height="371.6" rx="0" fill="white" stroke="none" stroke-width="1"/>
+<line x1="626" y1="514" x2="626" y2="142.4" stroke="#CAD8D9" stroke-width="1" stroke-dasharray="none"/>
+<line x1="718.9" y1="514" x2="718.9" y2="142.4" stroke="#CAD8D9" stroke-width="1" stroke-dasharray="none"/>
+<line x1="811.8" y1="514" x2="811.8" y2="142.4" stroke="#CAD8D9" stroke-width="1" stroke-dasharray="none"/>
+<line x1="904.7" y1="514" x2="904.7" y2="142.4" stroke="#CAD8D9" stroke-width="1" stroke-dasharray="none"/>
+<line x1="997.6" y1="514" x2="997.6" y2="142.4" stroke="#CAD8D9" stroke-width="1" stroke-dasharray="none"/>
+<line x1="626" y1="514" x2="997.6" y2="514" stroke="#CAD8D9" stroke-width="1" stroke-dasharray="none"/>
+<line x1="626" y1="421.1" x2="997.6" y2="421.1" stroke="#CAD8D9" stroke-width="1" stroke-dasharray="none"/>
+<line x1="626" y1="328.2" x2="997.6" y2="328.2" stroke="#CAD8D9" stroke-width="1" stroke-dasharray="none"/>
+<line x1="626" y1="235.3" x2="997.6" y2="235.3" stroke="#CAD8D9" stroke-width="1" stroke-dasharray="none"/>
+<line x1="626" y1="142.4" x2="997.6" y2="142.4" stroke="#CAD8D9" stroke-width="1" stroke-dasharray="none"/>
+<text x="626" y="540" text-anchor="middle" font-size="17" fill="#405967" font-weight="400">0.0</text>
+<text x="718.9" y="540" text-anchor="middle" font-size="17" fill="#405967" font-weight="400">0.1</text>
+<text x="811.8" y="540" text-anchor="middle" font-size="17" fill="#405967" font-weight="400">0.2</text>
+<text x="904.7" y="540" text-anchor="middle" font-size="17" fill="#405967" font-weight="400">0.3</text>
+<text x="997.6" y="540" text-anchor="middle" font-size="17" fill="#405967" font-weight="400">0.4</text>
+<text x="615" y="520" text-anchor="end" font-size="17" fill="#405967" font-weight="400">0.0</text>
+<text x="615" y="427.1" text-anchor="end" font-size="17" fill="#405967" font-weight="400">0.1</text>
+<text x="615" y="334.2" text-anchor="end" font-size="17" fill="#405967" font-weight="400">0.2</text>
+<text x="615" y="241.3" text-anchor="end" font-size="17" fill="#405967" font-weight="400">0.3</text>
+<text x="615" y="148.4" text-anchor="end" font-size="17" fill="#405967" font-weight="400">0.4</text>
+<line x1="626" y1="514" x2="997.6" y2="142.4" stroke="#57696D" stroke-width="2" stroke-dasharray="6 5"/>
+<g transform="translate(566 328) rotate(-90)">
+<text x="0" y="0" text-anchor="middle" font-size="19" fill="#102E39" font-weight="500">Occupancy model · Brier</text>
+</g>
+<text x="811.8" y="573" text-anchor="middle" font-size="19" fill="#102E39" font-weight="500">Earlier dual model · Brier</text>
+<g>
+<title>AZMP</title>
+<rect x="872.243" y="255.008" width="9.4" height="9.4" rx="0" fill="white" stroke="#A3421C" stroke-width="2.3"/>
+</g>
+<g>
+<title>Aceh</title>
+<circle cx="968.767" cy="248.636" r="5.4" fill="#00675F" stroke="white" stroke-width="1"/>
+</g>
+<g>
+<title>Aqaba</title>
+<rect x="797.142" y="296.772" width="9.4" height="9.4" rx="0" fill="white" stroke="#A3421C" stroke-width="2.3"/>
+</g>
+<g>
+<title>BalticIOW</title>
+<circle cx="862.81" cy="295.245" r="5.4" fill="#00675F" stroke="white" stroke-width="1"/>
+</g>
+<g>
+<title>BavariaMoss</title>
+<circle cx="815.081" cy="355.597" r="5.4" fill="#00675F" stroke="white" stroke-width="1"/>
+</g>
+<g>
+<title>BelgianBenthos</title>
+<circle cx="837.434" cy="317.321" r="5.4" fill="#00675F" stroke="white" stroke-width="1"/>
+</g>
+<g>
+<title>Bogota</title>
+<circle cx="887.155" cy="262.675" r="5.4" fill="#00675F" stroke="white" stroke-width="1"/>
+</g>
+<g>
+<title>BonanzaTrees</title>
+<circle cx="835.98" cy="331.981" r="5.4" fill="#00675F" stroke="white" stroke-width="1"/>
+</g>
+<g>
+<title>Cottonwood</title>
+<circle cx="706.246" cy="461.504" r="5.4" fill="#00675F" stroke="white" stroke-width="1"/>
+</g>
+<g>
+<title>FarmGermany</title>
+<rect x="827.25" y="288.592" width="9.4" height="9.4" rx="0" fill="white" stroke="#A3421C" stroke-width="2.3"/>
+</g>
+<g>
+<title>FinMoth</title>
+<circle cx="977.611" cy="421.344" r="5.4" fill="#00675F" stroke="white" stroke-width="1"/>
+</g>
+<g>
+<title>GeorgesMOC</title>
+<circle cx="864.195" cy="279.601" r="5.4" fill="#00675F" stroke="white" stroke-width="1"/>
+</g>
+<g>
+<title>Jari</title>
+<rect x="831.24" y="271.681" width="9.4" height="9.4" rx="0" fill="white" stroke="#A3421C" stroke-width="2.3"/>
+</g>
+<g>
+<title>Konza</title>
+<circle cx="849.758" cy="301.73" r="5.4" fill="#00675F" stroke="white" stroke-width="1"/>
+</g>
+<g>
+<title>LightShade</title>
+<circle cx="864.157" cy="305.866" r="5.4" fill="#00675F" stroke="white" stroke-width="1"/>
+</g>
+<g>
+<title>MARMAP</title>
+<rect x="885.235" y="191.017" width="9.4" height="9.4" rx="0" fill="white" stroke="#A3421C" stroke-width="2.3"/>
+</g>
+<g>
+<title>Madagascar</title>
+<circle cx="855.921" cy="321.832" r="5.4" fill="#00675F" stroke="white" stroke-width="1"/>
+</g>
+<g>
+<title>MedIsrael</title>
+<rect x="830.634" y="261.308" width="9.4" height="9.4" rx="0" fill="white" stroke="#A3421C" stroke-width="2.3"/>
+</g>
+<g>
+<title>NEFSCbenthos</title>
+<circle cx="844.615" cy="295.786" r="5.4" fill="#00675F" stroke="white" stroke-width="1"/>
+</g>
+<g>
+<title>NLGround</title>
+<circle cx="944.385" cy="344.044" r="5.4" fill="#00675F" stroke="white" stroke-width="1"/>
+</g>
+<g>
+<title>NZRiver</title>
+<circle cx="720.949" cy="451.459" r="5.4" fill="#00675F" stroke="white" stroke-width="1"/>
+</g>
+<g>
+<title>NorthSea</title>
+<circle cx="861.742" cy="299.87" r="5.4" fill="#00675F" stroke="white" stroke-width="1"/>
+</g>
+<g>
+<title>PacificCRED</title>
+<rect x="846.601" y="270.994" width="9.4" height="9.4" rx="0" fill="white" stroke="#A3421C" stroke-width="2.3"/>
+</g>
+<g>
+<title>PerthFire</title>
+<circle cx="842.914" cy="344.935" r="5.4" fill="#00675F" stroke="white" stroke-width="1"/>
+</g>
+<g>
+<title>PhytoAU</title>
+<rect x="788.239" y="292.9" width="9.4" height="9.4" rx="0" fill="white" stroke="#A3421C" stroke-width="2.3"/>
+</g>
+<g>
+<title>PortugalBird</title>
+<circle cx="810.428" cy="352.474" r="5.4" fill="#00675F" stroke="white" stroke-width="1"/>
+</g>
+<g>
+<title>PrawnAU</title>
+<circle cx="740.669" cy="411.438" r="5.4" fill="#00675F" stroke="white" stroke-width="1"/>
+</g>
+<g>
+<title>QueenslandTrees</title>
+<circle cx="864.362" cy="291.016" r="5.4" fill="#00675F" stroke="white" stroke-width="1"/>
+</g>
+<g>
+<title>ReefLife</title>
+<rect x="843.145" y="280.212" width="9.4" height="9.4" rx="0" fill="white" stroke="#A3421C" stroke-width="2.3"/>
+</g>
+<g>
+<title>SEMICE</title>
+<circle cx="796.195" cy="354.935" r="5.4" fill="#00675F" stroke="white" stroke-width="1"/>
+</g>
+<g>
+<title>SantaBarbara</title>
+<circle cx="872.75" cy="299.025" r="5.4" fill="#00675F" stroke="white" stroke-width="1"/>
+</g>
+<g>
+<title>Savanna</title>
+<rect x="842.465" y="281.97" width="9.4" height="9.4" rx="0" fill="white" stroke="#A3421C" stroke-width="2.3"/>
+</g>
+<g>
+<title>Seychelles</title>
+<rect x="839.316" y="284.643" width="9.4" height="9.4" rx="0" fill="white" stroke="#A3421C" stroke-width="2.3"/>
+</g>
+<g>
+<title>SullomVoe</title>
+<rect x="810.333" y="312.644" width="9.4" height="9.4" rx="0" fill="white" stroke="#A3421C" stroke-width="2.3"/>
+</g>
+<g>
+<title>Toolik</title>
+<rect x="883.047" y="234.896" width="9.4" height="9.4" rx="0" fill="white" stroke="#A3421C" stroke-width="2.3"/>
+</g>
+<g>
+<title>Tordera</title>
+<circle cx="910.772" cy="240.771" r="5.4" fill="#00675F" stroke="white" stroke-width="1"/>
+</g>
+<g>
+<title>UKGround</title>
+<circle cx="907.125" cy="303.229" r="5.4" fill="#00675F" stroke="white" stroke-width="1"/>
+</g>
+<g>
+<title>Wisconsin</title>
+<circle cx="875.726" cy="278.971" r="5.4" fill="#00675F" stroke="white" stroke-width="1"/>
+</g>
+<circle cx="79" cy="618" r="6.5" fill="#00675F" stroke="none" stroke-width="1"/>
+<text x="95" y="625" text-anchor="start" font-size="19" fill="#102E39" font-weight="400">Lower error</text>
+<rect x="359" y="612" width="11" height="11" rx="0" fill="white" stroke="#A3421C" stroke-width="2.5"/>
+<text x="382" y="625" text-anchor="start" font-size="19" fill="#102E39" font-weight="400">Higher error</text>
+<line x1="709" y1="618" x2="754" y2="618" stroke="#405967" stroke-width="2.4" stroke-dasharray="6 5"/>
+<text x="766" y="625" text-anchor="start" font-size="19" fill="#102E39" font-weight="400">Equal error</text>
+</g>
+</svg>

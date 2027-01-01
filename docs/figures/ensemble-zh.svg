@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="467" viewBox="0 0 1080 467" xml:lang="zh" role="img" aria-labelledby="title desc">
+<title id="title">同一张 biomod2 集成图，加入调查信息后</title>
+<desc id="desc">两种鸟各两期，三组双尺度预测比集成图误差低。四组等权时无邻站预测误差最低。</desc>
+<rect x="0" y="0" width="1080" height="467" rx="14" fill="#F3F7F6" stroke="none" stroke-width="1"/>
+<g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="24" y="40" text-anchor="start" font-size="27" fill="#102E39" font-weight="700">同一张 biomod2 集成图，加入调查信息后</text>
+<text x="1053" y="39" text-anchor="end" font-size="20" fill="#405967" font-weight="400">落基山 · 东部留出区</text>
+<rect x="14" y="362" width="1052" height="46" rx="5" fill="#DEEEEA" stroke="none" stroke-width="1"/>
+<line x1="272" y1="141" x2="272" y2="410" stroke="#CAD8D9" stroke-width="1" stroke-dasharray="none"/>
+<line x1="363.8" y1="141" x2="363.8" y2="410" stroke="#CAD8D9" stroke-width="1" stroke-dasharray="none"/>
+<line x1="455.6" y1="141" x2="455.6" y2="410" stroke="#CAD8D9" stroke-width="1" stroke-dasharray="none"/>
+<line x1="547.4" y1="141" x2="547.4" y2="410" stroke="#CAD8D9" stroke-width="1" stroke-dasharray="none"/>
+<line x1="639.2" y1="141" x2="639.2" y2="410" stroke="#CAD8D9" stroke-width="1" stroke-dasharray="none"/>
+<line x1="731" y1="141" x2="731" y2="410" stroke="#CAD8D9" stroke-width="1" stroke-dasharray="none"/>
+<line x1="822.8" y1="141" x2="822.8" y2="410" stroke="#CAD8D9" stroke-width="1" stroke-dasharray="none"/>
+<line x1="914.6" y1="141" x2="914.6" y2="410" stroke="#CAD8D9" stroke-width="1" stroke-dasharray="none"/>
+<line x1="1006.4" y1="141" x2="1006.4" y2="410" stroke="#CAD8D9" stroke-width="1" stroke-dasharray="none"/>
+<line x1="20" y1="194" x2="1055" y2="194" stroke="#D7E2E3" stroke-width="1" stroke-dasharray="none"/>
+<line x1="20" y1="246" x2="1055" y2="246" stroke="#D7E2E3" stroke-width="1" stroke-dasharray="none"/>
+<line x1="20" y1="299" x2="1055" y2="299" stroke="#D7E2E3" stroke-width="1" stroke-dasharray="none"/>
+<line x1="20" y1="351" x2="1055" y2="351" stroke="#D7E2E3" stroke-width="1" stroke-dasharray="none"/>
+<text x="272" y="130" text-anchor="middle" font-size="18" fill="#405967" font-weight="400">0.20</text>
+<text x="363.8" y="130" text-anchor="middle" font-size="18" fill="#405967" font-weight="400">0.22</text>
+<text x="455.6" y="130" text-anchor="middle" font-size="18" fill="#405967" font-weight="400">0.24</text>
+<text x="547.4" y="130" text-anchor="middle" font-size="18" fill="#405967" font-weight="400">0.26</text>
+<text x="639.2" y="130" text-anchor="middle" font-size="18" fill="#405967" font-weight="400">0.28</text>
+<text x="731" y="130" text-anchor="middle" font-size="18" fill="#405967" font-weight="400">0.30</text>
+<text x="822.8" y="130" text-anchor="middle" font-size="18" fill="#405967" font-weight="400">0.32</text>
+<text x="914.6" y="130" text-anchor="middle" font-size="18" fill="#405967" font-weight="400">0.34</text>
+<text x="1006.4" y="130" text-anchor="middle" font-size="18" fill="#405967" font-weight="400">0.36</text>
+<text x="25" y="175" text-anchor="start" font-size="20" fill="#102E39" font-weight="400">暗眼灯草鹀   1998</text>
+<text x="25" y="225" text-anchor="start" font-size="20" fill="#102E39" font-weight="400">暗眼灯草鹀   2000</text>
+<text x="25" y="280" text-anchor="start" font-size="20" fill="#102E39" font-weight="400">松金翅雀   1998</text>
+<text x="25" y="330" text-anchor="start" font-size="20" fill="#102E39" font-weight="400">松金翅雀   2000</text>
+<text x="25" y="391" text-anchor="start" font-size="20" fill="#102E39" font-weight="700">四组等权</text>
+<text x="25" y="130" text-anchor="start" font-size="18" fill="#405967" font-weight="400">物种与年份</text>
+<line x1="427.598" y1="169" x2="455.223" y2="169" stroke="#A1B1B5" stroke-width="2.5" stroke-dasharray="none"/>
+<line x1="517.757" y1="219" x2="555.133" y2="219" stroke="#A1B1B5" stroke-width="2.5" stroke-dasharray="none"/>
+<line x1="601.955" y1="274" x2="927.38" y2="274" stroke="#A1B1B5" stroke-width="2.5" stroke-dasharray="none"/>
+<line x1="418.761" y1="324" x2="498.805" y2="324" stroke="#A1B1B5" stroke-width="2.5" stroke-dasharray="none"/>
+<line x1="498.424" y1="385" x2="602.229" y2="385" stroke="#A1B1B5" stroke-width="2.5" stroke-dasharray="none"/>
+<circle cx="39" cy="83" r="6" fill="white" stroke="#A3421C" stroke-width="3"/>
+<text x="57" y="90" text-anchor="start" font-size="20" fill="#102E39" font-weight="400">原集成图</text>
+<circle cx="427.598" cy="159" r="6" fill="white" stroke="#A3421C" stroke-width="3"/>
+<circle cx="555.133" cy="209" r="6" fill="white" stroke="#A3421C" stroke-width="3"/>
+<circle cx="927.38" cy="264" r="6" fill="white" stroke="#A3421C" stroke-width="3"/>
+<circle cx="498.805" cy="314" r="6" fill="white" stroke="#A3421C" stroke-width="3"/>
+<circle cx="602.229" cy="375" r="6" fill="white" stroke="#A3421C" stroke-width="3"/>
+<rect x="346.7" y="77.7" width="10.6" height="10.6" rx="0" fill="white" stroke="#365790" stroke-width="2.5"/>
+<text x="370" y="90" text-anchor="start" font-size="20" fill="#102E39" font-weight="400">加检出基准 · 无邻站</text>
+<rect x="449.923" y="163.7" width="10.6" height="10.6" rx="0" fill="white" stroke="#365790" stroke-width="2.5"/>
+<rect x="512.457" y="213.7" width="10.6" height="10.6" rx="0" fill="white" stroke="#365790" stroke-width="2.5"/>
+<rect x="596.655" y="268.7" width="10.6" height="10.6" rx="0" fill="white" stroke="#365790" stroke-width="2.5"/>
+<rect x="413.461" y="318.7" width="10.6" height="10.6" rx="0" fill="white" stroke="#365790" stroke-width="2.5"/>
+<rect x="493.124" y="379.7" width="10.6" height="10.6" rx="0" fill="white" stroke="#365790" stroke-width="2.5"/>
+<circle cx="698" cy="83" r="6.6" fill="#00675F" stroke="white" stroke-width="1"/>
+<text x="716" y="90" text-anchor="start" font-size="20" fill="#102E39" font-weight="400">加检出基准与双尺度传播</text>
+<circle cx="452.089" cy="179" r="6.6" fill="#00675F" stroke="white" stroke-width="1"/>
+<circle cx="517.854" cy="229" r="6.6" fill="#00675F" stroke="white" stroke-width="1"/>
+<circle cx="658.595" cy="284" r="6.6" fill="#00675F" stroke="white" stroke-width="1"/>
+<circle cx="425.257" cy="334" r="6.6" fill="#00675F" stroke="white" stroke-width="1"/>
+<circle cx="513.449" cy="395" r="6.6" fill="#00675F" stroke="white" stroke-width="1"/>
+<text x="24" y="444" text-anchor="start" font-size="19" fill="#102E39" font-weight="600">← 均方误差（MSE）越低越好</text>
+<text x="1053" y="444" text-anchor="end" font-size="19" fill="#405967" font-weight="400">同一批 360 条复访记录</text>
+</g>
+</svg>
