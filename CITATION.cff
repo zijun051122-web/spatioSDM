@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite this software and the datasets and methods used in your analysis."
+type: software
+title: "spatioSDM: Dispersal-Constrained, Multi-Time-Step Species Distribution Modelling"
+authors:
+  - name: "spatioSDM authors"
+version: "0.2.0"
+repository-code: "https://github.com/zijun051122-web/spatioSDM"
+license: MIT
+keywords:
+  - species distribution modelling
+  - dispersal
+  - dynamic occupancy
+  - population dynamics
+  - spatial ecology
+  - R

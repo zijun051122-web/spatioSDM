@@ -13,36 +13,37 @@ vignette: >
 knitr::opts_chunk$set(collapse = TRUE, comment = "#>", eval = TRUE,
                       message = FALSE, warning = TRUE)
 options(warn = 2)  # The offline tutorial must build without warnings.
+```
+
+## 从出现点到分布图
+
+哪些地方适合一个物种生存？从已知种群出发，它在给定时间内又能到达哪里？
+本教程用同一套模拟数据，先拟合环境适宜度，再加入扩散限制，最后演示怎样比较各期分布和同一期的物种丰富度。
+
+spatioSDM 是独立开发的 R 包，沿用 [Shipley 等（2022）](https://doi.org/10.1111/ecog.05450)
+将扩散限制纳入多时间步物种分布预测的思路。若有逐年复访或普查记录，可继续阅读
+`vignette("patch-dynamics", package = "spatioSDM")`，了解怎样估计定殖、持续占据和检出概率。
+
+安装 `terra`、`gbm` 和 `maxnet` 后，第 1 至 7 节可以离线运行。请按顺序执行。
+
+```{r libraries}
 library(spatioSDM)
 library(terra)
 ```
 
-## 简介
+## 1. 生成环境栅格和出现点
 
-`spatioSDM` 是对 *megaSDM*（Shipley et al. 2022, Ecography 2022: e05450）的
-升级与重构：保留其"时间步 + 扩散 + 模块化"的思想，同时补齐三个关键短板——
-
-1. **可插拔扩散核**：不再只有单一指数分布，支持对数正态、Weibull、复合（厚尾）等；
-2. **空间分块交叉验证**：调优/评估在空间自相关下更诚实；
-3. **多算法集成 + 逐像元不确定性**：从单一 MaxEnt 到 5 种原生算法。
-
-本教程走一遍完整流程。为避免联网依赖，正文用**合成数据**（可离线复现）；
-文末附"真实数据"章节说明如何接入 WorldClim 生物气候数据。
-
----
-
-## 1. 合成环境与物种分布
-
-用两个带梯度的环境变量，和一个由其驱动的虚拟物种：
+两个环境变量分别沿东西和南北方向变化。我们根据它们生成出现点，并从整个研究区抽取背景点，描述可用的环境条件。背景点允许与出现点重合。
 
 ```{r data}
 set.seed(42)
-# 显式 CRS：无 CRS 的栅格会被 terra::is.lonlat() 判为经纬度，像元 1 单位即
-# 被当作 1 度（约 111 km），使后面 rate = 5 的扩散核连一格都到不了。
+# 此处使用一个边长 30 米的模拟区域，每格边长 1 米。
 env <- rast(nrows = 30, ncols = 30, xmin = 0, xmax = 30, ymin = 0, ymax = 30,
             crs = "EPSG:3857")
-x <- init(env, "col") / 30; names(x) <- "x1"   # 西→东 0..1
-y <- init(env, "row") / 30; names(y) <- "x2"   # 北→南 0..1
+x <- init(env, "col") / 30
+names(x) <- "x1"   # 西→东
+y <- init(env, "row") / 30
+names(y) <- "x2"   # 北→南
 env <- c(x, y)
 
 v <- values(env, mat = TRUE)
@@ -58,14 +59,18 @@ bg  <- vect(xyFromCell(env, bg_cells))
 cat("occurrences:", nrow(occ), " background:", nrow(bg), "\n")
 ```
 
-## 2. 环境子采样（去除空间/环境偏差）
+## 2. 减少相似环境中的重复记录
+
+`env_subsample()` 将环境相近的出现点分组，每组保留一个点。这能降低密集记录的影响，仍需检查未覆盖地区和调查努力的差异。
 
 ```{r subsample}
 occ_sub <- env_subsample(occ, env, nbins = 20)
 cat("subsampled occurrences:", nrow(occ_sub), "of", nrow(occ), "\n")
 ```
 
-## 3. 建模：5 种算法统一接口
+## 3. 用三种算法拟合适宜度
+
+`fit_sdm()` 支持五种算法。这里用同一批点分别拟合广义线性模型、梯度提升树和最大熵模型，先查看广义线性模型的预测图。
 
 ```{r fit}
 m_glm  <- fit_sdm(occ_sub, env, bg = bg, method = "glm")
@@ -76,7 +81,9 @@ suit_glm <- predict(m_glm, env)
 plot(suit_glm, main = "glm suitability")
 ```
 
-## 4. 评估与调优
+## 4. 查看训练集表现并调优
+
+下面的 `evaluate_sdm()` 复用了训练点，所得 AUC 和 TSS 只能描述样本内拟合。随后用 `tune_sdm()` 在训练区内划分空间折，为提升树选择参数。若要估计对新地区的预测能力，请在子采样和调参前就划出独立测试区，见[区域留出示例](https://github.com/zijun051122-web/spatioSDM/blob/main/docs/workflows.md)。
 
 ```{r evaluate-tune}
 ev <- evaluate_sdm(m_glm, occ_sub, bg = bg)
@@ -92,7 +99,9 @@ tuned <- tune_sdm(occ_sub, env, bg = bg, method = "gbm",
 print(tuned$best_params)
 ```
 
-## 5. 多算法集成 + 逐像元不确定性
+## 5. 汇总模型预测和模型间差异
+
+每种方法重复拟合两次。逐格查看中位数、均值、标准差和变异系数。后两项反映集成成员之间的分歧，无法覆盖所有预测误差。
 
 ```{r ensemble}
 ens <- fit_ensemble(occ_sub, env, bg = bg,
@@ -102,11 +111,11 @@ proj <- ensemble_project(ens, env,
 plot(proj, main = c("median", "mean", "sd", "cv"))
 ```
 
-## 6. 扩散约束投影（可侵入适宜度）
+## 6. 限制一步内可达的范围
 
-megaSDM 用单一指数分布；`spatioSDM` 支持任意核 + 景观阻力。假设该物种**每个
-时间步**扩散约 5 个地图单位（注意是每个时间步，不是每年；若手头是 km/年 的
-扩散率，先乘时间步的间隔年数）：
+为了演示计算，我们暂用超过训练阈值的网格作为扩散源。真实研究中优先使用基年已知种群。
+`rate = 5` 表示这个时间步内平均扩散 5 个地图单位，在本例中是 5 米。若使用年均千米数，可将
+`dispersal_kernel_spec()` 生成的年度核传给 `dispersal_series()`，由年份确定间隔。
 
 ```{r dispersal}
 src <- suit_glm >= ev$threshold
@@ -114,7 +123,7 @@ inv <- constrain_dispersal(suit_glm, src, rate = 5, kernel = "exponential")
 plot(inv, main = "invadable suitability (exponential, rate = 5)")
 ```
 
-用厚尾核（对数正态，shape=1）对比——允许更远的长距离扩散：
+保持均值不变，将指数核换成对数正态核，观察两种距离分布如何影响地图。
 
 ```{r dispersal-heavy}
 inv_ln <- constrain_dispersal(suit_glm, src, rate = 5,
@@ -122,7 +131,9 @@ inv_ln <- constrain_dispersal(suit_glm, src, rate = 5,
 plot(c(inv, inv_ln), main = c("exponential", "log-normal (heavy tail)"))
 ```
 
-## 7. 时间步分布图与丰富度
+## 7. 区分时间变化和物种丰富度
+
+先改变阈值，模拟同一物种在三期中的分布变化。`create_time_maps()` 用每格的出现序列编码变化。再取同一时期的三个模拟物种，每种一张二值图，用 `stack_richness()` 计算各格物种数。
 
 ```{r timemaps-richness}
 t1 <- suit_glm >= ev$threshold
@@ -131,11 +142,15 @@ t3 <- suit_glm >= (ev$threshold * 1.1)      # 更严格 → 收缩
 tm <- create_time_maps(c(t1, t2, t3), codes = "factor")
 plot(tm, main = "time map (101 = wane-wax)")
 
-rich <- stack_richness(list(t1, t2, t3))
+sp_b <- env[["x1"]] < 0.4
+sp_c <- env[["x2"]] > 0.65
+rich <- stack_richness(list(t1, sp_b, sp_c))
 plot(rich, main = "stacked richness")
 ```
 
-## 8. 并行加速（可选）
+## 8. 可选的并行计算
+
+先安装 `future` 和 `future.apply`，并按可用内存调整进程数。
 
 ```{r parallel, eval=FALSE}
 # 调优的 CV 循环与集成建模可并行（future 多进程，Windows 友好）
@@ -148,25 +163,6 @@ tuned_p <- tune_sdm(occ_sub, env, bg = bg, method = "gbm",
 future::plan(future::sequential)
 ```
 
-## 附录：接入真实 WorldClim 数据
+## 换成自己的数据
 
-下面的代码说明如何用真实生物气候数据替换上面的合成环境（需联网下载，故
-`eval=FALSE`）。首次运行会把数据缓存到本地：
-
-```{r worldclim, eval=FALSE}
-library(geodata)
-bioclim <- worldclim_global(var = "bio", res = 10, path = "path/to/cache")
-e <- ext(-95, -75, 25, 40)               # 美国东南部
-env <- crop(bioclim, e)
-env <- env[[c("wc2.1_10m_bio_1", "wc2.1_10m_bio_5",
-              "wc2.1_10m_bio_12", "wc2.1_10m_bio_15")]]
-names(env) <- c("bio1", "bio5", "bio12", "bio15")
-
-# 之后即可把 env / occ / bg 替换为真实数据，重复第 2–7 节
-```
-
-## 小结
-
-`spatioSDM` 提供了一条可离线、可并行、可复现的 SDM 流水线，覆盖从环境数据到
-扩散约束投影的全过程。各函数的完整文档见 `?fit_sdm`、`?tune_sdm`、
-`?ensemble_project` 等。
+将 `env` 换成有坐标系和变量名的环境栅格，将 `occ` 和 `bg` 换成同一坐标系的点。跨期投影时，先核对各期图层名称、单位和网格。若需要从公开数据库起步，请参阅 `vignette("real-data", package = "spatioSDM")`。实际可运行的逐年推进示例见[项目首页](https://github.com/zijun051122-web/spatioSDM)。

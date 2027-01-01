@@ -9,211 +9,139 @@ vignette: >
   %\VignetteEncoding{UTF-8}
 ---
 
-```{r setup, include=FALSE}
-knitr::opts_chunk$set(collapse = TRUE, comment = "#>",
-                      eval = FALSE,          # needs network + raster cache
-                      message = FALSE, warning = FALSE)
-library(spatioSDM)
-library(terra)
+## Can a habitat model transfer to another region?
+
+We will fit a habitat model for the eastern grey squirrel (*Sciurus carolinensis*)
+west of 82°W and evaluate it to the east. Then we will explore how far the
+observed western population might spread under a fixed climate. The first
+analysis tests spatial transfer. The second illustrates a dispersal scenario.
+
+Run the chunks in order. The package build skips them so it can run offline.
+In addition to spatioSDM and terra, install the optional packages once.
+
+```{r packages, eval=FALSE}
+install.packages(c("rgbif", "geodata", "gbm"))
 ```
 
-## Overview
+## 1. Retrieve occurrences from GBIF
 
-The main vignette runs on synthetic data so it builds offline. This one shows
-the same pipeline driven by **real occurrence records and real climate layers**.
+This query requests up to 1,500 US presence records from 2022 in a single
+bounding box. `get_occurrences()` removes duplicate coordinates, applies a
+rounding filter and drops records with reported uncertainty above 10 km.
+The number retained can change as GBIF updates its records.
 
-Every chunk is `eval = FALSE`: it downloads data over the network and needs a
-local raster cache, so it is not executed at build time. Copy the chunks into a
-script and run them yourself.
+```{r occurrences, eval=FALSE}
+library(spatioSDM)
+library(terra)
 
-## 1. Occurrence records
-
-`get_occurrences()` queries GBIF and applies basic cleaning (drops records
-without coordinates, outside the given extent, or exceeding an uncertainty
-threshold). Occurrence records come with a large number of biases; see
-[Zizka et al. (2019)](https://doi.org/10.1111/ecog.04680) for a review.
-
-```{r occurrences}
-study_extent <- ext(-95, -75, 25, 36)
-
+study_area <- ext(-95, -75, 25, 36)
 occ <- get_occurrences(
-  scientific_name = "Genus species",     # replace with your taxon
-  limit           = 3000,
-  max_uncertainty = 50000,               # metres
-  extent          = study_extent
+  scientific_name = "Sciurus carolinensis", limit = 1500,
+  country = "US", year = 2022, occurrenceStatus = "PRESENT",
+  decimalLongitude = "-95,-75", decimalLatitude = "25,36",
+  extent = study_area, max_uncertainty = 10000
 )
 nrow(occ)
 ```
 
-> **A note on large downloads.** GBIF returns records grouped by country, so a
-> single `limit = N` request can be filled entirely by one well-sampled region.
-> When you need a genuinely global set, either raise `limit` above the largest
-> country's record count or request regions separately and combine them. Check
-> the regional composition of whatever you download before modelling — see
-> `?get_occurrences` for the arguments available.
+A capped search is a convenience sample. Check the map, taxonomic matches,
+coordinate quality and sampling effort before drawing ecological conclusions.
+For a publication, archive the query, use a citable [GBIF download](https://www.gbif.org/occurrence/download)
+and retain the download DOI and dataset licences.
 
-## 2. Climate layers
+## 2. Match records to climate
 
-Any `SpatRaster` with matching names works. WorldClim via `geodata` is one
-option; crop to the study extent **before** selecting variables so the
-stack stays small in memory.
+The first call downloads global [WorldClim](https://www.worldclim.org/data/worldclim21.html)
+bioclimatic layers at 10 arc-minute resolution. Use a persistent directory in
+place of `tempdir()` to keep the cache between sessions. We select five climate
+predictors and remove records with incomplete environmental data.
+These layers represent long-term climate averages.
 
-```{r climate}
-library(geodata)
-bioclim <- worldclim_global(var = "bio", res = 10, path = "path/to/cache")
-
-env <- crop(bioclim, study_extent)
-env <- env[[c("wc2.1_10m_bio_1", "wc2.1_10m_bio_5", "wc2.1_10m_bio_6",
-              "wc2.1_10m_bio_12", "wc2.1_10m_bio_15")]]
+```{r climate, eval=FALSE}
+cache <- file.path(tempdir(), "worldclim")
+dir.create(cache, recursive = TRUE, showWarnings = FALSE)
+bio <- geodata::worldclim_global(var = "bio", res = 10, path = cache)
+env <- crop(bio[[c(1, 5, 6, 12, 15)]], study_area)
 names(env) <- c("bio1", "bio5", "bio6", "bio12", "bio15")
-
-# optional: summarise collinearity before modelling
-pairs(values(env, mat = TRUE, na.rm = TRUE))
+occ <- occ[complete.cases(extract(env, occ, ID = FALSE)), ]
 ```
 
-## 3. Environmental subsampling
+## 3. Reserve the eastern region
 
-Occurrence records are spatially and environmentally clustered. `env_subsample()`
-thins them across environmental bins (following Varela et al. 2014), which
-reduces the influence of densely sampled areas.
+Split by cell centre so that records in the same grid cell always stay
+together. Thin the **western training points only** in environmental space.
+The background samplers exclude all known occurrence cells in their own
+regions, including western points removed by thinning. The eastern records
+retain their original sampling pattern.
 
-```{r subsample}
-occ_sub <- env_subsample(occ, env, nbins = 15)
-data.frame(downloaded = nrow(occ), subsampled = nrow(occ_sub))
+```{r split, eval=FALSE}
+east <- init(env[[1]], "x") >= -82
+test <- extract(east, occ, ID = FALSE)[, 1] == 1
+stopifnot(any(test), any(!test))
+west_occ <- occ[!test, ]
+east_occ <- occ[test, ]
+set.seed(7)
+train <- env_subsample(west_occ, env, nbins = 10)
+bg_train <- sample_background(env, west_occ, n = 500,
+                              accessible = !east, seed = 1)
+bg_test <- sample_background(env, east_occ, n = 200,
+                             accessible = east, seed = 2)
+c(train = nrow(train), test = nrow(east_occ))
 ```
 
-## 4. Background points
+If either side lacks records, inspect the query and choose a study area
+with coverage on both sides before fitting. The same geographic split also
+limits where the background comes from. Background cells describe available
+environments and may contain undetected squirrels.
 
-```{r background}
-set.seed(1)
-bg_cells <- spatSample(env[[1]], 3000, cells = TRUE, na.rm = TRUE)[, 1]
-bg <- vect(xyFromCell(env, bg_cells), crs = crs(env))
-```
+## 4. Tune within the west and evaluate once in the east
 
-## 5. Algorithm selection with spatial block CV
+`tune_sdm()` evaluates one algorithm at a time. Here three spatial folds
+inside the training region select the number of trees. `best_model` is
+refitted to the full training set. To compare algorithms within training
+data, see `?compare_models`.
 
-Random cross-validation overstates accuracy when records are spatially
-autocorrelated. `spatial_block_cv()` allocates folds by geographic block, and
-`tune_sdm()` compares algorithms under that scheme.
-
-```{r tune}
-folds <- spatial_block_cv(occ_sub, k = 4, method = "kmeans", seed = 42)
-
+```{r tune, eval=FALSE}
+set.seed(8)
 cv <- tune_sdm(
-  occ     = occ_sub,
-  env     = env,
-  bg      = bg,
-  method  = c("glm", "maxnet", "gam", "gbm", "randomForest"),
-  folds   = folds,
-  n.trees = 200
+  train, env, bg = bg_train, method = "gbm", k = 3, seed = 8,
+  param_grid = expand.grid(n.trees = c(100, 200),
+                           interaction.depth = 1, shrinkage = 0.01)
 )
-cv
+cv$results
+fit <- cv$best_model
+evaluate_sdm(fit, east_occ, bg = bg_test)$auc
 ```
 
-## 6. Fit and evaluate
+The last line measures how well the model ranks eastern records above
+eastern background. This AUC depends on the study area and observation
+process. Multiple records per cell may give densely surveyed areas more
+influence. AUC alone cannot establish that predictions are calibrated
+occupancy probabilities or that the model will transfer to a later year.
 
-```{r fit}
-best <- cv$method[which.max(cv$mean_auc)]
+## 5. Explore one hypothetical five-year step
 
-m <- fit_sdm(occ_sub, env, bg = bg, method = best, n.trees = 300)
-evaluate_sdm(m, occ_sub, bg = bg)
+Start with all observed western locations. Keep suitability fixed and set
+a mean distance of 10 km per year and a suitability threshold of 0.2 for
+illustration. Neither value was estimated from squirrel movement, and the
+eastern records never become sources. This exercise treats the western
+observations as established populations.
+
+```{r dispersal, eval=FALSE}
+suitability <- predict(fit, env)
+projection <- dispersal_series(
+  suitability = c(suitability, suitability),
+  time_steps = c(2022, 2027), source = crds(west_occ),
+  kernel = dispersal_kernel_spec("exponential", annual_mean = 10),
+  suitability_threshold = 0.2
+)
+projection$stats
 ```
 
-## 7. Variable importance
-
-Permutation importance: each predictor is shuffled and the loss in a
-performance metric is recorded. With `maxnet`, `variable_importance()` uses
-the package's native routine; other algorithms fall back to the built-in
-permutation loop.
-
-```{r importance}
-variable_importance(m, occ_sub, bg = bg, n_perm = 10, seed = 1)
-```
-
-## 8. Dispersal-constrained projection
-
-A suitability map alone is not an invasion map: a cell can be climatically
-suitable yet unreachable. `constrain_dispersal()` multiplies suitability by the
-probability of arriving from the current range within a given time, using a
-selectable kernel.
-
-```{r dispersal}
-suitability <- predict(m, env)
-
-thr <- thresholds(m, occ_sub, bg = bg)["maxTSS"]
-source_range <- suitability >= thr
-
-# exponential kernel: short-distance dispersal
-inv_exp <- constrain_dispersal(suitability, source_range,
-                               rate = 50, kernel = "exponential")
-
-# log-normal kernel: heavier tail, allows rare long-distance events
-inv_ln <- constrain_dispersal(suitability, source_range,
-                              rate = 50, kernel = "log-normal", shape = 1)
-```
-
-Compare kernels with `?dispersal_kernel`; the mean reachable distance scales
-with the interval you project over, so pick `rate` consistently with your
-time step.
-
-## 9. Range dynamics across time steps
-
-Project the same fitted model onto each period's climate layers, threshold,
-and combine into a single multi-layer `SpatRaster` (one layer per period, in
-chronological order):
-
-```{r project-periods}
-# `thr` and `suitability` come from section 8
-suit_now <- suitability >= thr
-suit_fut <- predict(m, env_future) >= thr      # env_future: your future stack
-
-# stack in chronological order; NA (unsuitable) becomes 0
-periods <- c(suit_now, suit_fut)
-periods[is.na(periods)] <- 0
-names(periods) <- c("t1", "t2")                # labels for your own reference
-```
-
-`create_time_maps()` then encodes the presence/absence trajectory of every cell
-across those periods — e.g. `01` = absent then present, `10` = present then
-absent ("wane-wax" dynamics), which a single summary map cannot express:
-
-```{r time-maps}
-tm <- create_time_maps(periods, codes = "factor")
-levels(tm)
-```
-
-`spread_rate()` summarises the shift in the occupied range between two periods:
-
-```{r spread-rate}
-sr <- spread_rate(periods[[1]], periods[[2]], dt = 40)
-sr$radial_velocity       # km/yr, from change in range size
-sr$centroid_velocity     # km/yr, from shift of the range centroid
-```
-
-For landscape resistance — where unsuitable or fragmented terrain slows
-spread — pass a resistance raster:
-
-```{r resistance}
-cost <- 1 / (suitability^2 + 0.001)
-inv_res <- constrain_dispersal(suitability, source_range, rate = 50,
-                               resistance = cost)
-```
-
-## 10. Reproducibility
-
-Set a seed, record the GBIF download date, and cite the DOI of the underlying
-occurrence dataset. GBIF's [download API](https://techdocs.gbif.org/en/openapi/)
-returns a citable DOI for a fixed set of records; for anything going into a
-publication, use that rather than re-running a query, whose result may change
-as records are added.
-
-```{r citation}
-# example of what to record
-# GBIF.org (2026) GBIF Occurrence Download https://doi.org/10.15468/dl.xxxxx
-```
-
-## See also
-
-- Main vignette: the same steps on synthetic data, fully self-contained.
-- `?get_occurrences`, `?env_subsample`, `?tune_sdm`, `?constrain_dispersal`,
-  `?spread_rate`, `?create_time_maps` for function-level documentation.
+Compare `projection$binary[[1]]` and `projection$binary[[2]]` to inspect
+the source and projected ranges. This run updates the range once. To allow
+newly occupied cells to contribute each year, supply one layer per year
+and `time_steps = 2022:2027`. For a forecast evaluation, set the kernel and
+threshold using training data, then score against later independent surveys.
+Use the [patch tutorial](https://github.com/zijun051122-web/spatioSDM/blob/main/vignettes/patch-dynamics.Rmd)
+when repeat visits allow you to model imperfect detection.

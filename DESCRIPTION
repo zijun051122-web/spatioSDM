@@ -5,18 +5,15 @@ Authors@R:
     person(given = "zijun051122-web",
            role = c("aut", "cre"),
            email = "302676171+zijun051122-web@users.noreply.github.com")
-Description: An R package for building species distribution models that integrate
-    pluggable dispersal kernels, landscape resistance, time-step range dynamics and
-    spatial block cross-validation. It extends the ideas in the 'megaSDM' package
-    (Shipley et al. 2022, Ecography 2022: e05450) by replacing its single exponential
-    dispersal model with a family of user-selectable kernels, adding spatial block
-    cross-validation and uncertainty-friendly environmental subsampling, and providing
-    continuous 'invadable suitability' and species-richness stacking tools.
-    Patch networks connect dispersal with establishment, persistence, repeat-survey
-    detection, count recruitment, dormancy and stage-structured competition.
-    Calibration by forward validation separates surveyed sites from previously
-    unobserved regions. Core functionality is built on the 'terra' package and
-    has no hard dependency on the MaxEnt Java program.
+Description: Model where a species can live, how far it can spread, and
+    whether it persists after arrival. Fit habitat models from occurrence and
+    environmental data, then project ranges and species richness across years
+    and scenarios using dispersal kernels and optional landscape resistance.
+    Use repeated surveys to estimate colonisation, persistence and detection,
+    or linked censuses to forecast retained individuals and new recruits.
+    Evaluate forecasts by holding out later years or entire regions. The
+    package uses 'terra' for spatial data and builds on the time-step approach
+    of Shipley et al. (2022) <doi:10.1111/ecog.05450>.
 License: MIT + file LICENSE
 URL: https://github.com/zijun051122-web/spatioSDM
 BugReports: https://github.com/zijun051122-web/spatioSDM/issues

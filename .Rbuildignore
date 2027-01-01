@@ -4,3 +4,4 @@
 ^codemeta\.json$
 ^docs$
 ^vignettes/.*\.html$
+^CITATION\.cff$
